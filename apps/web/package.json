@@ -1,0 +1,51 @@
+{
+  "name": "@wo/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build",
+    "typecheck": "react-router typegen && tsc -p tsconfig.json --noEmit",
+    "doctor": "npx react-doctor@latest ."
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "@heroicons/react": "^2.2.0",
+    "@hookform/resolvers": "^7.0.20",
+    "@microsoft/fetch-event-source": "^2.0.1",
+    "@react-router/node": "^8.5.4",
+    "@sentry/react": "^11.27.0",
+    "@wo/contracts": "workspace:*",
+    "@wo/db": "workspace:*",
+    "@wo/rules": "workspace:*",
+    "@xyflow/react": "^13.1.0",
+    "analytics": "^0.8.19",
+    "clsx": "^2.1.1",
+    "i18next": "^27.2.13",
+    "isbot": "^5.2.5",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.55.0",
+    "react-i18next": "^18.0.3",
+    "react-router": "^8.5.4",
+    "roughjs": "4.6.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.8",
+    "@react-router/dev": "^8.5.4",
+    "@rolldown/plugin-babel": "^0.3.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "axe-core": "^4.14.1",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.4"
+  }
+}

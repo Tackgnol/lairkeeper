@@ -1,0 +1,21 @@
+.wo-write-in-area {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid var(--wo-ink);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(42, 30, 24, 0.25) 31px,
+    rgba(42, 30, 24, 0.25) 32px
+  );
+  line-height: 32px;
+  padding: 0 4px;
+  resize: vertical;
+  transition: border-color 120ms ease;
+}
+
+.wo-write-in-area[data-hovered],
+.wo-write-in-area[data-focused] {
+  border-bottom-color: var(--wo-blood);
+}

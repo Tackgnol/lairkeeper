@@ -1,0 +1,5 @@
+.wo-charphone__drawer-close {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}

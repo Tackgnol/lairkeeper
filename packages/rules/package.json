@@ -1,0 +1,61 @@
+{
+  "name": "@wo/rules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "imports": {
+    "#dice": {
+      "development": "./src/dice/index.ts",
+      "types": "./src/dice/index.ts",
+      "default": "./dist/dice/index.js"
+    },
+    "#character": {
+      "development": "./src/character/index.ts",
+      "types": "./src/character/index.ts",
+      "default": "./dist/character/index.js"
+    },
+    "#cycle": {
+      "development": "./src/cycle/index.ts",
+      "types": "./src/cycle/index.ts",
+      "default": "./dist/cycle/index.js"
+    },
+    "#dungeon": {
+      "development": "./src/dungeon/index.ts",
+      "types": "./src/dungeon/index.ts",
+      "default": "./dist/dungeon/index.js"
+    },
+    "#raid": {
+      "development": "./src/raid/index.ts",
+      "types": "./src/raid/index.ts",
+      "default": "./dist/raid/index.js"
+    },
+    "#callings": {
+      "development": "./src/callings/index.ts",
+      "types": "./src/callings/index.ts",
+      "default": "./dist/callings/index.js"
+    },
+    "#*": {
+      "development": "./src/*.ts",
+      "types": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@tackgnol/rpg-tools-roller": "^0.0.1",
+    "@wo/contracts": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,10 @@
+.wo-dmap__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wo-btn--drawn.wo-dmap__ctrl-btn,
+.wo-btn--drawn.wo-dmap__ctrl-btn:hover:not([data-disabled]) {
+  background-color: var(--wo-paper);
+}

@@ -1,0 +1,14 @@
+.wo-raid-sidebar {
+  flex: 2 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.wo-raid-sidebar__questions {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

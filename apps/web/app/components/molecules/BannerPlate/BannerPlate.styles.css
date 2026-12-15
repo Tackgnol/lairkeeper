@@ -1,0 +1,44 @@
+.wo-banner {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 500 / 88;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  color: var(--wo-paper);
+}
+
+.wo-banner--light {
+  background-image: url('/art/banner-light.webp');
+}
+
+.wo-banner--dark {
+  background-image: url('/art/banner-dark.webp');
+}
+
+.wo-banner--neutral {
+  background-image: url('/art/banner-neutral.webp');
+}
+
+.wo-banner__tier {
+  width: 17.6%;
+  text-align: center;
+  font-family: var(--wo-font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wo-banner__name {
+  flex: 1;
+  padding: 0 14px 0 8px;
+  font-family: var(--wo-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

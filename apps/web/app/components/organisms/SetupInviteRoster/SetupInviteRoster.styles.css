@@ -1,0 +1,32 @@
+.wo-setup-invite__box {
+  padding: 20px;
+  border: 2px dashed var(--wo-ink);
+  background: var(--wo-paper-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wo-setup-invite__code {
+  font-family: var(--wo-font-display);
+  font-size: 40px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--wo-ink);
+}
+
+.wo-setup-invite__member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wo-setup-invite__status--ready {
+  color: var(--wo-green);
+  font-weight: 700;
+}
+
+.wo-setup-invite__status--building {
+  color: var(--wo-blood);
+  font-weight: 700;
+}

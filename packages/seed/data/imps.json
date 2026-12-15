@@ -1,0 +1,20 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf; Wicked_Ones_1.4_-_Rules_References.pdf",
+  "traits": [
+    "clever",
+    "cowardly",
+    "cruel",
+    "manic",
+    "noisy",
+    "stupid",
+    "surly",
+    "troublesome"
+  ],
+  "downtime": "Each lurking phase the GM takes one downtime action for the imps, rolling the dungeon tier.",
+  "modifiers": [
+    "Goldmonger Tyranny 1: imps +1d and the Goldmonger chooses their work",
+    "War Drums: imps +1d",
+    "Forge/Enclave theme rooms put imps to work (Alchemist Lab, Factory, Potion Lab)"
+  ],
+  "art": "Imps/Full 512x512 (34 poses) and Imps/Tokens 512x512 (34 poses x 4 colours)"
+}

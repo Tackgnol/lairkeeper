@@ -1,0 +1,19 @@
+.wo-dungeon-add-room {
+  padding: 16px;
+  border: var(--wo-rule-dashed);
+  background: var(--wo-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wo-dungeon-add-room__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.wo-dungeon-add-room__actions {
+  display: flex;
+  gap: 10px;
+}

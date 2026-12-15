@@ -1,0 +1,44 @@
+.wo-ink-stroke-ink {
+  stroke: var(--wo-ink);
+}
+
+.wo-ink-stroke-blood {
+  stroke: var(--wo-blood);
+}
+
+.wo-ink-stroke-paper {
+  stroke: var(--wo-paper);
+}
+
+.wo-ink-stroke-none {
+  stroke: none;
+}
+
+.wo-ink-fill-ink {
+  fill: var(--wo-ink);
+}
+
+.wo-ink-fill-blood {
+  fill: var(--wo-blood);
+}
+
+.wo-ink-fill-paper {
+  fill: var(--wo-paper);
+}
+
+.wo-ink-fill-none {
+  fill: none;
+}
+
+.wo-ink-stretch path {
+  vector-effect: non-scaling-stroke;
+}
+
+.wo-ink-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}

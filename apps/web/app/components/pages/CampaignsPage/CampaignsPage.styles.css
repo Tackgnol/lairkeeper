@@ -1,0 +1,18 @@
+.wo-campaigns {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.wo-campaigns__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  align-items: end;
+  padding: 20px;
+  border: var(--wo-rule-heavy);
+  background: var(--wo-paper-soft);
+}

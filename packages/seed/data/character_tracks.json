@@ -1,0 +1,89 @@
+{
+  "_source": "Visual inspection of 1.4 calling sheets (pip/box counts) + Rules References p1",
+  "action_rating": {
+    "boxes_per_action": 3,
+    "bbwo_solo_sheet_boxes_per_action": 4,
+    "notes": "No pre-filled starting dots on any 1.4 calling sheet."
+  },
+  "stress": {
+    "segments": 6,
+    "shape": "clock",
+    "on_full": "go feral (immediately compelled by dark impulse; abilities used during that action cost no stress)",
+    "clears": "all stress clears at the start of each lurking phase (recovery); Braineater instead clears via Feasting"
+  },
+  "dark_hearts": {
+    "max": 2,
+    "max_with": {
+      "goldmonger_lair_3": 3
+    },
+    "uses": [
+      "+1d on a roll",
+      "death knell: +1d per remaining heart on a final action"
+    ],
+    "gained_by": [
+      "following a compel",
+      "success on blowback roll (each PC)",
+      "loot roll failure (revelry)",
+      "many calling abilities"
+    ]
+  },
+  "shock": {
+    "per_attribute": true,
+    "effect": "-1d on next roll with an action under that attribute, then clears"
+  },
+  "bloodied": {
+    "type": "boolean",
+    "effect": "shock to all attributes; clears when all shock is clear; if suffered while already bloodied -> death"
+  },
+  "defenses": {
+    "slots": 2,
+    "notes": "checkbox list; gear as a whole grants a defense; abilities add more (e.g. Feral Senses, Commander, Tactician, Spirit Whispers, Pack Mule). Using one = act as if you rolled a success on a resistance roll but take no stress. Used defenses clear in recovery."
+  },
+  "gear": {
+    "slots": 4,
+    "notes": "4 items carried at all times; together they give a defense. Pack Mule adds 2 gear slots."
+  },
+  "supply": {
+    "slots": 2,
+    "notes": "mark a slot to declare you are carrying an item listed in supply; refresh in recovery. Some abilities add restricted slots."
+  },
+  "gold": {
+    "max_controlled": 3,
+    "overflow": "goes to the shared hoard",
+    "overrides": {
+      "shadow_sticky_fingers": 4,
+      "bbwo_solo_sheet": 5,
+      "bbwo_sticky_fingers": 6,
+      "valiant_ones_sheet": 5
+    }
+  },
+  "wicked_xp": {
+    "boxes": 8,
+    "on_full": "take an ability (Braineater: a discipline dot or a second mastery in a 3-dot discipline; Doomseeker: an ability via Flexibility)"
+  },
+  "reckless_xp": {
+    "boxes": 3,
+    "on_full": "take an action dot",
+    "trigger": "mark 1 if you played into being bloodied or going feral this session"
+  },
+  "guardian_xp": {
+    "boxes": 3,
+    "calling": "doomseeker",
+    "on_full": "take an action dot or an eye ray dot",
+    "trigger": "mark 1 if you were neither bloodied nor went feral this session"
+  },
+  "pleased_xp": {
+    "calling": "goldmonger",
+    "rule": "Goldmonger has no XP of its own; at end of session it may give 1 wicked xp to the PC that pleased it most"
+  },
+  "project_clocks_on_sheet": 2,
+  "bbwo_project_clocks_on_sheet": 3,
+  "minion_pack_on_sheet": {
+    "count": 1,
+    "bbwo_count": 3,
+    "action_boxes": 2,
+    "morale": "single checkbox",
+    "bloodied": "single checkbox"
+  },
+  "flexibility": "Each calling has a 'Flexibility' line (Valiant Ones: two) for an ability taken from another calling."
+}

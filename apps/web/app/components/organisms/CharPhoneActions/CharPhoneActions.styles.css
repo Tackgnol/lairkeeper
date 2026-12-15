@@ -1,0 +1,26 @@
+.wo-charphone-actions__heading {
+  font-size: 22px;
+}
+
+.wo-charphone-actions__btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 4px;
+  border: 0;
+  border-bottom: var(--wo-rule-row);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wo-charphone-actions__name {
+  text-transform: capitalize;
+  font-size: 18px;
+}
+
+.wo-charphone-actions__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

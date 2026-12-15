@@ -1,0 +1,7411 @@
+{
+ "_source": "github.com/chuckdee68/WickedOnes",
+ "folders": [
+  {
+   "folder": ".",
+   "category": "documents",
+   "usable_as": "Source PDFs, README, LICENSE (not UI assets)",
+   "file_count": 14,
+   "formats": {
+    "": 1,
+    "md": 1,
+    "pdf": 12
+   },
+   "typical_dimensions": {},
+   "total_mb": 176.39,
+   "files": [
+    {
+     "file": "LICENSE",
+     "ext": "",
+     "bytes": 7048
+    },
+    {
+     "file": "README.md",
+     "ext": "md",
+     "bytes": 1108
+    },
+    {
+     "file": "Wicked_Ones_-_Community_Content_Agreement.pdf",
+     "ext": "pdf",
+     "bytes": 68196
+    },
+    {
+     "file": "Wicked_Ones_1.0_Playsheets.pdf",
+     "ext": "pdf",
+     "bytes": 29838605
+    },
+    {
+     "file": "Wicked_Ones_1.0_Sheets.pdf",
+     "ext": "pdf",
+     "bytes": 29439345
+    },
+    {
+     "file": "Wicked_Ones_1.1_Playsheets.pdf",
+     "ext": "pdf",
+     "bytes": 28668262
+    },
+    {
+     "file": "Wicked_Ones_1.4_-_Rules_References.pdf",
+     "ext": "pdf",
+     "bytes": 1737389
+    },
+    {
+     "file": "Wicked_Ones_1.4_-_Sheets_-_Big_Bad_Wicked_One_Callings.pdf",
+     "ext": "pdf",
+     "bytes": 40140428
+    },
+    {
+     "file": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+     "ext": "pdf",
+     "bytes": 24770066
+    },
+    {
+     "file": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+     "ext": "pdf",
+     "bytes": 1643580
+    },
+    {
+     "file": "Wicked_Ones_1.4_-_Sheets_-_Faction.pdf",
+     "ext": "pdf",
+     "bytes": 472269
+    },
+    {
+     "file": "Wicked_Ones_1.4_-_Sheets_-_GM.pdf",
+     "ext": "pdf",
+     "bytes": 872019
+    },
+    {
+     "file": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf",
+     "ext": "pdf",
+     "bytes": 17820478
+    },
+    {
+     "file": "Wicked_Ones_1.4_-_Sheets_-_Wandering_Ones_Pact.pdf",
+     "ext": "pdf",
+     "bytes": 908938
+    }
+   ]
+  },
+  {
+   "folder": "Adventurers/Figures 512x512",
+   "category": "portraits",
+   "usable_as": "30 adventurer class figures (one per class in Rules Reference p6), transparent PNG; good for adventurer cards on the GM/invasion view",
+   "file_count": 30,
+   "formats": {
+    "png": 30
+   },
+   "typical_dimensions": {
+    "512x512": 30
+   },
+   "total_mb": 4.37,
+   "files": [
+    {
+     "file": "Academic.png",
+     "ext": "png",
+     "bytes": 158269,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Alchemist.png",
+     "ext": "png",
+     "bytes": 132968,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Amazon.png",
+     "ext": "png",
+     "bytes": 112151,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Aristocrat.png",
+     "ext": "png",
+     "bytes": 112167,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Assassin.png",
+     "ext": "png",
+     "bytes": 122682,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Barbarian.png",
+     "ext": "png",
+     "bytes": 150236,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bard.png",
+     "ext": "png",
+     "bytes": 96937,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Buccaneer.png",
+     "ext": "png",
+     "bytes": 132288,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Centurion.png",
+     "ext": "png",
+     "bytes": 123490,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chaos Mage.png",
+     "ext": "png",
+     "bytes": 199620,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Cleric.png",
+     "ext": "png",
+     "bytes": 141250,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Death Knight.png",
+     "ext": "png",
+     "bytes": 176496,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Defender.png",
+     "ext": "png",
+     "bytes": 207490,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Druid.png",
+     "ext": "png",
+     "bytes": 138991,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Eldritch Warrior.png",
+     "ext": "png",
+     "bytes": 211593,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Illusionist.png",
+     "ext": "png",
+     "bytes": 233477,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Inquisitor.png",
+     "ext": "png",
+     "bytes": 142489,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Knight.png",
+     "ext": "png",
+     "bytes": 110420,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Lancer.png",
+     "ext": "png",
+     "bytes": 146788,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mage Hunter.png",
+     "ext": "png",
+     "bytes": 135246,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Monk.png",
+     "ext": "png",
+     "bytes": 114082,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Occult Slayer.png",
+     "ext": "png",
+     "bytes": 128607,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ranger.png",
+     "ext": "png",
+     "bytes": 160064,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Scout.png",
+     "ext": "png",
+     "bytes": 94846,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Shadowdancer.png",
+     "ext": "png",
+     "bytes": 175595,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slinger.png",
+     "ext": "png",
+     "bytes": 150757,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Spellbow.png",
+     "ext": "png",
+     "bytes": 114996,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Templar.png",
+     "ext": "png",
+     "bytes": 102736,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Weaponsmith.png",
+     "ext": "png",
+     "bytes": 165171,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wildling.png",
+     "ext": "png",
+     "bytes": 176691,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Adventurers/Tokens 512x512",
+   "category": "tokens",
+   "usable_as": "30 classes x 4 ring colours (blue/gray/green/red) round tokens; usable as avatars for invaders on a dungeon map / party colour-coding",
+   "file_count": 120,
+   "formats": {
+    "png": 120
+   },
+   "typical_dimensions": {
+    "512x512": 120
+   },
+   "total_mb": 19.69,
+   "files": [
+    {
+     "file": "Academic_blue.png",
+     "ext": "png",
+     "bytes": 159303,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Academic_gray.png",
+     "ext": "png",
+     "bytes": 158138,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Academic_green.png",
+     "ext": "png",
+     "bytes": 158698,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Academic_red.png",
+     "ext": "png",
+     "bytes": 157846,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Alchemist_blue.png",
+     "ext": "png",
+     "bytes": 158867,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Alchemist_gray.png",
+     "ext": "png",
+     "bytes": 157387,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Alchemist_green.png",
+     "ext": "png",
+     "bytes": 158241,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Alchemist_red.png",
+     "ext": "png",
+     "bytes": 157289,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Amazon_blue.png",
+     "ext": "png",
+     "bytes": 166302,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Amazon_gray.png",
+     "ext": "png",
+     "bytes": 165188,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Amazon_green.png",
+     "ext": "png",
+     "bytes": 165742,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Amazon_red.png",
+     "ext": "png",
+     "bytes": 164785,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Aristocrat_blue.png",
+     "ext": "png",
+     "bytes": 157950,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Aristocrat_gray.png",
+     "ext": "png",
+     "bytes": 156525,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Aristocrat_green.png",
+     "ext": "png",
+     "bytes": 157427,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Aristocrat_red.png",
+     "ext": "png",
+     "bytes": 156467,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Assassin_blue.png",
+     "ext": "png",
+     "bytes": 135066,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Assassin_gray.png",
+     "ext": "png",
+     "bytes": 133822,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Assassin_green.png",
+     "ext": "png",
+     "bytes": 134567,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Assassin_red.png",
+     "ext": "png",
+     "bytes": 133693,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Barbarian_blue.png",
+     "ext": "png",
+     "bytes": 151090,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Barbarian_gray.png",
+     "ext": "png",
+     "bytes": 149702,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Barbarian_green.png",
+     "ext": "png",
+     "bytes": 150412,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Barbarian_red.png",
+     "ext": "png",
+     "bytes": 149400,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bard_blue.png",
+     "ext": "png",
+     "bytes": 148757,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bard_gray.png",
+     "ext": "png",
+     "bytes": 147328,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bard_green.png",
+     "ext": "png",
+     "bytes": 148245,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bard_red.png",
+     "ext": "png",
+     "bytes": 147332,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Buccaneer_blue.png",
+     "ext": "png",
+     "bytes": 149407,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Buccaneer_gray.png",
+     "ext": "png",
+     "bytes": 148137,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Buccaneer_green.png",
+     "ext": "png",
+     "bytes": 148903,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Buccaneer_red.png",
+     "ext": "png",
+     "bytes": 147949,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Centurion_blue.png",
+     "ext": "png",
+     "bytes": 167471,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Centurion_gray.png",
+     "ext": "png",
+     "bytes": 166019,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Centurion_green.png",
+     "ext": "png",
+     "bytes": 166895,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Centurion_red.png",
+     "ext": "png",
+     "bytes": 165865,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chaos Mage_blue.png",
+     "ext": "png",
+     "bytes": 211652,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chaos Mage_gray.png",
+     "ext": "png",
+     "bytes": 210359,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chaos Mage_green.png",
+     "ext": "png",
+     "bytes": 211030,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chaos Mage_red.png",
+     "ext": "png",
+     "bytes": 209986,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Cleric_blue.png",
+     "ext": "png",
+     "bytes": 151215,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Cleric_gray.png",
+     "ext": "png",
+     "bytes": 150082,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Cleric_green.png",
+     "ext": "png",
+     "bytes": 150708,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Cleric_red.png",
+     "ext": "png",
+     "bytes": 149844,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Death Knight_blue.png",
+     "ext": "png",
+     "bytes": 165225,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Death Knight_gray.png",
+     "ext": "png",
+     "bytes": 163802,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Death Knight_green.png",
+     "ext": "png",
+     "bytes": 164551,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Death Knight_red.png",
+     "ext": "png",
+     "bytes": 163757,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Defender_blue.png",
+     "ext": "png",
+     "bytes": 208434,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Defender_gray.png",
+     "ext": "png",
+     "bytes": 207160,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Defender_green.png",
+     "ext": "png",
+     "bytes": 207702,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Defender_red.png",
+     "ext": "png",
+     "bytes": 206743,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Druid_blue.png",
+     "ext": "png",
+     "bytes": 155834,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Druid_gray.png",
+     "ext": "png",
+     "bytes": 154601,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Druid_green.png",
+     "ext": "png",
+     "bytes": 155375,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Druid_red.png",
+     "ext": "png",
+     "bytes": 154413,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Eldritch Warrior_blue.png",
+     "ext": "png",
+     "bytes": 191612,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Eldritch Warrior_gray.png",
+     "ext": "png",
+     "bytes": 190419,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Eldritch Warrior_green.png",
+     "ext": "png",
+     "bytes": 191040,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Eldritch Warrior_red.png",
+     "ext": "png",
+     "bytes": 189907,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Illusionist_blue.png",
+     "ext": "png",
+     "bytes": 192692,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Illusionist_gray.png",
+     "ext": "png",
+     "bytes": 191505,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Illusionist_green.png",
+     "ext": "png",
+     "bytes": 191940,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Illusionist_red.png",
+     "ext": "png",
+     "bytes": 190920,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Inquisitor_blue.png",
+     "ext": "png",
+     "bytes": 170061,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Inquisitor_gray.png",
+     "ext": "png",
+     "bytes": 168643,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Inquisitor_green.png",
+     "ext": "png",
+     "bytes": 169538,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Inquisitor_red.png",
+     "ext": "png",
+     "bytes": 168548,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Knight_blue.png",
+     "ext": "png",
+     "bytes": 153855,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Knight_gray.png",
+     "ext": "png",
+     "bytes": 152638,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Knight_green.png",
+     "ext": "png",
+     "bytes": 153434,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Knight_red.png",
+     "ext": "png",
+     "bytes": 152633,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Lancer_blue.png",
+     "ext": "png",
+     "bytes": 160017,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Lancer_gray.png",
+     "ext": "png",
+     "bytes": 158747,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Lancer_green.png",
+     "ext": "png",
+     "bytes": 159500,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Lancer_red.png",
+     "ext": "png",
+     "bytes": 158674,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mage Hunter_blue.png",
+     "ext": "png",
+     "bytes": 162328,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mage Hunter_gray.png",
+     "ext": "png",
+     "bytes": 160896,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mage Hunter_green.png",
+     "ext": "png",
+     "bytes": 161748,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mage Hunter_red.png",
+     "ext": "png",
+     "bytes": 160750,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Monk_blue.png",
+     "ext": "png",
+     "bytes": 180408,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Monk_gray.png",
+     "ext": "png",
+     "bytes": 178943,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Monk_green.png",
+     "ext": "png",
+     "bytes": 179738,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Monk_red.png",
+     "ext": "png",
+     "bytes": 178771,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Occult Slayer_blue.png",
+     "ext": "png",
+     "bytes": 163402,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Occult Slayer_gray.png",
+     "ext": "png",
+     "bytes": 161966,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Occult Slayer_green.png",
+     "ext": "png",
+     "bytes": 162830,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Occult Slayer_red.png",
+     "ext": "png",
+     "bytes": 161786,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ranger_blue.png",
+     "ext": "png",
+     "bytes": 185421,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ranger_gray.png",
+     "ext": "png",
+     "bytes": 183928,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ranger_green.png",
+     "ext": "png",
+     "bytes": 184757,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ranger_red.png",
+     "ext": "png",
+     "bytes": 183784,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Scout_blue.png",
+     "ext": "png",
+     "bytes": 132045,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Scout_gray.png",
+     "ext": "png",
+     "bytes": 130769,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Scout_green.png",
+     "ext": "png",
+     "bytes": 131558,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Scout_red.png",
+     "ext": "png",
+     "bytes": 130828,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Shadowdancer_blue.png",
+     "ext": "png",
+     "bytes": 169959,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Shadowdancer_gray.png",
+     "ext": "png",
+     "bytes": 168528,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Shadowdancer_green.png",
+     "ext": "png",
+     "bytes": 169376,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Shadowdancer_red.png",
+     "ext": "png",
+     "bytes": 168376,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slinger_blue.png",
+     "ext": "png",
+     "bytes": 146131,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slinger_gray.png",
+     "ext": "png",
+     "bytes": 144881,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slinger_green.png",
+     "ext": "png",
+     "bytes": 145561,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slinger_red.png",
+     "ext": "png",
+     "bytes": 144610,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Spellbow_blue.png",
+     "ext": "png",
+     "bytes": 138988,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Spellbow_gray.png",
+     "ext": "png",
+     "bytes": 137793,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Spellbow_green.png",
+     "ext": "png",
+     "bytes": 138369,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Spellbow_red.png",
+     "ext": "png",
+     "bytes": 137398,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Templar_blue.png",
+     "ext": "png",
+     "bytes": 149183,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Templar_gray.png",
+     "ext": "png",
+     "bytes": 148018,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Templar_green.png",
+     "ext": "png",
+     "bytes": 148704,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Templar_red.png",
+     "ext": "png",
+     "bytes": 147768,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Weaponsmith.png",
+     "ext": "png",
+     "bytes": 192264,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Weaponsmith_gray.png",
+     "ext": "png",
+     "bytes": 190936,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Weaponsmith_green.png",
+     "ext": "png",
+     "bytes": 191587,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Weaponsmith_red.png",
+     "ext": "png",
+     "bytes": 190533,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wildling_blue.png",
+     "ext": "png",
+     "bytes": 172839,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wildling_gray.png",
+     "ext": "png",
+     "bytes": 171560,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wildling_green.png",
+     "ext": "png",
+     "bytes": 172232,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wildling_red.png",
+     "ext": "png",
+     "bytes": 171266,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Chapter Icons",
+   "category": "icons",
+   "usable_as": "9 rulebook chapter icons (dark + white variants): Being Evil, Basics, Dark Arts, Characters, Dungeons, Cycle of Play, Sandboxes, Gamemaster, Delve Deeper - ideal app navigation icons",
+   "file_count": 18,
+   "formats": {
+    "png": 18
+   },
+   "typical_dimensions": {
+    "512x512": 18
+   },
+   "total_mb": 0.55,
+   "files": [
+    {
+     "file": "Chapter 0 - Being Evil - White.png",
+     "ext": "png",
+     "bytes": 32462,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 0 - Being Evil.png",
+     "ext": "png",
+     "bytes": 32706,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 1 - Basics - White.png",
+     "ext": "png",
+     "bytes": 33207,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 1 - Basics.png",
+     "ext": "png",
+     "bytes": 33592,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 2 - Dark Arts - White.png",
+     "ext": "png",
+     "bytes": 24829,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 2 - Dark Arts.png",
+     "ext": "png",
+     "bytes": 25289,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 3 - Characters - White.png",
+     "ext": "png",
+     "bytes": 25815,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 3 - Characters.png",
+     "ext": "png",
+     "bytes": 26173,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 4 - Dungeons - White.png",
+     "ext": "png",
+     "bytes": 23079,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 4 - Dungeons.png",
+     "ext": "png",
+     "bytes": 23188,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 5 - Cycle of Play - White.png",
+     "ext": "png",
+     "bytes": 23965,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 5 - Cycle of Play.png",
+     "ext": "png",
+     "bytes": 24349,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 6 - Sandboxes - White.png",
+     "ext": "png",
+     "bytes": 40222,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 6 - Sandboxes.png",
+     "ext": "png",
+     "bytes": 40675,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 7 - Gamemaster - White.png",
+     "ext": "png",
+     "bytes": 33792,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 7 - Gamemaster.png",
+     "ext": "png",
+     "bytes": 34287,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 8 - Delve Deeper - White.png",
+     "ext": "png",
+     "bytes": 35796,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Chapter 8 - Delve Deeper.png",
+     "ext": "png",
+     "bytes": 35847,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Clocks",
+   "category": "clock_graphics",
+   "usable_as": "Progress clocks 4/6/8 segments in blue/green/red/yellow, one image per fill state (N+1 each), 280x280. Third-party 'Shared With Permission' (redeyerpg Roll20 tutorial) - licence unclear; easier to render clocks as SVG",
+   "file_count": 85,
+   "formats": {
+    "pdf": 1,
+    "png": 84
+   },
+   "typical_dimensions": {
+    "280x280": 84
+   },
+   "total_mb": 5.29,
+   "files": [
+    {
+     "file": "a - Clock Setup - Shared With Permission.pdf",
+     "ext": "pdf",
+     "bytes": 410409
+    },
+    {
+     "file": "blue-4-0.png",
+     "ext": "png",
+     "bytes": 50596,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-4-1.png",
+     "ext": "png",
+     "bytes": 52372,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-4-2.png",
+     "ext": "png",
+     "bytes": 55605,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-4-3.png",
+     "ext": "png",
+     "bytes": 54628,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-4-4.png",
+     "ext": "png",
+     "bytes": 52881,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-6-0.png",
+     "ext": "png",
+     "bytes": 59717,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-6-1.png",
+     "ext": "png",
+     "bytes": 60175,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-6-2.png",
+     "ext": "png",
+     "bytes": 61164,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-6-3.png",
+     "ext": "png",
+     "bytes": 61148,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-6-4.png",
+     "ext": "png",
+     "bytes": 60012,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-6-5.png",
+     "ext": "png",
+     "bytes": 58259,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-6-6.png",
+     "ext": "png",
+     "bytes": 56650,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-8-0.png",
+     "ext": "png",
+     "bytes": 60426,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-8-1.png",
+     "ext": "png",
+     "bytes": 60645,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-8-2.png",
+     "ext": "png",
+     "bytes": 60809,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-8-3.png",
+     "ext": "png",
+     "bytes": 61427,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-8-4.png",
+     "ext": "png",
+     "bytes": 61460,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-8-5.png",
+     "ext": "png",
+     "bytes": 60545,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-8-6.png",
+     "ext": "png",
+     "bytes": 59096,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-8-7.png",
+     "ext": "png",
+     "bytes": 58275,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "blue-8-8.png",
+     "ext": "png",
+     "bytes": 56613,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-4-0.png",
+     "ext": "png",
+     "bytes": 50596,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-4-1.png",
+     "ext": "png",
+     "bytes": 52253,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-4-2.png",
+     "ext": "png",
+     "bytes": 55400,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-4-3.png",
+     "ext": "png",
+     "bytes": 54268,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-4-4.png",
+     "ext": "png",
+     "bytes": 52151,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-6-0.png",
+     "ext": "png",
+     "bytes": 59717,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-6-1.png",
+     "ext": "png",
+     "bytes": 60027,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-6-2.png",
+     "ext": "png",
+     "bytes": 60858,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-6-3.png",
+     "ext": "png",
+     "bytes": 60604,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-6-4.png",
+     "ext": "png",
+     "bytes": 59235,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-6-5.png",
+     "ext": "png",
+     "bytes": 57061,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-6-6.png",
+     "ext": "png",
+     "bytes": 55194,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-8-0.png",
+     "ext": "png",
+     "bytes": 60426,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-8-1.png",
+     "ext": "png",
+     "bytes": 60427,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-8-2.png",
+     "ext": "png",
+     "bytes": 60469,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-8-3.png",
+     "ext": "png",
+     "bytes": 61035,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-8-4.png",
+     "ext": "png",
+     "bytes": 60860,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-8-5.png",
+     "ext": "png",
+     "bytes": 59707,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-8-6.png",
+     "ext": "png",
+     "bytes": 57994,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-8-7.png",
+     "ext": "png",
+     "bytes": 56947,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "green-8-8.png",
+     "ext": "png",
+     "bytes": 55107,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-4-0.png",
+     "ext": "png",
+     "bytes": 50596,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-4-1.png",
+     "ext": "png",
+     "bytes": 52023,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-4-2.png",
+     "ext": "png",
+     "bytes": 54946,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-4-3.png",
+     "ext": "png",
+     "bytes": 53593,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-4-4.png",
+     "ext": "png",
+     "bytes": 51302,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-6-0.png",
+     "ext": "png",
+     "bytes": 59641,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-6-1.png",
+     "ext": "png",
+     "bytes": 59916,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-6-2.png",
+     "ext": "png",
+     "bytes": 60748,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-6-3.png",
+     "ext": "png",
+     "bytes": 60298,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-6-4.png",
+     "ext": "png",
+     "bytes": 58756,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-6-5.png",
+     "ext": "png",
+     "bytes": 56420,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-6-6.png",
+     "ext": "png",
+     "bytes": 54514,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-8-0.png",
+     "ext": "png",
+     "bytes": 60426,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-8-1.png",
+     "ext": "png",
+     "bytes": 60408,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-8-2.png",
+     "ext": "png",
+     "bytes": 60402,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-8-3.png",
+     "ext": "png",
+     "bytes": 60823,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-8-4.png",
+     "ext": "png",
+     "bytes": 60554,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-8-5.png",
+     "ext": "png",
+     "bytes": 59251,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-8-6.png",
+     "ext": "png",
+     "bytes": 57656,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-8-7.png",
+     "ext": "png",
+     "bytes": 56617,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "red-8-8.png",
+     "ext": "png",
+     "bytes": 54637,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-4-0.png",
+     "ext": "png",
+     "bytes": 50596,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-4-1.png",
+     "ext": "png",
+     "bytes": 52637,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-4-2.png",
+     "ext": "png",
+     "bytes": 56263,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-4-3.png",
+     "ext": "png",
+     "bytes": 55705,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-4-4.png",
+     "ext": "png",
+     "bytes": 54634,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-6-0.png",
+     "ext": "png",
+     "bytes": 59717,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-6-1.png",
+     "ext": "png",
+     "bytes": 60507,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-6-2.png",
+     "ext": "png",
+     "bytes": 62095,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-6-3.png",
+     "ext": "png",
+     "bytes": 62491,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-6-4.png",
+     "ext": "png",
+     "bytes": 61906,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-6-5.png",
+     "ext": "png",
+     "bytes": 60888,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-6-6.png",
+     "ext": "png",
+     "bytes": 59970,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-8-0.png",
+     "ext": "png",
+     "bytes": 60023,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-8-1.png",
+     "ext": "png",
+     "bytes": 60625,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-8-2.png",
+     "ext": "png",
+     "bytes": 61117,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-8-3.png",
+     "ext": "png",
+     "bytes": 62158,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-8-4.png",
+     "ext": "png",
+     "bytes": 62499,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-8-5.png",
+     "ext": "png",
+     "bytes": 62151,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-8-6.png",
+     "ext": "png",
+     "bytes": 60894,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-8-7.png",
+     "ext": "png",
+     "bytes": 60514,
+     "width": 280,
+     "height": 280
+    },
+    {
+     "file": "yellow-8-8.png",
+     "ext": "png",
+     "bytes": 59407,
+     "width": 280,
+     "height": 280
+    }
+   ]
+  },
+  {
+   "folder": "Dice",
+   "category": "dice",
+   "usable_as": "d6 faces 1-6 in 'Flat' and 'Lined' styles (~2.2-2.4k px); downscale for dice roller UI. Includes a Roll20 macro tutorial .txt",
+   "file_count": 13,
+   "formats": {
+    "png": 12,
+    "txt": 1
+   },
+   "typical_dimensions": {
+    "2221x2221": 6,
+    "2392x2392": 6
+   },
+   "total_mb": 1.18,
+   "files": [
+    {
+     "file": "Flat 1.png",
+     "ext": "png",
+     "bytes": 88666,
+     "width": 2221,
+     "height": 2221
+    },
+    {
+     "file": "Flat 2.png",
+     "ext": "png",
+     "bytes": 103698,
+     "width": 2221,
+     "height": 2221
+    },
+    {
+     "file": "Flat 3.png",
+     "ext": "png",
+     "bytes": 122836,
+     "width": 2221,
+     "height": 2221
+    },
+    {
+     "file": "Flat 4.png",
+     "ext": "png",
+     "bytes": 130575,
+     "width": 2221,
+     "height": 2221
+    },
+    {
+     "file": "Flat 5.png",
+     "ext": "png",
+     "bytes": 193210,
+     "width": 2221,
+     "height": 2221
+    },
+    {
+     "file": "Flat 6.png",
+     "ext": "png",
+     "bytes": 143584,
+     "width": 2221,
+     "height": 2221
+    },
+    {
+     "file": "Lined 1.png",
+     "ext": "png",
+     "bytes": 53411,
+     "width": 2392,
+     "height": 2392
+    },
+    {
+     "file": "Lined 2.png",
+     "ext": "png",
+     "bytes": 58505,
+     "width": 2392,
+     "height": 2392
+    },
+    {
+     "file": "Lined 3.png",
+     "ext": "png",
+     "bytes": 65479,
+     "width": 2392,
+     "height": 2392
+    },
+    {
+     "file": "Lined 4.png",
+     "ext": "png",
+     "bytes": 68463,
+     "width": 2392,
+     "height": 2392
+    },
+    {
+     "file": "Lined 5.png",
+     "ext": "png",
+     "bytes": 73071,
+     "width": 2392,
+     "height": 2392
+    },
+    {
+     "file": "Lined 6.png",
+     "ext": "png",
+     "bytes": 78476,
+     "width": 2392,
+     "height": 2392
+    },
+    {
+     "file": "Roll20 Dice Tutorial.txt",
+     "ext": "txt",
+     "bytes": 776
+    }
+   ]
+  },
+  {
+   "folder": "Dungeon Tokens",
+   "category": "icons_tokens",
+   "usable_as": "207 glyph tokens (195 at 128px, 12 at 256px): lock/trap/trick/creature tier 1-3 markers, trap mechanisms & triggers, creatures, structures, nature, furniture, appliances, decorations, treasure, misc, and Light/Dark Tongue race glyphs - directly usable as dungeon-builder palette icons",
+   "file_count": 207,
+   "formats": {
+    "png": 207
+   },
+   "typical_dimensions": {
+    "128x128": 195,
+    "256x256": 12
+   },
+   "total_mb": 1.58,
+   "files": [
+    {
+     "file": "appliance - alchemy table.png",
+     "ext": "png",
+     "bytes": 9444,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - anvil.png",
+     "ext": "png",
+     "bytes": 4681,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - armor stand.png",
+     "ext": "png",
+     "bytes": 5827,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - bookcase.png",
+     "ext": "png",
+     "bytes": 9464,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - brazier.png",
+     "ext": "png",
+     "bytes": 9534,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - candles.png",
+     "ext": "png",
+     "bytes": 10721,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - enchanting table.png",
+     "ext": "png",
+     "bytes": 8673,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - firepit.png",
+     "ext": "png",
+     "bytes": 11733,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - fireplace.png",
+     "ext": "png",
+     "bytes": 10721,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - oven.png",
+     "ext": "png",
+     "bytes": 8723,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - tool shelf.png",
+     "ext": "png",
+     "bytes": 6087,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - toolshelf.png",
+     "ext": "png",
+     "bytes": 7428,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - torch.png",
+     "ext": "png",
+     "bytes": 5219,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - weapon rack.png",
+     "ext": "png",
+     "bytes": 7997,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "appliance - workbench.png",
+     "ext": "png",
+     "bytes": 8601,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - basilisk.png",
+     "ext": "png",
+     "bytes": 10539,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - bat swarm.png",
+     "ext": "png",
+     "bytes": 8366,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - carnivorous plant.png",
+     "ext": "png",
+     "bytes": 8854,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - cave troll.png",
+     "ext": "png",
+     "bytes": 8200,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - dire rat.png",
+     "ext": "png",
+     "bytes": 8037,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - fire elemental.png",
+     "ext": "png",
+     "bytes": 7576,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - gargoyle.png",
+     "ext": "png",
+     "bytes": 9004,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - gelatinous cube.png",
+     "ext": "png",
+     "bytes": 9062,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - ghost.png",
+     "ext": "png",
+     "bytes": 6395,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - giant crab.png",
+     "ext": "png",
+     "bytes": 8238,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - giant scorpion.png",
+     "ext": "png",
+     "bytes": 6807,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - giant serpent.png",
+     "ext": "png",
+     "bytes": 8183,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - giant spider.png",
+     "ext": "png",
+     "bytes": 9633,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - golem.png",
+     "ext": "png",
+     "bytes": 7951,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - gorgon.png",
+     "ext": "png",
+     "bytes": 8083,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - hydra.png",
+     "ext": "png",
+     "bytes": 10986,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - living shadow.png",
+     "ext": "png",
+     "bytes": 5085,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - living weapon.png",
+     "ext": "png",
+     "bytes": 5515,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - mimic.png",
+     "ext": "png",
+     "bytes": 8667,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - skeleton.png",
+     "ext": "png",
+     "bytes": 6699,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - tier 1.png",
+     "ext": "png",
+     "bytes": 6958,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - tier 2.png",
+     "ext": "png",
+     "bytes": 7587,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - tier 3.png",
+     "ext": "png",
+     "bytes": 7631,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "creature - zombie.png",
+     "ext": "png",
+     "bytes": 7069,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "dark tongue - bugbear.png",
+     "ext": "png",
+     "bytes": 6028,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "dark tongue - demon.png",
+     "ext": "png",
+     "bytes": 5381,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "dark tongue - goblin.png",
+     "ext": "png",
+     "bytes": 5469,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "dark tongue - imp.png",
+     "ext": "png",
+     "bytes": 6892,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "dark tongue - kobold.png",
+     "ext": "png",
+     "bytes": 5221,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "dark tongue - orc.png",
+     "ext": "png",
+     "bytes": 5107,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "dark tongue - slissik.png",
+     "ext": "png",
+     "bytes": 5688,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - banner.png",
+     "ext": "png",
+     "bytes": 6641,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - body on a spike.png",
+     "ext": "png",
+     "bytes": 5611,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - body sculpture.png",
+     "ext": "png",
+     "bytes": 6534,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - candelabra.png",
+     "ext": "png",
+     "bytes": 5326,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - carpet.png",
+     "ext": "png",
+     "bytes": 6194,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - curtain.png",
+     "ext": "png",
+     "bytes": 8710,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "decoration - flag.png",
+     "ext": "png",
+     "bytes": 6173,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - fountain.png",
+     "ext": "png",
+     "bytes": 8373,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - gargoyle.png",
+     "ext": "png",
+     "bytes": 6948,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - head on a spike.png",
+     "ext": "png",
+     "bytes": 4698,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - hunting trophy.png",
+     "ext": "png",
+     "bytes": 7055,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - skin tapestry.png",
+     "ext": "png",
+     "bytes": 6588,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - stature.png",
+     "ext": "png",
+     "bytes": 6782,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "decoration - totem.png",
+     "ext": "png",
+     "bytes": 7184,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - barrels.png",
+     "ext": "png",
+     "bytes": 7111,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - bed.png",
+     "ext": "png",
+     "bytes": 6915,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - cabinet.png",
+     "ext": "png",
+     "bytes": 5612,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - chair.png",
+     "ext": "png",
+     "bytes": 5613,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - coffin.png",
+     "ext": "png",
+     "bytes": 6261,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - crates.png",
+     "ext": "png",
+     "bytes": 7712,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - desk.png",
+     "ext": "png",
+     "bytes": 7149,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - hammock.png",
+     "ext": "png",
+     "bytes": 8320,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - sarcophagus.png",
+     "ext": "png",
+     "bytes": 6278,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - shelves.png",
+     "ext": "png",
+     "bytes": 7993,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - stool.png",
+     "ext": "png",
+     "bytes": 4458,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "furniture - table.png",
+     "ext": "png",
+     "bytes": 14977,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "furniture - throne.png",
+     "ext": "png",
+     "bytes": 8060,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "hazard.png",
+     "ext": "png",
+     "bytes": 7222,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "light tongue - dwarf.png",
+     "ext": "png",
+     "bytes": 6549,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "light tongue - elf.png",
+     "ext": "png",
+     "bytes": 5337,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "light tongue - fairy.png",
+     "ext": "png",
+     "bytes": 6630,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "light tongue - giant.png",
+     "ext": "png",
+     "bytes": 7941,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "light tongue - gnome.png",
+     "ext": "png",
+     "bytes": 6010,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "light tongue - human.png",
+     "ext": "png",
+     "bytes": 5316,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "light tongue - mushroom folk.png",
+     "ext": "png",
+     "bytes": 7094,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - barred.png",
+     "ext": "png",
+     "bytes": 8418,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - bones.png",
+     "ext": "png",
+     "bytes": 7980,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - crystal.png",
+     "ext": "png",
+     "bytes": 9033,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - double.png",
+     "ext": "png",
+     "bytes": 10612,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "lock - false.png",
+     "ext": "png",
+     "bytes": 5425,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - magical.png",
+     "ext": "png",
+     "bytes": 6810,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - metal bars.png",
+     "ext": "png",
+     "bytes": 7376,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - metal.png",
+     "ext": "png",
+     "bytes": 7042,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - normal.png",
+     "ext": "png",
+     "bytes": 5945,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - portcullis.png",
+     "ext": "png",
+     "bytes": 10121,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - secret.png",
+     "ext": "png",
+     "bytes": 5882,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - stone.png",
+     "ext": "png",
+     "bytes": 8250,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - tier 1.png",
+     "ext": "png",
+     "bytes": 6126,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - tier 2.png",
+     "ext": "png",
+     "bytes": 6898,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "lock - tier 3.png",
+     "ext": "png",
+     "bytes": 6849,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - barbed wire.png",
+     "ext": "png",
+     "bytes": 9695,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - barricade.png",
+     "ext": "png",
+     "bytes": 7956,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - bones.png",
+     "ext": "png",
+     "bytes": 8178,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - bonfire.png",
+     "ext": "png",
+     "bytes": 8656,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - button.png",
+     "ext": "png",
+     "bytes": 5720,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - cage.png",
+     "ext": "png",
+     "bytes": 9072,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - cauldron.png",
+     "ext": "png",
+     "bytes": 7684,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - cooking spit.png",
+     "ext": "png",
+     "bytes": 10460,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - crank.png",
+     "ext": "png",
+     "bytes": 5703,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - dead body.png",
+     "ext": "png",
+     "bytes": 8815,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - elevator.png",
+     "ext": "png",
+     "bytes": 10814,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "misc - fence.png",
+     "ext": "png",
+     "bytes": 7553,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - gears.png",
+     "ext": "png",
+     "bytes": 6899,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - hanging cage.png",
+     "ext": "png",
+     "bytes": 8264,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - lever.png",
+     "ext": "png",
+     "bytes": 5161,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - minecart.png",
+     "ext": "png",
+     "bytes": 8103,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - mist.png",
+     "ext": "png",
+     "bytes": 10648,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "misc - moat.png",
+     "ext": "png",
+     "bytes": 8011,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - ore conveyor.png",
+     "ext": "png",
+     "bytes": 7246,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - pile of bodies.png",
+     "ext": "png",
+     "bytes": 16829,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "misc - pipe.png",
+     "ext": "png",
+     "bytes": 5572,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - pulley.png",
+     "ext": "png",
+     "bytes": 6277,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - rail bumper.png",
+     "ext": "png",
+     "bytes": 9290,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - reinforced wall.png",
+     "ext": "png",
+     "bytes": 5140,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - rubble.png",
+     "ext": "png",
+     "bytes": 7406,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - sacks.png",
+     "ext": "png",
+     "bytes": 6434,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - spike.png",
+     "ext": "png",
+     "bytes": 5846,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "misc - steam vent.png",
+     "ext": "png",
+     "bytes": 11202,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "misc - train track.png",
+     "ext": "png",
+     "bytes": 9667,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - acid.png",
+     "ext": "png",
+     "bytes": 9022,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - big crystals.png",
+     "ext": "png",
+     "bytes": 8313,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - bioluminescent mushrooms.png",
+     "ext": "png",
+     "bytes": 7301,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - brambles.png",
+     "ext": "png",
+     "bytes": 7643,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - bushes.png",
+     "ext": "png",
+     "bytes": 7022,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - crystal formation.png",
+     "ext": "png",
+     "bytes": 6167,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - dead tree.png",
+     "ext": "png",
+     "bytes": 8795,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - fungi.png",
+     "ext": "png",
+     "bytes": 7088,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - geyser.png",
+     "ext": "png",
+     "bytes": 10916,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - hot spring.png",
+     "ext": "png",
+     "bytes": 10374,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - ice.png",
+     "ext": "png",
+     "bytes": 8511,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - lava.png",
+     "ext": "png",
+     "bytes": 9035,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - moss.png",
+     "ext": "png",
+     "bytes": 8160,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - mud.png",
+     "ext": "png",
+     "bytes": 8537,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - natural column.png",
+     "ext": "png",
+     "bytes": 7461,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - ore vein.png",
+     "ext": "png",
+     "bytes": 8189,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - pine tree.png",
+     "ext": "png",
+     "bytes": 6860,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - quicksand.png",
+     "ext": "png",
+     "bytes": 10381,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - roots.png",
+     "ext": "png",
+     "bytes": 5103,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - stalagmites.png",
+     "ext": "png",
+     "bytes": 8009,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - stones.png",
+     "ext": "png",
+     "bytes": 7043,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - tall grass.png",
+     "ext": "png",
+     "bytes": 4100,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - tree trunk.png",
+     "ext": "png",
+     "bytes": 5366,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - tree.png",
+     "ext": "png",
+     "bytes": 7815,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - vines.png",
+     "ext": "png",
+     "bytes": 8892,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - waterfall.png",
+     "ext": "png",
+     "bytes": 8498,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "nature - whirlpool.png",
+     "ext": "png",
+     "bytes": 10151,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - altar.png",
+     "ext": "png",
+     "bytes": 7621,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - balcony.png",
+     "ext": "png",
+     "bytes": 4377,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - barred window.png",
+     "ext": "png",
+     "bytes": 5564,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - crevasse.png",
+     "ext": "png",
+     "bytes": 9640,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - dais.png",
+     "ext": "png",
+     "bytes": 11612,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "structure - drawbridge.png",
+     "ext": "png",
+     "bytes": 15940,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "structure - hanging bridge.png",
+     "ext": "png",
+     "bytes": 14010,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "structure - hole in ceiling.png",
+     "ext": "png",
+     "bytes": 6069,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - hole in floor.png",
+     "ext": "png",
+     "bytes": 5817,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - lower floor.png",
+     "ext": "png",
+     "bytes": 6561,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - pillar and column.png",
+     "ext": "png",
+     "bytes": 6738,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - skylight.png",
+     "ext": "png",
+     "bytes": 5598,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - spiral staircase.png",
+     "ext": "png",
+     "bytes": 9387,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - stairs down.png",
+     "ext": "png",
+     "bytes": 8508,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - stairs up.png",
+     "ext": "png",
+     "bytes": 9244,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - stone bridge.png",
+     "ext": "png",
+     "bytes": 7880,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "structure - support beams.png",
+     "ext": "png",
+     "bytes": 8019,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - window.png",
+     "ext": "png",
+     "bytes": 5246,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "structure - wooden bridge.png",
+     "ext": "png",
+     "bytes": 15808,
+     "width": 256,
+     "height": 256
+    },
+    {
+     "file": "structures - ladder.png",
+     "ext": "png",
+     "bytes": 8721,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap - tier 1.png",
+     "ext": "png",
+     "bytes": 6842,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap - tier 2.png",
+     "ext": "png",
+     "bytes": 7021,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap - tier 3.png",
+     "ext": "png",
+     "bytes": 7290,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap - trigger.png",
+     "ext": "png",
+     "bytes": 6872,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - boulder.png",
+     "ext": "png",
+     "bytes": 7284,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - crushing wall.png",
+     "ext": "png",
+     "bytes": 8260,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - darts.png",
+     "ext": "png",
+     "bytes": 8971,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - explosive barrel.png",
+     "ext": "png",
+     "bytes": 8472,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - fire.png",
+     "ext": "png",
+     "bytes": 8899,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - floor blade.png",
+     "ext": "png",
+     "bytes": 6717,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - gas.png",
+     "ext": "png",
+     "bytes": 7799,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - lightning arc.png",
+     "ext": "png",
+     "bytes": 10436,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - lightning coil.png",
+     "ext": "png",
+     "bytes": 8358,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - pendulum blade.png",
+     "ext": "png",
+     "bytes": 5507,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - pitfall.png",
+     "ext": "png",
+     "bytes": 9697,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - sawblade.png",
+     "ext": "png",
+     "bytes": 6835,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - spikes.png",
+     "ext": "png",
+     "bytes": 6774,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap mechanism - swing blade.png",
+     "ext": "png",
+     "bytes": 5775,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap trigger - false door.png",
+     "ext": "png",
+     "bytes": 5137,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap trigger - illusion or disguise.png",
+     "ext": "png",
+     "bytes": 5657,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap trigger - item removal.png",
+     "ext": "png",
+     "bytes": 6925,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap trigger - magical detection.png",
+     "ext": "png",
+     "bytes": 5777,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap trigger - pressure plate.png",
+     "ext": "png",
+     "bytes": 4810,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap trigger - sound.png",
+     "ext": "png",
+     "bytes": 6524,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trap trigger - tripwire.png",
+     "ext": "png",
+     "bytes": 4981,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "treasure - art.png",
+     "ext": "png",
+     "bytes": 6409,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "treasure - chest.png",
+     "ext": "png",
+     "bytes": 6099,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "treasure - coin purse.png",
+     "ext": "png",
+     "bytes": 5561,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "treasure - gems.png",
+     "ext": "png",
+     "bytes": 7911,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "treasure - holy idol.png",
+     "ext": "png",
+     "bytes": 6963,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "treasure - magic weapon.png",
+     "ext": "png",
+     "bytes": 6214,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "treasure - pile of gold.png",
+     "ext": "png",
+     "bytes": 7513,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trick - tier 1.png",
+     "ext": "png",
+     "bytes": 6936,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trick - tier 2.png",
+     "ext": "png",
+     "bytes": 7224,
+     "width": 128,
+     "height": 128
+    },
+    {
+     "file": "trick - tier 3.png",
+     "ext": "png",
+     "bytes": 7411,
+     "width": 128,
+     "height": 128
+    }
+   ]
+  },
+  {
+   "folder": "Faction Banners",
+   "category": "banners",
+   "usable_as": "Faction name banners ~500px wide: 6 numbered, Dark/Light/Neutral plus 'Tier 4' variants - use as faction card headers",
+   "file_count": 12,
+   "formats": {
+    "png": 12
+   },
+   "typical_dimensions": {
+    "500x88": 4,
+    "500x101": 4,
+    "500x85": 2,
+    "500x97": 2
+   },
+   "total_mb": 0.09,
+   "files": [
+    {
+     "file": "Banner - 1.png",
+     "ext": "png",
+     "bytes": 6416,
+     "width": 500,
+     "height": 88
+    },
+    {
+     "file": "Banner - 2.png",
+     "ext": "png",
+     "bytes": 5985,
+     "width": 500,
+     "height": 101
+    },
+    {
+     "file": "Banner - 3.png",
+     "ext": "png",
+     "bytes": 5992,
+     "width": 500,
+     "height": 88
+    },
+    {
+     "file": "Banner - 4.png",
+     "ext": "png",
+     "bytes": 5645,
+     "width": 500,
+     "height": 101
+    },
+    {
+     "file": "Banner - 5.png",
+     "ext": "png",
+     "bytes": 7847,
+     "width": 500,
+     "height": 85
+    },
+    {
+     "file": "Banner - 6.png",
+     "ext": "png",
+     "bytes": 6850,
+     "width": 500,
+     "height": 97
+    },
+    {
+     "file": "Banner - Dark - Tier 4.png",
+     "ext": "png",
+     "bytes": 8569,
+     "width": 500,
+     "height": 97
+    },
+    {
+     "file": "Banner - Dark.png",
+     "ext": "png",
+     "bytes": 9544,
+     "width": 500,
+     "height": 85
+    },
+    {
+     "file": "Banner - Light - Tier 4.png",
+     "ext": "png",
+     "bytes": 7925,
+     "width": 500,
+     "height": 101
+    },
+    {
+     "file": "Banner - Light.png",
+     "ext": "png",
+     "bytes": 7865,
+     "width": 500,
+     "height": 88
+    },
+    {
+     "file": "Banner - Neutral - Tier 4.png",
+     "ext": "png",
+     "bytes": 7685,
+     "width": 500,
+     "height": 101
+    },
+    {
+     "file": "Banner - Neutral.png",
+     "ext": "png",
+     "bytes": 7507,
+     "width": 500,
+     "height": 88
+    }
+   ]
+  },
+  {
+   "folder": "Gods",
+   "category": "icons_portraits",
+   "usable_as": "13 gods x (portrait, artifact, gray symbol, light-gray symbol) at 512px - deity picker for Zealot/Temple/Cleric",
+   "file_count": 52,
+   "formats": {
+    "png": 52
+   },
+   "typical_dimensions": {
+    "512x512": 52
+   },
+   "total_mb": 2.78,
+   "files": [
+    {
+     "file": "Crevis-Coward's Mask.png",
+     "ext": "png",
+     "bytes": 35434,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Crevis-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 26748,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Crevis-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 26746,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Crevis.png",
+     "ext": "png",
+     "bytes": 173668,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Dalgeth-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 21734,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Dalgeth-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 21895,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Dalgeth-Tri-claws.png",
+     "ext": "png",
+     "bytes": 36087,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Dalgeth.png",
+     "ext": "png",
+     "bytes": 94894,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gimisha-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 17525,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gimisha-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 17556,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gimisha-Torch of Greed.png",
+     "ext": "png",
+     "bytes": 56245,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gimisha.png",
+     "ext": "png",
+     "bytes": 114517,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gorlag-Bladeskull.png",
+     "ext": "png",
+     "bytes": 53814,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gorlag-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 14492,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gorlag-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 14469,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gorlag.png",
+     "ext": "png",
+     "bytes": 95416,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Iziza-Swathed Hook.png",
+     "ext": "png",
+     "bytes": 42722,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Iziza-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 18977,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Iziza-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 18937,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Iziza.png",
+     "ext": "png",
+     "bytes": 108499,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Labisha-Dual Blade.png",
+     "ext": "png",
+     "bytes": 48084,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Labisha-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 21782,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Labisha-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 21779,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Labisha.png",
+     "ext": "png",
+     "bytes": 94302,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Melawa-Mask of Truth.png",
+     "ext": "png",
+     "bytes": 35494,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Melawa-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 14536,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Melawa-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 14234,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Melawa.png",
+     "ext": "png",
+     "bytes": 72821,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Melkahar-Bag of Viscera.png",
+     "ext": "png",
+     "bytes": 63750,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Melkahar-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 17844,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Melkahar-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 17927,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Melkahar.png",
+     "ext": "png",
+     "bytes": 123474,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Nezame-Goblet of Pleasure.png",
+     "ext": "png",
+     "bytes": 68640,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Nezame-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 21474,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Nezame-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 21571,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Nezame.png",
+     "ext": "png",
+     "bytes": 133574,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Shabaz-Cudgel of Destruction.png",
+     "ext": "png",
+     "bytes": 55869,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Shabaz-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 19113,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Shabaz-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 18965,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Shabaz.png",
+     "ext": "png",
+     "bytes": 246411,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Talazar-Seeking Spear.png",
+     "ext": "png",
+     "bytes": 39717,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Talazar-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 18230,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Talazar-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 18254,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Talazar.png",
+     "ext": "png",
+     "bytes": 107465,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Vahoona-Shield of Nightmares.png",
+     "ext": "png",
+     "bytes": 43230,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Vahoona-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 22388,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Vahoona-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 22561,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Vahoona.png",
+     "ext": "png",
+     "bytes": 166302,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Zaheen-Chaos Drum.png",
+     "ext": "png",
+     "bytes": 64589,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Zaheen-Symbol-Gray.png",
+     "ext": "png",
+     "bytes": 17865,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Zaheen-Symbol-LightGray.png",
+     "ext": "png",
+     "bytes": 17802,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Zaheen.png",
+     "ext": "png",
+     "bytes": 102775,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Imps/Full 512x512",
+   "category": "portraits",
+   "usable_as": "34 imp poses (flavour, empty states, imp downtime)",
+   "file_count": 34,
+   "formats": {
+    "png": 34
+   },
+   "typical_dimensions": {
+    "512x512": 34
+   },
+   "total_mb": 5.18,
+   "files": [
+    {
+     "file": "Attacking Imp.png",
+     "ext": "png",
+     "bytes": 162347,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ballet Imp.png",
+     "ext": "png",
+     "bytes": 147812,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Boiling Imp.png",
+     "ext": "png",
+     "bytes": 163862,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Building Imp.png",
+     "ext": "png",
+     "bytes": 153124,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Caged Imp.png",
+     "ext": "png",
+     "bytes": 195080,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Carrying Imp.png",
+     "ext": "png",
+     "bytes": 149647,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Dancing Imp.png",
+     "ext": "png",
+     "bytes": 154384,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Digging Imp.png",
+     "ext": "png",
+     "bytes": 147105,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Diving Imp.png",
+     "ext": "png",
+     "bytes": 108794,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Flaming Imp.png",
+     "ext": "png",
+     "bytes": 180411,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gleeful Imp.png",
+     "ext": "png",
+     "bytes": 161136,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hacked Imp.png",
+     "ext": "png",
+     "bytes": 143900,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hanging Imp.png",
+     "ext": "png",
+     "bytes": 94973,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Happy Imp.png",
+     "ext": "png",
+     "bytes": 120070,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hauling Imp.png",
+     "ext": "png",
+     "bytes": 121906,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hungry Imp.png",
+     "ext": "png",
+     "bytes": 147205,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Laughing Imp.png",
+     "ext": "png",
+     "bytes": 146747,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mining Imp.png",
+     "ext": "png",
+     "bytes": 136673,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Oozed Imp.png",
+     "ext": "png",
+     "bytes": 208477,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Overjoyed Imp.png",
+     "ext": "png",
+     "bytes": 126270,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Pouncing Imp.png",
+     "ext": "png",
+     "bytes": 149707,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Punching Imp.png",
+     "ext": "png",
+     "bytes": 161217,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Safety Imp.png",
+     "ext": "png",
+     "bytes": 251925,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Sleeping Imp.png",
+     "ext": "png",
+     "bytes": 165291,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Smug Imp.png",
+     "ext": "png",
+     "bytes": 130967,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Speared Imp.png",
+     "ext": "png",
+     "bytes": 165365,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Squeezed Imp.png",
+     "ext": "png",
+     "bytes": 114757,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stabbed Imp.png",
+     "ext": "png",
+     "bytes": 155486,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stuck Imp.png",
+     "ext": "png",
+     "bytes": 156670,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Theatrical Imp.png",
+     "ext": "png",
+     "bytes": 159137,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Trapped Imp.png",
+     "ext": "png",
+     "bytes": 178885,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Treasure Imp.png",
+     "ext": "png",
+     "bytes": 149807,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Victorious Imp.png",
+     "ext": "png",
+     "bytes": 134076,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wounded Imp.png",
+     "ext": "png",
+     "bytes": 137859,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Imps/Tokens 512x512",
+   "category": "tokens",
+   "usable_as": "34 imp poses x 4 colours",
+   "file_count": 136,
+   "formats": {
+    "png": 136
+   },
+   "typical_dimensions": {
+    "512x512": 136
+   },
+   "total_mb": 20.73,
+   "files": [
+    {
+     "file": "Attacking Imp_blue.png",
+     "ext": "png",
+     "bytes": 144755,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Attacking Imp_gray.png",
+     "ext": "png",
+     "bytes": 143326,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Attacking Imp_green.png",
+     "ext": "png",
+     "bytes": 144292,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Attacking Imp_red.png",
+     "ext": "png",
+     "bytes": 143329,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ballet Imp_blue.png",
+     "ext": "png",
+     "bytes": 165210,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ballet Imp_gray.png",
+     "ext": "png",
+     "bytes": 163872,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ballet Imp_green.png",
+     "ext": "png",
+     "bytes": 164657,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Ballet Imp_red.png",
+     "ext": "png",
+     "bytes": 163696,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Boiling Imp_blue.png",
+     "ext": "png",
+     "bytes": 183140,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Boiling Imp_gray.png",
+     "ext": "png",
+     "bytes": 181682,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Boiling Imp_green.png",
+     "ext": "png",
+     "bytes": 182571,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Boiling Imp_red.png",
+     "ext": "png",
+     "bytes": 181676,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Building Imp_blue.png",
+     "ext": "png",
+     "bytes": 143021,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Building Imp_gray.png",
+     "ext": "png",
+     "bytes": 141615,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Building Imp_green.png",
+     "ext": "png",
+     "bytes": 142523,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Building Imp_red.png",
+     "ext": "png",
+     "bytes": 141609,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Caged Imp_blue.png",
+     "ext": "png",
+     "bytes": 156409,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Caged Imp_gray.png",
+     "ext": "png",
+     "bytes": 155065,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Caged Imp_green.png",
+     "ext": "png",
+     "bytes": 155773,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Caged Imp_red.png",
+     "ext": "png",
+     "bytes": 154741,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Carrying Imp_blue.png",
+     "ext": "png",
+     "bytes": 153239,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Carrying Imp_gray.png",
+     "ext": "png",
+     "bytes": 151729,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Carrying Imp_green.png",
+     "ext": "png",
+     "bytes": 152776,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Carrying Imp_red.png",
+     "ext": "png",
+     "bytes": 151843,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Dancing Imp_blue.png",
+     "ext": "png",
+     "bytes": 147135,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Dancing Imp_gray.png",
+     "ext": "png",
+     "bytes": 145679,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Dancing Imp_green.png",
+     "ext": "png",
+     "bytes": 146658,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Dancing Imp_red.png",
+     "ext": "png",
+     "bytes": 145676,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Digging Imp_blue.png",
+     "ext": "png",
+     "bytes": 150878,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Digging Imp_gray.png",
+     "ext": "png",
+     "bytes": 149660,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Digging Imp_green.png",
+     "ext": "png",
+     "bytes": 150249,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Digging Imp_red.png",
+     "ext": "png",
+     "bytes": 149365,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Diving Imp_blue.png",
+     "ext": "png",
+     "bytes": 123185,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Diving Imp_gray.png",
+     "ext": "png",
+     "bytes": 121910,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Diving Imp_green.png",
+     "ext": "png",
+     "bytes": 122729,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Diving Imp_red.png",
+     "ext": "png",
+     "bytes": 121807,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Flaming Imp_blue.png",
+     "ext": "png",
+     "bytes": 178975,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Flaming Imp_gray.png",
+     "ext": "png",
+     "bytes": 177612,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Flaming Imp_green.png",
+     "ext": "png",
+     "bytes": 178488,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Flaming Imp_red.png",
+     "ext": "png",
+     "bytes": 177595,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gleeful Imp_blue.png",
+     "ext": "png",
+     "bytes": 156656,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gleeful Imp_gray.png",
+     "ext": "png",
+     "bytes": 155168,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gleeful Imp_green.png",
+     "ext": "png",
+     "bytes": 156054,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Gleeful Imp_red.png",
+     "ext": "png",
+     "bytes": 155175,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hacked Imp_blue.png",
+     "ext": "png",
+     "bytes": 159892,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hacked Imp_gray.png",
+     "ext": "png",
+     "bytes": 158485,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hacked Imp_green.png",
+     "ext": "png",
+     "bytes": 159488,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hacked Imp_red.png",
+     "ext": "png",
+     "bytes": 158588,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hanging Imp_blue.png",
+     "ext": "png",
+     "bytes": 133413,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hanging Imp_gray.png",
+     "ext": "png",
+     "bytes": 132167,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hanging Imp_green.png",
+     "ext": "png",
+     "bytes": 132905,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hanging Imp_red.png",
+     "ext": "png",
+     "bytes": 132010,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Happy Imp_blue.png",
+     "ext": "png",
+     "bytes": 126081,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Happy Imp_gray.png",
+     "ext": "png",
+     "bytes": 124587,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Happy Imp_green.png",
+     "ext": "png",
+     "bytes": 125679,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Happy Imp_red.png",
+     "ext": "png",
+     "bytes": 124703,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hauling Imp_blue.png",
+     "ext": "png",
+     "bytes": 149272,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hauling Imp_gray.png",
+     "ext": "png",
+     "bytes": 147860,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hauling Imp_green.png",
+     "ext": "png",
+     "bytes": 148978,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hauling Imp_red.png",
+     "ext": "png",
+     "bytes": 148002,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hungry Imp_blue.png",
+     "ext": "png",
+     "bytes": 152671,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hungry Imp_gray.png",
+     "ext": "png",
+     "bytes": 151272,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hungry Imp_green.png",
+     "ext": "png",
+     "bytes": 152076,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hungry Imp_red.png",
+     "ext": "png",
+     "bytes": 151115,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Laughing Imp_blue.png",
+     "ext": "png",
+     "bytes": 140166,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Laughing Imp_gray.png",
+     "ext": "png",
+     "bytes": 138856,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Laughing Imp_green.png",
+     "ext": "png",
+     "bytes": 139492,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Laughing Imp_red.png",
+     "ext": "png",
+     "bytes": 138575,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mining Imp_blue.png",
+     "ext": "png",
+     "bytes": 144909,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mining Imp_gray.png",
+     "ext": "png",
+     "bytes": 143607,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mining Imp_green.png",
+     "ext": "png",
+     "bytes": 144367,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Mining Imp_red.png",
+     "ext": "png",
+     "bytes": 143262,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Overjoyed Imp_blue.png",
+     "ext": "png",
+     "bytes": 151590,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Overjoyed Imp_gray.png",
+     "ext": "png",
+     "bytes": 149883,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Overjoyed Imp_green.png",
+     "ext": "png",
+     "bytes": 150856,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Overjoyed Imp_red.png",
+     "ext": "png",
+     "bytes": 149893,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Pouncing Imp_blue.png",
+     "ext": "png",
+     "bytes": 141958,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Pouncing Imp_gray.png",
+     "ext": "png",
+     "bytes": 140757,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Pouncing Imp_green.png",
+     "ext": "png",
+     "bytes": 141405,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Pouncing Imp_red.png",
+     "ext": "png",
+     "bytes": 140483,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Punching Imp_blue.png",
+     "ext": "png",
+     "bytes": 140356,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Punching Imp_gray.png",
+     "ext": "png",
+     "bytes": 138931,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Punching Imp_green.png",
+     "ext": "png",
+     "bytes": 139783,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Punching Imp_red.png",
+     "ext": "png",
+     "bytes": 138817,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Safety Imp_blue.png",
+     "ext": "png",
+     "bytes": 201574,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Safety Imp_gray.png",
+     "ext": "png",
+     "bytes": 200305,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Safety Imp_green.png",
+     "ext": "png",
+     "bytes": 200989,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Safety Imp_red.png",
+     "ext": "png",
+     "bytes": 200005,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Sleeping Imp_blue.png",
+     "ext": "png",
+     "bytes": 176197,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Sleeping Imp_gray.png",
+     "ext": "png",
+     "bytes": 174950,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Sleeping Imp_green.png",
+     "ext": "png",
+     "bytes": 175468,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Sleeping Imp_red.png",
+     "ext": "png",
+     "bytes": 174337,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slimed Imp_blue.png",
+     "ext": "png",
+     "bytes": 205250,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slimed Imp_gray.png",
+     "ext": "png",
+     "bytes": 204027,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slimed Imp_green.png",
+     "ext": "png",
+     "bytes": 204567,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slimed Imp_red.png",
+     "ext": "png",
+     "bytes": 203647,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Smug Imp_blue.png",
+     "ext": "png",
+     "bytes": 131849,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Smug Imp_gray.png",
+     "ext": "png",
+     "bytes": 130328,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Smug Imp_green.png",
+     "ext": "png",
+     "bytes": 131387,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Smug Imp_red.png",
+     "ext": "png",
+     "bytes": 130463,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Speared Imp_blue.png",
+     "ext": "png",
+     "bytes": 154065,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Speared Imp_gray.png",
+     "ext": "png",
+     "bytes": 152671,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Speared Imp_green.png",
+     "ext": "png",
+     "bytes": 153595,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Speared Imp_red.png",
+     "ext": "png",
+     "bytes": 152657,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Squeezed Imp_blue.png",
+     "ext": "png",
+     "bytes": 128270,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Squeezed Imp_gray.png",
+     "ext": "png",
+     "bytes": 126832,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Squeezed Imp_green.png",
+     "ext": "png",
+     "bytes": 127698,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Squeezed Imp_red.png",
+     "ext": "png",
+     "bytes": 126639,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stabbed Imp_blue.png",
+     "ext": "png",
+     "bytes": 155950,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stabbed Imp_gray.png",
+     "ext": "png",
+     "bytes": 154640,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stabbed Imp_green.png",
+     "ext": "png",
+     "bytes": 155515,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stabbed Imp_red.png",
+     "ext": "png",
+     "bytes": 154511,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stuck Imp_blue.png",
+     "ext": "png",
+     "bytes": 146137,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stuck Imp_gray.png",
+     "ext": "png",
+     "bytes": 144662,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stuck Imp_green.png",
+     "ext": "png",
+     "bytes": 145757,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stuck Imp_red.png",
+     "ext": "png",
+     "bytes": 144698,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Theatrical Imp_blue.png",
+     "ext": "png",
+     "bytes": 165284,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Theatrical Imp_gray.png",
+     "ext": "png",
+     "bytes": 163985,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Theatrical Imp_green.png",
+     "ext": "png",
+     "bytes": 164614,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Theatrical Imp_red.png",
+     "ext": "png",
+     "bytes": 163697,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Trapped Imp_blue.png",
+     "ext": "png",
+     "bytes": 164772,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Trapped Imp_gray.png",
+     "ext": "png",
+     "bytes": 163447,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Trapped Imp_green.png",
+     "ext": "png",
+     "bytes": 164270,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Trapped Imp_red.png",
+     "ext": "png",
+     "bytes": 163254,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Treasure Imp_blue.png",
+     "ext": "png",
+     "bytes": 161778,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Treasure Imp_gray.png",
+     "ext": "png",
+     "bytes": 160379,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Treasure Imp_green.png",
+     "ext": "png",
+     "bytes": 161270,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Treasure Imp_red.png",
+     "ext": "png",
+     "bytes": 160415,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Victorious Imp_blue.png",
+     "ext": "png",
+     "bytes": 136155,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Victorious Imp_gray.png",
+     "ext": "png",
+     "bytes": 134805,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Victorious Imp_green.png",
+     "ext": "png",
+     "bytes": 135650,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Victorious Imp_red.png",
+     "ext": "png",
+     "bytes": 134616,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wounded Imp_blue.png",
+     "ext": "png",
+     "bytes": 140310,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wounded Imp_gray.png",
+     "ext": "png",
+     "bytes": 138828,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wounded Imp_green.png",
+     "ext": "png",
+     "bytes": 139813,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wounded Imp_red.png",
+     "ext": "png",
+     "bytes": 138887,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Magic Effects and Focuses",
+   "category": "icons_illustrations",
+   "usable_as": "Magic path focus (512px) for 12 paths incl. Hexomancy, path 'effect' illustrations (some wide ~1.5k px), and 'Stone' images for the 5 witchcraft paths",
+   "file_count": 28,
+   "formats": {
+    "png": 28
+   },
+   "typical_dimensions": {
+    "512x512": 17,
+    "1586x665": 1,
+    "1718x493": 1,
+    "1430x645": 1,
+    "1738x688": 1,
+    "1449x539": 1
+   },
+   "total_mb": 12.83,
+   "files": [
+    {
+     "file": "Bloodreading - Effect.png",
+     "ext": "png",
+     "bytes": 506484,
+     "width": 1586,
+     "height": 665
+    },
+    {
+     "file": "Bloodreading - Focus.png",
+     "ext": "png",
+     "bytes": 140143,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bloodreading - Stone.png",
+     "ext": "png",
+     "bytes": 89570,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Enchantment - Focus.png",
+     "ext": "png",
+     "bytes": 123836,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Enchantment - effect.png",
+     "ext": "png",
+     "bytes": 872654,
+     "width": 1718,
+     "height": 493
+    },
+    {
+     "file": "Evocation - Effect.png",
+     "ext": "png",
+     "bytes": 557845,
+     "width": 1430,
+     "height": 645
+    },
+    {
+     "file": "Evocation - Focus.png",
+     "ext": "png",
+     "bytes": 193748,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Force Mastery - Effect.png",
+     "ext": "png",
+     "bytes": 1534608,
+     "width": 1738,
+     "height": 688
+    },
+    {
+     "file": "Force Mastery - Focus.png",
+     "ext": "png",
+     "bytes": 119665,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Hexomancy - Focus.png",
+     "ext": "png",
+     "bytes": 133324,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Illusion - Effect.png",
+     "ext": "png",
+     "bytes": 742220,
+     "width": 1449,
+     "height": 539
+    },
+    {
+     "file": "Illusion - Focus.png",
+     "ext": "png",
+     "bytes": 115443,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Necromancy - Effect.png",
+     "ext": "png",
+     "bytes": 1016817,
+     "width": 1766,
+     "height": 678
+    },
+    {
+     "file": "Necromancy - Focus.png",
+     "ext": "png",
+     "bytes": 169156,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Pyromancy - Effect.png",
+     "ext": "png",
+     "bytes": 1192358,
+     "width": 1848,
+     "height": 574
+    },
+    {
+     "file": "Pyromancy - Focus.png",
+     "ext": "png",
+     "bytes": 123842,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Soothsaying - Effect.png",
+     "ext": "png",
+     "bytes": 1137439,
+     "width": 1641,
+     "height": 658
+    },
+    {
+     "file": "Soothsaying - Focus.png",
+     "ext": "png",
+     "bytes": 148948,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Soothsaying - Stone.png",
+     "ext": "png",
+     "bytes": 154778,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Spiritcalling - Effect.png",
+     "ext": "png",
+     "bytes": 1368778,
+     "width": 1743,
+     "height": 621
+    },
+    {
+     "file": "Spiritcalling - Focus.png",
+     "ext": "png",
+     "bytes": 172352,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Spiritcalling - Stone.png",
+     "ext": "png",
+     "bytes": 101743,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stormstrike - Effect.png",
+     "ext": "png",
+     "bytes": 842416,
+     "width": 1820,
+     "height": 770
+    },
+    {
+     "file": "Stormstrike - Focus.png",
+     "ext": "png",
+     "bytes": 179449,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Stormstrike - Stone.png",
+     "ext": "png",
+     "bytes": 67414,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wildheart - Effect.png",
+     "ext": "png",
+     "bytes": 743320,
+     "width": 1766,
+     "height": 513
+    },
+    {
+     "file": "Wildheart - Focus.png",
+     "ext": "png",
+     "bytes": 164763,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Wildheart - Stone.png",
+     "ext": "png",
+     "bytes": 117526,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Monsters/Full 512x512",
+   "category": "portraits",
+   "usable_as": "25 PC monster illustrations (race + calling combos; unique callings)",
+   "file_count": 25,
+   "formats": {
+    "png": 25
+   },
+   "typical_dimensions": {
+    "512x512": 25
+   },
+   "total_mb": 3.55,
+   "files": [
+    {
+     "file": "Braineater Green.png",
+     "ext": "png",
+     "bytes": 113859,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Purple.png",
+     "ext": "png",
+     "bytes": 159242,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Yellow.png",
+     "ext": "png",
+     "bytes": 128776,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Eating.png",
+     "ext": "png",
+     "bytes": 199249,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon  Crafter 2.png",
+     "ext": "png",
+     "bytes": 131676,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Crafter.png",
+     "ext": "png",
+     "bytes": 171484,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Shaman.png",
+     "ext": "png",
+     "bytes": 194713,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Zealot.png",
+     "ext": "png",
+     "bytes": 143536,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Doomseeker.png",
+     "ext": "png",
+     "bytes": 178331,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Earth Elemental Brute.png",
+     "ext": "png",
+     "bytes": 191781,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer Grafts.png",
+     "ext": "png",
+     "bytes": 108261,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer.png",
+     "ext": "png",
+     "bytes": 134386,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Frogman Marauder.png",
+     "ext": "png",
+     "bytes": 177842,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Eating.png",
+     "ext": "png",
+     "bytes": 105094,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Marauder.png",
+     "ext": "png",
+     "bytes": 152901,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Shadow.png",
+     "ext": "png",
+     "bytes": 110747,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goldmonger.png",
+     "ext": "png",
+     "bytes": 151363,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Warlock.png",
+     "ext": "png",
+     "bytes": 135211,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Eating.png",
+     "ext": "png",
+     "bytes": 112294,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Marauder.png",
+     "ext": "png",
+     "bytes": 136182,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Conniver.png",
+     "ext": "png",
+     "bytes": 103307,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Eating.png",
+     "ext": "png",
+     "bytes": 75598,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman Komodo Form.png",
+     "ext": "png",
+     "bytes": 158510,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman.png",
+     "ext": "png",
+     "bytes": 139997,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "bugbear shadow.png",
+     "ext": "png",
+     "bytes": 130987,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Monsters/Tokens 512x512",
+   "category": "tokens",
+   "usable_as": "PC monster tokens x 4 colours (set 1)",
+   "file_count": 100,
+   "formats": {
+    "png": 100
+   },
+   "typical_dimensions": {
+    "512x512": 100
+   },
+   "total_mb": 14.8,
+   "files": [
+    {
+     "file": "Braineater Green_blue.png",
+     "ext": "png",
+     "bytes": 127779,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Green_gray.png",
+     "ext": "png",
+     "bytes": 126370,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Green_green.png",
+     "ext": "png",
+     "bytes": 127200,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Green_red.png",
+     "ext": "png",
+     "bytes": 126250,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Purple_blue.png",
+     "ext": "png",
+     "bytes": 151091,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Purple_gray.png",
+     "ext": "png",
+     "bytes": 149883,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Purple_green.png",
+     "ext": "png",
+     "bytes": 150560,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Purple_red.png",
+     "ext": "png",
+     "bytes": 149637,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Yellow_blue.png",
+     "ext": "png",
+     "bytes": 135197,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Yellow_gray.png",
+     "ext": "png",
+     "bytes": 133936,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Yellow_green.png",
+     "ext": "png",
+     "bytes": 134741,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Braineater Yellow_red.png",
+     "ext": "png",
+     "bytes": 133738,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Eating_blue.png",
+     "ext": "png",
+     "bytes": 159709,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Eating_gray.png",
+     "ext": "png",
+     "bytes": 158330,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Eating_green.png",
+     "ext": "png",
+     "bytes": 159230,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Eating_red.png",
+     "ext": "png",
+     "bytes": 158248,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Shadow_blue.png",
+     "ext": "png",
+     "bytes": 145817,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Shadow_gray.png",
+     "ext": "png",
+     "bytes": 144574,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Shadow_green.png",
+     "ext": "png",
+     "bytes": 145289,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Shadow_red.png",
+     "ext": "png",
+     "bytes": 144349,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Crafter 2_blue.png",
+     "ext": "png",
+     "bytes": 154353,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Crafter 2_gray.png",
+     "ext": "png",
+     "bytes": 153024,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Crafter 2_green.png",
+     "ext": "png",
+     "bytes": 153714,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Crafter 2_red.png",
+     "ext": "png",
+     "bytes": 152704,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Crafter_blue.png",
+     "ext": "png",
+     "bytes": 157025,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Crafter_gray.png",
+     "ext": "png",
+     "bytes": 155823,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Crafter_green.png",
+     "ext": "png",
+     "bytes": 156572,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Crafter_red.png",
+     "ext": "png",
+     "bytes": 155553,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Shaman_blue.png",
+     "ext": "png",
+     "bytes": 206115,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Shaman_gray.png",
+     "ext": "png",
+     "bytes": 204856,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Shaman_green.png",
+     "ext": "png",
+     "bytes": 205568,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Shaman_red.png",
+     "ext": "png",
+     "bytes": 204600,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Zealot_blue.png",
+     "ext": "png",
+     "bytes": 124733,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Zealot_gray.png",
+     "ext": "png",
+     "bytes": 123394,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Zealot_green.png",
+     "ext": "png",
+     "bytes": 124200,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Zealot_red.png",
+     "ext": "png",
+     "bytes": 123190,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Doomseeker_blue.png",
+     "ext": "png",
+     "bytes": 178802,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Doomseeker_gray.png",
+     "ext": "png",
+     "bytes": 177428,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Doomseeker_green.png",
+     "ext": "png",
+     "bytes": 178286,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Doomseeker_red.png",
+     "ext": "png",
+     "bytes": 177229,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Earth Elemental Brute_blue.png",
+     "ext": "png",
+     "bytes": 150995,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Earth Elemental Brute_gray.png",
+     "ext": "png",
+     "bytes": 149871,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Earth Elemental Brute_green.png",
+     "ext": "png",
+     "bytes": 150304,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Earth Elemental Brute_red.png",
+     "ext": "png",
+     "bytes": 149426,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer Grafts_blue.png",
+     "ext": "png",
+     "bytes": 123132,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer Grafts_gray.png",
+     "ext": "png",
+     "bytes": 121803,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer Grafts_green.png",
+     "ext": "png",
+     "bytes": 122629,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer Grafts_red.png",
+     "ext": "png",
+     "bytes": 121664,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer_blue.png",
+     "ext": "png",
+     "bytes": 112778,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer_gray.png",
+     "ext": "png",
+     "bytes": 111256,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer_green.png",
+     "ext": "png",
+     "bytes": 112394,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Facestealer_red.png",
+     "ext": "png",
+     "bytes": 111427,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Frogman Marauder_blue.png",
+     "ext": "png",
+     "bytes": 170640,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Frogman Marauder_gray.png",
+     "ext": "png",
+     "bytes": 169650,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Frogman Marauder_green.png",
+     "ext": "png",
+     "bytes": 170121,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Frogman Marauder_red.png",
+     "ext": "png",
+     "bytes": 169181,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Eating_blue.png",
+     "ext": "png",
+     "bytes": 123262,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Eating_gray.png",
+     "ext": "png",
+     "bytes": 122020,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Eating_green.png",
+     "ext": "png",
+     "bytes": 122709,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Eating_red.png",
+     "ext": "png",
+     "bytes": 121836,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Marauder_blue.png",
+     "ext": "png",
+     "bytes": 155255,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Marauder_gray.png",
+     "ext": "png",
+     "bytes": 153964,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Marauder_green.png",
+     "ext": "png",
+     "bytes": 154640,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Marauder_red.png",
+     "ext": "png",
+     "bytes": 153571,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Shadow_blue.png",
+     "ext": "png",
+     "bytes": 124099,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Shadow_gray.png",
+     "ext": "png",
+     "bytes": 122616,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Shadow_green.png",
+     "ext": "png",
+     "bytes": 123456,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Shadow_red.png",
+     "ext": "png",
+     "bytes": 122591,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goldmonger_blue.png",
+     "ext": "png",
+     "bytes": 129175,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goldmonger_gray.png",
+     "ext": "png",
+     "bytes": 127922,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goldmonger_green.png",
+     "ext": "png",
+     "bytes": 128605,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goldmonger_red.png",
+     "ext": "png",
+     "bytes": 127599,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Warlock_blue.png",
+     "ext": "png",
+     "bytes": 160874,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Warlock_gray.png",
+     "ext": "png",
+     "bytes": 159632,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Warlock_green.png",
+     "ext": "png",
+     "bytes": 160198,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Warlock_red.png",
+     "ext": "png",
+     "bytes": 159168,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Eating_blue.png",
+     "ext": "png",
+     "bytes": 151909,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Eating_gray.png",
+     "ext": "png",
+     "bytes": 150548,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Eating_green.png",
+     "ext": "png",
+     "bytes": 151129,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Eating_red.png",
+     "ext": "png",
+     "bytes": 150280,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Marauder_blue.png",
+     "ext": "png",
+     "bytes": 171077,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Marauder_gray.png",
+     "ext": "png",
+     "bytes": 169737,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Marauder_green.png",
+     "ext": "png",
+     "bytes": 170388,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Marauder_red.png",
+     "ext": "png",
+     "bytes": 169427,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Conniver_blue.png",
+     "ext": "png",
+     "bytes": 142432,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Conniver_gray.png",
+     "ext": "png",
+     "bytes": 141079,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Conniver_green.png",
+     "ext": "png",
+     "bytes": 141849,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Conniver_red.png",
+     "ext": "png",
+     "bytes": 140813,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Eating_blue.png",
+     "ext": "png",
+     "bytes": 146293,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Eating_gray.png",
+     "ext": "png",
+     "bytes": 144887,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Eating_green.png",
+     "ext": "png",
+     "bytes": 145906,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Eating_red.png",
+     "ext": "png",
+     "bytes": 144810,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman Komodo Form_blue.png",
+     "ext": "png",
+     "bytes": 120816,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman Komodo Form_gray.png",
+     "ext": "png",
+     "bytes": 119667,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman Komodo Form_green.png",
+     "ext": "png",
+     "bytes": 120138,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman Komodo Form_red.png",
+     "ext": "png",
+     "bytes": 119216,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman_blue.png",
+     "ext": "png",
+     "bytes": 197659,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman_gray.png",
+     "ext": "png",
+     "bytes": 196470,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman_green.png",
+     "ext": "png",
+     "bytes": 197045,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Shaman_red.png",
+     "ext": "png",
+     "bytes": 196096,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Monsters/Tokens 512x512 (set 2)",
+   "category": "tokens",
+   "usable_as": "PC monster tokens set 2 incl. goblin/orc minion tokens",
+   "file_count": 116,
+   "formats": {
+    "png": 116
+   },
+   "typical_dimensions": {
+    "512x512": 116
+   },
+   "total_mb": 24.5,
+   "files": [
+    {
+     "file": "Bugbear Brute 2_blue.png",
+     "ext": "png",
+     "bytes": 219341,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Brute 2_gray.png",
+     "ext": "png",
+     "bytes": 218168,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Brute 2_green.png",
+     "ext": "png",
+     "bytes": 218713,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Brute 2_red.png",
+     "ext": "png",
+     "bytes": 217713,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Brute_blue.png",
+     "ext": "png",
+     "bytes": 239236,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Brute_gray.png",
+     "ext": "png",
+     "bytes": 237889,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Brute_green.png",
+     "ext": "png",
+     "bytes": 238596,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Brute_red.png",
+     "ext": "png",
+     "bytes": 237630,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Marauder.png",
+     "ext": "png",
+     "bytes": 192127,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Marauder_blue.png",
+     "ext": "png",
+     "bytes": 193318,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Marauder_green.png",
+     "ext": "png",
+     "bytes": 192807,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Marauder_red.png",
+     "ext": "png",
+     "bytes": 192021,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Shadow_blue.png",
+     "ext": "png",
+     "bytes": 218737,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Shadow_gray.png",
+     "ext": "png",
+     "bytes": 217270,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Shadow_green.png",
+     "ext": "png",
+     "bytes": 217945,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Bugbear Shadow_red.png",
+     "ext": "png",
+     "bytes": 216951,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Conniver_blue.png",
+     "ext": "png",
+     "bytes": 235210,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Conniver_gray.png",
+     "ext": "png",
+     "bytes": 233975,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Conniver_green.png",
+     "ext": "png",
+     "bytes": 234617,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Conniver_red.png",
+     "ext": "png",
+     "bytes": 233464,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Hunter_blue.png",
+     "ext": "png",
+     "bytes": 222116,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Hunter_gray.png",
+     "ext": "png",
+     "bytes": 220820,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Hunter_green.png",
+     "ext": "png",
+     "bytes": 221455,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Demon Hunter_red.png",
+     "ext": "png",
+     "bytes": 220493,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Brute_blue.png",
+     "ext": "png",
+     "bytes": 229663,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Brute_gray.png",
+     "ext": "png",
+     "bytes": 228497,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Brute_green.png",
+     "ext": "png",
+     "bytes": 228914,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Brute_red.png",
+     "ext": "png",
+     "bytes": 227920,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Crafter.png",
+     "ext": "png",
+     "bytes": 249448,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Crafter_gray.png",
+     "ext": "png",
+     "bytes": 248279,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Crafter_green.png",
+     "ext": "png",
+     "bytes": 248772,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Crafter_red.png",
+     "ext": "png",
+     "bytes": 247751,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 1_blue.png",
+     "ext": "png",
+     "bytes": 196650,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 1_gray.png",
+     "ext": "png",
+     "bytes": 195343,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 1_green.png",
+     "ext": "png",
+     "bytes": 195998,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 1_red.png",
+     "ext": "png",
+     "bytes": 195072,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 2_blue.png",
+     "ext": "png",
+     "bytes": 192579,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 2_gray.png",
+     "ext": "png",
+     "bytes": 191255,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 2_green.png",
+     "ext": "png",
+     "bytes": 192070,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 2_red.png",
+     "ext": "png",
+     "bytes": 191066,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 3_blue.png",
+     "ext": "png",
+     "bytes": 168358,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 3_gray.png",
+     "ext": "png",
+     "bytes": 167153,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 3_green.png",
+     "ext": "png",
+     "bytes": 167455,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minion 3_red.png",
+     "ext": "png",
+     "bytes": 166464,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minoin 4_blue.png",
+     "ext": "png",
+     "bytes": 210313,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minoin 4_gray.png",
+     "ext": "png",
+     "bytes": 208786,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minoin 4_green.png",
+     "ext": "png",
+     "bytes": 209722,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Minoin 4_red.png",
+     "ext": "png",
+     "bytes": 208705,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Shadow_blue.png",
+     "ext": "png",
+     "bytes": 214592,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Shadow_gray.png",
+     "ext": "png",
+     "bytes": 213438,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Shadow_green.png",
+     "ext": "png",
+     "bytes": 214006,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Goblin Shadow_red.png",
+     "ext": "png",
+     "bytes": 213113,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Marauder_blue.png",
+     "ext": "png",
+     "bytes": 205044,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Marauder_gray.png",
+     "ext": "png",
+     "bytes": 203814,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Marauder_green.png",
+     "ext": "png",
+     "bytes": 204250,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Marauder_red.png",
+     "ext": "png",
+     "bytes": 203246,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Shadow_blue.png",
+     "ext": "png",
+     "bytes": 219791,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Shadow_gray.png",
+     "ext": "png",
+     "bytes": 218531,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Shadow_green.png",
+     "ext": "png",
+     "bytes": 219139,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Shadow_red.png",
+     "ext": "png",
+     "bytes": 218255,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Zealot_blue.png",
+     "ext": "png",
+     "bytes": 230680,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Zealot_gray.png",
+     "ext": "png",
+     "bytes": 229561,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Zealot_green.png",
+     "ext": "png",
+     "bytes": 229946,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Kobold Zealot_red.png",
+     "ext": "png",
+     "bytes": 228984,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Brute 2_blue.png",
+     "ext": "png",
+     "bytes": 216432,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Brute 2_gray.png",
+     "ext": "png",
+     "bytes": 215168,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Brute 2_green.png",
+     "ext": "png",
+     "bytes": 215890,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Brute 2_red.png",
+     "ext": "png",
+     "bytes": 215003,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Brute_blue.png",
+     "ext": "png",
+     "bytes": 208555,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Brute_gray.png",
+     "ext": "png",
+     "bytes": 207148,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Brute_green.png",
+     "ext": "png",
+     "bytes": 207896,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Brute_red.png",
+     "ext": "png",
+     "bytes": 206860,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Hunter_blue.png",
+     "ext": "png",
+     "bytes": 217225,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Hunter_gray.png",
+     "ext": "png",
+     "bytes": 216054,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Hunter_green.png",
+     "ext": "png",
+     "bytes": 216576,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Hunter_red.png",
+     "ext": "png",
+     "bytes": 215599,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Marauder_blue.png",
+     "ext": "png",
+     "bytes": 222935,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Marauder_gray.png",
+     "ext": "png",
+     "bytes": 221622,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Marauder_green.png",
+     "ext": "png",
+     "bytes": 222248,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Marauder_red.png",
+     "ext": "png",
+     "bytes": 221216,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 1_blue.png",
+     "ext": "png",
+     "bytes": 176202,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 1_gray.png",
+     "ext": "png",
+     "bytes": 174745,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 1_green.png",
+     "ext": "png",
+     "bytes": 175888,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 1_red.png",
+     "ext": "png",
+     "bytes": 174980,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 2_blue.png",
+     "ext": "png",
+     "bytes": 168543,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 2_gray.png",
+     "ext": "png",
+     "bytes": 166985,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 2_green.png",
+     "ext": "png",
+     "bytes": 167923,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 2_red.png",
+     "ext": "png",
+     "bytes": 166907,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 3_blue.png",
+     "ext": "png",
+     "bytes": 180404,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 3_gray.png",
+     "ext": "png",
+     "bytes": 178964,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 3_green.png",
+     "ext": "png",
+     "bytes": 180014,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Minion 3_red.png",
+     "ext": "png",
+     "bytes": 179226,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Shaman_blue.png",
+     "ext": "png",
+     "bytes": 258733,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Shaman_gray.png",
+     "ext": "png",
+     "bytes": 257618,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Shaman_green.png",
+     "ext": "png",
+     "bytes": 257925,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Shaman_red.png",
+     "ext": "png",
+     "bytes": 256847,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Taskmaster_blue.png",
+     "ext": "png",
+     "bytes": 198983,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Taskmaster_gray.png",
+     "ext": "png",
+     "bytes": 197571,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Taskmaster_green.png",
+     "ext": "png",
+     "bytes": 198353,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Orc Taskmaster_red.png",
+     "ext": "png",
+     "bytes": 197395,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Hunter_blue.png",
+     "ext": "png",
+     "bytes": 213668,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Hunter_gray.png",
+     "ext": "png",
+     "bytes": 212661,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Hunter_green.png",
+     "ext": "png",
+     "bytes": 213204,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Hunter_red.png",
+     "ext": "png",
+     "bytes": 212286,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Marauder_blue.png",
+     "ext": "png",
+     "bytes": 182110,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Marauder_gray.png",
+     "ext": "png",
+     "bytes": 180601,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Marauder_green.png",
+     "ext": "png",
+     "bytes": 181509,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Marauder_red.png",
+     "ext": "png",
+     "bytes": 180561,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Warlock_blue.png",
+     "ext": "png",
+     "bytes": 216524,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Warlock_gray.png",
+     "ext": "png",
+     "bytes": 215306,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Warlock_green.png",
+     "ext": "png",
+     "bytes": 215955,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Warlock_red.png",
+     "ext": "png",
+     "bytes": 214971,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Zealot_blue.png",
+     "ext": "png",
+     "bytes": 246228,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Zealot_gray.png",
+     "ext": "png",
+     "bytes": 244891,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Zealot_green.png",
+     "ext": "png",
+     "bytes": 245569,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "Slissik Zealot_red.png",
+     "ext": "png",
+     "bytes": 244585,
+     "width": 512,
+     "height": 512
+    }
+   ]
+  },
+  {
+   "folder": "Page Decoration",
+   "category": "backgrounds",
+   "usable_as": "Logo, blood splatter, gray and tan page backgrounds/borders - theming",
+   "file_count": 10,
+   "formats": {
+    "jpg": 4,
+    "png": 6
+   },
+   "typical_dimensions": {
+    "1875x2850": 2,
+    "700x458": 1,
+    "500x379": 1,
+    "512x512": 1,
+    "3750x600": 1,
+    "3750x394": 1
+   },
+   "total_mb": 5.03,
+   "files": [
+    {
+     "file": "Logo-rectangle.jpg",
+     "ext": "jpg",
+     "bytes": 56286,
+     "width": 700,
+     "height": 458
+    },
+    {
+     "file": "Logo.png",
+     "ext": "png",
+     "bytes": 222610,
+     "width": 500,
+     "height": 379
+    },
+    {
+     "file": "blood.png",
+     "ext": "png",
+     "bytes": 60811,
+     "width": 512,
+     "height": 512
+    },
+    {
+     "file": "gray - bottom.png",
+     "ext": "png",
+     "bytes": 793454,
+     "width": 3750,
+     "height": 600
+    },
+    {
+     "file": "gray - top.png",
+     "ext": "png",
+     "bytes": 596747,
+     "width": 3750,
+     "height": 394
+    },
+    {
+     "file": "gray-background.jpg",
+     "ext": "jpg",
+     "bytes": 757888,
+     "width": 3750,
+     "height": 2850
+    },
+    {
+     "file": "tan - background - left.jpg",
+     "ext": "jpg",
+     "bytes": 614417,
+     "width": 1875,
+     "height": 2850
+    },
+    {
+     "file": "tan - background - right.jpg",
+     "ext": "jpg",
+     "bytes": 613391,
+     "width": 1875,
+     "height": 2850
+    },
+    {
+     "file": "tan - border - left.png",
+     "ext": "png",
+     "bytes": 665110,
+     "width": 347,
+     "height": 2850
+    },
+    {
+     "file": "tan - border - right.png",
+     "ext": "png",
+     "bytes": 649844,
+     "width": 361,
+     "height": 2850
+    }
+   ]
+  },
+  {
+   "folder": "Sandboxes",
+   "category": "maps",
+   "usable_as": "4 sandbox overworld maps (PDF + 150/300 dpi JPG). Image-only, no labels/text",
+   "file_count": 12,
+   "formats": {
+    "jpg": 8,
+    "pdf": 4
+   },
+   "typical_dimensions": {
+    "1875x1388": 4,
+    "3750x2775": 4
+   },
+   "total_mb": 38.49,
+   "files": [
+    {
+     "file": "City Sewers - 150dpi.jpg",
+     "ext": "jpg",
+     "bytes": 771964,
+     "width": 1875,
+     "height": 1388
+    },
+    {
+     "file": "City Sewers - 300dpi.jpg",
+     "ext": "jpg",
+     "bytes": 6830652,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "City Sewers.pdf",
+     "ext": "pdf",
+     "bytes": 3129670
+    },
+    {
+     "file": "Colonial Islands - 150dpi.jpg",
+     "ext": "jpg",
+     "bytes": 653647,
+     "width": 1875,
+     "height": 1388
+    },
+    {
+     "file": "Colonial Islands - 300dpi.jpg",
+     "ext": "jpg",
+     "bytes": 4857945,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "Colonial Seas.pdf",
+     "ext": "pdf",
+     "bytes": 2579575
+    },
+    {
+     "file": "Quiet Valley - 150dpi.jpg",
+     "ext": "jpg",
+     "bytes": 838337,
+     "width": 1875,
+     "height": 1388
+    },
+    {
+     "file": "Quiet Valley - 300dpi.jpg",
+     "ext": "jpg",
+     "bytes": 5958635,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "Quiet Valley.pdf",
+     "ext": "pdf",
+     "bytes": 3070197
+    },
+    {
+     "file": "Warzone - 150dpi.jpg",
+     "ext": "jpg",
+     "bytes": 789342,
+     "width": 1875,
+     "height": 1388
+    },
+    {
+     "file": "Warzone - 300dpi.jpg",
+     "ext": "jpg",
+     "bytes": 5940973,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "Warzone.pdf",
+     "ext": "pdf",
+     "bytes": 3070270
+    }
+   ]
+  },
+  {
+   "folder": "Sandboxes/Evocative",
+   "category": "maps",
+   "usable_as": "10 'evocative' maps credited to named artists in filenames - check provenance before reuse",
+   "file_count": 10,
+   "formats": {
+    "jpg": 10
+   },
+   "typical_dimensions": {
+    "3750x2775": 8,
+    "2775x3750": 2
+   },
+   "total_mb": 30.21,
+   "files": [
+    {
+     "file": "Alpine_Spine_-_SMitchell.jpg",
+     "ext": "jpg",
+     "bytes": 2378795,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "Doomed_Dunes_-_Penflower_Ink.jpg",
+     "ext": "jpg",
+     "bytes": 2657567,
+     "width": 2775,
+     "height": 3750
+    },
+    {
+     "file": "Frackshaws_Reef_-_Tim_Wilkinson_Lewis.jpg",
+     "ext": "jpg",
+     "bytes": 3096850,
+     "width": 2775,
+     "height": 3750
+    },
+    {
+     "file": "Frozen_Core_-_Adrian_Stone.jpg",
+     "ext": "jpg",
+     "bytes": 1042560,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "Leviathan_Plains_-_Juan_Ochoa.jpg",
+     "ext": "jpg",
+     "bytes": 1951486,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "Prosperous_Port_-_Jose_Calvo.jpg",
+     "ext": "jpg",
+     "bytes": 4908107,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "Saltspires_-_Galen_Pejeau.jpg",
+     "ext": "jpg",
+     "bytes": 2459567,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "The_Point_-_Jose_Calvo.jpg",
+     "ext": "jpg",
+     "bytes": 3778614,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "Velvet_Drake_Gulch_-_Wouter_F._Goedkoop.jpg",
+     "ext": "jpg",
+     "bytes": 4814680,
+     "width": 3750,
+     "height": 2775
+    },
+    {
+     "file": "Void_Sea_-_Raul_Volpato.jpg",
+     "ext": "jpg",
+     "bytes": 3121303,
+     "width": 3750,
+     "height": 2775
+    }
+   ]
+  }
+ ],
+ "total_files": 1022
+}

@@ -1,0 +1,519 @@
+[
+  {
+    "key": "brute",
+    "name": "Brute",
+    "tagline": "Powerful & Intimidating Brawlers",
+    "type": "standard",
+    "flashback": "torturing a prisoner, threatening violence, or acquiring just the right weapon",
+    "ability_keys": [
+      "rage",
+      "assault",
+      "fury",
+      "living_weapon",
+      "menace",
+      "pack_mule",
+      "rawhide",
+      "taskmaster"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "conniver",
+    "name": "Conniver",
+    "tagline": "Manipulative & Controlling Masterminds",
+    "type": "standard",
+    "flashback": "manipulating others, setting up contingency plans, or acquiring information",
+    "ability_keys": [
+      "strings",
+      "intuition",
+      "masterful_liar",
+      "missed_a_spot",
+      "opportunist",
+      "tongues",
+      "weaving_the_web",
+      "wordplay"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "crafter",
+    "name": "Crafter",
+    "tagline": "Clever & Curious Tinkerers",
+    "type": "standard",
+    "flashback": "sabotaging structures, grabbing materials, or brewing a concoction",
+    "ability_keys": [
+      "ingenuity",
+      "brewmaster",
+      "creative_frenzy",
+      "monster_science",
+      "pride",
+      "prototype",
+      "scrutiny",
+      "signature_elixir"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "hunter",
+    "name": "Hunter",
+    "tagline": "Ruthless & Tenacious Trackers",
+    "type": "standard",
+    "flashback": "setting a trap, scouting out a location, or hunting up some food",
+    "ability_keys": [
+      "thrill_of_the_hunt",
+      "feral_senses",
+      "grit",
+      "hunting_pet",
+      "scavenger",
+      "scout",
+      "trick_shots",
+      "wild_knowledge"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "marauder",
+    "name": "Marauder",
+    "tagline": "Cunning & Fearless Warriors",
+    "type": "standard",
+    "flashback": "giving orders to minions, surveying a target's strength, or disciplining subordinates",
+    "ability_keys": [
+      "battlemaster",
+      "bulwark",
+      "cohort",
+      "commander",
+      "control",
+      "joy_of_battle",
+      "maniac",
+      "tactician"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "shadow",
+    "name": "Shadow",
+    "tagline": "Sneaky & Elusive Rogues",
+    "type": "standard",
+    "flashback": "snatching something valuable, lying to create opportunity, or stashing some items",
+    "ability_keys": [
+      "prowler",
+      "dark_mind",
+      "poisoner",
+      "pounce",
+      "slippery",
+      "stalker",
+      "sticky_fingers",
+      "unseen_hand"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "shaman",
+    "name": "Shaman",
+    "tagline": "Terrifying & Vengeful Witches",
+    "type": "standard",
+    "flashback": "interacting with spirits or animals, brewing a concoction, or sowing terror",
+    "ability_keys": [
+      "witchcraft",
+      "beastform",
+      "bonded_spirit",
+      "spirit_whispers",
+      "terror",
+      "weaving",
+      "wild_brews",
+      "wrath"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "warlock",
+    "name": "Warlock",
+    "tagline": "Daring & Ambitious Mages",
+    "type": "standard",
+    "flashback": "acquiring arcane knowledge, striking occult deals, or creating magic items",
+    "ability_keys": [
+      "sorcery",
+      "artificer",
+      "counterspell",
+      "familiar",
+      "grand_sorcery",
+      "overload",
+      "reaper",
+      "vile_form"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "zealot",
+    "name": "Zealot",
+    "tagline": "Fervent & Mystical Believers",
+    "type": "standard",
+    "flashback": "interrogating nonbelievers, making sacrifices, or issuing commands to followers",
+    "subsystems": [
+      "deity_with_two_domains_as_magic_paths"
+    ],
+    "ability_keys": [
+      "channeling",
+      "acolytes",
+      "defiler",
+      "fervent_aura",
+      "inquisitor",
+      "rebuke",
+      "smite",
+      "unholy_ritiuals"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "braineater",
+    "name": "Braineater",
+    "tagline": "Voracious Psionic Masters",
+    "type": "unique_monster",
+    "flashback": "toying with a prisoner, finding weak brains to munch on, or implanting thoughts",
+    "sheet_differences": {
+      "actions": "no Invoke; Guts = banter, threaten (8 actions)",
+      "disciplines": [
+        {
+          "key": "deceive",
+          "name": "Deceive",
+          "discipline": "Deception Discipline",
+          "boxes": 3,
+          "abilities": [
+            "mind_blur",
+            "devious_intent"
+          ]
+        },
+        {
+          "key": "dominate",
+          "name": "Dominate",
+          "discipline": "Domination Discipline",
+          "boxes": 3,
+          "abilities": [
+            "thrall",
+            "null_field"
+          ]
+        },
+        {
+          "key": "control",
+          "name": "Control",
+          "discipline": "Telekinesis Discipline",
+          "boxes": 3,
+          "abilities": [
+            "levitation",
+            "warding"
+          ]
+        },
+        {
+          "key": "read",
+          "name": "Read",
+          "discipline": "Telepathy Discipline",
+          "boxes": 3,
+          "abilities": [
+            "awareness",
+            "prescience"
+          ]
+        }
+      ],
+      "wicked_xp_reward": "a discipline dot or a second mastery in a 3-dot discipline",
+      "has_revelry": false,
+      "dark_impulse": "free choice (blank line)",
+      "feasting": "No automatic stress clear at recovery. Feast on a subdued/restrained living victim's brain (any scene, while vulnerable). Failing to feast on an intelligent creature once per cycle -> bloodied at recovery. Weak brains set stress to 3 ticks; delicious brains (worthy foe / interesting memories) clear all stress.",
+      "minion_field_label": "type"
+    },
+    "ability_keys": [
+      "psionics",
+      "mind_blur",
+      "devious_intent",
+      "thrall",
+      "null_field",
+      "levitation",
+      "warding",
+      "awareness",
+      "prescience"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "doomseeker",
+    "name": "Doomseeker",
+    "tagline": "Paranoid Aberrations",
+    "type": "unique_monster",
+    "flashback": "setting a trap, bargaining with lessers, or getting your underlings ready for what's to come",
+    "sheet_differences": {
+      "eye_rays": [
+        "death",
+        "transmogrification",
+        "paralysis",
+        "bewitchment",
+        "time",
+        "null-magic",
+        "vision",
+        "telekinesis",
+        "fear"
+      ],
+      "eye_ray_rating_slots": {
+        "3d": 1,
+        "2d": 4,
+        "1d": 4,
+        "notes": "blank lines on the creature drawing; player writes which ray gets which rating"
+      },
+      "traits": [
+        {
+          "key": "paranoia",
+          "name": "Paranoia",
+          "effect": "Dark impulse is paranoid; strongly prefers sending minions on raids; must spend 2 stress to suppress compels outside the dungeon."
+        },
+        {
+          "key": "bizarre_body",
+          "name": "Bizarre Body",
+          "effect": "Floats; has no gear (so no gear defense) but has supply; teeth are as dangerous as a weapon."
+        },
+        {
+          "key": "meticulous",
+          "name": "Meticulous",
+          "effect": "Success during a flashback grants a dark heart and an ally +1d on a follow-up roll."
+        },
+        {
+          "key": "support",
+          "name": "Support",
+          "effect": "After an ally rolls, spend a dark heart to give them +1d on that roll."
+        },
+        {
+          "key": "overseer",
+          "name": "Overseer",
+          "effect": "Minions may resist using their actions while you take/clear the stress; extra downtime action only to recruit minions."
+        }
+      ],
+      "xp": "Wicked XP -> ability via Flexibility; Guardian XP replaces Reckless XP",
+      "flexibility_ability_lines": 5,
+      "has_gear": false,
+      "dark_impulse": "fixed: paranoid",
+      "has_revelry": true
+    },
+    "ability_keys": [
+      "eye_rays"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 5,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "facestealer",
+    "name": "Facestealer",
+    "tagline": "Devious Impersonators",
+    "type": "unique_monster",
+    "flashback": "stealing a face, doing seemingly everyday tasks as one of your faces, or covering your tracks",
+    "sheet_differences": {
+      "face_slots": 3,
+      "face_fields": [
+        "sketch",
+        "owner details (lines)",
+        "grafted checkbox"
+      ],
+      "traits": [
+        {
+          "key": "faces",
+          "name": "Faces",
+          "effect": "Spend stress to slide a copy of a helpless living humanoid's face off; shift into a held face's owner indefinitely without stress and speak their language; hold 3 faces, replace one when stealing a new one."
+        },
+        {
+          "key": "voices",
+          "name": "Voices",
+          "effect": "No dark impulse; you are compelled by your faces instead."
+        },
+        {
+          "key": "grafting",
+          "name": "Grafting",
+          "effect": "Going feral while wearing a face permanently grafts it (can't be replaced, occupies a slot); resisting its compels costs 2 stress."
+        },
+        {
+          "key": "hunted",
+          "name": "Hunted",
+          "effect": "If your cover is completely blown and you don't cover tracks, the GM may pocket minor blowback."
+        },
+        {
+          "key": "mindspeak",
+          "name": "Mindspeak",
+          "effect": "One-way telepathy to anyone you can see; they know who is speaking."
+        }
+      ],
+      "dark_impulse": "none (Voices)",
+      "has_revelry": true
+    },
+    "ability_keys": [
+      "shapeshifting",
+      "dramatic_reveal",
+      "embodiment",
+      "grotesque_mutations",
+      "meddling",
+      "perfect_entrance",
+      "shifting_tricks",
+      "thought_thief"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 1,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  },
+  {
+    "key": "goldmonger",
+    "name": "Goldmonger",
+    "tagline": "Greedy Tyrants",
+    "type": "unique_monster",
+    "flashback": "commanding underlings, terrorizing the countryside, or feasting",
+    "sheet_differences": {
+      "type_anti_type_options": [
+        "acid",
+        "crystal",
+        "fire",
+        "earth",
+        "energy",
+        "ice",
+        "illusion",
+        "lightning",
+        "metal",
+        "mind",
+        "plant",
+        "shadow",
+        "shimmering",
+        "sonic",
+        "venom",
+        "water",
+        "wind"
+      ],
+      "size_track": {
+        "labels_as_printed": [
+          "tier 0",
+          "tier 1",
+          "tier 3"
+        ],
+        "boxes": 3,
+        "notes": "Printed 'tier 0 / tier 1 / tier 3' in 1.0, 1.1 and 1.4 - possibly a typo for tier 2; rule text for size not on sheet."
+      },
+      "slumber": "No revelry and doesn't count loot; instead rolls the gathered loot as a slumber roll. No gear or supply; can never spend gold.",
+      "slumber_roll": {
+        "failure": "slumber disturbed, you overdo it and wreak havoc on dungeon or countryside",
+        "mixed": "restless slumber, gain a dark heart",
+        "success": "deep slumber: fill all dark hearts and dream of one (an interesting faction scene / the location of great treasure / secrets of the past); establish a fact",
+        "critical": "also, once this cycle increase a type effect's tier by 1"
+      },
+      "growth_paths_rule": "Start by advancing 3 paths by 1 dot; when the dungeon tier increases, advance two paths by 1 dot. Each path has 3 sequential dots.",
+      "xp": "No wicked/reckless XP; 'Pleased XP': at end of session give 1 wicked xp to the PC that pleased you most.",
+      "short_lists_on_sheet": {
+        "raid_plans": true,
+        "downtime_projects": true
+      }
+    },
+    "growth_paths": [
+      {
+        "key": "breath",
+        "name": "Breath",
+        "dots": [
+          "Unleash breath as a powerful blast: a tier 1 effect of your type.",
+          "Spend stress to raise the blast to a tier 2 effect.",
+          "Going hard with a blast raises its tier by 1 instead of +effect; success when going hard grants a dark heart."
+        ]
+      },
+      {
+        "key": "ferocity",
+        "name": "Ferocity",
+        "dots": [
+          "Natural weaponry gains an edge (corrosive, powerful, terrifying...) or becomes a tier 1 magic item of your type.",
+          "Add another edge or the item becomes tier 2; critical with natural weaponry grants a dark heart.",
+          "On a close-combat success spend stress to: cleave into a nearby enemy / manifest your type (tier 1) / swallow them / swat them away."
+        ]
+      },
+      {
+        "key": "flight",
+        "name": "Flight",
+        "dots": [
+          "Wings can fly, but launching under threat costs stress and you lack fine control.",
+          "Stronger wings: fine control and a defense against missile attacks.",
+          "Spend stress for an incredible feat of flight (dive-bombing, huge gusts); can carry a rider or haul cargo."
+        ]
+      },
+      {
+        "key": "hide",
+        "name": "Hide",
+        "dots": [
+          "Scales gain an edge (camouflaged, slippery, spiked...) or become a tier 1 magic item of your type; gain a scale defense.",
+          "On a success resisting a physical attack choose: break their weapon / manifest your type (tier 1) / strike fear in their heart.",
+          "Spend stress for a brief aura of your type; entrants face an Invoke fortune roll vs a tier 1 effect."
+        ]
+      },
+      {
+        "key": "lair",
+        "name": "Lair",
+        "dots": [
+          "Once per dungeon defense, manifest your type as a trap, trick or lock anywhere in the dungeon (dark hearts may be spent on those rolls).",
+          "Manifest a second time per defense; success grants a dark heart.",
+          "Max dark hearts becomes 3; after successfully defending against an invasion, fill all dark hearts."
+        ]
+      },
+      {
+        "key": "tyranny",
+        "name": "Tyranny",
+        "dots": [
+          "Imps take +1d on their downtime action and you (not the GM) choose their work; +1d on power struggles.",
+          "Devoted minions arrive: companion and expendable upgrades; they take one downtime action each downtime without gold.",
+          "Roam and terrorize the region: state a goal and start a faction clock for it; once per downtime wake from slumber to take a downtime action toward it."
+        ]
+      }
+    ],
+    "ability_keys": [
+      "breath_1",
+      "breath_2",
+      "breath_3",
+      "ferocity_1",
+      "ferocity_2",
+      "ferocity_3",
+      "flight_1",
+      "flight_2",
+      "flight_3",
+      "hide_1",
+      "hide_2",
+      "hide_3",
+      "lair_1",
+      "lair_2",
+      "lair_3",
+      "tyranny_1",
+      "tyranny_2",
+      "tyranny_3"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf",
+    "flexibility_slots": 0,
+    "starting_action_dots": null,
+    "starting_action_dots_note": "Not printed on sheets; rulebook (not in repo) needed."
+  }
+]

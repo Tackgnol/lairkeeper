@@ -1,0 +1,160 @@
+{
+  "_source": "Gods/ art folder (names only; domains/favoured actions are in the rulebook, not in repo)",
+  "gods": [
+    {
+      "key": "crevis",
+      "name": "Crevis",
+      "artifact": "Coward's Mask",
+      "assets": [
+        "Gods/Crevis.png",
+        "Gods/Crevis-Coward's Mask.png",
+        "Gods/Crevis-Symbol-Gray.png",
+        "Gods/Crevis-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "dalgeth",
+      "name": "Dalgeth",
+      "artifact": "Tri-claws",
+      "assets": [
+        "Gods/Dalgeth.png",
+        "Gods/Dalgeth-Tri-claws.png",
+        "Gods/Dalgeth-Symbol-Gray.png",
+        "Gods/Dalgeth-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "gimisha",
+      "name": "Gimisha",
+      "artifact": "Torch of Greed",
+      "assets": [
+        "Gods/Gimisha.png",
+        "Gods/Gimisha-Torch of Greed.png",
+        "Gods/Gimisha-Symbol-Gray.png",
+        "Gods/Gimisha-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "gorlag",
+      "name": "Gorlag",
+      "artifact": "Bladeskull",
+      "assets": [
+        "Gods/Gorlag.png",
+        "Gods/Gorlag-Bladeskull.png",
+        "Gods/Gorlag-Symbol-Gray.png",
+        "Gods/Gorlag-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "iziza",
+      "name": "Iziza",
+      "artifact": "Swathed Hook",
+      "assets": [
+        "Gods/Iziza.png",
+        "Gods/Iziza-Swathed Hook.png",
+        "Gods/Iziza-Symbol-Gray.png",
+        "Gods/Iziza-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "labisha",
+      "name": "Labisha",
+      "artifact": "Dual Blade",
+      "assets": [
+        "Gods/Labisha.png",
+        "Gods/Labisha-Dual Blade.png",
+        "Gods/Labisha-Symbol-Gray.png",
+        "Gods/Labisha-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "melawa",
+      "name": "Melawa",
+      "artifact": "Mask of Truth",
+      "assets": [
+        "Gods/Melawa.png",
+        "Gods/Melawa-Mask of Truth.png",
+        "Gods/Melawa-Symbol-Gray.png",
+        "Gods/Melawa-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "melkahar",
+      "name": "Melkahar",
+      "artifact": "Bag of Viscera",
+      "assets": [
+        "Gods/Melkahar.png",
+        "Gods/Melkahar-Bag of Viscera.png",
+        "Gods/Melkahar-Symbol-Gray.png",
+        "Gods/Melkahar-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "nezame",
+      "name": "Nezame",
+      "artifact": "Goblet of Pleasure",
+      "assets": [
+        "Gods/Nezame.png",
+        "Gods/Nezame-Goblet of Pleasure.png",
+        "Gods/Nezame-Symbol-Gray.png",
+        "Gods/Nezame-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "shabaz",
+      "name": "Shabaz",
+      "artifact": "Cudgel of Destruction",
+      "assets": [
+        "Gods/Shabaz.png",
+        "Gods/Shabaz-Cudgel of Destruction.png",
+        "Gods/Shabaz-Symbol-Gray.png",
+        "Gods/Shabaz-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "talazar",
+      "name": "Talazar",
+      "artifact": "Seeking Spear",
+      "assets": [
+        "Gods/Talazar.png",
+        "Gods/Talazar-Seeking Spear.png",
+        "Gods/Talazar-Symbol-Gray.png",
+        "Gods/Talazar-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "vahoona",
+      "name": "Vahoona",
+      "artifact": "Shield of Nightmares",
+      "assets": [
+        "Gods/Vahoona.png",
+        "Gods/Vahoona-Shield of Nightmares.png",
+        "Gods/Vahoona-Symbol-Gray.png",
+        "Gods/Vahoona-Symbol-LightGray.png"
+      ]
+    },
+    {
+      "key": "zaheen",
+      "name": "Zaheen",
+      "artifact": "Chaos Drum",
+      "assets": [
+        "Gods/Zaheen.png",
+        "Gods/Zaheen-Chaos Drum.png",
+        "Gods/Zaheen-Symbol-Gray.png",
+        "Gods/Zaheen-Symbol-LightGray.png"
+      ]
+    }
+  ],
+  "domains": null,
+  "mechanics": [
+    "Zealot Channeling / Cleric Channeling: deity's two domains act as magic paths",
+    "Temple Unholy Intervention: tier 3 spell from the dungeon deity's domains",
+    "Dormitory: god's favoured action",
+    "Altar: icons specific to your god's domains",
+    "Defiler / Sanctifier clocks keyed to the god's domains"
+  ],
+  "references_elsewhere": [
+    "Eye of Melawa (tier 2 magic item)",
+    "Dalgeth's Brew (tier 2 potion)"
+  ]
+}

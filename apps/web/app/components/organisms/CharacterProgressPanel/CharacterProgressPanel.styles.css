@@ -1,0 +1,18 @@
+.wo-char-progress__clock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.wo-char-progress__xp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wo-char-progress__pack {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

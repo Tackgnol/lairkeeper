@@ -1,0 +1,36 @@
+.wo-roll-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: var(--wo-rule-heavy);
+  background-color: var(--wo-paper-soft);
+}
+
+.wo-roll-panel__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wo-roll-panel__pool {
+  font-family: var(--wo-font-display);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--wo-blood);
+  line-height: 1;
+}
+
+.wo-roll-panel__formula {
+  margin: 0;
+  color: var(--wo-ink-2);
+  font-size: 15px;
+}
+
+.wo-roll-panel__instruction {
+  margin: 0;
+  font-family: var(--wo-font-display);
+  font-size: 26px;
+  color: var(--wo-ink);
+}

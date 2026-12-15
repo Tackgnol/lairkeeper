@@ -1,0 +1,123 @@
+[
+  {
+    "key": "enclave",
+    "name": "Enclave",
+    "tagline": "Tapping into the Arcane",
+    "core": {
+      "key": "twisted_landscape",
+      "name": "Twisted Landscape",
+      "effect": "Arcane corruption spreads around the dungeon (range grows with tier) with 3 manifestations; acts as a trap and a trick equal to dungeon tier against invaders.",
+      "choices": [
+        "corrupted wildlife",
+        "dark whispers",
+        "illusions",
+        "inclement weather",
+        "living plants",
+        "wisps"
+      ],
+      "pick": 3
+    },
+    "room_keys": [
+      "academy",
+      "crucible",
+      "greenery",
+      "library",
+      "potion_lab",
+      "scrying_pool",
+      "spawning_chamber"
+    ],
+    "flexibility_slots": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "forge",
+    "name": "Forge",
+    "tagline": "The Power of Industry",
+    "core": {
+      "key": "power_source",
+      "name": "Power Source",
+      "effect": "The sanctum powers the dungeon (volcano, steamworks, waterwheel): +1d on one downtime action each downtime, and +1d on one lock/trap/trick on your dungeon duties during defense."
+    },
+    "room_keys": [
+      "alchemist_lab",
+      "factory",
+      "guild_hall",
+      "mineshaft",
+      "testing_chamber",
+      "vehicle_bay",
+      "workshop"
+    ],
+    "flexibility_slots": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "hideout",
+    "name": "Hideout",
+    "tagline": "Keeping Your Head Low",
+    "core": {
+      "key": "agents_of_chaos",
+      "name": "Agents of Chaos",
+      "effect": "On a blowback success minions gain morale and you can finish or reset a faction clock."
+    },
+    "room_keys": [
+      "dojo",
+      "gambling_den",
+      "gear_locker",
+      "obstacle_course",
+      "planning_room",
+      "roost",
+      "tavern"
+    ],
+    "flexibility_slots": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "stronghold",
+    "name": "Stronghold",
+    "tagline": "Through Strength of Arms",
+    "core": {
+      "key": "warband",
+      "name": "Warband",
+      "effect": "Shared large-scale minion pack (companion + expendable) that raids on its own: at raiding phase start each player allocates 1d to a target, picks plan and goal; combine same plan/goal; fortune roll per target. Or it joins your raid instead.",
+      "goals": [
+        "gather room materials",
+        "grab good loot",
+        "influence a faction",
+        "kidnap someone",
+        "setup for a pillaging raid"
+      ]
+    },
+    "room_keys": [
+      "barracks",
+      "bestiary",
+      "fighting_pit",
+      "funeral_pyre",
+      "smithy",
+      "war_drums",
+      "war_room"
+    ],
+    "flexibility_slots": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "temple",
+    "name": "Temple",
+    "tagline": "Serving a Greater Power",
+    "core": {
+      "key": "unholy_intervention",
+      "name": "Unholy Intervention",
+      "effect": "Once per cycle one member beseeches the dungeon's deity for a tier 3 spell of its domains: roll dungeon tier as an action roll, no dice penalty; GM decides who is exposed to consequences."
+    },
+    "room_keys": [
+      "altar",
+      "antechamber",
+      "augury_circle",
+      "dormitory",
+      "penance_chamber",
+      "reliquary",
+      "scriptorium"
+    ],
+    "flexibility_slots": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  }
+]

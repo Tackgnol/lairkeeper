@@ -1,0 +1,38 @@
+.wo-dt__title {
+  font-size: 28px;
+  color: var(--wo-paper);
+}
+
+.wo-dt__sub {
+  color: var(--wo-rail-muted);
+  font-size: 16px;
+}
+
+.wo-dt__heading {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.wo-dt__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wo-dt__extra {
+  padding: 12px 14px;
+  border: var(--wo-rule-dashed);
+  background: var(--wo-paper-soft);
+}
+
+.wo-dt__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wo-dt__clock-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

@@ -1,0 +1,35 @@
+.wo-dungeon-tpl__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wo-dungeon-tpl__tier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.wo-dungeon-tpl__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.wo-dungeon-tpl__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.wo-dungeon-tpl__map-col {
+  flex: 3 1 780px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

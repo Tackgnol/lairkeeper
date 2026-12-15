@@ -1,0 +1,45 @@
+.wo-home {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.wo-home__hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: var(--wo-rule-heavy);
+  padding-bottom: 24px;
+}
+
+.wo-home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wo-home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.wo-home__box {
+  padding: 20px;
+  border: var(--wo-rule-heavy);
+  background: var(--wo-paper-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wo-home__personas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

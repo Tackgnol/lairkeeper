@@ -1,0 +1,39 @@
+.wo-dev-ui {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 28px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.wo-dev-ui__section {
+  border-top: var(--wo-rule-heavy);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wo-dev-ui__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.wo-dev-ui__swatch {
+  width: 112px;
+  border: 1.5px solid var(--wo-ink);
+  background: var(--wo-paper);
+}
+
+.wo-dev-ui__swatch-color {
+  height: 44px;
+}
+
+.wo-dev-ui__swatch-label {
+  padding: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}

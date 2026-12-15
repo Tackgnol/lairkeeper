@@ -1,0 +1,154 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf p3",
+  "goals_examples": [
+    "Acquire materials for a room",
+    "Aid or hinder a faction",
+    "Further your master plan",
+    "Fulfill ritual requirements",
+    "Get your revenge",
+    "Pillage for the hoard",
+    "Press minions into service",
+    "Pressure a faction to act",
+    "Stop a troublesome clock",
+    "Subjugate a faction",
+    "Wrangle powerful beasts",
+    "Just for the fun of it!"
+  ],
+  "target": "Targets belong to factions (a small part of one); equal footing with factions of your tier; equal/higher tier targets give more loot.",
+  "scene_focus": [
+    "the goal itself (default)",
+    "the approach",
+    "the getaway"
+  ],
+  "plans": [
+    {
+      "key": "ambush",
+      "name": "Ambush",
+      "desc": "Hit them when they least expect it, ensuring none of you go down.",
+      "questions": [
+        "Why is their guard down?",
+        "Where are you waiting?",
+        "What's the signal?"
+      ],
+      "review_criterion": "Minimize your own losses",
+      "review": {
+        "1d": "you took heavy damage",
+        "2d": "a few injuries",
+        "3d": "nobody in your group was injured"
+      }
+    },
+    {
+      "key": "assault",
+      "name": "Assault",
+      "desc": "Bring full force; drive off or kill all opposition.",
+      "questions": [
+        "Where does the assault begin?",
+        "Who leads the way?",
+        "Do you avoid any targets?"
+      ],
+      "review_criterion": "Kill or drive off all opposing you",
+      "review": {
+        "1d": "significant forces remained",
+        "2d": "most fled or were killed",
+        "3d": "complete slaughter"
+      }
+    },
+    {
+      "key": "negotiation",
+      "name": "Negotiation",
+      "desc": "Talk, lie or offer something; spill little blood.",
+      "questions": [
+        "Where's the meeting spot?",
+        "What are you offering?",
+        "Are you there in good faith?"
+      ],
+      "review_criterion": "Avoid conflict",
+      "review": {
+        "1d": "devolved into a bloody fight",
+        "2d": "tense, nobody died",
+        "3d": "maintained control throughout"
+      }
+    },
+    {
+      "key": "stealth",
+      "name": "Stealth",
+      "desc": "Slip in, find it, slip out; be noticed as little as possible.",
+      "questions": [
+        "Where do you slip in?",
+        "What time of day is it?",
+        "Do you split up?"
+      ],
+      "review_criterion": "Avoid being noticed",
+      "review": {
+        "1d": "clearly spotted and identified",
+        "2d": "spotted but recovered",
+        "3d": "they had no idea"
+      }
+    },
+    {
+      "key": "strike",
+      "name": "Strike",
+      "desc": "Bust in, grab it, run out without deviating.",
+      "questions": [
+        "How do you get in?",
+        "Who signals to get out?",
+        "What guards your prize?"
+      ],
+      "review_criterion": "Stick to the path and get out quickly",
+      "review": {
+        "1d": "caught up in other endeavors",
+        "2d": "a few distractions",
+        "3d": "never diverged"
+      }
+    },
+    {
+      "key": "trickery",
+      "name": "Trickery",
+      "desc": "Confuse, lure or trick them into doing what you want unknowingly.",
+      "questions": [
+        "What do you want them to do?",
+        "Why would they do that?",
+        "Does it matter if they know after?"
+      ],
+      "review_criterion": "Don't let on until it's too late",
+      "review": {
+        "1d": "saw right through you",
+        "2d": "complied but suspicious",
+        "3d": "did exactly as you wanted"
+      }
+    }
+  ],
+  "loot": {
+    "start": "0d",
+    "plus_1d_each": [
+      "target belongs to a faction at least equal to dungeon tier",
+      "each tier the target faction is above dungeon tier",
+      "each source of good loot grabbed",
+      "each adventurer taken out"
+    ]
+  },
+  "pillaging": [
+    "Requires a prior setup raid that makes it possible (may target a different faction)",
+    "Pillaging target's faction must be higher tier than the dungeon",
+    "Make a loot roll after the setup raid",
+    "Success drops the target faction a tier and raises dungeon tier (next lurking)"
+  ],
+  "pillaging_examples": [
+    [
+      "Stealth (setup)",
+      "steal ships from a river town and float downriver"
+    ],
+    [
+      "Strike (pillaging)",
+      "use the boats to strike a larger town from the river"
+    ],
+    [
+      "Trickery (setup)",
+      "set fires so the arcane college empties"
+    ],
+    [
+      "Negotiation (pillaging)",
+      "use bombs to force negotiation when they return"
+    ]
+  ]
+}

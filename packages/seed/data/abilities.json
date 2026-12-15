@@ -1,0 +1,1146 @@
+[
+  {
+    "key": "rage",
+    "name": "Rage",
+    "effect": "Spend stress for an incredible feat of strength (hurl a boulder, tackle a charging horse, face a much larger foe on equal footing).",
+    "core": true,
+    "tags": [
+      "stress_spend"
+    ],
+    "calling": "brute",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "assault",
+    "name": "Assault",
+    "effect": "On a success in close combat, also choose one extra outcome.",
+    "core": false,
+    "choices": [
+      "cleave into a nearby enemy",
+      "destroy their shield or armor",
+      "send them flying"
+    ],
+    "calling": "brute",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "fury",
+    "name": "Fury",
+    "effect": "+1d if you immediately lash out after suffering injury or humiliation; on a critical clear 1 stress.",
+    "core": false,
+    "calling": "brute",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "living_weapon",
+    "name": "Living Weapon",
+    "effect": "Your body is a deadly weapon with two edges.",
+    "core": false,
+    "choices": [
+      "concealed",
+      "longreach",
+      "grappling",
+      "ranged",
+      "pulverizing",
+      "terrifying"
+    ],
+    "grants": {
+      "edges_pick": 2
+    },
+    "calling": "brute",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "menace",
+    "name": "Menace",
+    "effect": "+1d when you go hard to intimidate or humiliate; on a critical clear 1 stress.",
+    "core": false,
+    "calling": "brute",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "pack_mule",
+    "name": "Pack Mule",
+    "effect": "Gain two gear slots, a defense based on them, and a supply slot.",
+    "core": false,
+    "grants": {
+      "gear_slots": 2,
+      "defenses": 1,
+      "supply_slots": 1
+    },
+    "calling": "brute",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "rawhide",
+    "name": "Rawhide",
+    "effect": "+1d when resisting physical attacks and spend 1 less stress doing so.",
+    "core": false,
+    "calling": "brute",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "taskmaster",
+    "name": "Taskmaster",
+    "effect": "Extra downtime action only usable to recruit minions or to sacrifice so minions take a downtime action without gold.",
+    "core": false,
+    "grants": {
+      "extra_downtime_action": "recruit_or_minion_action"
+    },
+    "calling": "brute",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "strings",
+    "name": "Strings",
+    "effect": "Spend stress so an ally recalls your voice and rerolls a failure; if they then succeed you gain a dark heart.",
+    "core": true,
+    "tags": [
+      "stress_spend"
+    ],
+    "calling": "conniver",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "intuition",
+    "name": "Intuition",
+    "effect": "Spend stress to establish a target's (plausible) emotional state; +1d acting on it.",
+    "core": false,
+    "calling": "conniver",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "masterful_liar",
+    "name": "Masterful Liar",
+    "effect": "+1d when you go hard to tell a lie; on a success gain a dark heart.",
+    "core": false,
+    "calling": "conniver",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "missed_a_spot",
+    "name": "Missed a Spot",
+    "effect": "Each downtime, distribute two ticks among project clocks started by allies.",
+    "core": false,
+    "grants": {
+      "ally_project_ticks_per_downtime": 2
+    },
+    "calling": "conniver",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "opportunist",
+    "name": "Opportunist",
+    "effect": "+1d when acting immediately after an ally fails a resistance roll.",
+    "core": false,
+    "calling": "conniver",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "tongues",
+    "name": "Tongues",
+    "effect": "You can speak the Light Tongue (with a strong monstrous accent).",
+    "core": false,
+    "calling": "conniver",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "weaving_the_web",
+    "name": "Weaving the Web",
+    "effect": "Success on a flashback/downtime action interacting with contacts grants a dark heart; extra downtime action only for contacting a vile friend, faction or NPC.",
+    "core": false,
+    "grants": {
+      "extra_downtime_action": "contact"
+    },
+    "calling": "conniver",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "wordplay",
+    "name": "Wordplay",
+    "effect": "On a success resisting with Banter, Threaten or Trick, also choose one.",
+    "core": false,
+    "choices": [
+      "deflect blame",
+      "plant a false idea",
+      "have the GM reveal a secret"
+    ],
+    "calling": "conniver",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "ingenuity",
+    "name": "Ingenuity",
+    "effect": "Spend stress for an incredible feat of creation (combine concoctions on the fly, slap together a temporary simple contraption, ignore volatility in monster science).",
+    "core": true,
+    "tags": [
+      "stress_spend"
+    ],
+    "calling": "crafter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "brewmaster",
+    "name": "Brewmaster",
+    "effect": "Always brew 1 extra dose (even on a failure); extra downtime action only for brewing concoctions.",
+    "core": false,
+    "grants": {
+      "extra_downtime_action": "brew"
+    },
+    "calling": "crafter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "creative_frenzy",
+    "name": "Creative Frenzy",
+    "effect": "A success on a crafting downtime project doesn't consume the action; extra downtime action only for crafting.",
+    "core": false,
+    "grants": {
+      "extra_downtime_action": "craft"
+    },
+    "calling": "crafter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "monster_science",
+    "name": "Monster Science",
+    "effect": "+1d going hard with a concoction or contraption but you can't resist consequences from that roll; critical clears 1 stress.",
+    "core": false,
+    "calling": "crafter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "pride",
+    "name": "Pride",
+    "effect": "Gain a dark heart whenever anyone rolls a critical using something you crafted.",
+    "core": false,
+    "calling": "crafter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "prototype",
+    "name": "Prototype",
+    "effect": "Run one tier 2/3 contraption crafting clock while using the unfinished device; each dire roll with it ticks the clock; when complete, start another.",
+    "core": false,
+    "grants": {
+      "special_clock": "prototype"
+    },
+    "calling": "crafter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "scrutiny",
+    "name": "Scrutiny",
+    "effect": "Spend stress to establish a flaw in a visible structure or machine; +1d acting on it.",
+    "core": false,
+    "calling": "crafter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "signature_elixir",
+    "name": "Signature Elixir",
+    "effect": "Steady supply of one specific tier 2 concoction plus 2 supply slots reserved for it.",
+    "core": false,
+    "grants": {
+      "restricted_supply_slots": 2
+    },
+    "calling": "crafter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "thrill_of_the_hunt",
+    "name": "Thrill of the Hunt",
+    "effect": "Spend stress to establish a momentary weakness in prey; +effect exploiting it on the next roll to stalk/catch/bring down; success grants a dark heart.",
+    "core": true,
+    "tags": [
+      "stress_spend"
+    ],
+    "calling": "hunter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "feral_senses",
+    "name": "Feral Senses",
+    "effect": "Senses reach twice as far; +1d tracking or surveying; defense against surprise.",
+    "core": false,
+    "grants": {
+      "defenses": 1
+    },
+    "calling": "hunter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "grit",
+    "name": "Grit",
+    "effect": "On a failed resistance roll, roll an extra 1d that counts; if that makes a success it counts as a critical.",
+    "core": false,
+    "calling": "hunter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "hunting_pet",
+    "name": "Hunting Pet",
+    "effect": "A hunting pet/pack replaces minions: companion upgrade and two tricks; +1d when performing known tricks.",
+    "core": false,
+    "choices": [
+      "cause confusion",
+      "fetch",
+      "herd prey",
+      "locate prey",
+      "surprise attack"
+    ],
+    "grants": {
+      "replaces_minions": "hunting_pet"
+    },
+    "calling": "hunter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "scavenger",
+    "name": "Scavenger",
+    "effect": "On a success surveying or traversing a risky area choose one.",
+    "core": false,
+    "choices": [
+      "find a piece of mundane gear",
+      "tick an edge crafting clock",
+      "harvest a tier 2 concoction"
+    ],
+    "calling": "hunter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "scout",
+    "name": "Scout",
+    "effect": "When choosing a raid plan, establish a known weakness in the target's defenses; during the raid spend stress to establish a second fact.",
+    "core": false,
+    "calling": "hunter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "trick_shots",
+    "name": "Trick Shots",
+    "effect": "Pull off improbable ranged shots; ignore difficulty circumstances on effect, but explain the shot.",
+    "core": false,
+    "calling": "hunter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "wild_knowledge",
+    "name": "Wild Knowledge",
+    "effect": "Spend stress to establish a fact about plants, animals or weather; +1d acting on it.",
+    "core": false,
+    "calling": "hunter",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "battlemaster",
+    "name": "Battlemaster",
+    "effect": "Spend stress for an incredible feat of athletics (huge axe throw, move almost anywhere on the battlefield, face a group on equal footing).",
+    "core": true,
+    "tags": [
+      "stress_spend"
+    ],
+    "calling": "marauder",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "bulwark",
+    "name": "Bulwark",
+    "effect": "+1d resisting consequences for an ally; on a success the ally gets +1d on a follow-up.",
+    "core": false,
+    "calling": "marauder",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "cohort",
+    "name": "Cohort",
+    "effect": "Your minions are elite: mindset (loyal) and companion, plus one more upgrade.",
+    "core": false,
+    "choices": [
+      "equipped",
+      "mindset (fearless)",
+      "trained",
+      "versatile"
+    ],
+    "grants": {
+      "minion_upgrades": [
+        "mindset_loyal",
+        "companion"
+      ]
+    },
+    "calling": "marauder",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "commander",
+    "name": "Commander",
+    "effect": "Spend stress or a dark heart to give a minion pack +1d; defense against minion failure.",
+    "core": false,
+    "grants": {
+      "defenses": 1
+    },
+    "calling": "marauder",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "control",
+    "name": "Control",
+    "effect": "On a success resisting a close-combat attack, also choose one.",
+    "core": false,
+    "choices": [
+      "disarm them",
+      "redirect the attack",
+      "reposition them nearby"
+    ],
+    "calling": "marauder",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "joy_of_battle",
+    "name": "Joy of Battle",
+    "effect": "On a critical while in combat, clear 1 stress and gain a dark heart.",
+    "core": false,
+    "calling": "marauder",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "maniac",
+    "name": "Maniac",
+    "effect": "+1d going hard with your body on the line, but no resisting that roll's consequences; critical clears 1 stress.",
+    "core": false,
+    "calling": "marauder",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "tactician",
+    "name": "Tactician",
+    "effect": "+1d on your first action after an engagement roll; defense against raid plans going off track.",
+    "core": false,
+    "grants": {
+      "defenses": 1
+    },
+    "calling": "marauder",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "prowler",
+    "name": "Prowler",
+    "effect": "Spend stress for an incredible feat of agility (slip through a mob, leap safely from a tower, hide in plain sight).",
+    "core": true,
+    "tags": [
+      "stress_spend"
+    ],
+    "calling": "shadow",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "dark_mind",
+    "name": "Dark Mind",
+    "effect": "Compel other PCs as if you were the GM; they accept -> you gain a dark heart, they decline -> you take stress (GM judges).",
+    "core": false,
+    "calling": "shadow",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "poisoner",
+    "name": "Poisoner",
+    "effect": "Steady supply of four tier 1 poison concoctions plus two supply slots only for them.",
+    "core": false,
+    "choices": [
+      "blinding",
+      "disorienting",
+      "slowing",
+      "nauseating"
+    ],
+    "grants": {
+      "restricted_supply_slots": 2
+    },
+    "calling": "shadow",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "pounce",
+    "name": "Pounce",
+    "effect": "+1d when catching someone by surprise; critical clears 1 stress.",
+    "core": false,
+    "calling": "shadow",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "slippery",
+    "name": "Slippery",
+    "effect": "On a success resisting an enemy attack, also choose one.",
+    "core": false,
+    "choices": [
+      "disappear from their sight",
+      "pick their pocket",
+      "reposition behind them"
+    ],
+    "calling": "shadow",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "stalker",
+    "name": "Stalker",
+    "effect": "On a success moving stealthily, nearby NPCs choose one.",
+    "core": false,
+    "choices": [
+      "do something stupid due to paranoia",
+      "reveal a secret"
+    ],
+    "calling": "shadow",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "sticky_fingers",
+    "name": "Sticky Fingers",
+    "effect": "+1 gold each loot roll and may hold 4 gold (6 on BBWO sheet); once per raid establish nearby good loot.",
+    "core": false,
+    "grants": {
+      "gold_cap": 4
+    },
+    "calling": "shadow",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "unseen_hand",
+    "name": "Unseen Hand",
+    "effect": "When assisting, you only suffer consequences if the ally fails; their critical clears 1 stress for you.",
+    "core": false,
+    "calling": "shadow",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "witchcraft",
+    "name": "Witchcraft",
+    "effect": "Master one witchcraft path; spend stress to Invoke tier 2 and 3 spells of that path.",
+    "core": true,
+    "tags": [
+      "stress_spend",
+      "magic_path"
+    ],
+    "choices": [
+      "bloodreading",
+      "soothsaying",
+      "spiritcalling",
+      "stormstrike",
+      "wildheart"
+    ],
+    "calling": "shaman",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "beastform",
+    "name": "Beastform",
+    "effect": "Spend stress to take beast form: swap two action ratings, gain Primal Ability or another calling's special ability, and gain a second dark impulse (all chosen when taken).",
+    "core": false,
+    "calling": "shaman",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "bonded_spirit",
+    "name": "Bonded Spirit",
+    "effect": "A bonded spirit/pack replaces minions: companion upgrade and two powers, each usable once per cycle.",
+    "core": false,
+    "choices": [
+      "become invisible",
+      "manifest physically",
+      "possess the weak-minded",
+      "reveal information about the past"
+    ],
+    "grants": {
+      "replaces_minions": "bonded_spirit"
+    },
+    "calling": "shaman",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "spirit_whispers",
+    "name": "Spirit Whispers",
+    "effect": "On a success when resisting, ask the GM a question or for a secret; defense against lies, trickery and stealth.",
+    "core": false,
+    "grants": {
+      "defenses": 1
+    },
+    "calling": "shaman",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "terror",
+    "name": "Terror",
+    "effect": "Spend stress to establish someone's worst fear; +1d acting on it.",
+    "core": false,
+    "calling": "shaman",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "weaving",
+    "name": "Weaving",
+    "effect": "On a success casting a spell, +1d on a follow-up with a different action.",
+    "core": false,
+    "calling": "shaman",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "wild_brews",
+    "name": "Wild Brews",
+    "effect": "Brew potions of any tier from every witchcraft path; extra downtime action only for brewing potions.",
+    "core": false,
+    "grants": {
+      "extra_downtime_action": "brew"
+    },
+    "calling": "shaman",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "wrath",
+    "name": "Wrath",
+    "effect": "Casting right after a resistance roll gets +1d and costs no stress.",
+    "core": false,
+    "calling": "shaman",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "sorcery",
+    "name": "Sorcery",
+    "effect": "Master one sorcery path; spend stress to Invoke tier 2 and 3 spells of that path.",
+    "core": true,
+    "tags": [
+      "stress_spend",
+      "magic_path"
+    ],
+    "choices": [
+      "enchantment",
+      "evocation",
+      "force mastery",
+      "illusion",
+      "necromancy",
+      "pyromancy"
+    ],
+    "calling": "warlock",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "artificer",
+    "name": "Artificer",
+    "effect": "Extra downtime action only for rituals that make magic items; those rituals need one fewer special requirement.",
+    "core": false,
+    "grants": {
+      "extra_downtime_action": "incant_magic_item"
+    },
+    "calling": "warlock",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "counterspell",
+    "name": "Counterspell",
+    "effect": "On a success resisting magic, also choose one.",
+    "core": false,
+    "choices": [
+      "absorb the spell and clear 1 stress",
+      "establish a quirk about the caster's power",
+      "reflect the spell at the caster"
+    ],
+    "calling": "warlock",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "familiar",
+    "name": "Familiar",
+    "effect": "Cat-sized telepathic familiar; two actions it excels at (rolled with your Invoke), 0d otherwise; knocked out when bloodied, returns in recovery; spend stress to cast a tier 1 spell through it.",
+    "core": false,
+    "calling": "warlock",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "grand_sorcery",
+    "name": "Grand Sorcery",
+    "effect": "Pick a second Sorcery path and cast from any sorcery path with a single magic focus.",
+    "core": false,
+    "calling": "warlock",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "overload",
+    "name": "Overload",
+    "effect": "+1d going hard with a spell but can't resist that roll's consequences; critical clears 1 stress.",
+    "core": false,
+    "calling": "warlock",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "reaper",
+    "name": "Reaper",
+    "effect": "Killing blows with a weapon reap a soul (hold max 1); spend it to cast without stress and with +1d.",
+    "core": false,
+    "grants": {
+      "tracker": "reaped_soul (0/1)"
+    },
+    "calling": "warlock",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "vile_form",
+    "name": "Vile Form",
+    "effect": "Spend stress to become an amorphous form (swarm, fog) briefly, gaining its strengths/weaknesses and rolling Invoke for what it excels at.",
+    "core": false,
+    "calling": "warlock",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "channeling",
+    "name": "Channeling",
+    "effect": "Spend stress to Invoke tier 2 and 3 spells of your deity's domains (each god has two domains acting as magic paths).",
+    "core": true,
+    "tags": [
+      "stress_spend",
+      "magic_path"
+    ],
+    "calling": "zealot",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "acolytes",
+    "name": "Acolytes",
+    "effect": "Minions are fanatic devotees: mindset (zealous) and companion; they incant a ritual each downtime without gold.",
+    "core": false,
+    "grants": {
+      "minion_upgrades": [
+        "mindset_zealous",
+        "companion"
+      ]
+    },
+    "calling": "zealot",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "defiler",
+    "name": "Defiler",
+    "effect": "Keep a 4-segment clock; tick it when you defile something sacred/beautiful opposed to your god's domains; when full a tier 2 ritual manifests there and a new clock starts.",
+    "core": false,
+    "grants": {
+      "special_clock": {
+        "name": "defiler",
+        "segments": 4
+      }
+    },
+    "calling": "zealot",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "fervent_aura",
+    "name": "Fervent Aura",
+    "effect": "When you would be bloodied or killed, a nearby minion takes it instead; a pack dying this way gets a final action and you gain a dark heart.",
+    "core": false,
+    "calling": "zealot",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "inquisitor",
+    "name": "Inquisitor",
+    "effect": "Success torturing prisoners grants a dark heart and double information; extra downtime action only for torture.",
+    "core": false,
+    "grants": {
+      "extra_downtime_action": "torture"
+    },
+    "calling": "zealot",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "rebuke",
+    "name": "Rebuke",
+    "effect": "On a success resisting, +1d acting against them right away; on a critical resisting also choose one.",
+    "core": false,
+    "choices": [
+      "strike fear in their heart",
+      "make them doubt their path"
+    ],
+    "calling": "zealot",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "smite",
+    "name": "Smite",
+    "effect": "Designate an unholy weapon as your magic focus; on a successful attack with it spend stress to apply a tier 1 spell without rolling.",
+    "core": false,
+    "calling": "zealot",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "unholy_ritiuals",
+    "name": "Unholy Ritiuals",
+    "effect": "Extra downtime action only for incanting rituals; success on a ritual grants a dark heart. (Name misspelled 'Ritiuals' on the sheet.)",
+    "core": false,
+    "grants": {
+      "extra_downtime_action": "incant"
+    },
+    "calling": "zealot",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "psionics",
+    "name": "Psionics",
+    "effect": "Spend stress to manifest tier 2 and 3 powers, with dice penalties like a spell.",
+    "core": true,
+    "tags": [
+      "stress_spend"
+    ],
+    "calling": "braineater",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "mind_blur",
+    "name": "Mind Blur",
+    "effect": "[Deception] Spend stress so anyone unaware of you can't notice you for several moments; harder to repeat on the same people.",
+    "core": false,
+    "tags": [
+      "discipline:deceive"
+    ],
+    "calling": "braineater",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "devious_intent",
+    "name": "Devious Intent",
+    "effect": "[Deception] Critical with a deception power grants a dark heart; on a failure spend stress to make it a mixed.",
+    "core": false,
+    "tags": [
+      "discipline:deceive"
+    ],
+    "calling": "braineater",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "thrall",
+    "name": "Thrall",
+    "effect": "[Domination] Tier 1 ritual turns a subdued adventurer into a thrall in your minion slot (companion, mindset loyal, an extra action equal to its tier, one calling ability; you may pay its stress).",
+    "core": false,
+    "tags": [
+      "discipline:dominate"
+    ],
+    "calling": "braineater",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "null_field",
+    "name": "Null Field",
+    "effect": "[Domination] Spend stress to create a crystalline sphere where magic fails and casters get a mental rebuke; breakable or ended if concentration breaks.",
+    "core": false,
+    "tags": [
+      "discipline:dominate"
+    ],
+    "calling": "braineater",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "levitation",
+    "name": "Levitation",
+    "effect": "[Telekinesis] Levitate at walking pace; spend stress to fly hawk-fast briefly.",
+    "core": false,
+    "tags": [
+      "discipline:control"
+    ],
+    "calling": "braineater",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "warding",
+    "name": "Warding",
+    "effect": "[Telekinesis] Spend stress to fully resist a physical attack as if using a defense.",
+    "core": false,
+    "tags": [
+      "discipline:control"
+    ],
+    "calling": "braineater",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "awareness",
+    "name": "Awareness",
+    "effect": "[Telepathy] Never surprised by living creatures, always act first; spend stress for a secret about an NPC on first meeting.",
+    "core": false,
+    "tags": [
+      "discipline:read"
+    ],
+    "calling": "braineater",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "prescience",
+    "name": "Prescience",
+    "effect": "[Telepathy] Adventurer defensive moves vs your psionics take -1d; +1d resisting adventurer offensive moves.",
+    "core": false,
+    "tags": [
+      "discipline:read"
+    ],
+    "calling": "braineater",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "eye_rays",
+    "name": "Eye Rays",
+    "effect": "Nine eye rays form a narrow magic path: cast tier 1 freely, spend stress for tier 2 (-1d), never tier 3.",
+    "core": true,
+    "tags": [
+      "stress_spend",
+      "magic_path"
+    ],
+    "calling": "doomseeker",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "shapeshifting",
+    "name": "Shapeshifting",
+    "effect": "Spend stress to take the look and voice (and clothes, not carried items) of a humanoid you can see, for a few moments.",
+    "core": true,
+    "tags": [
+      "stress_spend"
+    ],
+    "calling": "facestealer",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "dramatic_reveal",
+    "name": "Dramatic Reveal",
+    "effect": "+1d on the action right after revealing your true form.",
+    "core": false,
+    "calling": "facestealer",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "embodiment",
+    "name": "Embodiment",
+    "effect": "Each face has one action treated as at least 2d while worn; a critical with it in that face grants 1 wicked xp.",
+    "core": false,
+    "calling": "facestealer",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "grotesque_mutations",
+    "name": "Grotesque Mutations",
+    "effect": "Shift into grotesque versions; +1d to horrify with your appearance, success grants a dark heart.",
+    "core": false,
+    "calling": "facestealer",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "meddling",
+    "name": "Meddling",
+    "effect": "Extra downtime action only to tick faction clocks forward or back (forms assumed, no stress).",
+    "core": false,
+    "grants": {
+      "extra_downtime_action": "faction_clock"
+    },
+    "calling": "facestealer",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "perfect_entrance",
+    "name": "Perfect Entrance",
+    "effect": "Spend stress to appear in a scene already in one of your faces (if explainable); separate engagement roll for how good the cover is.",
+    "core": false,
+    "calling": "facestealer",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "shifting_tricks",
+    "name": "Shifting Tricks",
+    "effect": "Spend stress for a brief trick.",
+    "core": false,
+    "choices": [
+      "climb on walls like a spider",
+      "grow a weapon from your body",
+      "turn into a puddle of goo"
+    ],
+    "calling": "facestealer",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "thought_thief",
+    "name": "Thought Thief",
+    "effect": "Entering a scene shapeshifted, establish one thing on someone's mind; +1d acting on it.",
+    "core": false,
+    "calling": "facestealer",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "breath_1",
+    "name": "Breath 1",
+    "effect": "Unleash breath as a powerful blast: a tier 1 effect of your type.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "breath",
+    "dot": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "breath_2",
+    "name": "Breath 2",
+    "effect": "Spend stress to raise the blast to a tier 2 effect.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "breath",
+    "dot": 2,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "breath_3",
+    "name": "Breath 3",
+    "effect": "Going hard with a blast raises its tier by 1 instead of +effect; success when going hard grants a dark heart.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "breath",
+    "dot": 3,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "ferocity_1",
+    "name": "Ferocity 1",
+    "effect": "Natural weaponry gains an edge (corrosive, powerful, terrifying...) or becomes a tier 1 magic item of your type.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "ferocity",
+    "dot": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "ferocity_2",
+    "name": "Ferocity 2",
+    "effect": "Add another edge or the item becomes tier 2; critical with natural weaponry grants a dark heart.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "ferocity",
+    "dot": 2,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "ferocity_3",
+    "name": "Ferocity 3",
+    "effect": "On a close-combat success spend stress to: cleave into a nearby enemy / manifest your type (tier 1) / swallow them / swat them away.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "ferocity",
+    "dot": 3,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "flight_1",
+    "name": "Flight 1",
+    "effect": "Wings can fly, but launching under threat costs stress and you lack fine control.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "flight",
+    "dot": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "flight_2",
+    "name": "Flight 2",
+    "effect": "Stronger wings: fine control and a defense against missile attacks.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "flight",
+    "dot": 2,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "flight_3",
+    "name": "Flight 3",
+    "effect": "Spend stress for an incredible feat of flight (dive-bombing, huge gusts); can carry a rider or haul cargo.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "flight",
+    "dot": 3,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "hide_1",
+    "name": "Hide 1",
+    "effect": "Scales gain an edge (camouflaged, slippery, spiked...) or become a tier 1 magic item of your type; gain a scale defense.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "hide",
+    "dot": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "hide_2",
+    "name": "Hide 2",
+    "effect": "On a success resisting a physical attack choose: break their weapon / manifest your type (tier 1) / strike fear in their heart.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "hide",
+    "dot": 2,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "hide_3",
+    "name": "Hide 3",
+    "effect": "Spend stress for a brief aura of your type; entrants face an Invoke fortune roll vs a tier 1 effect.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "hide",
+    "dot": 3,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "lair_1",
+    "name": "Lair 1",
+    "effect": "Once per dungeon defense, manifest your type as a trap, trick or lock anywhere in the dungeon (dark hearts may be spent on those rolls).",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "lair",
+    "dot": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "lair_2",
+    "name": "Lair 2",
+    "effect": "Manifest a second time per defense; success grants a dark heart.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "lair",
+    "dot": 2,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "lair_3",
+    "name": "Lair 3",
+    "effect": "Max dark hearts becomes 3; after successfully defending against an invasion, fill all dark hearts.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "lair",
+    "dot": 3,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "tyranny_1",
+    "name": "Tyranny 1",
+    "effect": "Imps take +1d on their downtime action and you (not the GM) choose their work; +1d on power struggles.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "tyranny",
+    "dot": 1,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "tyranny_2",
+    "name": "Tyranny 2",
+    "effect": "Devoted minions arrive: companion and expendable upgrades; they take one downtime action each downtime without gold.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "tyranny",
+    "dot": 2,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  },
+  {
+    "key": "tyranny_3",
+    "name": "Tyranny 3",
+    "effect": "Roam and terrorize the region: state a goal and start a faction clock for it; once per downtime wake from slumber to take a downtime action toward it.",
+    "core": false,
+    "calling": "goldmonger",
+    "growth_path": "tyranny",
+    "dot": 3,
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Callings.pdf"
+  }
+]

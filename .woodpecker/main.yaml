@@ -1,0 +1,26 @@
+when:
+  event: push
+  branch: master
+
+steps:
+  - name: install
+    image: node:22-slim
+    commands:
+      - corepack enable
+      - pnpm install --frozen-lockfile
+
+  - name: verify
+    image: node:22-slim
+    commands:
+      - corepack enable
+      - pnpm lint
+      - pnpm typecheck
+      - pnpm test
+      - npx react-doctor@latest apps/web --fail-on-error --min-score 80
+      - pnpm build
+
+  - name: e2e
+    image: mcr.microsoft.com/playwright:v1.52.0-noble
+    commands:
+      - corepack enable
+      - pnpm test:e2e

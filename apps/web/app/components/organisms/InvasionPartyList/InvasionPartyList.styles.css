@@ -1,0 +1,26 @@
+.wo-inv-party {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wo-inv-party__adv {
+  display: flex;
+  gap: 12px;
+  padding: 12px 8px;
+  border-bottom: var(--wo-rule-row);
+}
+
+.wo-inv-party__adv--front {
+  background: var(--wo-blood-tint);
+  outline: 2px solid var(--wo-blood);
+}
+
+.wo-inv-party__adv--out {
+  opacity: 0.45;
+}
+
+.wo-inv-party__body {
+  flex: 1;
+}

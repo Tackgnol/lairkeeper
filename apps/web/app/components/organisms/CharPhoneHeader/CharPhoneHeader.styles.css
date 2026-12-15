@@ -1,0 +1,46 @@
+.wo-charphone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wo-charphone-head__identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wo-charphone-head__name {
+  font-size: 30px;
+  color: var(--wo-paper);
+}
+
+.wo-charphone-head__sub {
+  color: var(--wo-rail-muted);
+  font-size: 16px;
+}
+
+.wo-charphone-head__gold {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.wo-charphone-head__gold-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.wo-charphone-head__coin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--wo-rail-muted);
+}
+
+.wo-charphone-head__coin--filled {
+  background-color: var(--wo-gold);
+  border-color: var(--wo-gold);
+}

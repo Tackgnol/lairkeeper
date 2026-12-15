@@ -1,0 +1,319 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf p2",
+  "magic_paths": {
+    "witchcraft": [
+      "bloodreading",
+      "soothsaying",
+      "spiritcalling",
+      "stormstrike",
+      "wildheart"
+    ],
+    "sorcery": [
+      "enchantment",
+      "evocation",
+      "force mastery",
+      "illusion",
+      "necromancy",
+      "pyromancy"
+    ],
+    "other_in_art_only": [
+      "hexomancy (focus image only)"
+    ],
+    "divine": "deity domains (two per god) act as paths",
+    "narrow": "Doomseeker eye rays; Braineater psionic disciplines (deceive, dominate, control, read)"
+  },
+  "spell_tiers": {
+    "1": "equal to a normal action; castable by anyone with a proper magic focus",
+    "2": "a quick team effort or solo effort over time; -1d on Invoke",
+    "3": "team effort over time or normally impossible; -2d on Invoke"
+  },
+  "spell_rules": [
+    "Each path has unique limitations (GM and player may add more)",
+    "Confer action rating: spell tier = new rating",
+    "Confer ability: requires tier 3"
+  ],
+  "summoning": {
+    "1": "a minion for a single task, gone afterward",
+    "2": "a minion pack with no upgrades for a scene",
+    "3": "a minion pack with one upgrade or an extra 3d action, for a scene"
+  },
+  "ritual_tiers": {
+    "1": "minor story impact",
+    "2": "moderate",
+    "3": "major"
+  },
+  "ritual_requirements_one_per_tier": [
+    "Blood magic",
+    "Fasting",
+    "Intimate materials",
+    "Place of power",
+    "Rare ingredients",
+    "Ritual Cleansing",
+    "Sacrifice",
+    "Secret knowledge",
+    "Special focus",
+    "Timing",
+    "Trial",
+    "Come up with one!"
+  ],
+  "ritual_examples": {
+    "1": "All milk in town goes rancid, causing paranoia.",
+    "2": "A large wall of ice blocks the pass.",
+    "3": "A blight destroys farmland for miles."
+  },
+  "ritual_blowback": "GM may make a blowback roll just before completion to see if anyone intervenes.",
+  "monster_science_tiers": {
+    "1": "Simple / Safe",
+    "2": "Complex / Risky",
+    "3": "Convoluted / Dangerous",
+    "tech_level": "'shoddy steampunk' by default"
+  },
+  "edges": {
+    "rule": "Tier 2 project to add an edge; improves existing functionality",
+    "examples": [
+      "camouflaged",
+      "hidden",
+      "light",
+      "terrifying",
+      "trusty",
+      "pulverizing",
+      "powerful"
+    ]
+  },
+  "concoctions": {
+    "brewing": "tier 1 project always; 2 doses per action; mixed = volatile; -1d tier 2, -2d tier 3",
+    "tier_1": [
+      "Glowstick",
+      "Stink Bomb",
+      "Sneezing Powder",
+      "Itching Dust",
+      "Firedancer",
+      "Wide-Eye Tablets",
+      "Blistermaker",
+      "Fire Oil",
+      "Darkwater",
+      "Painkiller",
+      "Beastlure",
+      "Shrieker"
+    ],
+    "tier_2": [
+      "Stonemelt",
+      "Tarbomb",
+      "Nervewrecker",
+      "Thunderstone",
+      "Zoner",
+      "Metalshards",
+      "Firebomb",
+      "Quicksleep",
+      "Suregrip",
+      "Friendmaker",
+      "Dreadfood",
+      "Outburst Draught"
+    ],
+    "tier_3": [
+      "Bottled Fury",
+      "Lightbender",
+      "Quickfreeze",
+      "Zombiejuice",
+      "Heartstop",
+      "Essence of Night",
+      "Quickrust",
+      "Kaboom",
+      "Anti-Gravity Torch",
+      "Magnetizer",
+      "Unarcana Stone",
+      "Tremorbead"
+    ],
+    "alchemical_reagents_flavour": [
+      "black powder",
+      "brimstone",
+      "cold iron",
+      "ginger extract",
+      "gold flakes",
+      "magnesium",
+      "mold spores",
+      "moondew",
+      "mugwort extract",
+      "myrrh",
+      "nightshade",
+      "phosphorus",
+      "quisilver",
+      "realgar",
+      "saltpeter",
+      "sea salt",
+      "silver",
+      "thistle"
+    ]
+  },
+  "potions": {
+    "brewing": "same as concoctions",
+    "tier_1": [
+      "Blowfish",
+      "Sticky",
+      "Firefly",
+      "Lies",
+      "Mixed Visions",
+      "Cowardice",
+      "Illusory Form",
+      "Slipperiness",
+      "Blinding",
+      "Giantvoice",
+      "Strength",
+      "Speed"
+    ],
+    "tier_2": [
+      "Terror",
+      "Firebreath",
+      "Spiderlegs",
+      "Portable Doorway",
+      "Speedy",
+      "Blur",
+      "Dalgeth's Brew",
+      "Squallsight",
+      "Turnheart",
+      "Wizardwick",
+      "Mindwall",
+      "Snakejaw"
+    ],
+    "tier_3": [
+      "Invisibility",
+      "Tongues",
+      "Ratsize",
+      "Mimic",
+      "Earbug",
+      "Freeshade",
+      "Animal Form",
+      "Quickmend",
+      "Mooncurse",
+      "Expertise",
+      "Intangible",
+      "Ironskin"
+    ],
+    "ingredients_flavour": [
+      "bat wings",
+      "beetle bugs",
+      "bent ring",
+      "broken mirror",
+      "crushed pine cone",
+      "curdled goat milk",
+      "fool's gold",
+      "frog spit",
+      "four-leaf clover",
+      "owl feather",
+      "poison ivy",
+      "pumpkin seeds",
+      "rabbit foot",
+      "rose thorns",
+      "rusty key",
+      "scorpion tail",
+      "seashells",
+      "snake teeth"
+    ],
+    "special_ingredients": {
+      "rule": "+1d brewing when you sacrifice one",
+      "examples": [
+        "fairy dust",
+        "a lion's tail",
+        "mermaid scales",
+        "prince tears",
+        "unicorn blood"
+      ]
+    },
+    "note": "Potion per-path assignment is not on the reference sheet (Potion Lab/Wild Brews refer to paths)."
+  },
+  "contraptions": {
+    "rule": "Always have a volatility; tier 1 contraptions gain an additional volatility on a mixed.",
+    "tier_1": [
+      "Lighter",
+      "Gas Mask",
+      "Monocle Spyglass",
+      "Rapid-Reload X-Bow",
+      "Candlehelm",
+      "Rope Launcher",
+      "Snorkel",
+      "Spring-Loaded Dagger",
+      "Concoction Launcher",
+      "Bear Trap",
+      "Corner Mirror",
+      "High Pitch Whistle"
+    ],
+    "tier_2": [
+      "Parachute",
+      "Shockstick",
+      "Portable Trampoline",
+      "Welding Torch",
+      "Escape Balloon",
+      "Spring Boots",
+      "Glider",
+      "Mining Drill",
+      "Sticky Gloves",
+      "Two-Wheeler",
+      "Electromagnet",
+      "Retract-o-Claw"
+    ],
+    "tier_3": [
+      "Rocket Pack",
+      "Night-Vision Goggles",
+      "Chainsaw",
+      "Rocket Boots",
+      "Flamethrower",
+      "Waterbreather",
+      "Auto-Lockpick",
+      "Backpack Catapult",
+      "Clockwork Servant",
+      "Laser Eye",
+      "Robotic Limb",
+      "Boomstick"
+    ]
+  },
+  "magic_items": {
+    "rule": "Need a ritual of the item's tier; tier = story impact; the item is the special focus requirement.",
+    "balancing": [
+      "Activation (stress or pay cost; maybe once or briefly)",
+      "Limited Use (charges / recharge)",
+      "Volatile (negative effect on user)"
+    ],
+    "tier_1": [
+      "Bag of Luck",
+      "Driftcloak",
+      "Ember Ring",
+      "Marionette",
+      "Waterstep Boots",
+      "Spidersilk Lute",
+      "Bouncy Boots",
+      "Grasping Shield",
+      "Vision Helm",
+      "Snake Lock",
+      "Tracking Jewel",
+      "Soul Falk"
+    ],
+    "tier_2": [
+      "Displacement Arrows",
+      "Immovable Armor",
+      "Spiteskull",
+      "Endless Bottle",
+      "Bag of Devouring",
+      "Lookout Cap",
+      "Thundering Mace",
+      "Dancebox",
+      "Eye of Melawa",
+      "Cursed Coin",
+      "Blink Boots",
+      "Bloodstone"
+    ],
+    "tier_3": [
+      "Goldmonger's Tooth",
+      "Rust Shield",
+      "Werepelt",
+      "Cursed Mirror",
+      "Stasis Ring",
+      "Covensworn Tome",
+      "Mind Distillery",
+      "Cloak of Invisibility",
+      "Cube of Knowledge",
+      "Harvesting Axe",
+      "Storm Orb",
+      "Withering Staff"
+    ]
+  }
+}

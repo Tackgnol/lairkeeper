@@ -1,0 +1,29 @@
+.wo-setup__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: var(--wo-rule-heavy);
+  padding-bottom: 18px;
+}
+
+.wo-setup__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.wo-setup__left {
+  flex: 3 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.wo-setup__right {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

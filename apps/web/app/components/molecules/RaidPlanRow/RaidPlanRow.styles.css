@@ -1,0 +1,28 @@
+.wo-plan-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 10px;
+  border: 0;
+  border-bottom: var(--wo-rule-row);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wo-plan-row--selected {
+  background: var(--wo-blood-tint);
+  outline: 2px solid var(--wo-blood);
+}
+
+.wo-plan-row__name {
+  font-family: var(--wo-font-display);
+  font-size: 22px;
+}
+
+.wo-plan-row__voters {
+  display: flex;
+  gap: 2px;
+}

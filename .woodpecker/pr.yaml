@@ -1,0 +1,34 @@
+when:
+  event: pull_request
+
+steps:
+  - name: install
+    image: node:22-slim
+    commands:
+      - corepack enable
+      - pnpm install --frozen-lockfile
+
+  - name: lint-and-typecheck
+    image: node:22-slim
+    commands:
+      - corepack enable
+      - pnpm lint
+      - pnpm typecheck
+
+  - name: test
+    image: node:22-slim
+    commands:
+      - corepack enable
+      - pnpm test
+
+  - name: react-doctor
+    image: node:22-slim
+    commands:
+      - corepack enable
+      - npx react-doctor@latest apps/web --fail-on-error --min-score 80
+
+  - name: build
+    image: node:22-slim
+    commands:
+      - corepack enable
+      - pnpm build

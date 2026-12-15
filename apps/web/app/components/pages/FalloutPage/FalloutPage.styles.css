@@ -1,0 +1,32 @@
+.wo-fallout__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wo-fallout__head-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.wo-fallout__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.wo-fallout__left {
+  flex: 3 1 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wo-fallout__right {
+  flex: 2 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}

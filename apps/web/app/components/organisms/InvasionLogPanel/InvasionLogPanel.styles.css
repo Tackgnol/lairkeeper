@@ -1,0 +1,7 @@
+.wo-inv-log__list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

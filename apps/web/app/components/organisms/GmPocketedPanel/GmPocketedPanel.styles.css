@@ -1,0 +1,29 @@
+.wo-gm-pocket__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wo-gm-pocket__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wo-gm-pocket__boxes {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.wo-gm-pocket__box {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--wo-ink);
+  background: var(--wo-paper-soft);
+}
+
+.wo-gm-pocket__box--held {
+  background-color: var(--wo-blood);
+  border-color: var(--wo-blood);
+}

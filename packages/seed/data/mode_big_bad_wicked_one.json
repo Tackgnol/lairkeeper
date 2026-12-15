@@ -1,0 +1,24 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Sheets_-_Big_Bad_Wicked_One_Callings.pdf (9 pages)",
+  "what_it_is": "Alternate sheets for the 9 standard callings for a single PC ('Big Bad Wicked One') who commands several minion packs. Same abilities as the standard callings.",
+  "callings": [
+    "brute",
+    "conniver",
+    "crafter",
+    "hunter",
+    "marauder",
+    "shadow",
+    "shaman",
+    "warlock",
+    "zealot"
+  ],
+  "differences": {
+    "boxes_per_action": 4,
+    "gold_coins": 5,
+    "project_clocks": 3,
+    "minion_packs_on_sheet": 3,
+    "wicked_xp_trigger_swap": "'jumped into someone else's dungeon scene' -> 'jumped into a minion pack's downtime action'",
+    "sticky_fingers_gold_cap": 6,
+    "panels_removed": "no raid plans, vile friend or dungeon duties panels (space used for three minion packs); vile friend still referenced in gold uses"
+  }
+}

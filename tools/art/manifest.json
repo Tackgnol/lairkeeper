@@ -1,0 +1,577 @@
+{
+ "repo": "https://github.com/chuckdee68/WickedOnes",
+ "commit": "4ea8fba5c2d097fb8127cff553e11fd45c8b3074",
+ "target_dir": "design/screens/art",
+ "files": [
+  {
+   "file": "adv-knight.png",
+   "repo_path": "Adventurers/Figures 512x512/Knight.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "afig-cleric.png",
+   "repo_path": "Adventurers/Figures 512x512/Cleric.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "afig-illusionist.png",
+   "repo_path": "Adventurers/Figures 512x512/Illusionist.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "afig-ranger.png",
+   "repo_path": "Adventurers/Figures 512x512/Ranger.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "atok-cleric.png",
+   "repo_path": "Adventurers/Tokens 512x512/Cleric_red.png",
+   "width": 80,
+   "height": 80
+  },
+  {
+   "file": "atok-illusionist.png",
+   "repo_path": "Adventurers/Tokens 512x512/Illusionist_red.png",
+   "width": 80,
+   "height": 80
+  },
+  {
+   "file": "atok-knight.png",
+   "repo_path": "Adventurers/Tokens 512x512/Knight_red.png",
+   "width": 80,
+   "height": 80
+  },
+  {
+   "file": "atok-ranger.png",
+   "repo_path": "Adventurers/Tokens 512x512/Ranger_red.png",
+   "width": 80,
+   "height": 80
+  },
+  {
+   "file": "banner-dark.png",
+   "repo_path": "Faction Banners/Banner - Dark.png",
+   "width": 500,
+   "height": 85
+  },
+  {
+   "file": "banner-light.png",
+   "repo_path": "Faction Banners/Banner - Light.png",
+   "width": 500,
+   "height": 88
+  },
+  {
+   "file": "banner-neutral.png",
+   "repo_path": "Faction Banners/Banner - Neutral.png",
+   "width": 500,
+   "height": 88
+  },
+  {
+   "file": "blood.png",
+   "repo_path": "Page Decoration/blood.png",
+   "width": 320,
+   "height": 320
+  },
+  {
+   "file": "charcoal.jpg",
+   "repo_path": "Page Decoration/gray-background.jpg",
+   "width": 700,
+   "height": 1425,
+   "crop": [
+    0,
+    0,
+    1400,
+    2850
+   ]
+  },
+  {
+   "file": "die-1.png",
+   "repo_path": "Dice/Flat 1.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "die-2.png",
+   "repo_path": "Dice/Flat 2.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "die-3.png",
+   "repo_path": "Dice/Flat 3.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "die-4.png",
+   "repo_path": "Dice/Flat 4.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "die-5.png",
+   "repo_path": "Dice/Flat 5.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "die-6.png",
+   "repo_path": "Dice/Flat 6.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "imp-attacking.png",
+   "repo_path": "Imps/Full 512x512/Attacking Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-building.png",
+   "repo_path": "Imps/Full 512x512/Building Imp.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "imp-dancing.png",
+   "repo_path": "Imps/Full 512x512/Dancing Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-hacked.png",
+   "repo_path": "Imps/Full 512x512/Hacked Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-hungry.png",
+   "repo_path": "Imps/Full 512x512/Hungry Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-laughing.png",
+   "repo_path": "Imps/Full 512x512/Laughing Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-overjoyed.png",
+   "repo_path": "Imps/Full 512x512/Overjoyed Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-pouncing.png",
+   "repo_path": "Imps/Full 512x512/Pouncing Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-punching.png",
+   "repo_path": "Imps/Full 512x512/Punching Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-safety.png",
+   "repo_path": "Imps/Full 512x512/Safety Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-sleeping.png",
+   "repo_path": "Imps/Full 512x512/Sleeping Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-smug.png",
+   "repo_path": "Imps/Full 512x512/Smug Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "imp-stuck.png",
+   "repo_path": "Imps/Full 512x512/Stuck Imp.png",
+   "width": 220,
+   "height": 220
+  },
+  {
+   "file": "map-quiet-valley.jpg",
+   "repo_path": "Sandboxes/Quiet Valley - 150dpi.jpg",
+   "width": 1100,
+   "height": 814
+  },
+  {
+   "file": "mtok-goblin.png",
+   "repo_path": "Monsters/Tokens 512x512/Goblin Marauder_green.png",
+   "width": 80,
+   "height": 80
+  },
+  {
+   "file": "mtok-orc.png",
+   "repo_path": "Monsters/Tokens 512x512/Orc Marauder_green.png",
+   "width": 80,
+   "height": 80
+  },
+  {
+   "file": "nav-characters.png",
+   "repo_path": "Chapter Icons/Chapter 3 - Characters - White.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "nav-cycle.png",
+   "repo_path": "Chapter Icons/Chapter 5 - Cycle of Play - White.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "nav-dungeon.png",
+   "repo_path": "Chapter Icons/Chapter 4 - Dungeons - White.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "nav-factions.png",
+   "repo_path": "Chapter Icons/Chapter 6 - Sandboxes - White.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "nav-gm.png",
+   "repo_path": "Chapter Icons/Chapter 7 - Gamemaster - White.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "nav-raids.png",
+   "repo_path": "Chapter Icons/Chapter 0 - Being Evil - White.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "parchment.jpg",
+   "repo_path": "Page Decoration/tan - background - left.jpg",
+   "width": 1000,
+   "height": 1520
+  },
+  {
+   "file": "pc-braineater.png",
+   "repo_path": "Monsters/Full 512x512/Braineater Purple.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-brute.png",
+   "repo_path": "Monsters/Full 512x512/Earth Elemental Brute.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-conniver.png",
+   "repo_path": "Monsters/Full 512x512/Slissik Conniver.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-doomseeker.png",
+   "repo_path": "Monsters/Full 512x512/Doomseeker.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-facestealer.png",
+   "repo_path": "Monsters/Full 512x512/Facestealer.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-goldmonger.png",
+   "repo_path": "Monsters/Full 512x512/Goldmonger.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-grizzik-lg.png",
+   "repo_path": "Monsters/Full 512x512/Demon Crafter.png",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "file": "pc-grizzik.png",
+   "repo_path": "Monsters/Full 512x512/Demon Crafter.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-hunter.png",
+   "repo_path": "Monsters/Full 512x512/bugbear shadow.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-mallus.png",
+   "repo_path": "Monsters/Full 512x512/Demon Zealot.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-shadow.png",
+   "repo_path": "Monsters/Full 512x512/Goblin Shadow.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-shaman.png",
+   "repo_path": "Monsters/Full 512x512/Slissik Shaman.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-skarra.png",
+   "repo_path": "Monsters/Full 512x512/Orc Marauder.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "pc-vex.png",
+   "repo_path": "Monsters/Full 512x512/Kobold Warlock.png",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "file": "th-enclave-1.png",
+   "repo_path": "Dungeon Tokens/appliance - enchanting table.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "th-enclave-2.png",
+   "repo_path": "Dungeon Tokens/nature - bioluminescent mushrooms.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "th-forge-1.png",
+   "repo_path": "Dungeon Tokens/misc - gears.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "th-forge-2.png",
+   "repo_path": "Dungeon Tokens/misc - ore conveyor.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "th-hideout-1.png",
+   "repo_path": "Dungeon Tokens/furniture - barrels.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "th-hideout-2.png",
+   "repo_path": "Dungeon Tokens/furniture - crates.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "th-hideout-3.png",
+   "repo_path": "Dungeon Tokens/decoration - curtain.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "th-temple-1.png",
+   "repo_path": "Dungeon Tokens/structure - altar.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "th-temple-2.png",
+   "repo_path": "Dungeon Tokens/furniture - sarcophagus.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "th-temple-3.png",
+   "repo_path": "Dungeon Tokens/decoration - candelabra.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-anvil.png",
+   "repo_path": "Dungeon Tokens/appliance - anvil.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-cauldron.png",
+   "repo_path": "Dungeon Tokens/misc - cauldron.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-chest.png",
+   "repo_path": "Dungeon Tokens/treasure - chest.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-creature-2.png",
+   "repo_path": "Dungeon Tokens/creature - tier 2.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-flag.png",
+   "repo_path": "Dungeon Tokens/decoration - flag.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-hoard.png",
+   "repo_path": "Dungeon Tokens/treasure - pile of gold.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-lock-1.png",
+   "repo_path": "Dungeon Tokens/lock - tier 1.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-lock-2.png",
+   "repo_path": "Dungeon Tokens/lock - tier 2.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-mech-pendulum.png",
+   "repo_path": "Dungeon Tokens/trap mechanism - pendulum blade.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-mech-spikes.png",
+   "repo_path": "Dungeon Tokens/trap mechanism - spikes.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-race-demon.png",
+   "repo_path": "Dungeon Tokens/dark tongue - demon.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-race-goblin.png",
+   "repo_path": "Dungeon Tokens/dark tongue - goblin.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-race-kobold.png",
+   "repo_path": "Dungeon Tokens/dark tongue - kobold.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-race-orc.png",
+   "repo_path": "Dungeon Tokens/dark tongue - orc.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-barracks.png",
+   "repo_path": "Dungeon Tokens/appliance - weapon rack.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-clair.png",
+   "repo_path": "Dungeon Tokens/creature - gelatinous cube.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-entrance.png",
+   "repo_path": "Dungeon Tokens/misc - minecart.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-guard.png",
+   "repo_path": "Dungeon Tokens/misc - barricade.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-mlair.png",
+   "repo_path": "Dungeon Tokens/furniture - hammock.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-pit.png",
+   "repo_path": "Dungeon Tokens/misc - bones.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-prison.png",
+   "repo_path": "Dungeon Tokens/misc - cage.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-sanctum.png",
+   "repo_path": "Dungeon Tokens/furniture - throne.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-stairs.png",
+   "repo_path": "Dungeon Tokens/structure - stairs down.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-room-war.png",
+   "repo_path": "Dungeon Tokens/furniture - table.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-rubble.png",
+   "repo_path": "Dungeon Tokens/misc - rubble.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-trap-1.png",
+   "repo_path": "Dungeon Tokens/trap - tier 1.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-trap-2.png",
+   "repo_path": "Dungeon Tokens/trap - tier 2.png",
+   "width": 96,
+   "height": 96
+  },
+  {
+   "file": "tok-trick-1.png",
+   "repo_path": "Dungeon Tokens/trick - tier 1.png",
+   "width": 96,
+   "height": 96
+  }
+ ]
+}

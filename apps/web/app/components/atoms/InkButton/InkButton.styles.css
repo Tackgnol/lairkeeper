@@ -1,0 +1,121 @@
+.wo-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: var(--wo-radius-md);
+  font-family: var(--wo-font-body);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.1;
+  text-decoration: none;
+  border: 1.5px solid var(--wo-ink);
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.wo-btn__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wo-btn[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wo-btn--primary {
+  background-color: var(--wo-blood);
+  border-color: var(--wo-blood);
+  color: var(--wo-paper);
+  box-shadow: var(--wo-shadow-btn);
+}
+
+.wo-btn--primary:hover:not([data-disabled]) {
+  background-color: var(--wo-blood-hover);
+  border-color: var(--wo-blood-hover);
+}
+
+.wo-btn--secondary {
+  background-color: transparent;
+  border-color: var(--wo-ink);
+  color: var(--wo-ink);
+}
+
+.wo-btn--secondary:hover:not([data-disabled]) {
+  background-color: rgba(42, 30, 24, 0.08);
+}
+
+.wo-btn--done {
+  background-color: transparent;
+  border: 2px solid var(--wo-green);
+  color: var(--wo-green);
+}
+
+.wo-btn--dashed {
+  background-color: transparent;
+  border: var(--wo-rule-dashed);
+  color: var(--wo-ink);
+}
+
+.wo-btn--dashed:hover:not([data-disabled]) {
+  border-color: var(--wo-blood);
+  color: var(--wo-blood);
+}
+
+.wo-btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--wo-ink-2);
+}
+
+/* InkButton renders its own Rough.js SVG frame; strip CSS box chrome so borders never duplicate. */
+.wo-btn--drawn,
+.wo-btn--drawn:hover:not([data-disabled]) {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.wo-btn--drawn.wo-btn--primary:hover:not([data-disabled]) .wo-ink-fill-blood {
+  fill: var(--wo-blood-hover);
+}
+
+.wo-btn--drawn.wo-btn--primary:hover:not([data-disabled]) .wo-ink-stroke-blood {
+  stroke: var(--wo-blood-hover);
+}
+
+.wo-btn--drawn.wo-btn--secondary:hover:not([data-disabled]) .wo-ink-stroke-ink,
+.wo-btn--drawn.wo-btn--dashed:hover:not([data-disabled]) .wo-ink-stroke-ink,
+.wo-btn--drawn.wo-btn--done:hover:not([data-disabled]) .wo-ink-stroke-ink {
+  stroke: var(--wo-blood);
+}
+
+.wo-btn--drawn.wo-btn--secondary:hover:not([data-disabled]) {
+  color: var(--wo-blood);
+}
+
+.wo-btn--full {
+  width: 100%;
+}
+
+.wo-btn--square {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .wo-btn:not(.wo-btn--square) {
+    min-height: 50px;
+  }
+}

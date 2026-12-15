@@ -1,0 +1,415 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf",
+  "summary": "Heroic mirror-mode: play adventurers ('Valiant Ones') travelling as a pact. 10-page PDF: page 1 is a Wander Mode pact sheet (same 16 pact abilities as Wandering Ones, with 'minions' -> 'hirelings'), pages 2-10 are nine hero callings with 6 abilities + 2 Flexibility slots each and no core ability.",
+  "sheet_differences_vs_wicked": {
+    "dark_hearts": "hearts",
+    "go_feral": "go big (when stress clock full)",
+    "dark_bargain": "tough choice",
+    "death_knell": "heroic death",
+    "dark_impulse": "motivation (challenge, exploration, justice, respect, riches, thrills)",
+    "revelry": "carousing, collection, gambling, luxury, occult, worship",
+    "minion_pack": "hireling (name, race & type, 2-box actions, good trait, bad trait, morale, bloodied); upgrades exclude 'expendable'",
+    "vile_friend": "friend or mentor",
+    "dungeon": "none - pact sheet",
+    "gold_coins": 5,
+    "gold_uses": [
+      "buy an item, help, or information (tier x 2 gold)",
+      "buy a consumable (tier gold)",
+      "recruit a hireling (requires 1 gold per long downtime upkeep)",
+      "upgrade a hireling"
+    ],
+    "downtime_actions": [
+      "brew potions and alchemicals",
+      "contact friends, NPCs, or factions",
+      "craft an item, edge, or contraption",
+      "gather info by scouting, inquiring, etc.",
+      "incant a ritual",
+      "recruit a hireling"
+    ],
+    "character_arc": "3 'significant moment' checkboxes + 'culmination / realization' (take 1 bonus adventurous xp); filled retrospectively",
+    "xp_tracks": {
+      "valiant_xp": 8,
+      "adventurous_xp": 3
+    },
+    "language": "Dark Tongue words (same 20 words)"
+  },
+  "callings": [
+    {
+      "key": "artificer",
+      "name": "Artificer",
+      "flashback": "sabotaging structures, grabbing some materials, or brewing a concoction",
+      "abilities": [
+        {
+          "key": "brewmaster",
+          "name": "Brewmaster",
+          "effect": "As Crafter's Brewmaster."
+        },
+        {
+          "key": "creative_frenzy",
+          "name": "Creative Frenzy",
+          "effect": "As Crafter's Creative Frenzy."
+        },
+        {
+          "key": "faith_in_science",
+          "name": "Faith in Science",
+          "effect": "Crafter's Monster Science renamed: +1d going hard with a concoction/contraption, no resisting; critical clears 1 stress."
+        },
+        {
+          "key": "ingenuity",
+          "name": "Ingenuity",
+          "effect": "As Crafter's Ingenuity ('science creations')."
+        },
+        {
+          "key": "pride",
+          "name": "Pride",
+          "effect": "As Crafter's Pride (gain a heart)."
+        },
+        {
+          "key": "scrutiny",
+          "name": "Scrutiny",
+          "effect": "As Crafter's Scrutiny."
+        }
+      ],
+      "core_ability": null,
+      "flexibility_slots": 2,
+      "source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf"
+    },
+    {
+      "key": "bard",
+      "name": "Bard",
+      "flashback": "an evening spent socializing, performing for an influential person, or acquiring information from contacts",
+      "abilities": [
+        {
+          "key": "intuition",
+          "name": "Intuition",
+          "effect": "As Conniver's Intuition."
+        },
+        {
+          "key": "masterful_liar",
+          "name": "Masterful Liar",
+          "effect": "As Conniver's (gain a heart)."
+        },
+        {
+          "key": "opportunist",
+          "name": "Opportunist",
+          "effect": "+1d acting right after an ally SUCCEEDS on a resistance roll (inverse of the Wicked version)."
+        },
+        {
+          "key": "strings",
+          "name": "Strings",
+          "effect": "Spend stress: ally recalls your words or song and rerolls a failure; their success gives you a heart."
+        },
+        {
+          "key": "weaving_the_web",
+          "name": "Weaving the Web",
+          "effect": "As Conniver's (contact a friend, faction, or NPC)."
+        },
+        {
+          "key": "wordplay",
+          "name": "Wordplay",
+          "effect": "As Conniver's Wordplay."
+        }
+      ],
+      "core_ability": null,
+      "flexibility_slots": 2,
+      "source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf"
+    },
+    {
+      "key": "cleric",
+      "name": "Cleric",
+      "flashback": "combing through the temple archives, making a sacrifice to your god, or preaching to believers",
+      "abilities": [
+        {
+          "key": "bulwark",
+          "name": "Bulwark",
+          "effect": "As Marauder's Bulwark."
+        },
+        {
+          "key": "channeling",
+          "name": "Channeling",
+          "effect": "As Zealot's Channeling; define your god, domains and any limitations."
+        },
+        {
+          "key": "holy_rites",
+          "name": "Holy Rites",
+          "effect": "Extra downtime action only for rituals; success incanting grants a heart."
+        },
+        {
+          "key": "rebuke",
+          "name": "Rebuke",
+          "effect": "As Zealot's, critical options: convert them to your god's path / strike fear in their heart.",
+          "choices": [
+            "convert them to your god's path",
+            "strike fear in their heart"
+          ]
+        },
+        {
+          "key": "sanctifier",
+          "name": "Sanctifier",
+          "effect": "4-segment clock ticked when cleansing something defiled; full -> tier 2 ritual manifests, start a new clock."
+        },
+        {
+          "key": "smite",
+          "name": "Smite",
+          "effect": "As Zealot's Smite with a holy weapon."
+        }
+      ],
+      "core_ability": null,
+      "flexibility_slots": 2,
+      "source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf"
+    },
+    {
+      "key": "druid",
+      "name": "Druid",
+      "flashback": "interacting with plants or animals, brewing a concoction, or scaring unwelcome guests away from the wilds",
+      "abilities": [
+        {
+          "key": "beastform",
+          "name": "Beastform",
+          "effect": "As Shaman's; you gain a dark impulse (from Wicked Ones) in beast form."
+        },
+        {
+          "key": "nature_magic",
+          "name": "Nature Magic",
+          "effect": "Mastered stormstrike and wildheart with a single focus; spend stress for tier 2/3; can't cast tier 2/3 inside a walled town."
+        },
+        {
+          "key": "natures_whispers",
+          "name": "Nature's Whispers",
+          "effect": "As Shaman's Spirit Whispers, sourced from nature."
+        },
+        {
+          "key": "weaving",
+          "name": "Weaving",
+          "effect": "As Shaman's Weaving (nature magic)."
+        },
+        {
+          "key": "wild_brews",
+          "name": "Wild Brews",
+          "effect": "As Shaman's Wild Brews."
+        },
+        {
+          "key": "wrath",
+          "name": "Wrath",
+          "effect": "As Shaman's Wrath."
+        }
+      ],
+      "core_ability": null,
+      "flexibility_slots": 2,
+      "source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf"
+    },
+    {
+      "key": "monk",
+      "name": "Monk",
+      "flashback": "training with a great master, surveying a target's strength, or long periods of intense meditation",
+      "abilities": [
+        {
+          "key": "acolyte",
+          "name": "Acolyte",
+          "effect": "A trainee takes your hireling spot: mindset (loyal) + companion; can't buy upgrades but earns one per ability you have.",
+          "choices": [
+            "equipped",
+            "mindset (fearless)",
+            "trained",
+            "versatile"
+          ]
+        },
+        {
+          "key": "control",
+          "name": "Control",
+          "effect": "As Marauder's Control."
+        },
+        {
+          "key": "fearless",
+          "name": "Fearless",
+          "effect": "+1d going hard with your body on the line (no resisting); defense against fear or intimidation."
+        },
+        {
+          "key": "joy_of_battle",
+          "name": "Joy of Battle",
+          "effect": "As Marauder's (gain a heart)."
+        },
+        {
+          "key": "martial_arts",
+          "name": "Martial Arts",
+          "effect": "Spend stress for an incredible feat of athletics (face a group, move up/across nearly any surface, snatch an arrow)."
+        },
+        {
+          "key": "willpower",
+          "name": "Willpower",
+          "effect": "As Hunter's Grit."
+        }
+      ],
+      "core_ability": null,
+      "flexibility_slots": 2,
+      "source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf"
+    },
+    {
+      "key": "ranger",
+      "name": "Ranger",
+      "flashback": "setting a trap, scouting out a location, or hunting up some food",
+      "abilities": [
+        {
+          "key": "feral_senses",
+          "name": "Feral Senses",
+          "effect": "As Hunter's."
+        },
+        {
+          "key": "hunting_pet",
+          "name": "Hunting Pet",
+          "effect": "As Hunter's (doesn't replace a hireling)."
+        },
+        {
+          "key": "scout",
+          "name": "Scout",
+          "effect": "Whenever the party chooses a plan, establish a learned weakness; spend stress for a second fact during the plan."
+        },
+        {
+          "key": "thrill_of_the_hunt",
+          "name": "Thrill of the Hunt",
+          "effect": "As Hunter's (gain a heart)."
+        },
+        {
+          "key": "trick_shots",
+          "name": "Trick Shots",
+          "effect": "As Hunter's."
+        },
+        {
+          "key": "wild_knowledge",
+          "name": "Wild Knowledge",
+          "effect": "As Hunter's."
+        }
+      ],
+      "core_ability": null,
+      "flexibility_slots": 2,
+      "source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf"
+    },
+    {
+      "key": "rogue",
+      "name": "Rogue",
+      "flashback": "snatching something valuable, lying to create opportunity, or stashing some items",
+      "abilities": [
+        {
+          "key": "poisoner",
+          "name": "Poisoner",
+          "effect": "As Shadow's."
+        },
+        {
+          "key": "pounce",
+          "name": "Pounce",
+          "effect": "As Shadow's."
+        },
+        {
+          "key": "prowler",
+          "name": "Prowler",
+          "effect": "As Shadow's."
+        },
+        {
+          "key": "slippery",
+          "name": "Slippery",
+          "effect": "As Shadow's."
+        },
+        {
+          "key": "stalker",
+          "name": "Stalker",
+          "effect": "As Shadow's."
+        },
+        {
+          "key": "unseen_hand",
+          "name": "Unseen Hand",
+          "effect": "As Shadow's."
+        }
+      ],
+      "core_ability": null,
+      "flexibility_slots": 2,
+      "source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf"
+    },
+    {
+      "key": "sorcerer",
+      "name": "Sorcerer",
+      "flashback": "acquiring arcane knowledge, striking occult deals, or creating magic items",
+      "abilities": [
+        {
+          "key": "counterspell",
+          "name": "Counterspell",
+          "effect": "As Warlock's."
+        },
+        {
+          "key": "familiar",
+          "name": "Familiar",
+          "effect": "As Warlock's."
+        },
+        {
+          "key": "grand_sorcery",
+          "name": "Grand Sorcery",
+          "effect": "As Warlock's."
+        },
+        {
+          "key": "overload",
+          "name": "Overload",
+          "effect": "As Warlock's."
+        },
+        {
+          "key": "sorcery",
+          "name": "Sorcery",
+          "effect": "Master one path (no necromancy option); spend stress for tier 2/3 spells.",
+          "choices": [
+            "enchantment",
+            "evocation",
+            "force mastery",
+            "illusion",
+            "pyromancy"
+          ]
+        },
+        {
+          "key": "spellforge",
+          "name": "Spellforge",
+          "effect": "Warlock's Artificer renamed: downtime action for magic-item rituals with one fewer requirement."
+        }
+      ],
+      "core_ability": null,
+      "flexibility_slots": 2,
+      "source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf"
+    },
+    {
+      "key": "warrior",
+      "name": "Warrior",
+      "flashback": "carousing with a warband, threatening violence, or acquiring just the right weapon",
+      "abilities": [
+        {
+          "key": "assault",
+          "name": "Assault",
+          "effect": "As Brute's."
+        },
+        {
+          "key": "fury",
+          "name": "Fury",
+          "effect": "As Brute's."
+        },
+        {
+          "key": "pack_mule",
+          "name": "Pack Mule",
+          "effect": "As Brute's."
+        },
+        {
+          "key": "rage",
+          "name": "Rage",
+          "effect": "As Brute's."
+        },
+        {
+          "key": "rawhide",
+          "name": "Rawhide",
+          "effect": "As Brute's."
+        },
+        {
+          "key": "show_off",
+          "name": "Show Off",
+          "effect": "+1d going hard to intimidate or impress with physical prowess; critical clears 1 stress. (Sheet typo 'breem'.)"
+        }
+      ],
+      "core_ability": null,
+      "flexibility_slots": 2,
+      "source": "Wicked_Ones_1.4_-_Sheets_-_Valiant_Ones.pdf"
+    }
+  ]
+}

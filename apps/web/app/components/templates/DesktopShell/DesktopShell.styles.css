@@ -1,0 +1,21 @@
+.wo-desktop-shell {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+
+.wo-desktop-shell__main {
+  flex: 999 1 560px;
+  min-width: 0;
+  padding: 32px 44px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (max-width: 640px) {
+  .wo-desktop-shell__main {
+    padding: 20px 16px 88px;
+    gap: 20px;
+  }
+}

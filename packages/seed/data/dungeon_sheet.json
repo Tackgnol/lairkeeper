@@ -1,0 +1,54 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+  "tier_track": {
+    "values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "start": 0,
+    "on_increase": "add a creature lair and the GM rolls a discovery"
+  },
+  "descriptors": [
+    {
+      "key": "imps",
+      "prompt": "imp traits (choose from list)"
+    },
+    {
+      "key": "entrance",
+      "prompt": "What does the dungeon's entrance look like from the outside?"
+    },
+    {
+      "key": "structure",
+      "prompt": "What are the floors and walls made of?"
+    },
+    {
+      "key": "lighting",
+      "prompt": "What lights the dungeon and how dark is it?"
+    },
+    {
+      "key": "atmospherics",
+      "prompt": "What sounds and smells greet those who enter?"
+    },
+    {
+      "key": "hoard",
+      "prompt": "What makes up the piles of treasure in your hoard?"
+    }
+  ],
+  "master_plan": {
+    "steps": 5,
+    "final_goal": 1,
+    "each_has_checkbox": true
+  },
+  "calamity_questions": [
+    "atmosphere",
+    "growth",
+    "hierarchy",
+    "loot_and_revelry",
+    "worthy_masters"
+  ],
+  "theme_section": "one theme core feature (diamond) + 7 theme rooms (circles) + 1 Flexibility line",
+  "map": "1.0/1.1 included a blank grid page 'The Dungeon' with an inset 'The Sanctum'; 1.4 drops it."
+}

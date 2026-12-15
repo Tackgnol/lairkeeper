@@ -1,0 +1,45 @@
+.wo-cycle__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wo-cycle__head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wo-cycle__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.wo-cycle__main {
+  flex: 3 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wo-cycle__aside {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wo-cycle__recovery {
+  padding: 16px 18px;
+  border: 1.5px solid rgba(42, 30, 24, 0.5);
+  background: var(--wo-paper-soft);
+}
+
+.wo-cycle__pocket {
+  padding: 16px 18px;
+  border: 1.5px dashed var(--wo-blood);
+  background: var(--wo-blood-tint);
+}

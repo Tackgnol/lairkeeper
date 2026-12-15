@@ -1,0 +1,23 @@
+.wo-heart {
+  display: block;
+}
+
+.wo-heart__path {
+  stroke: var(--wo-ink);
+  stroke-width: 1.6;
+  fill: rgba(244, 236, 220, 0.6);
+}
+
+.wo-heart__path--full {
+  fill: var(--wo-blood);
+}
+
+.wo-heart__path--slashed {
+  fill: rgba(126, 26, 20, 0.28);
+}
+
+.wo-heart__slash {
+  stroke: var(--wo-blood);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}

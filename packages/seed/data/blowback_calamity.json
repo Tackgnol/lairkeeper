@@ -1,0 +1,66 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf p3-4; GM sheet",
+  "common_rules": [
+    "GM decides the form",
+    "Can result in dungeon invasions",
+    "Can't be resisted",
+    "GM can pocket it for later",
+    "Minor = an inconvenience you can likely handle; Major = immediately pressing",
+    "Resolve immediately or play a scene to deal with fallout"
+  ],
+  "blowback": {
+    "cause": "not following the raid plan closely enough",
+    "random_d6": {
+      "1": "Dungeon invasion (weak)",
+      "2": "Dungeon invasion",
+      "3": "Dungeon invasion (strong)",
+      "4": "Travel trouble",
+      "5": "Factions / Sandbox",
+      "6": "Ambush / Capture"
+    }
+  },
+  "calamity": {
+    "cause": "not following dungeon logic",
+    "random_d6": {
+      "1": "Dungeon invasion (weak)",
+      "2": "Dungeon invasion",
+      "3": "Denizen trouble",
+      "4": "Denizen trouble",
+      "5": "Structural problem",
+      "6": "Outside interference"
+    },
+    "dungeon_logic_questions": [
+      {
+        "key": "atmosphere",
+        "q": "Does the layout feel like a dungeon and do the minions enjoy living there?"
+      },
+      {
+        "key": "growth",
+        "q": "Has the dungeon been steadily growing in tier, rooms and discoveries?"
+      },
+      {
+        "key": "hierarchy",
+        "q": "Are weaker creatures likely to face adventurers before stronger ones?"
+      },
+      {
+        "key": "loot_and_revelry",
+        "q": "Has loot flowed steadily in and has the dungeon survived your revelry intact?"
+      },
+      {
+        "key": "worthy_masters",
+        "q": "Have you a solid master plan and a reputation of evil?"
+      }
+    ]
+  },
+  "gm_sheet_pocket_tracker": {
+    "blowback": {
+      "minor": 4,
+      "major": 4
+    },
+    "calamity": {
+      "minor": 4,
+      "major": 4
+    },
+    "note": "4 checkboxes each for pocketed minor/major blowback and calamity"
+  }
+}

@@ -1,0 +1,15 @@
+.wo-die {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.wo-die__img {
+  display: block;
+  object-fit: contain;
+}
+
+.wo-die--faded .wo-die__img {
+  opacity: 0.4;
+}

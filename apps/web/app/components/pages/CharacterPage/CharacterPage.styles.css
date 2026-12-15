@@ -1,0 +1,17 @@
+.wo-char__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.wo-char__col {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wo-char__col--wide {
+  flex: 1.4 1 320px;
+}

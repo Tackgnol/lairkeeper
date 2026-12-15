@@ -1,0 +1,30 @@
+{
+  "_source": "Inferred from art/token filenames only (Dungeon Tokens 'dark tongue - *', 'light tongue - *', Monsters/*). Race-building rules and primal abilities are NOT in this repo.",
+  "dark_tongue_races_with_glyphs": [
+    "bugbear",
+    "demon",
+    "goblin",
+    "imp",
+    "kobold",
+    "orc",
+    "slissik"
+  ],
+  "light_tongue_races_with_glyphs": [
+    "dwarf",
+    "elf",
+    "fairy",
+    "giant",
+    "gnome",
+    "human",
+    "mushroom folk"
+  ],
+  "other_monsters_in_art": [
+    "earth elemental",
+    "frogman",
+    "braineater",
+    "doomseeker",
+    "facestealer",
+    "goldmonger"
+  ],
+  "primal_ability": "Referenced by Shaman/Druid Beastform ('gain either Primal Ability or a special ability from another calling'); definition not in repo."
+}

@@ -1,0 +1,23 @@
+.wo-join {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wo-join__card {
+  padding: 24px;
+  border: var(--wo-rule-heavy);
+  background: var(--wo-paper-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wo-join__error {
+  margin: 0;
+  color: var(--wo-blood);
+  font-weight: 700;
+}

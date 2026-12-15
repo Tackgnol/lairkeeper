@@ -1,0 +1,8 @@
+.wo-ruled-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.wo-ruled-list--top-rule {
+  border-top: var(--wo-rule-heavy);
+}

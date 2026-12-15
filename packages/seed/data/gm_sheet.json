@@ -1,0 +1,54 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Sheets_-_GM.pdf",
+  "sections": {
+    "cycle_of_play_tracker": "4 phases x 3 steps; mark last completed",
+    "players": {
+      "count": 4,
+      "fields": [
+        "player name",
+        "character name, race & calling",
+        "dark impulse",
+        "revelry"
+      ]
+    },
+    "notes": true,
+    "clocks": {
+      "count": 6,
+      "legend": "failure 0, mixed 1, success 2, critical 3+, strong +1, weak -1"
+    },
+    "adventurers": {
+      "rows": 5,
+      "fields": [
+        "class, passive, traits & motivation",
+        "tier 0-4",
+        "hearts",
+        "moves x3"
+      ]
+    },
+    "major_invasion_tracker": {
+      "rows": 6,
+      "cols": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "hirelings"
+      ]
+    },
+    "dont_forget": [
+      "perform the imp downtime each lurking phase",
+      "compel their dark impulses and revelries",
+      "offer enticing dark bargains",
+      "tempt them with dangerous good loot",
+      "keep the camera and action moving",
+      "bring quieter players into the spotlight"
+    ],
+    "pocketed_blowback_calamity": {
+      "minor": 4,
+      "major": 4
+    },
+    "calamity_questions": true,
+    "wicked_xp_and_best_practices": true
+  }
+}

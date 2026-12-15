@@ -1,0 +1,13 @@
+.wo-inv-idle__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wo-inv-idle__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

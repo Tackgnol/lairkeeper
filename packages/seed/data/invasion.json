@@ -1,0 +1,31 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf p5; GM sheet",
+  "process": [
+    "Roll starting location for each minion pack (1d)",
+    "Minions start unaware until invaders enter an adjacent room or they're alerted",
+    "Wicked Ones can't leave the sanctum",
+    "Adventurers enter at the entrance unless they know another way",
+    "They follow pathing rolls toward the sanctum",
+    "Players roll and narrate everything on their dungeon duties list",
+    "When invaders reach the sanctum, roll engagement and begin the final battle"
+  ],
+  "rules": [
+    "Minions can't act on player knowledge until aware",
+    "Proximity activates traps and tricks; creature lairs pull in nearby invaders",
+    "Repeated defenses take -1d",
+    "Adventurers recover a heart slash when they first leave a tier 3 room",
+    "Locks are always eventually overcome, even with no moves left"
+  ],
+  "major_invasion_tracker": {
+    "rows": 6,
+    "columns": [
+      "tier 0",
+      "tier 1",
+      "tier 2",
+      "tier 3",
+      "tier 4",
+      "hirelings"
+    ],
+    "rule": "Record number of adventurers by tier; each major invasion is tougher than the last."
+  }
+}

@@ -1,0 +1,46 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+.react-router/
+*.tsbuildinfo
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+.npmrc
+Caddyfile
+Caddyfile.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+
+# Caches, tests & coverage
+.cache/
+.eslintcache
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local handoff & scratch
+wicked-ones-companion-handoff/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

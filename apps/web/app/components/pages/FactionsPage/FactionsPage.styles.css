@@ -1,0 +1,61 @@
+.wo-factions__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wo-factions__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.wo-factions__map {
+  flex: 2 1 420px;
+}
+
+.wo-factions__table-col {
+  flex: 3 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wo-factions__dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--wo-font-display);
+  font-size: 18px;
+  color: var(--wo-paper);
+  flex-shrink: 0;
+}
+
+.wo-factions__dot--light {
+  background-color: var(--wo-green-light);
+}
+
+.wo-factions__dot--dark {
+  background-color: var(--wo-dark-faction);
+}
+
+.wo-factions__dot--neutral {
+  background-color: var(--wo-neutral-faction);
+}
+
+.wo-factions__add-form {
+  padding: 18px;
+  border: var(--wo-rule-dashed);
+  background: var(--wo-paper-soft);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+}

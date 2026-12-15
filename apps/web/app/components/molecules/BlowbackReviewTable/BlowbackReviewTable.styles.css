@@ -1,0 +1,9 @@
+.wo-blowback-table__1d {
+  color: var(--wo-blood);
+  font-weight: 700;
+}
+
+.wo-blowback-table__3d {
+  color: var(--wo-green);
+  font-weight: 700;
+}

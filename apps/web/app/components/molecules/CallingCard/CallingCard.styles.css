@@ -1,0 +1,41 @@
+.wo-calling-card {
+  display: flex;
+}
+
+.wo-calling-card__btn {
+  width: 100%;
+  min-height: 92px;
+  padding: 8px 6px;
+  border: 1.5px solid rgba(42, 30, 24, 0.35);
+  background: var(--wo-paper-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--wo-ink);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+@media (hover: hover) {
+  .wo-calling-card__btn:hover {
+    background: var(--wo-parchment-mid);
+    border-color: var(--wo-ink);
+  }
+}
+
+.wo-calling-card[data-selected] .wo-calling-card__btn {
+  background: var(--wo-blood-tint);
+  outline: 2px solid var(--wo-blood);
+  color: var(--wo-blood);
+}
+
+.wo-calling-card__btn[data-focus-visible] {
+  outline: 2px solid var(--wo-blood);
+  outline-offset: 2px;
+}

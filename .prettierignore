@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.react-router/
+coverage/
+pnpm-lock.yaml
+wicked-ones-companion-handoff/
+packages/seed/data/
+apps/web/public/art/
+.cache/

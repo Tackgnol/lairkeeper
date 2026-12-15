@@ -1,0 +1,118 @@
+.wo-qvmap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1100 / 814;
+  border: var(--wo-rule-heavy);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: var(--wo-shadow-panel);
+  background-color: var(--wo-parchment);
+}
+
+.wo-qvmap__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wo-qvmap__lair {
+  position: absolute;
+  left: 17.3%;
+  top: 33.8%;
+  transform: translate(-50%, -50%);
+  padding: 2px 8px;
+  border: 2px solid var(--wo-paper);
+  background-color: var(--wo-charcoal);
+  color: var(--wo-paper);
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.wo-qvmap__pin-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  z-index: 2;
+}
+
+.wo-qvmap__pin-btn--selected {
+  z-index: 4;
+}
+
+.wo-qvmap__circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--wo-paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--wo-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--wo-paper);
+}
+
+.wo-qvmap__pin-btn--selected .wo-qvmap__circle {
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 0 0 3px var(--wo-blood);
+}
+
+.wo-qvmap__circle--light {
+  background-color: var(--wo-green-light);
+}
+
+.wo-qvmap__circle--dark {
+  background-color: var(--wo-dark-faction);
+}
+
+.wo-qvmap__circle--neutral {
+  background-color: var(--wo-neutral-faction);
+}
+
+.wo-qvmap__tag {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background-color: var(--wo-paper);
+  border: 1px solid var(--wo-ink);
+  color: var(--wo-ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wo-qvmap__pin-btn--selected .wo-qvmap__tag {
+  background-color: var(--wo-blood);
+  border-color: var(--wo-blood);
+  color: var(--wo-paper);
+}
+
+.wo-qvmap__voters {
+  display: flex;
+  gap: 2px;
+}
+
+.wo-qvmap__voter-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--wo-paper);
+  background: var(--wo-charcoal);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

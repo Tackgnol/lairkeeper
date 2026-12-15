@@ -1,0 +1,43 @@
+.wo-raid-plans__heading {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.wo-raid-plans__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wo-raid-plans__btn {
+  min-height: 54px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--wo-ink);
+  background: var(--wo-paper-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  color: var(--wo-ink);
+}
+
+.wo-raid-plans__btn--selected {
+  background: var(--wo-blood-tint);
+  border: 2px solid var(--wo-blood);
+  color: var(--wo-blood);
+}
+
+.wo-raid-plans__name {
+  font-family: var(--wo-font-display);
+  font-size: 22px;
+}
+
+.wo-raid-plans__voters {
+  display: flex;
+  gap: 2px;
+}
+
+.wo-raid-plans__desc {
+  margin-top: 10px;
+}

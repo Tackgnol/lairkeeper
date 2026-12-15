@@ -1,0 +1,593 @@
+[
+  {
+    "key": "crawlway",
+    "name": "Crawlway",
+    "tier": 1,
+    "theme": null,
+    "effect": "Tiny passage smaller creatures move through quickly; too tight for daily labour.",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "long_tunnel",
+    "name": "Long Tunnel",
+    "tier": 1,
+    "theme": null,
+    "effect": "Simple long passage connecting areas.",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "minor_room",
+    "name": "Minor Room",
+    "tier": 1,
+    "theme": null,
+    "effect": "Simple room to please minions and add atmosphere: all minions gain morale, +1d on next calamity roll; two atmospheric traits.",
+    "grants": {
+      "atmospheric_traits": 2
+    },
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "secret_tunnel",
+    "name": "Secret Tunnel",
+    "tier": 1,
+    "theme": null,
+    "effect": "Hidden passage, likely unnoticed unless recently used.",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "traverse",
+    "name": "Traverse",
+    "tier": 1,
+    "theme": null,
+    "effect": "Bridge, ladder, rope, swing, pulley lift or similar crossing over tough terrain.",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "window",
+    "name": "Window",
+    "tier": 1,
+    "theme": null,
+    "effect": "A hole in a wall between rooms.",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "guard_post",
+    "name": "Guard Post",
+    "tier": 2,
+    "theme": null,
+    "effect": "Assign one minion pack; it can always start dungeon defense here regardless of its starting position roll.",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "minion_lair",
+    "name": "Minion Lair",
+    "tier": 2,
+    "theme": null,
+    "effect": "Assign one minion pack; it gains morale each recovery and +1d defending this room; two atmospheric traits.",
+    "grants": {
+      "atmospheric_traits": 2
+    },
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "prison",
+    "name": "Prison",
+    "tier": 2,
+    "theme": null,
+    "effect": "Four cells; prisoners can't escape without opportunity. If invaders enter, fortune roll at dungeon tier to see if prisoners are freed and join them.",
+    "grants": {
+      "cells": 4
+    },
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "stairway",
+    "name": "Stairway",
+    "tier": 2,
+    "theme": null,
+    "effect": "Adds another dungeon level (sanctum stays at the bottom) and connects them.",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "torture_chamber",
+    "name": "Torture Chamber",
+    "tier": 2,
+    "theme": null,
+    "effect": "+position or +effect (your choice) when torturing.",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf"
+  },
+  {
+    "key": "academy",
+    "name": "Academy",
+    "tier": null,
+    "theme": "enclave",
+    "effect": "Recruit minions here: Invoke primary action, free adept upgrade. Also a creature equal to dungeon tier.",
+    "materials_examples": [
+      "crystal balls",
+      "mantles",
+      "wands"
+    ],
+    "acts_as": "creature",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "crucible",
+    "name": "Crucible",
+    "tier": null,
+    "theme": "enclave",
+    "effect": "Each downtime produce one tier 1 magic item or tick a magic-item clock twice (tier 2/3 still need special requirements).",
+    "materials_examples": [
+      "an essence core",
+      "a mystical beast",
+      "magical helpers"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "greenery",
+    "name": "Greenery",
+    "tier": null,
+    "theme": "enclave",
+    "effect": "Voracious plants; feed them to harvest one: plant-based shared supply / special potion ingredients / a few doses of a concoction (better with tier). Also a trap equal to dungeon tier.",
+    "materials_examples": [
+      "rare plants",
+      "fertilizer",
+      "artificial sunlight"
+    ],
+    "acts_as": "trap",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "library",
+    "name": "Library",
+    "tier": null,
+    "theme": "enclave",
+    "effect": "Once per cycle establish a fact about history, cultures or arcana; can flashback to use it again outside.",
+    "materials_examples": [
+      "a trove of books",
+      "large bookshelves",
+      "a librarian"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "potion_lab",
+    "name": "Potion Lab",
+    "tier": null,
+    "theme": "enclave",
+    "effect": "Choose one magic path: steady supply of all its tier 1 potions and a single tier 2 potion.",
+    "materials_examples": [
+      "brewing equipment",
+      "special ingredients",
+      "a giant cauldron"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "scrying_pool",
+    "name": "Scrying Pool",
+    "tier": null,
+    "theme": "enclave",
+    "effect": "Once per cycle establish a fact about an NPC's recent activity; can flashback to reuse outside.",
+    "materials_examples": [
+      "cursed water",
+      "mosaic tiles",
+      "a center figurine"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "spawning_chamber",
+    "name": "Spawning Chamber",
+    "tier": null,
+    "theme": "enclave",
+    "effect": "Once per dungeon defense a copy of a slain minion pack bursts forth; may give minions expendable for free.",
+    "materials_examples": [
+      "mystical goo",
+      "glass containers",
+      "magic seeds"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "alchemist_lab",
+    "name": "Alchemist Lab",
+    "tier": null,
+    "theme": "forge",
+    "effect": "Steady supply of all tier 1 concoctions.",
+    "materials_examples": [
+      "alchemy equipment",
+      "chests full of reagents",
+      "recipes"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "factory",
+    "name": "Factory",
+    "tier": null,
+    "theme": "forge",
+    "effect": "Each downtime produce one tier 1 contraption or tick a contraption clock twice.",
+    "materials_examples": [
+      "metal casing for a boiler",
+      "piles of coal",
+      "raw iron"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "guild_hall",
+    "name": "Guild Hall",
+    "tier": null,
+    "theme": "forge",
+    "effect": "The illusion of control reduces grumbling: +1d on calamity rolls.",
+    "materials_examples": [
+      "benches",
+      "a long table",
+      "scribing tools"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "mineshaft",
+    "name": "Mineshaft",
+    "tier": null,
+    "theme": "forge",
+    "effect": "Steady supply of one non-precious material, an immediate discovery, and +1d on this and all future discovery rolls.",
+    "materials_examples": [
+      "mining gear",
+      "lots of railway",
+      "several minecarts"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "testing_chamber",
+    "name": "Testing Chamber",
+    "tier": null,
+    "theme": "forge",
+    "effect": "Pay cost to: remove an item's volatility / increase a concoction's size, scope or duration / +1d next use of a specific item.",
+    "materials_examples": [
+      "a huge steel door",
+      "a pulley system",
+      "gears"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "vehicle_bay",
+    "name": "Vehicle Bay",
+    "tier": null,
+    "theme": "forge",
+    "effect": "An incredible vehicle with two edges (armored, camouflaged, dependable, fast, nimble) and one flaw (clumsy, distinct, noisy, rickety, slow); imps fully repair it each recovery.",
+    "materials_examples": [
+      "parts for the vehicle",
+      "barrels of fuel",
+      "awesome paint"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "workshop",
+    "name": "Workshop",
+    "tier": null,
+    "theme": "forge",
+    "effect": "Imps and minions take +1d on crafting or building projects.",
+    "materials_examples": [
+      "crafting tools",
+      "leather aprons",
+      "barrels of nails"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "dojo",
+    "name": "Dojo",
+    "tier": null,
+    "theme": "hideout",
+    "effect": "Team up only costs stress on a failure, and 6s from different participants count toward a critical. Also a creature equal to dungeon tier.",
+    "materials_examples": [
+      "a master to train you (defeat or impress them)"
+    ],
+    "acts_as": "creature",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "gambling_den",
+    "name": "Gambling Den",
+    "tier": null,
+    "theme": "hideout",
+    "effect": "Recruit minions here: Trick as 2d primary action, free strapped upgrade. Also a creature equal to dungeon tier.",
+    "materials_examples": [
+      "gambling tables",
+      "luxurious lighting",
+      "cigars"
+    ],
+    "acts_as": "creature",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "gear_locker",
+    "name": "Gear Locker",
+    "tier": null,
+    "theme": "hideout",
+    "effect": "Gain a supply slot and steady supply of climbing gear, glowsticks, smoke bombs, tar bombs, throwing weapons, thunderstones, traps.",
+    "materials_examples": [
+      "a trove of concoctions",
+      "crates of gear",
+      "matching outfits"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "obstacle_course",
+    "name": "Obstacle Course",
+    "tier": null,
+    "theme": "hideout",
+    "effect": "When recruiting, add an extra primary action (Finesse, Scan or Skulk only). Also a trick equal to dungeon tier.",
+    "materials_examples": [
+      "rolls of wire",
+      "large spikes",
+      "barrels of tar"
+    ],
+    "acts_as": "trick",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "planning_room",
+    "name": "Planning Room",
+    "tier": null,
+    "theme": "hideout",
+    "effect": "+1d engagement for negotiation, stealth or trickery plans; success grants a dark heart.",
+    "materials_examples": [
+      "maps",
+      "measuring tools",
+      "refreshments"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "roost",
+    "name": "Roost",
+    "tier": null,
+    "theme": "hideout",
+    "effect": "Each raid plan, establish a fact about the target seen from the sky; can flashback to reuse outside.",
+    "materials_examples": [
+      "cages",
+      "winged beasts",
+      "pet food"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "tavern",
+    "name": "Tavern",
+    "tier": null,
+    "theme": "hideout",
+    "effect": "Minions gain morale in recovery and +1d fighting invaders here; wandering monsters show up.",
+    "materials_examples": [
+      "a bartender",
+      "lots of alcohol",
+      "a bard"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "barracks",
+    "name": "Barracks",
+    "tier": null,
+    "theme": "stronghold",
+    "effect": "Recruit minions here: Smash primary action, free mindset (loyal). Also a creature equal to dungeon tier.",
+    "materials_examples": [
+      "a cache of weapons",
+      "armor",
+      "a large amount of rations"
+    ],
+    "acts_as": "creature",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "bestiary",
+    "name": "Bestiary",
+    "tier": null,
+    "theme": "stronghold",
+    "effect": "Mounts with two edges (aquatic, armored, fast, flying, magical, terrifying). Also a creature equal to dungeon tier.",
+    "materials_examples": [
+      "the mounts",
+      "something to feed them",
+      "riding equipment"
+    ],
+    "acts_as": "creature",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "fighting_pit",
+    "name": "Fighting Pit",
+    "tier": null,
+    "theme": "stronghold",
+    "effect": "Pit two combatants; each PC picks a winner; fortune roll each, loser dies (tie: both live); backing the winner grants a dark heart.",
+    "materials_examples": [
+      "exotic weapons",
+      "dangerous animals",
+      "a pitmaster"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "funeral_pyre",
+    "name": "Funeral Pyre",
+    "tier": null,
+    "theme": "stronghold",
+    "effect": "Minions witnessing a combat death gain morale and do a free downtime action next downtime.",
+    "materials_examples": [
+      "incense",
+      "special wood",
+      "the tabards of conquered enemies"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "smithy",
+    "name": "Smithy",
+    "tier": null,
+    "theme": "stronghold",
+    "effect": "Steady supply of mundane weapons; minions +1d crafting items or adding edges.",
+    "materials_examples": [
+      "an anvil",
+      "metalworking tools",
+      "a large pile of charcoal"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "war_drums",
+    "name": "War Drums",
+    "tier": null,
+    "theme": "stronghold",
+    "effect": "Each player may tick a project clock once per downtime (each tick to a different clock); imps +1d on their downtime action.",
+    "materials_examples": [
+      "lots of leather",
+      "huge wooden drums",
+      "massive horns"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "war_room",
+    "name": "War Room",
+    "tier": null,
+    "theme": "stronghold",
+    "effect": "+1d engagement for ambush, assault or strike plans; success grants a dark heart.",
+    "materials_examples": [
+      "maps",
+      "books on warfare",
+      "intel on your enemies"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "altar",
+    "name": "Altar",
+    "tier": null,
+    "theme": "temple",
+    "effect": "Sacrifice (unique each time) and pay cost for a dark blessing: +1d one roll with an item this cycle / +1d next resistance roll / next failure becomes a mixed.",
+    "materials_examples": [
+      "incense",
+      "statues",
+      "icons specific to your god's domains"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "antechamber",
+    "name": "Antechamber",
+    "tier": null,
+    "theme": "temple",
+    "effect": "Between stairway and sanctum on the final level; adventurers stop to note it, giving a dark heart and +1d on the engagement roll before a sanctum fight.",
+    "materials_examples": [
+      "skulls",
+      "the banners of worthy foes",
+      "an artist"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "augury_circle",
+    "name": "Augury Circle",
+    "tier": null,
+    "theme": "temple",
+    "effect": "Flash back to reading portents: establish a fact about an NPC's next likely action.",
+    "materials_examples": [
+      "mosaic tiles",
+      "a large mirror",
+      "exotic incenses"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "dormitory",
+    "name": "Dormitory",
+    "tier": null,
+    "theme": "temple",
+    "effect": "Recruit cultists here: your god's favoured action (chosen at build) as primary, free mindset (zealous). Also a creature equal to dungeon tier.",
+    "materials_examples": [
+      "furniture",
+      "accoutrements",
+      "the first batch of pupils"
+    ],
+    "acts_as": "creature",
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "penance_chamber",
+    "name": "Penance Chamber",
+    "tier": null,
+    "theme": "temple",
+    "effect": "Minions never betray you; fighting to the death they ignore the bloodied dice penalty.",
+    "materials_examples": [
+      "shackles",
+      "whips",
+      "tar"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "reliquary",
+    "name": "Reliquary",
+    "tier": null,
+    "theme": "temple",
+    "effect": "Holds up to three unholy items; placing one immediately incants a tier 2 ritual with a persistent dungeon effect tied to it.",
+    "materials_examples": [
+      "only the items placed within"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  },
+  {
+    "key": "scriptorium",
+    "name": "Scriptorium",
+    "tier": null,
+    "theme": "temple",
+    "effect": "Immediately grants wicked xp equal to dungeon tier and adds a new wicked xp trigger (worthy of your god's notice?).",
+    "materials_examples": [
+      "desks",
+      "writing equipment",
+      "leather for binding"
+    ],
+    "source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+    "tier_note": "Theme rooms carry no printed tier on 1.4 sheets (rulebook needed; Rules Reference mentions 'tier 3 rooms' during invasions)."
+  }
+]

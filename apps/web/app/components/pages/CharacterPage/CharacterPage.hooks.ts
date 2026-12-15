@@ -1,0 +1,55 @@
+import type { RollMode, RollResult } from '@wo/contracts';
+import { actionPool } from '@wo/rules';
+import { useState } from 'react';
+import {
+  formatActionFormula,
+  type CharacterSheetView,
+  type SelectedAction,
+} from '../../../lib/character-sheet';
+import { useIntentSubmit } from '../../../lib/use-intent-submit';
+
+/** Manage selected action, dark-heart toggle, pool calculation, and roll intent submission. */
+export function useCharacterRoll(character: CharacterSheetView, lastRoll: RollResult | null) {
+  const { data: intentResult, submitIntent } = useIntentSubmit<{
+    ok?: boolean;
+    data?: { roll?: RollResult | null };
+  }>();
+
+  const [selectedAction, setSelectedAction] = useState<SelectedAction>({
+    actionKey: 'tinker',
+    attributeKey: 'brains',
+  });
+  const [spendHeart, setSpendHeart] = useState(false);
+
+  const selectedRating = character.actionRatings[selectedAction.actionKey] ?? 0;
+  const isShocked = character.shockedAttribute === selectedAction.attributeKey;
+  const usingHeart = spendHeart && character.hearts > 0;
+  const pool = actionPool({
+    rating: selectedRating,
+    spendHeart: usingHeart,
+    shocked: isShocked,
+  });
+
+  const handleActionRoll = (mode: RollMode) => {
+    submitIntent({
+      intent: 'roll-action',
+      actionKey: selectedAction.actionKey,
+      attributeKey: selectedAction.attributeKey,
+      spendHeart: String(usingHeart),
+      mode,
+    });
+    setSpendHeart(false);
+  };
+
+  return {
+    selectedAction,
+    setSelectedAction,
+    spendHeart,
+    setSpendHeart,
+    pool,
+    formulaNote: formatActionFormula(selectedAction.actionKey, selectedRating, usingHeart, isShocked),
+    activeResult: intentResult?.data?.roll ?? lastRoll,
+    submitIntent,
+    handleActionRoll,
+  };
+}

@@ -1,0 +1,71 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf",
+  "severity_by_position": {
+    "dominant": "annoying",
+    "default": "frustrating",
+    "dire": "devastating",
+    "deadly": "devastating"
+  },
+  "severity_examples": {
+    "annoying": [
+      "lose dominant position",
+      "complication",
+      "reduced effect (overlap w/ frustrating)",
+      "shock (overlap w/ frustrating)"
+    ],
+    "frustrating": [
+      "position becomes dire",
+      "reduced effect + complication",
+      "shock + position becomes dire",
+      "shock + complication",
+      "bloodied (overlap w/ devastating)"
+    ],
+    "devastating": [
+      "bloodied + complication",
+      "death"
+    ]
+  },
+  "types": [
+    {
+      "key": "reduced_effect",
+      "desc": "action less effective than wanted; use sparingly"
+    },
+    {
+      "key": "worse_position",
+      "desc": "losing control / greater danger"
+    },
+    {
+      "key": "shock",
+      "desc": "temporary mental/physical condition: -1d on the next roll under that attribute"
+    },
+    {
+      "key": "bloodied",
+      "desc": "severe injury; shock to all attributes; if already bloodied -> death"
+    },
+    {
+      "key": "complication",
+      "desc": "new problem/threat, starting or ticking a clock, or modifying upcoming position/effect",
+      "examples": [
+        "lose an item",
+        "lose the opportunity",
+        "something bad arrives",
+        "magic backfires",
+        "gear malfunctions",
+        "environment changes",
+        "obstacle in the way",
+        "directly hindered"
+      ]
+    },
+    {
+      "key": "pay_cost",
+      "desc": "GM lets the player choose their own consequence"
+    }
+  ],
+  "player_options": {
+    "flashback": "Spend stress to flash back to a scene between now and the last recovery (roll 1-2 actions); can pay cost to perform a downtime action.",
+    "compel": "Follow a compel for a dark heart, or spend stress to suppress it; other players may suggest compels or you can compel your own PC.",
+    "going_feral": "Stop play; everyone states what your impulse would drive you to do; choose one or your own; take a dark heart after the action roll. While feral abilities cost no stress but stress can't otherwise be used (incl. resisting).",
+    "death_knell": "Dying with dark hearts left: one final action at +1d per heart; watching allies gain a dark heart.",
+    "flow_of_information": "Ask the GM anything ordinary locals would know; hidden information is revealed by Ask Questions / Establish Facts / Reveal Secrets (GM's choice)."
+  }
+}

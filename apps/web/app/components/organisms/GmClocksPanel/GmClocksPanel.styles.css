@@ -1,0 +1,16 @@
+.wo-gm-clocks__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wo-gm-clocks__trigger {
+  margin-top: 10px;
+}
+
+.wo-gm-clocks__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}

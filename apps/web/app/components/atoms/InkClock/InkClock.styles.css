@@ -1,0 +1,25 @@
+.wo-clock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.wo-clock--interactive {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+
+.wo-clock--interactive:hover .wo-clock__svg {
+  transform: scale(1.05);
+}
+
+.wo-clock__svg {
+  display: block;
+  overflow: visible;
+  transition: transform 120ms ease;
+}

@@ -1,0 +1,5 @@
+.wo-build-identity__race-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "key": "brains",
+    "name": "Brains",
+    "descriptor": "smarts, awareness, insight",
+    "actions": [
+      "scan",
+      "tinker",
+      "trick"
+    ]
+  },
+  {
+    "key": "muscles",
+    "name": "Muscles",
+    "descriptor": "strength, agility, speed",
+    "actions": [
+      "finesse",
+      "skulk",
+      "smash"
+    ]
+  },
+  {
+    "key": "guts",
+    "name": "Guts",
+    "descriptor": "personality, mettle, magic",
+    "actions": [
+      "banter",
+      "invoke",
+      "threaten"
+    ],
+    "notes": "Braineater sheet relabels Guts 'personality, mettle, psionics' and has no Invoke; Doomseeker relabels it 'personality, mettle, eye rays'."
+  }
+]

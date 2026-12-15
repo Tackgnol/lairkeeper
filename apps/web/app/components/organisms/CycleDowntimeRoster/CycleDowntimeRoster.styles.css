@@ -1,0 +1,24 @@
+.wo-cycle-roster__identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wo-cycle-roster__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wo-cycle-roster__status {
+  font-weight: 700;
+  color: var(--wo-ink-2);
+}
+
+.wo-cycle-roster__status--done {
+  color: var(--wo-green);
+}
+
+.wo-cycle-roster__imps-roll {
+  margin-top: 12px;
+}

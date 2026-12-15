@@ -1,0 +1,43 @@
+.wo-dungeon-inspector {
+  flex: 1 1 300px;
+  padding: 20px;
+  border: var(--wo-rule-heavy);
+  background: var(--wo-paper-soft);
+  box-shadow: var(--wo-shadow-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.wo-dungeon-inspector__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wo-dungeon-inspector__effect {
+  margin: 0;
+}
+
+.wo-dungeon-inspector__form {
+  margin-top: 12px;
+  padding: 16px;
+  border: var(--wo-rule-dashed);
+  background: var(--wo-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wo-dungeon-inspector__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.wo-dungeon-inspector__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  border-top: var(--wo-rule-row);
+  padding-top: 12px;
+}

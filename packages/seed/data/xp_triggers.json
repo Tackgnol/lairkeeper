@@ -1,0 +1,68 @@
+{
+  "wicked_xp": [
+    {
+      "key": "master_plan_progress",
+      "text": "You made progress on your master plan."
+    },
+    {
+      "key": "jumped_into_dungeon_scene",
+      "text": "You jumped into someone else's dungeon scene.",
+      "bbwo_variant": "You jumped into a minion pack's downtime action."
+    },
+    {
+      "key": "acted_like_a_monster",
+      "text": "You acted like a monster."
+    },
+    {
+      "key": "creative_gear_supply",
+      "text": "You used your gear or supply in creative ways."
+    }
+  ],
+  "reckless_xp": [
+    {
+      "key": "bloodied_or_feral",
+      "text": "You played into either being bloodied or going feral this session."
+    }
+  ],
+  "guardian_xp": [
+    {
+      "key": "neither_bloodied_nor_feral",
+      "calling": "doomseeker",
+      "text": "You were neither bloodied nor went feral this session."
+    }
+  ],
+  "scriptorium_extra": {
+    "room": "scriptorium",
+    "text": "Were your actions worthy of your god's notice? (each PC must prove own worth)"
+  },
+  "valiant_xp": [
+    {
+      "key": "story_arc_progress",
+      "text": "You made progress on your pact's story arc."
+    },
+    {
+      "key": "significant_moment",
+      "text": "You had a significant moment or culmination of your arc."
+    },
+    {
+      "key": "jumped_into_downtime_scene",
+      "text": "You jumped into someone else's downtime scene."
+    },
+    {
+      "key": "motivation",
+      "text": "You played up your motivation."
+    }
+  ],
+  "adventurous_xp": [
+    {
+      "key": "bloodied_or_big",
+      "text": "You played into either being bloodied or going big this session."
+    }
+  ],
+  "best_practices_gm_sheet": [
+    "Players decide whether they take xp by the rules (some groups let the GM decide).",
+    "XP is tallied at the end of each session; go round the table recounting trigger moments.",
+    "Once you take xp for something you can't take it again in future sessions for the same act.",
+    "Don't strain to hit a trigger; encourage others to help remember moments."
+  ]
+}

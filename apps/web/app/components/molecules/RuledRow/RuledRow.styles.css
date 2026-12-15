@@ -1,0 +1,13 @@
+.wo-ruled-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 6px;
+  border-bottom: var(--wo-rule-row);
+}
+
+.wo-ruled-row--highlighted {
+  background-color: var(--wo-blood-tint);
+  outline: 2px solid var(--wo-blood);
+}

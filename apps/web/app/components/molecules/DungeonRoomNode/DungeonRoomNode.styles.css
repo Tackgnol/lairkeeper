@@ -1,0 +1,123 @@
+.wo-dmap__room {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  transform-origin: 50% 50%;
+  padding: 8px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  color: var(--wo-ink);
+  cursor: pointer;
+}
+
+/* Keep the rough frame below content without overriding position: absolute on handles and badges. */
+.wo-dmap__room > .wo-ink-layer {
+  z-index: 0;
+}
+
+.wo-dmap__room > :not(.wo-ink-layer) {
+  z-index: 1;
+}
+
+.wo-dmap__room--building {
+  opacity: 0.78;
+}
+
+.wo-dmap__room--selected {
+  filter: drop-shadow(0 4px 10px rgba(126, 26, 20, 0.3));
+}
+
+.wo-dmap__room-name {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wo-dmap__tokens {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.wo-dmap__token-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--wo-paper);
+  border: 1.5px solid var(--wo-ink);
+  box-shadow: 0 1px 2px rgba(42, 30, 24, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 0;
+}
+
+.wo-dmap__invaders {
+  position: absolute;
+  top: -16px;
+  left: -8px;
+  display: flex;
+  gap: 2px;
+  z-index: 5;
+}
+
+.wo-dmap__pack {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1.5px solid var(--wo-ink);
+  border-radius: 2px;
+  background: var(--wo-paper);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.wo-dmap__pack--aware {
+  background: var(--wo-green);
+  border-color: var(--wo-green);
+  color: var(--wo-paper);
+}
+
+.wo-dmap__room .wo-dmap__handle {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--wo-ink);
+  background: var(--wo-paper);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.wo-dmap__room:hover .wo-dmap__handle:not(.wo-dmap__handle--hidden),
+.wo-dmap__room--selected .wo-dmap__handle:not(.wo-dmap__handle--hidden),
+.wo-dmap__handle:focus-visible:not(.wo-dmap__handle--hidden) {
+  opacity: 1;
+}
+
+.wo-dmap__room .wo-dmap__handle--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

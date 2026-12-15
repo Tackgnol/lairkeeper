@@ -1,0 +1,29 @@
+.wo-calling-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.wo-calling-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .wo-calling-step {
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+
+  .wo-calling-step__hero {
+    position: sticky;
+    top: 24px;
+  }
+
+  .wo-calling-grid {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 10px;
+  }
+}

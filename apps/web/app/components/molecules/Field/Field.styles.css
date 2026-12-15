@@ -1,0 +1,24 @@
+.wo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wo-field__label {
+  font-weight: 700;
+  color: var(--wo-ink-2);
+  font-size: var(--wo-text-meta);
+}
+
+.wo-field__hint {
+  margin: 0;
+  color: var(--wo-ink-2);
+  font-size: var(--wo-text-meta);
+}
+
+.wo-field__error {
+  margin: 0;
+  color: var(--wo-blood);
+  font-weight: 700;
+  font-size: var(--wo-text-meta);
+}

@@ -1,0 +1,32 @@
+.wo-pip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.wo-pip__box {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.wo-pip--interactive {
+  min-width: 28px;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.wo-pip--interactive:hover .wo-ink-stroke-ink {
+  stroke: var(--wo-blood);
+}
+
+@media (max-width: 640px) {
+  .wo-pip--interactive {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

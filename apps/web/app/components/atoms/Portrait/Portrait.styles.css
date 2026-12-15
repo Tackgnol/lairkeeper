@@ -1,0 +1,9 @@
+.wo-portrait {
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.wo-portrait--shadow {
+  filter: drop-shadow(0 6px 10px rgba(30, 27, 26, 0.45));
+}

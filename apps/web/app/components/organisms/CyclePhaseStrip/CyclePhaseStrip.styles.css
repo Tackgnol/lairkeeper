@@ -1,0 +1,62 @@
+.wo-cycle-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  border-top: var(--wo-rule-heavy);
+  border-bottom: var(--wo-rule-heavy);
+}
+
+.wo-cycle-strip__phase {
+  padding: 14px 16px;
+  border-right: var(--wo-rule-row);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wo-cycle-strip__phase:last-child {
+  border-right: 0;
+}
+
+.wo-cycle-strip__phase-title {
+  font-family: var(--wo-font-display);
+  font-size: 26px;
+  color: var(--wo-ink);
+}
+
+.wo-cycle-strip__phase-title--active {
+  color: var(--wo-blood);
+}
+
+.wo-cycle-strip__step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.wo-cycle-strip__step--done {
+  color: var(--wo-ink-2);
+  text-decoration: line-through;
+}
+
+.wo-cycle-strip__step--current {
+  color: var(--wo-blood);
+  font-weight: 700;
+}
+
+.wo-cycle-strip__box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--wo-ink);
+  flex-shrink: 0;
+}
+
+.wo-cycle-strip__box--done {
+  background-color: var(--wo-ink);
+}
+
+.wo-cycle-strip__box--current {
+  width: 22px;
+  height: 22px;
+  border-color: var(--wo-blood);
+}

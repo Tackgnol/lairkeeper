@@ -1,0 +1,34 @@
+.wo-calling-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wo-calling-hero__head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: var(--wo-rule-heavy);
+}
+
+.wo-calling-hero__unique {
+  color: var(--wo-blood);
+  font-weight: 700;
+}
+
+.wo-calling-hero__name {
+  font-size: clamp(28px, 6vw, 38px);
+}
+
+.wo-calling-hero__core {
+  margin: 0;
+  max-width: 65ch;
+}
+
+@media (min-width: 768px) {
+  .wo-calling-hero__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

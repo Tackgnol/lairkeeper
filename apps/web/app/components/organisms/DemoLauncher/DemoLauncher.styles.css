@@ -1,0 +1,14 @@
+.wo-demo-launcher {
+  padding: 20px 22px;
+  border: var(--wo-rule-heavy);
+  background: var(--wo-paper-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wo-demo-launcher__personas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

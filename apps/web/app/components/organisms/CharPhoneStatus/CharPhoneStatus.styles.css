@@ -1,0 +1,28 @@
+.wo-charphone-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: var(--wo-rule-heavy);
+}
+
+.wo-charphone-status__stress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wo-charphone-status__controls {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.wo-charphone-status__shock {
+  padding: 10px 12px;
+  border: 2px solid var(--wo-blood);
+  background: var(--wo-blood-tint);
+  color: var(--wo-blood);
+  font-weight: 700;
+}

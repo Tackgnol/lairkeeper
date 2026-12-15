@@ -1,0 +1,32 @@
+.wo-fallout-outcome__btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: var(--wo-rule-row);
+  background: transparent;
+  text-align: left;
+  font-weight: 700;
+}
+
+.wo-fallout-outcome__btn--selected {
+  background: var(--wo-blood-tint);
+  color: var(--wo-blood);
+  outline: 2px solid var(--wo-blood);
+}
+
+.wo-fallout-outcome__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.wo-fallout-outcome__table-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wo-fallout-outcome__entry {
+  flex: 1;
+}

@@ -1,0 +1,83 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf; Wicked_Ones_1.4_-_Sheets_-_GM.pdf",
+  "phases": [
+    {
+      "key": "lurking",
+      "order": 1,
+      "name": "Lurking",
+      "gm_sheet_steps": [
+        "heal up in recovery",
+        "count your loot",
+        "perform downtime"
+      ],
+      "process": [
+        "PCs go through recovery (heal, reset abilities)",
+        "Players make a loot roll counting loot from the last raid",
+        "Dungeon tier increases if a pillaging raid succeeded",
+        "Players take downtime action(s) and may pay minions to take some",
+        "GM performs the imps' downtime action (rolls dungeon tier)",
+        "Group reviews dungeon logic and GM rolls calamity (leads into Calamity phase)"
+      ],
+      "recovery": [
+        "All stress clears",
+        "Shock clears",
+        "Bloodied clears",
+        "Used supply slots clear",
+        "Used defenses clear",
+        "Once-per-cycle abilities, items and rooms refresh",
+        "Dungeon attracts a creature to an empty lair (lower-tier lairs first)"
+      ]
+    },
+    {
+      "key": "calamity",
+      "order": 2,
+      "name": "Calamity",
+      "gm_sheet_steps": [
+        "check dungeon logic",
+        "make a calamity roll",
+        "deal with calamity"
+      ]
+    },
+    {
+      "key": "raiding",
+      "order": 3,
+      "name": "Raiding",
+      "gm_sheet_steps": [
+        "set a goal and target",
+        "set a plan and details",
+        "roll engagement"
+      ],
+      "process": [
+        "Players choose a goal and a target",
+        "GM sets the raid scene (goal, approach, or getaway)",
+        "GM asks questions to set details",
+        "GM rolls engagement; raid starts mid-action",
+        "Group reviews the raid plan and GM rolls blowback"
+      ]
+    },
+    {
+      "key": "blowback",
+      "order": 4,
+      "name": "Blowback",
+      "gm_sheet_steps": [
+        "review raid plan",
+        "make a blowback roll",
+        "deal with blowback"
+      ]
+    }
+  ],
+  "sub_steps_per_phase": 3,
+  "gm_sheet_tracker": "Mark the last thing completed to remember progress for the next session (12 sub-steps).",
+  "dungeon_tier_increase": [
+    "GM makes a discovery roll (usually 2d) and adds it",
+    "Add a creature lair of tier = new dungeon tier, which immediately attracts a creature",
+    "PCs and denizens stand on equal footing with factions of the new tier"
+  ],
+  "dungeon_tier_affects": [
+    "engagement rolls",
+    "loot from raids",
+    "imp downtime dice",
+    "ritual/feature fortune rolls (Prison, Unholy Intervention)",
+    "theme rooms acting as creature/trap/trick"
+  ]
+}

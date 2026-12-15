@@ -1,0 +1,16 @@
+.wo-dark-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wo-dark-hearts__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}

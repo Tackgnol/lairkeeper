@@ -1,0 +1,56 @@
+[
+  {
+    "key": "scan",
+    "name": "Scan",
+    "adverb": "perceptively",
+    "attribute": "brains"
+  },
+  {
+    "key": "tinker",
+    "name": "Tinker",
+    "adverb": "cleverly",
+    "attribute": "brains"
+  },
+  {
+    "key": "trick",
+    "name": "Trick",
+    "adverb": "slyly",
+    "attribute": "brains"
+  },
+  {
+    "key": "finesse",
+    "name": "Finesse",
+    "adverb": "precisely",
+    "attribute": "muscles"
+  },
+  {
+    "key": "skulk",
+    "name": "Skulk",
+    "adverb": "sneakily",
+    "attribute": "muscles"
+  },
+  {
+    "key": "smash",
+    "name": "Smash",
+    "adverb": "powerfully",
+    "attribute": "muscles"
+  },
+  {
+    "key": "banter",
+    "name": "Banter",
+    "adverb": "affably",
+    "attribute": "guts"
+  },
+  {
+    "key": "invoke",
+    "name": "Invoke",
+    "adverb": "magically",
+    "attribute": "guts"
+  },
+  {
+    "key": "threaten",
+    "name": "Threaten",
+    "adverb": "forcefully",
+    "attribute": "guts"
+  }
+]

@@ -1,0 +1,8 @@
+.wo-dungeon-themes__status {
+  font-weight: 700;
+  color: var(--wo-ink-2);
+}
+
+.wo-dungeon-themes__status--built {
+  color: var(--wo-green);
+}

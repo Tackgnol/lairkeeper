@@ -1,0 +1,14 @@
+export const ROOM_W = 168;
+export const ROOM_H = 104;
+export const MOUTH_HALF = 10;
+export const RAIL_HALF = 6;
+export const FLARE_ZONE = 0.12;
+export const CORNER_CLEAR = 18;
+export const DOOR_SPACING = 2 * MOUTH_HALF + 10;
+export const DOOR_BIAS = 0.25;
+export const CURVE_K_MIN = 24;
+export const CURVE_K_MAX = 70;
+export const CURVE_K_FACTOR = 0.35;
+export const RAIL_SAMPLES = 24;
+export const WALL_GAP_DEPTH = 8;
+export const STRAIGHT_FALLBACK_DIST = 2 * MOUTH_HALF + 4;

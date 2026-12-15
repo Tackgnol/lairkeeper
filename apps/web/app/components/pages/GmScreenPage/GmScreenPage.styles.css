@@ -1,0 +1,59 @@
+.wo-gm__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wo-gm__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.wo-gm__left {
+  flex: 3 1 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.wo-gm__right {
+  flex: 2 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wo-gm__char-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wo-gm__compel-ticks {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wo-gm__reminders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px 16px;
+}
+
+.wo-gm__invasion--repelled {
+  text-decoration: line-through;
+  color: var(--wo-ink-2);
+}
+
+.wo-gm__qr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: var(--wo-rule-dashed);
+  background: var(--wo-paper-soft);
+}

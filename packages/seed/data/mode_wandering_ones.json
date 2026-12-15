@@ -1,0 +1,164 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Sheets_-_Wandering_Ones_Pact.pdf",
+  "summary": "Wander Mode replaces the dungeon sheet with a Pact sheet for a travelling band. Start with one pact ability; each time a story arc culminates choose another. Uses 'long downtime' and 'wander rolls'.",
+  "sheet": {
+    "pact_motivation": [
+      "challenge",
+      "exploration",
+      "respect",
+      "riches",
+      "thrills",
+      "vengeance"
+    ],
+    "gathered_loot_boxes": 6,
+    "story_arcs": {
+      "count": 4,
+      "steps": [
+        "step 1",
+        "step 2",
+        "culmination"
+      ]
+    },
+    "clocks": 2,
+    "notes": true
+  },
+  "abilities": [
+    {
+      "key": "loyalty",
+      "name": "Loyalty",
+      "category": "battle",
+      "effect": "Minions have mindset (loyal) and take bloodying harm in your stead (bloodied or killed)."
+    },
+    {
+      "key": "mounts",
+      "name": "Mounts",
+      "category": "battle",
+      "effect": "Mounts for everyone incl. minions, replaced each long downtime; two edges.",
+      "choices": [
+        "aquatic",
+        "armored",
+        "enormous",
+        "fast",
+        "flying",
+        "magical",
+        "powerful",
+        "terrifying"
+      ]
+    },
+    {
+      "key": "strategic_plans",
+      "name": "Strategic Plans",
+      "category": "battle",
+      "effect": "+1d engagement for ambush, assault or strike; success grants a dark heart."
+    },
+    {
+      "key": "warrior_culture",
+      "name": "Warrior Culture",
+      "category": "battle",
+      "effect": "Minions witnessing a glorious pact death gain morale and lose bloodied, but are compelled to finish the fight."
+    },
+    {
+      "key": "agents_of_chaos",
+      "name": "Agents of Chaos",
+      "category": "meddling",
+      "effect": "On a blowback success minions gain morale and you can finish or reset a faction clock."
+    },
+    {
+      "key": "cunning_plans",
+      "name": "Cunning Plans",
+      "category": "meddling",
+      "effect": "+1d engagement for negotiation, stealth or trickery; success on a flashback during such a plan grants a dark heart."
+    },
+    {
+      "key": "oral_traditions",
+      "name": "Oral Traditions",
+      "category": "meddling",
+      "effect": "Once per long downtime establish a fact about history, cultures or arcana; flashback use allowed."
+    },
+    {
+      "key": "winged_scouts",
+      "name": "Winged Scouts",
+      "category": "meddling",
+      "effect": "Each plan, establish a fact about the target seen from the sky; flashback once more during the plan."
+    },
+    {
+      "key": "boon",
+      "name": "Boon",
+      "category": "mysticism",
+      "effect": "During downtime sacrifice (unique each time) and pay cost for a boon: +1d one item roll this cycle / +1d next resistance / next failure becomes mixed."
+    },
+    {
+      "key": "intervention",
+      "name": "Intervention",
+      "category": "mysticism",
+      "effect": "Once per cycle beseech the pact's deity for a tier 3 domain spell (roll 'dungeon tier', no penalty)."
+    },
+    {
+      "key": "farseeing",
+      "name": "Farseeing",
+      "category": "mysticism",
+      "effect": "Once per long downtime establish a faction fact or roll 3d to tick one of their clocks forward/back."
+    },
+    {
+      "key": "visions",
+      "name": "Visions",
+      "category": "mysticism",
+      "effect": "Establish an NPC's next likely action but take shock of GM's choice; a fortune roll decides how it plays out."
+    },
+    {
+      "key": "geared_up",
+      "name": "Geared Up",
+      "category": "utility",
+      "effect": "Gain a supply slot and steady supply of climbing gear, glowsticks, smoke bombs, tar bombs, throwing weapons, thunderstones, traps."
+    },
+    {
+      "key": "pathfinding",
+      "name": "Pathfinding",
+      "category": "utility",
+      "effect": "+1d on wander rolls."
+    },
+    {
+      "key": "teamwork",
+      "name": "Teamwork",
+      "category": "utility",
+      "effect": "Team up only costs stress on a failure; 6s from different participants count toward a critical."
+    },
+    {
+      "key": "vehicle",
+      "name": "Vehicle",
+      "category": "utility",
+      "effect": "Incredible vehicle with two edges and one flaw, fully repaired each long downtime.",
+      "choices": {
+        "edges": [
+          "armored",
+          "camouflaged",
+          "dependable",
+          "fast",
+          "nimble"
+        ],
+        "flaws": [
+          "clumsy",
+          "distinct",
+          "noisy",
+          "rickety",
+          "slow"
+        ]
+      }
+    }
+  ],
+  "dungeon_room_equivalents": {
+    "agents_of_chaos": "Hideout core",
+    "cunning_plans": "Planning Room",
+    "strategic_plans": "War Room",
+    "winged_scouts": "Roost",
+    "oral_traditions": "Library",
+    "boon": "Altar",
+    "intervention": "Unholy Intervention",
+    "geared_up": "Gear Locker",
+    "teamwork": "Dojo",
+    "vehicle": "Vehicle Bay",
+    "mounts": "Bestiary",
+    "warrior_culture": "Funeral Pyre"
+  },
+  "category_headers_note": "Each category box carries a stray 'Martial Abilities' heading in the PDF text layer (template artefact)."
+}

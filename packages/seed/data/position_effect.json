@@ -1,0 +1,55 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf",
+  "positions": [
+    {
+      "key": "dominant",
+      "risk": "light risk"
+    },
+    {
+      "key": "default",
+      "risk": "some risk"
+    },
+    {
+      "key": "dire",
+      "risk": "heavy risk"
+    },
+    {
+      "key": "deadly",
+      "risk": "extreme risk"
+    }
+  ],
+  "effects": [
+    {
+      "key": "strong",
+      "results": "great results"
+    },
+    {
+      "key": "default",
+      "results": "expected/normal results"
+    },
+    {
+      "key": "weak",
+      "results": "light results"
+    },
+    {
+      "key": "zero",
+      "results": "no results"
+    }
+  ],
+  "default_unsaid": "Position/effect are left unsaid unless the GM modifies them (equal footing).",
+  "gm_modify_when": [
+    "PCs have the upper hand",
+    "PCs are in a tight spot",
+    "PCs are in a very bad situation"
+  ],
+  "circumstances": [
+    "action being used",
+    "scale of each side",
+    "quality of equipment",
+    "skill level of opponent",
+    "defenses and resistances",
+    "magic potency",
+    "environmental conditions",
+    "specific situations"
+  ]
+}

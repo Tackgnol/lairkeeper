@@ -1,0 +1,22 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf",
+  "when": [
+    "dungeon tier increases from a raid (GM rolls, usually 2d)",
+    "calamity critical",
+    "Mineshaft built"
+  ],
+  "random_table_d6": {
+    "1": "Earth formation",
+    "2": "Liquid formation",
+    "3": "Forgotten structure",
+    "4": "Resource / Stockpile",
+    "5": "Creature / NPC",
+    "6": "Magic / Science"
+  },
+  "outcomes": {
+    "failure": "clearly hurts the dungeon",
+    "mixed": "light impact",
+    "success": "clearly improves the dungeon",
+    "critical": "two 'success' discoveries"
+  }
+}

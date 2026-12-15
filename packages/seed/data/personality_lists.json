@@ -1,0 +1,107 @@
+{
+  "pc_dark_impulses": [
+    "bigmouth",
+    "cruel",
+    "deranged",
+    "fickle",
+    "obsessed",
+    "paranoid",
+    "reckless",
+    "vengeful"
+  ],
+  "pc_revelries": [
+    "craving",
+    "drinking",
+    "gambling",
+    "occult",
+    "violence",
+    "worship"
+  ],
+  "minion_dark_impulses": [
+    "addicted",
+    "aggressive",
+    "disloyal",
+    "greedy",
+    "impatient",
+    "lazy",
+    "moody",
+    "superstitious"
+  ],
+  "imp_traits": [
+    "clever",
+    "cowardly",
+    "cruel",
+    "manic",
+    "noisy",
+    "stupid",
+    "surly",
+    "troublesome"
+  ],
+  "valiant_motivations": [
+    "challenge",
+    "exploration",
+    "justice",
+    "respect",
+    "riches",
+    "thrills"
+  ],
+  "valiant_revelries": [
+    "carousing",
+    "collection",
+    "gambling",
+    "luxury",
+    "occult",
+    "worship"
+  ],
+  "pact_motivations": [
+    "challenge",
+    "exploration",
+    "respect",
+    "riches",
+    "thrills",
+    "vengeance"
+  ],
+  "hireling_good_traits": [
+    "clever",
+    "confident",
+    "generous",
+    "helpful",
+    "honest",
+    "optimistic",
+    "persistent",
+    "steady"
+  ],
+  "hireling_bad_traits": [
+    "brash",
+    "cocky",
+    "dishonest",
+    "dumb",
+    "greedy",
+    "impatient",
+    "indecisive",
+    "stubborn"
+  ],
+  "light_tongue_words": [
+    "you",
+    "me",
+    "us",
+    "it",
+    "one",
+    "two",
+    "three",
+    "more",
+    "yes",
+    "no",
+    "maybe",
+    "now",
+    "go",
+    "do",
+    "stop",
+    "kill",
+    "eat",
+    "give",
+    "get",
+    "gold"
+  ],
+  "notes": "The 20 Light Tongue words are what a monster can say in the common tongue without Tongues/Fluent. Valiant sheets list the same 20 as 'Dark Tongue words'. Hireling 'bad trait' list on the sheet begins with 'brash' in the good-trait line (layout quirk)."
+}

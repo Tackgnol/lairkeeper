@@ -1,0 +1,45 @@
+{
+  "name": "@wo/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#*": {
+      "development": "./src/*.ts",
+      "types": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "dev": "tsx --conditions=development watch src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/csrf-protection": "^7.1.0",
+    "@fastify/formbody": "^9.0.2",
+    "@fastify/helmet": "^13.0.2",
+    "@fastify/middie": "^9.4.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/static": "^11.0.0",
+    "@react-router/node": "^8.5.4",
+    "@sentry/node": "^11.27.0",
+    "@tackgnol/rpg-tools-roller": "^0.0.1",
+    "@tackgnol/rpgtools-shared-auth": "^2.1.0",
+    "@wo/contracts": "workspace:*",
+    "@wo/db": "workspace:*",
+    "@wo/rules": "workspace:*",
+    "@wo/web": "workspace:*",
+    "better-auth": "^1.7.30",
+    "fastify": "^5.12.9",
+    "fastify-plugin": "^5.1.0",
+    "http-status-codes": "^2.3.0",
+    "react-router": "^8.5.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

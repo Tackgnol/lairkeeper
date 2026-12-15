@@ -1,0 +1,23 @@
+.wo-dice-faces {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wo-dice-faces__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.wo-dice-faces__readout {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--wo-ink);
+}
+
+.wo-dice-faces__crit {
+  color: var(--wo-blood);
+}

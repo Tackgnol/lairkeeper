@@ -1,0 +1,88 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Sheets_-_Faction.pdf",
+  "sheet": {
+    "slots": 15,
+    "card_fields": [
+      "tier (circle on the banner)",
+      "name (banner)",
+      "3 bullet lines (notes/traits)",
+      "2 clocks, each with a name bar"
+    ]
+  },
+  "faction_roll": {
+    "dice": "faction tier",
+    "failure": "no ticks",
+    "mixed": "1 tick",
+    "success": "2 ticks",
+    "critical": "3 ticks or finish clock"
+  },
+  "map_instructions": [
+    "mark the dungeon with a symbol",
+    "mark raid locations with an X",
+    "draw terrain features such as rivers to connect to the map"
+  ],
+  "tier_range": "0-4 implied (faction banners include 'Tier 4' variants; tiers compared with dungeon tier for engagement/loot/pillaging)",
+  "alignment_banners": [
+    "Dark",
+    "Light",
+    "Neutral"
+  ],
+  "interactions": [
+    "pillaging drops faction a tier",
+    "Meddling / Agents of Chaos / Farseeing tick or reset faction clocks",
+    "Goldmonger Tyranny 3 creates a faction clock",
+    "blowback critical: a faction takes the blame"
+  ],
+  "faction_list": null,
+  "faction_list_note": "No named factions or sandbox write-ups in the repo; the four sandbox maps are image-only.",
+  "sandboxes": [
+    {
+      "key": "city_sewers",
+      "name": "City Sewers",
+      "files": [
+        "Sandboxes/City Sewers.pdf",
+        "City Sewers - 150dpi.jpg",
+        "City Sewers - 300dpi.jpg"
+      ]
+    },
+    {
+      "key": "colonial_seas",
+      "name": "Colonial Seas (images titled 'Colonial Islands')",
+      "files": [
+        "Sandboxes/Colonial Seas.pdf",
+        "Colonial Islands - 150dpi.jpg",
+        "Colonial Islands - 300dpi.jpg"
+      ]
+    },
+    {
+      "key": "quiet_valley",
+      "name": "Quiet Valley",
+      "files": [
+        "Sandboxes/Quiet Valley.pdf",
+        "Quiet Valley - 150dpi.jpg",
+        "Quiet Valley - 300dpi.jpg"
+      ]
+    },
+    {
+      "key": "warzone",
+      "name": "Warzone",
+      "files": [
+        "Sandboxes/Warzone.pdf",
+        "Warzone - 150dpi.jpg",
+        "Warzone - 300dpi.jpg"
+      ]
+    }
+  ],
+  "evocative_maps": [
+    "Alpine Spine (SMitchell)",
+    "Doomed Dunes (Penflower Ink)",
+    "Frackshaws Reef (Tim Wilkinson Lewis)",
+    "Frozen Core (Adrian Stone)",
+    "Leviathan Plains (Juan Ochoa)",
+    "Prosperous Port (Jose Calvo)",
+    "Saltspires (Galen Pejeau)",
+    "The Point (Jose Calvo)",
+    "Velvet Drake Gulch (Wouter F. Goedkoop)",
+    "Void Sea (Raul Volpato)"
+  ]
+}

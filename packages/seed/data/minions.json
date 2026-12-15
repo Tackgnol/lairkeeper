@@ -1,0 +1,120 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf p1; calling sheets (minion pack box)",
+  "pack_fields": [
+    "size (#)",
+    "race",
+    "job (1.4; 'type' on some sheets)",
+    "actions (2 boxes each)",
+    "upgrades",
+    "dark impulse",
+    "morale (checkbox)",
+    "bloodied (checkbox)"
+  ],
+  "jobs": [
+    "acolytes",
+    "alchemists",
+    "builders",
+    "cutthroats",
+    "envoys",
+    "grunts",
+    "jesters",
+    "mages",
+    "miners",
+    "priests",
+    "raiders",
+    "sappers",
+    "scouts",
+    "thieves",
+    "trappers",
+    "tricksters",
+    "witches",
+    "workers"
+  ],
+  "jobs_note": "Jobs inform what items the pack carries.",
+  "dark_impulses": [
+    "addicted",
+    "aggressive",
+    "disloyal",
+    "greedy",
+    "impatient",
+    "lazy",
+    "moody",
+    "superstitious"
+  ],
+  "dark_impulses_note": "Inform consequences.",
+  "upgrade_cost_gold": 1,
+  "upgrades": [
+    {
+      "key": "adept",
+      "name": "Adept",
+      "effect": "Can cast a single tier 2 spell per cycle.",
+      "sheet_has_checkbox": true
+    },
+    {
+      "key": "companion",
+      "name": "Companion",
+      "effect": "On the sheet but not defined on the reference card; granted by Cohort, Acolytes, Hunting Pet, Bonded Spirit, Thrall, Warband, Tyranny etc. (rulebook needed).",
+      "granted_only": true
+    },
+    {
+      "key": "equipped",
+      "name": "Equipped",
+      "effect": "Has a defense of your choice.",
+      "sheet_has_checkbox": true
+    },
+    {
+      "key": "expendable",
+      "name": "Expendable",
+      "effect": "Automatically re-recruited without spending gold or a downtime action."
+    },
+    {
+      "key": "fluent",
+      "name": "Fluent",
+      "effect": "Speaks the Light Tongue with an accent."
+    },
+    {
+      "key": "mindset",
+      "name": "Mindset",
+      "effect": "Choose fearless, loyal, zealous, or make one up.",
+      "options": [
+        "fearless",
+        "loyal",
+        "zealous",
+        "custom"
+      ]
+    },
+    {
+      "key": "strapped",
+      "name": "Strapped",
+      "effect": "Has 1 supply slot drawn from your supply.",
+      "sheet_has_checkbox": true
+    },
+    {
+      "key": "trained",
+      "name": "Trained",
+      "effect": "+1d on one downtime action type."
+    },
+    {
+      "key": "versatile",
+      "name": "Versatile",
+      "effect": "Has extra actions (2d, 1d, 1d)."
+    }
+  ],
+  "primary_action": "Packs have a primary action at 2d (e.g. Academy -> Invoke, Barracks -> Smash, Gambling Den -> Trick 2d). Base rating rules otherwise in rulebook.",
+  "gold_uses": [
+    "get a minion downtime action (1 gold)",
+    "get minions to join a raid",
+    "recruit a minion pack",
+    "upgrade a minion pack (1 gold each)"
+  ],
+  "recruit_requires": "an open minion slot (or lair for creatures)",
+  "morale_sources": [
+    "Minor Room built",
+    "Minion Lair each recovery",
+    "Tavern each recovery",
+    "calamity success",
+    "Agents of Chaos",
+    "Funeral Pyre",
+    "loot roll failure revelry option"
+  ]
+}

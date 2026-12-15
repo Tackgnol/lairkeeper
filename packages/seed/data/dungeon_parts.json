@@ -1,0 +1,121 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Sheets_-_Dungeons.pdf",
+  "creature": {
+    "rule": "choose an unintelligent monster and two traits",
+    "traits": [
+      "clever",
+      "corrupted",
+      "corrosive",
+      "diseased",
+      "incorporeal",
+      "flaming",
+      "freezing",
+      "magical",
+      "oozing",
+      "sneaky",
+      "strong",
+      "swarming",
+      "terrifying",
+      "tireless",
+      "venomous"
+    ],
+    "token_examples": [
+      "basilisk",
+      "bat swarm",
+      "carnivorous plant",
+      "cave troll",
+      "dire rat",
+      "fire elemental",
+      "gargoyle",
+      "gelatinous cube",
+      "ghost",
+      "giant crab",
+      "giant scorpion",
+      "giant serpent",
+      "giant spider",
+      "golem",
+      "gorgon",
+      "hydra",
+      "living shadow",
+      "living weapon",
+      "mimic",
+      "skeleton",
+      "zombie"
+    ]
+  },
+  "lock": {
+    "rule": "choose the door material and the lock mechanism",
+    "door_materials": [
+      "bars",
+      "bone",
+      "crystal",
+      "ice",
+      "iron",
+      "magical field",
+      "roots",
+      "stone",
+      "wood"
+    ],
+    "mechanisms": [
+      "arcane",
+      "bar",
+      "bolt",
+      "heavy object",
+      "mortise lock",
+      "padlock",
+      "password",
+      "pulley",
+      "pressure plate",
+      "puzzle",
+      "rim lock",
+      "timed"
+    ]
+  },
+  "trap": {
+    "rule": "choose the mechanism and its trigger",
+    "mechanisms": [
+      "crushing wall",
+      "darts",
+      "spikes",
+      "fire",
+      "boulder",
+      "sawblade",
+      "pendulum blade",
+      "gas",
+      "lightning coil",
+      "lightning arc",
+      "swing blade",
+      "explosive barrel",
+      "pitfall",
+      "floor blade"
+    ],
+    "triggers": [
+      "pressure plate",
+      "tripwire",
+      "magical detection",
+      "illusion or disguise",
+      "sound",
+      "item removal",
+      "false door"
+    ]
+  },
+  "trick": {
+    "rule": "Each trick has a method (how it fools them), a trigger (when it activates) and an intent (what happens when it works). Free text - no lists on the sheet.",
+    "v1_1_rule": "Each trick has an intent (something that happens to the adventurers) and a trigger."
+  },
+  "atmospheric_traits": [
+    "bright",
+    "cold",
+    "cluttered",
+    "crumbling",
+    "dim",
+    "echoing",
+    "hot",
+    "noisy",
+    "silent",
+    "smelly",
+    "spooky"
+  ],
+  "tiers": "Locks, traps, tricks and creatures have tier 1-3 (build project tier = feature tier; dungeon tokens exist for tier 1/2/3 of each).",
+  "dungeon_duties": "Each PC sheet has a 'dungeon duties' table (tier, type, description): the locks/traps/tricks/creatures that PC rolls and narrates during an invasion."
+}

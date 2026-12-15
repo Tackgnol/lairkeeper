@@ -1,0 +1,27 @@
+.wo-raid__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wo-raid__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.wo-raid__left {
+  flex: 3 1 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wo-raid__target-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  align-items: start;
+}

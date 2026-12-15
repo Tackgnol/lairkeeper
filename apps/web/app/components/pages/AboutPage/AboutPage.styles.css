@@ -1,0 +1,19 @@
+.wo-about {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wo-about__doc {
+  white-space: pre-wrap;
+  font-family: var(--wo-font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding: 20px;
+  border-top: var(--wo-rule-heavy);
+  border-bottom: var(--wo-rule-heavy);
+  background: var(--wo-paper-soft);
+}

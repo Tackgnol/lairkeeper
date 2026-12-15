@@ -1,0 +1,55 @@
+:root {
+  /* Core palette (WO-051 / design-system.md) */
+  --wo-ink: #2a1e18;
+  --wo-ink-2: #5a4636;
+  --wo-ink-3: #3e2f25;
+  --wo-placeholder: #7a6656;
+  --wo-blood: #7e1a14;
+  --wo-blood-hover: #5a0f0b;
+  --wo-blood-bright: #c9463a;
+  --wo-blood-tint: rgba(126, 26, 20, 0.1);
+  --wo-parchment: #e8dcc3;
+  --wo-parchment-mid: #efe5d0;
+  --wo-parchment-visited: #e3d5b8;
+  --wo-paper: #f4ecdc;
+  --wo-paper-soft: rgba(244, 236, 220, 0.55);
+  --wo-charcoal: #1e1b1a;
+  --wo-rail-text: #d9cdb6;
+  --wo-rail-muted: #cfc3ac;
+  --wo-green: #2f4a2b;
+  --wo-green-light: #405e3d;
+  --wo-dark-faction: #6a332d;
+  --wo-neutral-faction: #524d51;
+  --wo-gold: #e9c46a;
+
+  /* Ink rules */
+  --wo-rule-heavy: 2px solid var(--wo-ink);
+  --wo-rule-row: 1px solid rgba(42, 30, 24, 0.3);
+  --wo-rule-dashed: 1.5px dashed var(--wo-ink);
+
+  /* Typography */
+  --wo-font-display: 'Grenze Gotisch', Georgia, serif;
+  --wo-font-body: 'Alegreya Sans', system-ui, -apple-system, sans-serif;
+
+  --wo-text-display: 58px;
+  --wo-text-h2: 30px;
+  --wo-text-h3: 24px;
+  --wo-text-body: 16px;
+  --wo-text-meta: 14px;
+
+  /* Radii & shadows */
+  --wo-radius-sm: 2px;
+  --wo-radius-md: 4px;
+  --wo-shadow-btn: 0 2px 6px rgba(42, 30, 24, 0.3);
+  --wo-shadow-panel: 0 6px 18px rgba(42, 30, 24, 0.22);
+  --wo-shadow-stage: 0 8px 22px rgba(30, 27, 26, 0.35);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --wo-text-display: 38px;
+    --wo-text-h2: 26px;
+    --wo-text-h3: 22px;
+    --wo-text-meta: 16px;
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "_source": "Wicked_Ones_1.4_-_Rules_References.pdf p4; calling sheets",
+  "actions_per_player": "1 + any from calling abilities; pay a minion 1 gold for another; default dominant position (torture is not)",
+  "risk_it": "Reroll any dominant-position downtime action at normal position.",
+  "activities": [
+    {
+      "key": "brew",
+      "name": "Brew",
+      "sheet": "potions and alchemicals",
+      "project_tier": "always tier 1 regardless of item tier; 2 doses; mixed -> volatile; -1d for tier 2, -2d for tier 3 brews"
+    },
+    {
+      "key": "build",
+      "name": "Build",
+      "sheet": "locks, traps, tricks, and rooms",
+      "project_tier": "tier of what you build"
+    },
+    {
+      "key": "contact",
+      "name": "Contact",
+      "sheet": "vile friends, NPCs, or factions",
+      "project_tier": "depends on assistance asked"
+    },
+    {
+      "key": "craft",
+      "name": "Craft",
+      "sheet": "an item, edge, or contraption",
+      "project_tier": "tier 1 mundane item, tier 2 edge, contraption's tier"
+    },
+    {
+      "key": "incant",
+      "name": "Incant",
+      "sheet": "a ritual",
+      "project_tier": "ritual tier; one special requirement per tier"
+    },
+    {
+      "key": "recruit",
+      "name": "Recruit",
+      "sheet": "a pack of minions (or attract a creature)",
+      "project_tier": "tier 1; needs open minion slot / lair"
+    },
+    {
+      "key": "torture",
+      "name": "Torture",
+      "sheet": "a prisoner",
+      "project_tier": "tier 1 to learn a secret, or prisoner's tier to break them into service; prisoners know secrets = their tier; not dominant by default"
+    }
+  ],
+  "project_tiers": {
+    "1": "single action (mixed = pay cost; critical = something extra)",
+    "2": "4-segment clock",
+    "3": "8-segment clock"
+  },
+  "gold_uses": [
+    "attract a creature",
+    "get help from your vile friend",
+    "get a minion downtime action",
+    "get minions to join a raid",
+    "recruit a minion",
+    "upgrade a minion"
+  ],
+  "gold": "Abstract wealth; each PC controls max 3 gold, extra goes to the hoard; mostly from loot rolls.",
+  "loot_counting": {
+    "overdo_it": "gaining more dark hearts than your max from loot -> consequence based on your revelry",
+    "valuable_item": "tier 1, has an edge, or quite rare",
+    "powerful_item": "tier 2-3 or very rare",
+    "consumables": "usually a few doses or a shared supply",
+    "invasion_loot": "blowback invasions add to raid loot; calamity invasions are rolled on their own"
+  }
+}

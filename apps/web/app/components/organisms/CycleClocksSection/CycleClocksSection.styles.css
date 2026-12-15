@@ -1,0 +1,21 @@
+.wo-cycle-clocks__hoard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wo-cycle-clocks__hoard-num {
+  font-family: var(--wo-font-display);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.wo-cycle-clocks__plan {
+  margin-top: 12px;
+}
+
+.wo-cycle-clocks__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

@@ -1,0 +1,28 @@
+.wo-char__feral {
+  padding: 12px 14px;
+  border: 2px solid var(--wo-blood);
+  background: var(--wo-blood-tint);
+  color: var(--wo-blood);
+  font-weight: 700;
+}
+
+.wo-char__shock-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wo-char__chip {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid var(--wo-ink);
+  border-radius: 3px;
+  background: transparent;
+  font-weight: 700;
+}
+
+.wo-char__chip--shocked {
+  border: 2px solid var(--wo-blood);
+  color: var(--wo-blood);
+  background: var(--wo-blood-tint);
+}

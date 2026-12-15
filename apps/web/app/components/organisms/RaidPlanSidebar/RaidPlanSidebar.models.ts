@@ -1,0 +1,16 @@
+import type { RaidPlanOption } from '../../../lib/raid-board';
+
+export type { RaidPlanOption };
+
+export interface RaidPlanSidebarProps {
+  plans: readonly RaidPlanOption[];
+  selectedPlanKey: string;
+  dungeonTier: number;
+  targetTier: number;
+  goodLootSources: number;
+  setupCompleted: boolean;
+  showVotes: boolean;
+  isGm: boolean;
+  onSelectPlan: (planKey: string) => void;
+  onGoodLootChange: (nextCount: number) => void;
+}
