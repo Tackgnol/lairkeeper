@@ -9,11 +9,11 @@
   "priority": 0,
   "now": {
     "gm": [
-      "Ask the three Ambush questions to set the opening scene, then roll engagement.",
-      "At blowback, judge how well the group minimized its own losses using the review table below."
+      "Ask the three Ambush detail questions to frame the opening scene, then roll engagement.",
+      "During blowback review, judge how well the group minimized its own losses using the table below."
     ],
     "player": [
-      "Answer the Ambush detail questions so the raid opens with the trap already sprung.",
+      "Answer the Ambush detail questions so the raid opens with your trap ready to spring.",
       "Keep your group uninjured during the raid to earn more blowback dice afterward."
     ]
   },
@@ -26,7 +26,7 @@
       "What's the signal?"
     ],
     "table": {
-      "caption": "Blowback review: minimize your own losses",
+      "caption": "Ambush: Minimize your own losses.",
       "rows": [
         { "label": "1d", "text": "You took heavy damage." },
         { "label": "2d", "text": "There were a few injuries." },
@@ -35,7 +35,7 @@
     },
     "source": { "doc": "Rules Reference 1.4", "page": 3 }
   },
-  "gm": "After the raid, review the raid plan together and how well they followed it. The GM is the final judge of whether to roll 1d, 2d, or 3d for blowback.",
-  "related": ["raid-overview", "loot-dice", "fallout-overview"],
+  "gm": "After the raid, review the raid plan together and how well you followed it. The GM is the final judge.",
+  "related": ["raid-overview", "raid-strike", "raid-stealth", "step-blowback-review", "engagement"],
   "keywords": ["ambush", "raid plan", "losses", "injuries", "signal"]
 }

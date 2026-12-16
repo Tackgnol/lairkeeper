@@ -1,0 +1,28 @@
+{
+  "key": "scene-focus",
+  "title": "Setting the raid scene",
+  "crumb": ["Raids", "Scene focus"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Choose whether the raid scene focuses on the goal itself, the approach to the target, or the getaway afterward.",
+      "Focus on the approach or the getaway when fulfilling the goal itself would not be very challenging."
+    ],
+    "player": [
+      "Your GM frames the raid around the hardest part of the job: the goal, the approach, or the getaway.",
+      "Answer the raid plan's detail questions to help establish the opening scene."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "The GM decides what type of raid scene makes sense. Most raids are focused on fulfilling the goal itself. When the goal is not very challenging, it can focus on:",
+    "list": [
+      "The Approach: Difficulty in getting to the target.",
+      "The Getaway: Difficulty in getting out of the area."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "related": ["raid-overview", "step-run-raid", "engagement", "step-goal-target"],
+  "keywords": ["scene focus", "approach", "getaway", "goal", "raid scene"]
+}

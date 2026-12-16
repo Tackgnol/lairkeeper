@@ -1,0 +1,32 @@
+{
+  "key": "step-calamity-resolve",
+  "title": "Deal with calamity",
+  "crumb": ["Cycle", "Calamity", "Deal with calamity"],
+  "appliesTo": [{ "screen": "cycle", "step": "calamity.resolve_calamity" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Decide what form the calamity takes, resolve it now, play a scene, or pocket it for later.",
+      "If calamity triggers a dungeon invasion, run that invasion and roll its loot on its own."
+    ],
+    "player": [
+      "Accept the calamity or play out a scene to deal with its fallout; calamity cannot be resisted.",
+      "Once the calamity is settled or pocketed, move into the Raiding phase."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Calamity is a consequence that your dungeon suffers, caused by not following dungeon logic. It can be something that is immediately accepted and resolved or you can jump into a scene to try to deal with the fallout of the situation.",
+    "list": [
+      "It can sometimes result in dungeon invasions.",
+      "It can't be resisted.",
+      "It can be pocketed by the GM and brought out at an opportune time later.",
+      "Minor calamity is an inconvenience, but one that you're likely equipped to ignore or handle.",
+      "Major calamity is an immediately pressing concern that must be dealt with."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Roll on the random calamity table if you want inspiration, or pocket the calamity to bring out later.",
+  "related": ["calamity", "random-calamity", "pocketing", "step-calamity-roll", "step-goal-target"],
+  "keywords": ["calamity", "deal with calamity", "minor calamity", "major calamity", "pocket", "fallout"]
+}

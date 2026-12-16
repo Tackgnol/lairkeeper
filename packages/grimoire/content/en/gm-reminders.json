@@ -1,0 +1,30 @@
+{
+  "key": "gm-reminders",
+  "title": "GM reminders",
+  "crumb": ["GM", "Reminders"],
+  "appliesTo": [{ "screen": "gm", "role": "gm" }],
+  "priority": -1,
+  "now": {
+    "gm": [
+      "Check these six reminders during play and tick them off on the GM screen as you hit them.",
+      "Run the imps' downtime action every Lurking phase and tempt the players with compels, dark bargains, and dangerous good loot.",
+      "Keep the camera moving and pull quieter players into the spotlight."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Don't forget to...",
+    "list": [
+      "Perform the imp downtime each lurking phase.",
+      "Compel their dark impulses and revelries.",
+      "Offer enticing dark bargains.",
+      "Tempt them with dangerous good loot.",
+      "Keep the camera and action moving.",
+      "Bring quieter players into the spotlight."
+    ],
+    "source": { "doc": "GM Sheet 1.4", "page": 1 }
+  },
+  "gm": "Start a new session on the GM screen to clear your reminder ticks so each prompt stays fresh.",
+  "related": ["gm-overview", "compels", "imps", "loot-dice", "xp"],
+  "keywords": ["reminders", "don't forget", "gm", "imp downtime", "dark bargains", "spotlight", "good loot"]
+}

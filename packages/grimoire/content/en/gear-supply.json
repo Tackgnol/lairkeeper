@@ -1,0 +1,25 @@
+{
+  "key": "gear-supply",
+  "title": "Gear and supply",
+  "crumb": ["Character", "Gear & supply"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "A wicked one's four gear items together provide one defense; remind them that used supply slots and defenses clear in recovery.",
+      "Creative use of gear or supply during a session counts toward wicked XP."
+    ],
+    "player": [
+      "Your four gear items are always on you and together provide a defense.",
+      "Mark one of your two supply slots during play to declare that you brought one of the items listed in your supply.",
+      "Used supply slots and defenses refresh during recovery."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Gear: The 4 items you carry on you at all times. These items as a whole provide you with a defense. Supply: Items that can fit into a backpack and sometimes carry on you. You have two supply slots and when you mark one of them, you can declare that you're carrying one of the items you have listed in supply. These slots refresh during recovery.",
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "related": ["harm-shock", "step-recovery", "xp", "downtime-craft"],
+  "keywords": ["gear", "supply", "backpack", "defense", "items", "slots"]
+}

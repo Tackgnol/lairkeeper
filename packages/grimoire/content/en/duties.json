@@ -1,0 +1,32 @@
+{
+  "key": "duties",
+  "title": "Dungeon duties",
+  "crumb": ["Dungeon", "Duties"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Assign each dungeon lock, trap, trick, and creature to a player's dungeon duties list.",
+      "Call on the assigned player to roll and narrate whenever invaders activate that defense."
+    ],
+    "player": [
+      "Track the locks, traps, tricks, and creatures assigned to your dungeon duties list.",
+      "During an invasion, roll the defense's tier and narrate what happens when invaders encounter it."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Players roll and narrate anything on their dungeon duties list.",
+    "list": [
+      "Roll the lock's tier.",
+      "Roll the trap's tier.",
+      "Roll the trick's tier as a fortune roll to determine its effectiveness.",
+      "Roll the creature's tier.",
+      "Repeated defenses (not only traps) take a -1d penalty on the roll."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 5 }
+  },
+  "gm": "Spread locks, traps, tricks, and creatures across all players' dungeon duties lists so everyone rolls and narrates during invasions.",
+  "related": ["duty-overview", "defenses", "invasion-process", "dungeon-overview"],
+  "keywords": ["duties", "dungeon duties", "invasion", "narrate", "defenses"]
+}

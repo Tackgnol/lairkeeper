@@ -7,11 +7,11 @@
   "now": {
     "gm": [
       "The dungeon is tier {tier}.",
-      "Add rooms, place locks, traps, tricks, and creatures, and assign dungeon duties to players."
+      "Manage rooms, locks, traps, tricks, creatures, minion packs, and player dungeon duties from this screen."
     ],
     "player": [
       "The dungeon is tier {tier}.",
-      "Review the map, rooms, and defenses assigned to your dungeon duties list."
+      "Review the dungeon layout, rooms, defenses, and items assigned to your dungeon duties list."
     ]
   },
   "values": ["tier"],
@@ -19,6 +19,6 @@
     "quote": "PCs and dungeon denizens grow in power, being able to stand on equal footing with factions at their new tier. Dungeon tier also contributes to engagement rolls and how much loot you gain from raids.",
     "source": { "doc": "Rules Reference 1.4", "page": 4 }
   },
-  "related": ["setup-overview", "invasion-overview", "cycle-overview"],
+  "related": ["dungeon-tier", "rooms", "defenses", "duties", "atmosphere"],
   "keywords": ["dungeon", "rooms", "map", "defenses", "tier", "lair"]
 }

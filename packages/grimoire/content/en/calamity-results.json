@@ -1,0 +1,34 @@
+{
+  "key": "calamity-results",
+  "title": "Calamity roll results",
+  "crumb": ["Fallout", "Calamity", "Results"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Read the highest die rolled to apply major calamity, minor calamity, minion morale, or a bonus discovery.",
+      "Resolve a minor or major calamity now, jump into a scene, or pocket it for later."
+    ],
+    "player": [
+      "A success gives minions morale so they join the next raid for free, and a critical adds a success discovery.",
+      "A failure or mixed inflicts major or minor calamity that you cannot resist."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Minor calamity is an inconvenience, but one that you're likely equipped to ignore or handle. Major calamity is an immediately pressing concern that must be dealt with.",
+    "table": {
+      "caption": "Calamity rolls",
+      "rows": [
+        { "label": "Failure", "text": "You suffer major calamity!" },
+        { "label": "Mixed", "text": "You suffer minor calamity!" },
+        { "label": "Success", "text": "Minions gain morale and join the next raid for free." },
+        { "label": "Critical", "text": "Also, a \"success\" discovery." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "On a critical, add a \"success\" discovery (clearly improve the dungeon) alongside minion morale. If a calamity causes an invasion, its loot is rolled on its own.",
+  "related": ["calamity", "random-calamity", "pocketing", "step-calamity-resolve", "minion-packs"],
+  "keywords": ["calamity", "results", "morale", "discovery", "minor", "major"]
+}

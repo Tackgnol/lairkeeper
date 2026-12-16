@@ -6,18 +6,19 @@
   "priority": 0,
   "now": {
     "gm": [
-      "Help the player choose a calling, assign starting action dots per campaign settings, and pick gear, impulse, and revelry."
+      "Guide the player through choosing a calling, setting starting action dots from campaign settings, and picking gear, supply, dark impulse, and revelry.",
+      "Starting action dot totals come from campaign settings because the reference sheets do not print a starting dot budget."
     ],
     "player": [
-      "Choose your calling, distribute your starting action dots, and name your dark impulse, revelry, and vile friend.",
-      "Your GM sets starting action dots for this campaign."
+      "Choose your calling, place your starting action dots, and name your gear, supply, dark impulse, revelry, and vile friend.",
+      "Your GM sets the starting action dots in campaign settings for this game."
     ]
   },
   "values": [],
   "rule": {
-    "quote": "Gear: The 4 items you carry on you at all times. These items as a whole provide you with a defense. Supply: Items that can fit into a backpack and sometimes carry on you. You have two supply slots and when you mark one of them, you can declare that you're carrying one of the items you have listed in supply.",
+    "quote": "Gear: The 4 items you carry on you at all times. These items as a whole provide you with a defense. Supply: Items that can fit into a backpack and sometimes carry on you. You have two supply slots and when you mark one of them, you can declare that you're carrying one of the items you have listed in supply. These slots refresh during recovery.",
     "source": { "doc": "Rules Reference 1.4", "page": 1 }
   },
-  "related": ["character-overview", "my-sheet-overview", "setup-overview"],
+  "related": ["character-overview", "actions", "abilities", "gear-supply", "impulse-revelry"],
   "keywords": ["build", "create character", "calling", "starting dots", "house rule"]
 }

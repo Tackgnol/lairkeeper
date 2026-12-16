@@ -1,0 +1,31 @@
+{
+  "key": "pillaging",
+  "title": "Pillaging raids",
+  "crumb": ["Raids", "Pillaging"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Require a setup raid first to make the pillaging raid possible, and roll loot normally after the setup raid.",
+      "When a pillaging raid succeeds against a higher-tier faction, drop that faction by one tier and raise the dungeon tier during Lurking."
+    ],
+    "player": [
+      "Pull off a setup raid first to open the way for a pillaging raid against a faction higher tier than your dungeon.",
+      "You still roll loot after the setup raid, and a successful pillaging raid drops the target faction a tier and raises your dungeon's tier."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Must perform a setup raid, which makes the pillaging raid possible.",
+    "list": [
+      "Pillaging raid must be against a target belonging to a faction higher tier than your dungeon.",
+      "The setup raid can be against a target from a different faction than the pillaging raid.",
+      "Make a loot roll after the setup raid.",
+      "Drops the target faction a tier after a successful pillaging raid."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Rules Reference 1.4 (p. 4): When your dungeon tier increases from a pillaging raid during Lurking, make a discovery roll (usually 2d) and add a new creature lair at the new tier.",
+  "related": ["raid-overview", "dungeon-tier", "faction-tiers", "loot-dice"],
+  "keywords": ["pillaging", "setup raid", "dungeon tier", "faction tier", "hoard"]
+}

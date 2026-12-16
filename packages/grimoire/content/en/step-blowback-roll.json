@@ -1,0 +1,33 @@
+{
+  "key": "step-blowback-roll",
+  "title": "Make a blowback roll",
+  "crumb": ["Cycle", "Blowback", "Blowback roll"],
+  "appliesTo": [{ "screen": "cycle", "step": "blowback.roll_blowback" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Roll 1d, 2d, or 3d based on the raid plan review.",
+      "Apply the result: major blowback on a failure, minor on a mixed, or dark hearts on a success."
+    ],
+    "player": [
+      "On a success, mark a dark heart on your character sheet.",
+      "On a critical, also decide with the GM which faction takes the blame for the raid."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "How did the raid plan go? 1d: Off the rails. 2d: A little awry. 3d: Perfectly.",
+    "table": {
+      "caption": "Blowback rolls",
+      "rows": [
+        { "label": "Failure", "text": "You suffer major blowback!" },
+        { "label": "Mixed", "text": "You suffer minor blowback!" },
+        { "label": "Success", "text": "Each PC gains a dark heart." },
+        { "label": "Critical", "text": "Also, a faction takes the blame." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "related": ["step-blowback-review", "step-blowback-resolve", "blowback-results", "blowback", "dark-hearts"],
+  "keywords": ["blowback roll", "major blowback", "minor blowback", "dark heart", "blame"]
+}

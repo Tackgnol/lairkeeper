@@ -1,0 +1,41 @@
+{
+  "key": "raid-strike",
+  "title": "Strike",
+  "crumb": ["Raids", "Planning", "Strike"],
+  "appliesTo": [
+    { "screen": "raid", "state": { "plan": "strike" } },
+    { "screen": "raid-vote", "state": { "plan": "strike" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Ask the three Strike detail questions to frame the breach and prize, then roll engagement.",
+      "During blowback review, judge whether the group stuck to the path and got out quickly using the table below."
+    ],
+    "player": [
+      "Answer the Strike detail questions so the raid opens as you bust in.",
+      "Stay focused on your goal and get out fast to earn more blowback dice afterward."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Strike: bust in, get what you want, and run out quickly, without deviating from your goal.",
+    "list": [
+      "How do you get in?",
+      "Who signals to get out?",
+      "What guards your prize?"
+    ],
+    "table": {
+      "caption": "Strike: Stick to the path and get out quickly.",
+      "rows": [
+        { "label": "1d", "text": "You got caught up in other endeavors." },
+        { "label": "2d", "text": "There were a few distractions." },
+        { "label": "3d", "text": "You didn't diverge from the plan once." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "After the raid, review the raid plan together and how well you followed it. The GM is the final judge.",
+  "related": ["raid-overview", "raid-assault", "raid-ambush", "step-blowback-review", "engagement"],
+  "keywords": ["strike", "raid plan", "smash and grab", "fast", "breach"]
+}

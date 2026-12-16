@@ -1,0 +1,30 @@
+{
+  "key": "rooms",
+  "title": "Dungeon rooms",
+  "crumb": ["Dungeon", "Rooms"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Refresh once per cycle rooms during recovery and track rooms added for the Growth calamity question.",
+      "Have invading adventurers recover one heart slash when they first leave a tier 3 room."
+    ],
+    "player": [
+      "Add tier 1 structures, tier 2 utility rooms, and tier 3 theme rooms to grow the dungeon.",
+      "Refresh any once per cycle room effects at the start of each Lurking phase."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Once per cycle abilities, items, and rooms refresh.",
+    "list": [
+      "Build a lock, room, trap, or trick. Project tier = the tier of what you're building.",
+      "Atmosphere: Does the layout feel like a dungeon and do the minions enjoy living there? They want your dungeon to make sense, feel like a dungeon, and have at least some rooms that they can enjoy. They desire a place that feels evil and dungeony.",
+      "Growth: Has the dungeon been steadily growing, increasing in tier and adding rooms and discoveries?"
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "During an invasion, adventurers recover a heart slash when they first leave a tier 3 room (Rules Reference 1.4, p. 5).",
+  "related": ["room-types", "building-rooms", "dungeon-overview", "atmosphere", "step-recovery"],
+  "keywords": ["rooms", "structures", "tier 3 room", "refresh", "dungeon layout", "growth"]
+}

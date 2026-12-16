@@ -1,0 +1,25 @@
+{
+  "key": "defense-trick",
+  "title": "Tricks",
+  "crumb": ["Dungeon", "Defenses", "Trick"],
+  "appliesTo": [{ "screen": "dungeon", "state": { "defense": "trick" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Place tricks to mislead, split, or delay invading adventurers rather than striking them directly.",
+      "Assign each trick to a player's dungeon duties list and note its method, trigger, and intent."
+    ],
+    "player": [
+      "Define a trick's method, trigger, and intent when detailing it.",
+      "Build a trick during downtime at a project tier equal to the trick's tier."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "tricks : choose an intent and its trigger. Each trick has a method (how it fools them), a trigger (when it activates), and an intent (what happens when it works).",
+    "source": { "doc": "Sheets 1.4", "page": 1 }
+  },
+  "gm": "During an invasion, tricks activate in close proximity and roll their tier as a fortune roll to determine effectiveness (Rules Reference 1.4, p. 5).",
+  "related": ["defenses", "duty-trick", "downtime-build", "duties", "repeated-defenses"],
+  "keywords": ["trick", "tricks", "method", "trigger", "intent", "defense", "dungeon"]
+}

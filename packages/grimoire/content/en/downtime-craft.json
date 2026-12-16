@@ -1,0 +1,36 @@
+{
+  "key": "downtime-craft",
+  "title": "Craft",
+  "crumb": ["Lurking", "Downtime", "Craft"],
+  "appliesTo": [{ "screen": "downtime", "state": { "activity": "craft" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Set the project tier to 1 for a mundane item, 2 for an edge, or the tier of the contraption.",
+      "Give every contraption a volatility, plus an extra volatility on a mixed result for tier 1 contraptions."
+    ],
+    "player": [
+      "Craft a mundane item as tier 1, add an edge as tier 2, or build a contraption at its listed tier.",
+      "Track progress on a 4-segment clock for tier 2 projects or an 8-segment clock for tier 3 projects."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Craft an item, edge, or contraption. Project tier = tier 1 for mundane items, tier 2 for edges, or the tier of the contraption.",
+    "list": [
+      "Tier 1: A mixed means you pay cost. A critical gives something extra."
+    ],
+    "table": {
+      "caption": "Project tiers",
+      "rows": [
+        { "label": "Tier 1", "text": "1 Action*" },
+        { "label": "Tier 2", "text": "4-Seg Clock" },
+        { "label": "Tier 3", "text": "8-Seg Clock" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Contraptions always have a volatility, and tier 1 contraptions gain an additional volatility on a mixed result (Rules Reference 1.4, p. 2).",
+  "related": ["downtime-overview", "projects", "downtime-brew", "gear-supply", "calling-crafter"],
+  "keywords": ["craft", "downtime", "item", "edge", "contraption", "monster science", "volatility"]
+}

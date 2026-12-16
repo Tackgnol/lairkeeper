@@ -9,7 +9,7 @@
   "priority": 0,
   "now": {
     "gm": [
-      "The player rolls {pool}d for this tier {tier} trap and narrates the result.",
+      "The assigned player rolls {pool}d for this tier {tier} trap and narrates the result.",
       "A trap cannot damage the same adventurer twice in a row unless they are alone."
     ],
     "player": [
@@ -19,18 +19,21 @@
   },
   "values": ["pool", "tier"],
   "rule": {
-    "quote": "Roll the trap's tier. Cannot damage the same adventurer twice in a row unless they're alone.",
+    "quote": "Roll the trap's tier.",
+    "list": [
+      "Cannot damage the same adventurer twice in a row unless they're alone."
+    ],
     "table": {
       "caption": "Trap rolls",
       "rows": [
         { "label": "Failure", "text": "Trap is disabled or avoided." },
-        { "label": "Mixed", "text": "Damage an adventurer of GM's choice." },
+        { "label": "Mixed", "text": "Damage an adventurer of the GM's choice." },
         { "label": "Success", "text": "Damage an adventurer of your choice. Roll again." },
         { "label": "Critical", "text": "Damage two adventurers of your choice. Roll again." }
       ]
     },
     "source": { "doc": "Rules Reference 1.4", "page": 5 }
   },
-  "related": ["duty-overview", "invasion-overview", "dungeon-overview"],
-  "keywords": ["trap", "duty", "defense", "roll again", "damage"]
+  "related": ["duty-overview", "defense-trap", "repeated-defenses", "adventurer-hearts", "invasion-overview"],
+  "keywords": ["trap", "duty", "defense", "roll again", "damage", "invasion"]
 }

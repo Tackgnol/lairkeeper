@@ -1,0 +1,35 @@
+{
+  "key": "random-calamity",
+  "title": "Random calamity",
+  "crumb": ["Fallout", "Calamity", "Random"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Roll 1d6 on the random calamity table when you want inspiration for the form a calamity takes.",
+      "Scale the result to match whether the dungeon suffered minor or major calamity."
+    ],
+    "player": [
+      "The GM chooses what form calamity takes and can roll on the random calamity table for ideas."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Minor calamity is an inconvenience, but one that you're likely equipped to ignore or handle. Major calamity is an immediately pressing concern that must be dealt with.",
+    "table": {
+      "caption": "Random calamity",
+      "rows": [
+        { "label": "1", "text": "Dungeon inv. (weak)" },
+        { "label": "2", "text": "Dungeon invasion" },
+        { "label": "3", "text": "Denizen trouble" },
+        { "label": "4", "text": "Denizen trouble" },
+        { "label": "5", "text": "Structural problem" },
+        { "label": "6", "text": "Outside interference" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Roll 1d6 when you do not already have a calamity in mind, then frame the result at minor or major severity. If a dungeon invasion results from calamity, its loot is rolled on its own rather than added to a raid (Rules Reference 1.4, page 4).",
+  "related": ["calamity", "calamity-results", "invasion-overview", "pocketing"],
+  "keywords": ["random calamity", "table", "denizen trouble", "structural problem", "outside interference", "invasion"]
+}

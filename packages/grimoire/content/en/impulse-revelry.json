@@ -1,0 +1,34 @@
+{
+  "key": "impulse-revelry",
+  "title": "Dark impulse and revelry",
+  "crumb": ["Character", "Impulse & revelry"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Offer compels tied to each wicked one's dark impulse or revelry, and inflict revelry consequences when loot overflows their dark hearts.",
+      "Other players can suggest compels, or a player can compel their own wicked one."
+    ],
+    "player": [
+      "Follow a compel on your dark impulse or revelry to gain a dark heart, or spend stress to suppress it.",
+      "When your stress clock fills, your dark impulse drives your feral action.",
+      "When you gain more dark hearts than your max from loot, you overdo it based on your revelry and cannot resist that consequence."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "dark impulse: bigmouth - cruel - deranged - fickle - obsessed - paranoid - reckless - vengeful",
+    "table": {
+      "caption": "Character impulses and revelries",
+      "rows": [
+        { "label": "Dark impulse", "text": "bigmouth - cruel - deranged - fickle - obsessed - paranoid - reckless - vengeful" },
+        { "label": "Revelry", "text": "craving - drinking - gambling - occult - violence - worship" },
+        { "label": "Go feral", "text": "immediately compelled; abilities used during this action cost no stress." }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 1 }
+  },
+  "gm": "Rules Reference 1.4 (p. 1, p. 4): Follow a compel to gain a dark heart or spend stress to suppress it. Overdoing it from loot causes an unresistable consequence based on the character's revelry.",
+  "related": ["compels", "stress", "dark-hearts", "step-count-loot"],
+  "keywords": ["dark impulse", "revelry", "compel", "overdo it", "feral"]
+}

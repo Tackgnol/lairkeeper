@@ -1,0 +1,28 @@
+{
+  "key": "downtime-recruit",
+  "title": "Recruit",
+  "crumb": ["Lurking", "Downtime", "Recruit"],
+  "appliesTo": [{ "screen": "downtime", "state": { "activity": "recruit" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Confirm the dungeon has an open minion slot or an empty creature lair before resolving the roll.",
+      "Resolve Recruit as a tier 1 project in dominant position; a mixed result means paying cost."
+    ],
+    "player": [
+      "Recruit a pack of minions or attract a creature when you have an open minion slot or empty lair.",
+      "Roll in dominant position as a tier 1 project, or spend gold to cover recruiting or attracting."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Recruit a pack of minions or attract a creature. Project tier = tier 1. It's only possible if you have an open minion slot / lair.",
+    "list": [
+      "Tier 1: A mixed means you pay cost. A critical gives something extra."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Recruiting a minion pack or attracting a creature can also be paid for with gold (Rules Reference 1.4, p. 1).",
+  "related": ["downtime-overview", "minion-packs", "defense-creature", "gold", "projects"],
+  "keywords": ["recruit", "downtime", "minions", "minion pack", "creature", "lair"]
+}

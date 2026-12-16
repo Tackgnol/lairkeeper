@@ -1,0 +1,25 @@
+{
+  "key": "repeated-defenses",
+  "title": "Repeated defenses",
+  "crumb": ["Invasion", "Repeated defenses"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Apply a -1d penalty whenever invaders face a repeated defense of any kind, not only traps.",
+      "Track which locks, traps, tricks, and creatures invaders have already encountered in this invasion."
+    ],
+    "player": [
+      "You take -1d on a defense roll when invaders have already faced the same kind of defense.",
+      "This penalty applies to all repeated defenses, including creatures, locks, tricks, and traps."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Repeated defenses (not only traps) take a -1d penalty on the roll.",
+    "source": { "doc": "Rules Reference 1.4", "page": 5 }
+  },
+  "gm": "The example dungeon map on Rules Reference 1.4 page 5 notes: \"This second creature takes -1d on its roll for repeated defenses.\"",
+  "related": ["duty-overview", "duty-lock", "duty-trap", "duty-trick", "duty-creature"],
+  "keywords": ["repeated defenses", "penalty", "-1d", "trap", "creature", "lock", "trick"]
+}

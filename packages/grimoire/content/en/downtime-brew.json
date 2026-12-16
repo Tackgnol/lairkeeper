@@ -1,0 +1,27 @@
+{
+  "key": "downtime-brew",
+  "title": "Brew",
+  "crumb": ["Lurking", "Downtime", "Brew"],
+  "appliesTo": [{ "screen": "downtime", "state": { "activity": "brew" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Resolve brewing a concoction or potion as a tier 1 project in dominant position, with -1d for tier 2 and -2d for tier 3.",
+      "Grant 2 doses on a hit; on a mixed result, the doses become volatile."
+    ],
+    "player": [
+      "Brew 2 doses of a concoction or potion as a tier 1 project, taking -1d for tier 2 or -2d for tier 3.",
+      "Sacrifice a valuable special ingredient to take +1d when brewing a potion."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Brewing: Always a tier 1 project, no matter the tier you make. One downtime action makes 2 doses, which become volatile on a mixed. You take -1d for a tier 2 and -2d for a tier 3.",
+    "list": [
+      "Special Ingredients: Take +1d brewing when you sacrifice a valuable item such as fairy dust, a lion's tail, mermaid scales, prince tears, or unicorn blood."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 2 }
+  },
+  "related": ["downtime-overview", "projects", "downtime-craft", "gear-supply"],
+  "keywords": ["brew", "downtime", "concoction", "potion", "volatile", "doses", "alchemy"]
+}

@@ -1,0 +1,28 @@
+{
+  "key": "defense-creature",
+  "title": "Creatures",
+  "crumb": ["Dungeon", "Defenses", "Creature"],
+  "appliesTo": [{ "screen": "dungeon", "state": { "defense": "creature" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Place creatures in lairs so weaker creatures face invaders before stronger ones.",
+      "Fill empty lairs during recovery (lower tier lairs first) or immediately when adding a new lair on a tier increase."
+    ],
+    "player": [
+      "Choose an unintelligent monster and two traits when detailing a dungeon creature.",
+      "Attract a creature into an empty lair with the Recruit downtime action or by paying gold."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "creatures : choose an unintelligent monster and two traits",
+    "list": [
+      "traits: clever - corrupted - corrosive - diseased - incorporeal - flaming - freezing - magical - oozing - sneaky - strong - swarming - terrifying - tireless - venomous"
+    ],
+    "source": { "doc": "Sheets 1.4", "page": 1 }
+  },
+  "gm": "Each dungeon tier increase adds a creature lair of that tier and immediately attracts a creature. Empty lairs also attract a creature each recovery, filling lower tier lairs first (Rules Reference 1.4, p. 4).",
+  "related": ["defenses", "duty-creature", "dungeon-tier", "downtime-recruit", "step-recovery"],
+  "keywords": ["creature", "creatures", "monster", "lair", "traits", "defense", "dungeon"]
+}

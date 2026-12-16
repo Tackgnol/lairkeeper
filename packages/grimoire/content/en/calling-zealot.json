@@ -1,0 +1,43 @@
+{
+  "key": "calling-zealot",
+  "title": "Zealot",
+  "crumb": ["Character", "Callings", "Zealot"],
+  "appliesTo": [
+    { "screen": "build", "state": { "calling": "zealot" } },
+    { "screen": "character", "state": { "calling": "zealot" } },
+    { "screen": "my-sheet", "state": { "calling": "zealot" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Agree on the Zealot's deity and two free-text domains per campaign settings, since the reference sheets do not list a fixed catalog of god domains.",
+      "Track the 4-segment Defiler clock if taken, and remember extra downtime actions from Acolytes, Inquisitor, and Unholy Ritiuals."
+    ],
+    "player": [
+      "Name your deity and enter its two domains per campaign settings; spend stress with Channeling to Invoke tier 2 and tier 3 spells in those domains.",
+      "Flash back to interrogating nonbelievers, making sacrifices, or issuing commands to followers."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Fervent & Mystical Believers. Channeling: You can spend stress to Invoke tier 2 and tier 3 spells of your chosen deity's domains. Each god has two domains which act as magic paths.",
+    "list": [
+      "You can flashback to things such as interrogating nonbelievers, making sacrifices, or issuing commands to followers."
+    ],
+    "table": {
+      "caption": "Zealot special abilities",
+      "rows": [
+        { "label": "Acolytes", "text": "Your minions are fanatic devotees of your god. They have the mindset (zealous) and companion upgrades and will take a downtime action to incant a ritual each downtime without asking for gold." },
+        { "label": "Defiler", "text": "Draw a 4-segment clock on your sheet. Tick it once each time you defile something sacred or beautiful that is antithetical to your god's domains. When the clock is full, a tier 2 ritual immediately manifests in that location and you start a new clock." },
+        { "label": "Fervent Aura", "text": "When you would become bloodied or be killed, you can designate a nearby minion to become bloodied or die instead. When a minion pack dies in this way, they can perform a final action and you gain a dark heart." },
+        { "label": "Inquisitor", "text": "You feel deep satisfaction in breaking the will of others. On a success when torturing prisoners, you gain a dark heart and learn twice as much information as normal. You also gain a downtime action which you can only use for this purpose." },
+        { "label": "Rebuke", "text": "You teach those who challenge you a harsh lesson. On a success when resisting, you take +1d if you immediately act against them. On a critical when resisting, you also (choose one): strike fear in their heart - make them doubt their path." },
+        { "label": "Smite", "text": "Designate a weapon as your unholy weapon. It's now your magic focus. On a success when attacking someone with it, you can spend stress to immediately affect the target with a tier 1 spell without rolling." },
+        { "label": "Unholy Ritiuals", "text": "You gain a downtime action which you can only use to incant rituals. On a success when incanting a ritual, you gain a dark heart." }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 9 }
+  },
+  "related": ["build-overview", "character-overview", "downtime-incant", "downtime-torture"],
+  "keywords": ["zealot", "calling", "channeling", "deity", "domains", "unholy rituals", "defiler", "house rule"]
+}

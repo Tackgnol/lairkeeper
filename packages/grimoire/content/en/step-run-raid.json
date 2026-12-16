@@ -1,0 +1,32 @@
+{
+  "key": "step-run-raid",
+  "title": "Roll engagement and raid",
+  "crumb": ["Cycle", "Raiding", "Run the raid"],
+  "appliesTo": [{ "screen": "cycle", "step": "raiding.run_raid" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Roll engagement using the raid factors and open the scene with the first step already in progress.",
+      "Track loot dice earned from target tier, loot sources grabbed, and adventurers taken out."
+    ],
+    "player": [
+      "Play out the raid starting from the engagement result.",
+      "Follow your chosen raid plan closely because the review sets your blowback dice afterward."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "The GM rolls engagement and starts the raid with the first step already in progress.",
+    "list": [
+      "The dungeon's tier vs. the target's faction's tier",
+      "The target is particularly strong/weak against the chosen plan",
+      "The PCs are working with good/bad information",
+      "The faction has been hit by the dungeon before or they're caught unaware",
+      "Recent events in the sandbox has the faction on the lookout for trouble"
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Weigh the engagement factors to roll 1d, 2d, or 3d, then open straight into the action with the first step already underway.",
+  "related": ["engagement", "loot-dice", "step-choose-plan", "step-blowback-review", "action-roll"],
+  "keywords": ["engagement", "raid", "run raid", "opening scene", "loot dice"]
+}

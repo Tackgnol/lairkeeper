@@ -6,11 +6,12 @@
   "priority": 0,
   "now": {
     "gm": [
-      "Count the loot dice earned during the raid so the table can roll them during Lurking.",
-      "This raid currently stands at {lootDice}d."
+      "Track the loot dice earned during the raid so the players can roll them during Lurking.",
+      "This raid currently stands at {lootDice}d.",
+      "Add dice from any blowback invasion to the raid's loot pool."
     ],
     "player": [
-      "Track each source of good loot and each adventurer taken out to add dice to the loot roll.",
+      "Start each raid at 0d and add +1d for tier parity, each tier above your dungeon, each source of good loot, and each adventurer taken out.",
       "This raid currently stands at {lootDice}d."
     ]
   },
@@ -25,6 +26,7 @@
     ],
     "source": { "doc": "Rules Reference 1.4", "page": 3 }
   },
-  "related": ["raid-overview", "raid-ambush", "cycle-overview"],
-  "keywords": ["loot", "loot dice", "hoard", "gold", "valuable item"]
+  "gm": "Tempt the wicked ones with dangerous good loot during the raid to push them into taking risks (GM Sheet 1.4, p. 1).",
+  "related": ["raid-overview", "step-count-loot", "gold", "pillaging"],
+  "keywords": ["loot", "loot dice", "hoard", "gold", "good loot", "valuable item"]
 }

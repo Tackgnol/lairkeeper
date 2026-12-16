@@ -1,0 +1,37 @@
+{
+  "key": "theme-stronghold",
+  "title": "Stronghold",
+  "crumb": ["Setup", "Dungeon theme", "Stronghold"],
+  "appliesTo": [{ "screen": "setup", "state": { "theme": "stronghold" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "At the start of Raiding, ask whether the group sends the Warband on independent raids or brings it along.",
+      "Resolve each independent Warband target as a fortune roll using the dice players allocated to it."
+    ],
+    "player": [
+      "Allocate 1d per player at the start of Raiding to send the Warband out, or bring it along on your own raid.",
+      "Unlock Stronghold rooms: Barracks, Bestiary, Fighting Pit, Funeral Pyre, Smithy, War Drums, and War Room."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Warband: The dungeon has a raiding party, a shared minion pack with greater scale than usual and the companion and expendable upgrades. It can be sent on its own raids. At the beginning of the raiding phase, each player allocates 1d towards a target, chooses a raid plan, then selects a goal (choose one): gather room materials - grab good loot - influence a faction - kidnap someone - setup for a pillaging raid. You can also choose the same plan and goal to combine rolls to determine effectiveness. Make a fortune roll for each target, rolling the number of dice allocated and narrate accordingly. If you forego these independent raids, the warband can accompany you on a raid instead.",
+    "table": {
+      "caption": "Stronghold rooms (Through Strength of Arms)",
+      "rows": [
+        { "label": "Barracks", "text": "Fresh recruits flock to your dungeon. You can recruit minions from this room. They have Smash as their primary action and the mindset (loyal) upgrade for free. This room also acts as a creature with a tier equal to the dungeon tier." },
+        { "label": "Bestiary", "text": "You have mounts and a secure area to keep them in. Detail them and give them edges (choose two): aquatic - armored - fast - flying - magical - terrifying. This room also acts as a creature with a tier equal to the dungeon tier." },
+        { "label": "Fighting Pit", "text": "Place any two combatants in the pit, then each PC chooses the one they think will win. Make fortune rolls for each fighter, with the loser dying and both living on a tie. If your chosen fighter wins, you gain a dark heart." },
+        { "label": "Funeral Pyre", "text": "Your warrior culture honors the dead, burning their bodies as a sendoff to the afterlife. When minions die in combat, any minions that witness it gain morale and will perform a downtime action during the next downtime without asking for gold." },
+        { "label": "Smithy", "text": "You have a steady supply of mundane weapons such as axes, bows, and hatchets. Your minions take +1d when crafting items or adding edges." },
+        { "label": "War Drums", "text": "A steady beat emanates throughout your dungeon, keeping everyone focused on the task at hand. Each player can tick a project clock once per downtime, but each tick must go to a different clock. Your imps also take +1d on their downtime action." },
+        { "label": "War Room", "text": "Proper strategy is the key to warfare. You take +1d on engagement rolls for ambush, assault, or strike raid plans. On a success, you gain a dark heart." }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 4 }
+  },
+  "gm": "Stronghold rooms focus on martial power, minions, and direct raids; resolve Warband allocations at the start of the Raiding phase.",
+  "related": ["setup-overview", "dungeon-overview", "rooms", "minion-packs", "raid-overview"],
+  "keywords": ["stronghold", "theme", "warband", "barracks", "bestiary", "war drums", "war room", "smithy"]
+}

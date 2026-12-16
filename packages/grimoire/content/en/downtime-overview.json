@@ -6,19 +6,26 @@
   "priority": 0,
   "now": {
     "gm": [
-      "Each player takes one downtime action plus any calling extras, and the GM rolls dungeon tier for the imps."
+      "Track each player's downtime action and any minion actions paid for with 1 gold.",
+      "Roll the dungeon tier for the imps' downtime action before moving to Calamity."
     ],
     "player": [
-      "Choose one downtime activity for this cycle; most downtime actions start in dominant position.",
-      "You can pay a minion 1 gold to perform an extra downtime action, or risk it to reroll in normal position."
+      "Choose one downtime action, plus any extras granted by your calling abilities.",
+      "Pay a minion 1 gold for an extra downtime action, or use Risk It to reroll a dominant action in normal position."
     ]
   },
   "values": [],
   "rule": {
-    "quote": "Each player gets one downtime action, plus any extra from calling abilities. You can pay a minion 1 gold to perform a downtime action. Downtime actions are usually made with dominant position. Torture doesn't have dominant position. Risk It: You can reroll any downtime action that has a dominant position with normal position instead.",
+    "quote": "Each player gets one downtime action, plus any extra from calling abilities. Downtime actions are usually made with dominant position.",
+    "list": [
+      "You can pay a minion 1 gold to perform a downtime action.",
+      "Torture doesn't have dominant position.",
+      "The GM rolls the dungeon tier for the imps' downtime action.",
+      "Risk It: You can reroll any downtime action that has a dominant position with normal position instead."
+    ],
     "source": { "doc": "Rules Reference 1.4", "page": 4 }
   },
   "gm": "The GM rolls the dungeon tier for the imps' downtime action during each lurking phase.",
-  "related": ["cycle-overview", "my-sheet-overview", "dungeon-overview"],
+  "related": ["step-downtime", "projects", "imps", "gold", "cycle-overview"],
   "keywords": ["downtime", "lurking", "brew", "build", "contact", "craft", "incant", "recruit", "torture", "risk it"]
 }

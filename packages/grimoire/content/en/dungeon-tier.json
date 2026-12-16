@@ -1,0 +1,40 @@
+{
+  "key": "dungeon-tier",
+  "title": "Dungeon tier",
+  "crumb": ["Dungeon", "Tier"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "The dungeon is tier {tier}.",
+      "When the tier increases after a pillaging raid, make a discovery roll and add a creature lair of the new tier."
+    ],
+    "player": [
+      "The dungeon is tier {tier}, placing you on equal footing with tier {tier} factions.",
+      "Increase the dungeon tier by pulling off a setup raid and a pillaging raid against a higher tier faction."
+    ]
+  },
+  "values": ["tier"],
+  "rule": {
+    "quote": "When your dungeon tier increases from a raid, the following happens:",
+    "list": [
+      "The GM makes a discovery roll (usually 2d) and adds it to your dungeon.",
+      "Add a creature lair of a tier equal to the current dungeon tier. This also immediately attracts a creature.",
+      "PCs and dungeon denizens grow in power, being able to stand on equal footing with factions at their new tier.",
+      "Dungeon tier also contributes to engagement rolls and how much loot you gain from raids."
+    ],
+    "table": {
+      "caption": "Discovery rolls",
+      "rows": [
+        { "label": "Failure", "text": "Clearly hurts the dungeon." },
+        { "label": "Mixed", "text": "Light impact, not good or bad." },
+        { "label": "Success", "text": "Clearly improve the dungeon." },
+        { "label": "Critical", "text": "Two \"success\" discoveries." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "The dungeon tier increases during Lurking right after counting loot if a pillaging raid succeeded.",
+  "related": ["dungeon-overview", "pillaging", "faction-tiers", "step-count-loot", "imps"],
+  "keywords": ["dungeon tier", "tier", "pillaging", "discovery", "creature lair", "advancement"]
+}

@@ -1,0 +1,34 @@
+{
+  "key": "faction-rolls",
+  "title": "Faction rolls",
+  "crumb": ["Factions", "Faction rolls"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Roll dice equal to a faction's tier to see how many ticks its clock gains.",
+      "Read the highest die as failure, mixed, success, or critical and apply the ticks from the table below."
+    ],
+    "player": [
+      "The GM rolls dice equal to a faction's tier to advance its clock.",
+      "Higher-tier factions roll more dice and fill their clocks faster."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Roll the faction's tier.",
+    "table": {
+      "caption": "Faction rolls",
+      "rows": [
+        { "label": "Failure", "text": "No ticks." },
+        { "label": "Mixed", "text": "1 tick." },
+        { "label": "Success", "text": "2 ticks." },
+        { "label": "Critical", "text": "3 ticks or finish clock." }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 1 }
+  },
+  "gm": "Roll each faction's tier to tick its active clock. On a critical, add 3 ticks or finish the clock outright.",
+  "related": ["factions-overview", "faction-clocks", "faction-tiers", "clocks", "what-dice-mean"],
+  "keywords": ["faction rolls", "roll", "tier", "ticks", "critical", "finish clock"]
+}

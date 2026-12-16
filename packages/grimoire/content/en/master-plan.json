@@ -1,0 +1,25 @@
+{
+  "key": "master-plan",
+  "title": "Master plan",
+  "crumb": ["Setup", "Master plan"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Record up to five steps and a final goal on the dungeon sheet to anchor the campaign.",
+      "Use the master plan when judging the Worthy Masters calamity question and end-of-session wicked XP."
+    ],
+    "player": [
+      "Plan raids and downtime projects that move the dungeon closer to the next step of your master plan.",
+      "Making progress on your master plan hits a wicked XP trigger at the end of the session."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Worthy Masters: Have you formulated a solid master plan and garnered a reputation of evil? You have to present a strong front and any chinks in that armor quickly become apparent to those below you.",
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "On the dungeon sheet, the master plan tracks five steps leading to a final goal. Ask at session end whether the group made progress on it for wicked XP.",
+  "related": ["setup-overview", "calamity-questions", "xp", "step-goal-target", "dungeon-overview"],
+  "keywords": ["master plan", "final goal", "worthy masters", "steps", "wicked xp", "calamity"]
+}

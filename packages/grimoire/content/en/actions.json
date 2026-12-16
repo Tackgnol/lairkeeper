@@ -1,0 +1,32 @@
+{
+  "key": "actions",
+  "title": "Actions and attributes",
+  "crumb": ["Character", "Actions"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Ask the player to describe their approach and choose the action under Brains, Muscles, or Guts that fits what they do.",
+      "Remember that shock applies to an attribute, giving -1d to the next roll under that attribute."
+    ],
+    "player": [
+      "Choose one of the nine actions that matches your approach and roll dice equal to its rating.",
+      "Brains covers smarts, awareness, and insight; Muscles covers strength, agility, and speed; Guts covers personality, mettle, and magic."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "BRAINS: scan / perceptively, tinker / cleverly, trick / slyly. MUSCLES: finesse / precisely, skulk / sneakily, smash / powerfully. GUTS: banter / affably, invoke / magically, threaten / forcefully.",
+    "table": {
+      "caption": "Attributes and actions",
+      "rows": [
+        { "label": "Brains", "text": "scan / perceptively, tinker / cleverly, trick / slyly" },
+        { "label": "Muscles", "text": "finesse / precisely, skulk / sneakily, smash / powerfully" },
+        { "label": "Guts", "text": "banter / affably, invoke / magically, threaten / forcefully" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "related": ["action-roll", "what-dice-mean", "harm-shock", "build-overview"],
+  "keywords": ["actions", "attributes", "brains", "muscles", "guts", "scan", "tinker", "trick", "finesse", "skulk", "smash", "banter", "invoke", "threaten"]
+}

@@ -1,0 +1,42 @@
+{
+  "key": "calamity",
+  "title": "Calamity",
+  "crumb": ["Fallout", "Calamity"],
+  "appliesTo": [{ "screen": "fallout", "state": { "tab": "calamity" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Roll {pool}d for calamity based on how much the denizens are grumbling.",
+      "Review the five dungeon logic questions; campaign settings suggest a pool, and you make the final call.",
+      "Resolve minor or major calamity now, jump into a scene, or pocket it for an opportune time later."
+    ],
+    "player": [
+      "The GM rolls {pool}d for calamity after reviewing dungeon logic with the table.",
+      "Campaign settings suggest the pool from your answers, and the GM makes the final call.",
+      "You cannot resist consequences from calamity."
+    ]
+  },
+  "values": ["pool"],
+  "rule": {
+    "quote": "Calamity is a consequence that your dungeon suffers, caused by not following dungeon logic. It can be something that is immediately accepted and resolved or you can jump into a scene to try to deal with the fallout of the situation.",
+    "list": [
+      "It can sometimes result in dungeon invasions.",
+      "It can't be resisted.",
+      "It can be pocketed by the GM and brought out at an opportune time later.",
+      "Minor calamity is an inconvenience, but one that you're likely equipped to ignore or handle.",
+      "Major calamity is an immediately pressing concern that must be dealt with."
+    ],
+    "table": {
+      "caption": "How much are denizens grumbling?",
+      "rows": [
+        { "label": "1d", "text": "Heavily" },
+        { "label": "2d", "text": "As usual" },
+        { "label": "3d", "text": "Not at all" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Rules Reference 1.4 lists 1d (Heavily), 2d (As usual), and 3d (Not at all) without specifying a fixed count of \"no\" answers. Adjust the suggested pool if the fiction calls for it. Loot from a calamity invasion is rolled on its own.",
+  "related": ["calamity-questions", "calamity-results", "random-calamity", "pocketing", "step-calamity-roll"],
+  "keywords": ["calamity", "dungeon logic", "grumbling", "denizens", "house rule", "lurking"]
+}

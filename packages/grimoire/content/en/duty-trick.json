@@ -1,0 +1,28 @@
+{
+  "key": "duty-trick",
+  "title": "Your trick",
+  "crumb": ["Invasion", "Duty", "Trick"],
+  "appliesTo": [
+    { "screen": "duty", "state": { "duty": "trick" } },
+    { "screen": "invasion", "state": { "duty": "trick" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "The assigned player rolls {pool}d for this tier {tier} trick as a fortune roll and narrates its effect.",
+      "Use the fortune roll outcomes to judge how well the trick disrupts the invaders."
+    ],
+    "player": [
+      "Roll {pool}d: the trick is tier {tier}.",
+      "Treat this as a fortune roll and narrate how effectively the trick fools or hinders the invaders."
+    ]
+  },
+  "values": ["pool", "tier"],
+  "rule": {
+    "quote": "Roll the trick's tier as a fortune roll to determine its effectiveness.",
+    "source": { "doc": "Rules Reference 1.4", "page": 5 }
+  },
+  "gm": "Fortune roll outcomes (Rules Reference 1.4, page 6): Failure is not good at all; Mixed is good, but not perfect; Success is an ideal situation; Critical gives more than they were hoping for.",
+  "related": ["duty-overview", "defense-trick", "repeated-defenses", "what-dice-mean", "invasion-overview"],
+  "keywords": ["trick", "duty", "defense", "fortune roll", "effectiveness", "invasion"]
+}

@@ -1,0 +1,41 @@
+{
+  "key": "raid-negotiation",
+  "title": "Negotiation",
+  "crumb": ["Raids", "Planning", "Negotiation"],
+  "appliesTo": [
+    { "screen": "raid", "state": { "plan": "negotiation" } },
+    { "screen": "raid-vote", "state": { "plan": "negotiation" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Ask the three Negotiation detail questions to frame the parley, then roll engagement.",
+      "During blowback review, judge how well the group avoided conflict using the table below."
+    ],
+    "player": [
+      "Answer the Negotiation detail questions to set the meeting and your terms.",
+      "Maintain control of the talks and spill as little blood as possible to earn more blowback dice afterward."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Negotiation: talk it out, tell lies, or offer something to get what you want, spilling as little blood as possible.",
+    "list": [
+      "Where's the meeting spot?",
+      "What are you offering?",
+      "Are you there in good faith?"
+    ],
+    "table": {
+      "caption": "Negotiation: Avoid conflict.",
+      "rows": [
+        { "label": "1d", "text": "It devolved into a bloody fight." },
+        { "label": "2d", "text": "Things were tense, but nobody died." },
+        { "label": "3d", "text": "You maintained control throughout." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "After the raid, review the raid plan together and how well you followed it. The GM is the final judge.",
+  "related": ["raid-overview", "raid-trickery", "factions-overview", "step-blowback-review", "engagement"],
+  "keywords": ["negotiation", "raid plan", "parley", "deal", "avoid conflict"]
+}

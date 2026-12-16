@@ -1,0 +1,36 @@
+{
+  "key": "downtime-contact",
+  "title": "Contact",
+  "crumb": ["Lurking", "Downtime", "Contact"],
+  "appliesTo": [{ "screen": "downtime", "state": { "activity": "contact" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Set the project tier based on how much assistance the player asks for from the contact.",
+      "Resolve the roll in dominant position, or accept 1 gold when a player pays a vile friend or faction for help."
+    ],
+    "player": [
+      "Reach out to a vile friend, faction, or other NPC for aid, information, or favors.",
+      "Confirm the project tier with the GM based on how much assistance you request."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Contact a vile friend, faction, or other npc. Project tier = depends on how much assistance you ask for.",
+    "list": [
+      "Tier 1: A mixed means you pay cost. A critical gives something extra."
+    ],
+    "table": {
+      "caption": "Project tiers",
+      "rows": [
+        { "label": "Tier 1", "text": "1 Action*" },
+        { "label": "Tier 2", "text": "4-Seg Clock" },
+        { "label": "Tier 3", "text": "8-Seg Clock" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Judge the project tier by the scale of assistance requested from the vile friend, faction, or NPC.",
+  "related": ["downtime-overview", "projects", "vile-friend", "factions-overview", "gold"],
+  "keywords": ["contact", "downtime", "vile friend", "faction", "npc", "assistance"]
+}

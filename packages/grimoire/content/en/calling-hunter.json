@@ -1,0 +1,43 @@
+{
+  "key": "calling-hunter",
+  "title": "Hunter",
+  "crumb": ["Character", "Callings", "Hunter"],
+  "appliesTo": [
+    { "screen": "build", "state": { "calling": "hunter" } },
+    { "screen": "character", "state": { "calling": "hunter" } },
+    { "screen": "my-sheet", "state": { "calling": "hunter" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Invite the Hunter to establish target weaknesses with Scout during raid planning and prey weaknesses with Thrill of the Hunt.",
+      "If they take Hunting Pet, track their pet or pack and its two chosen tricks instead of a normal minion pack."
+    ],
+    "player": [
+      "Spend stress on Thrill of the Hunt to establish a momentary weakness in your prey for +effect on your next roll to stalk, catch, or bring them down.",
+      "Flash back to setting a trap, scouting out a location, or hunting up food."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Ruthless & Tenacious Trackers. Thrill of the Hunt: You can spend stress to establish a small, momentary weakness in your prey. You gain +effect when you exploit this on your next roll to stalk, catch, or bring them down. On a success, you gain a dark heart.",
+    "list": [
+      "You can flashback to things such as setting a trap, scouting out a location, or hunting up some food."
+    ],
+    "table": {
+      "caption": "Hunter special abilities",
+      "rows": [
+        { "label": "Feral Senses", "text": "Animal blood runs through your veins, causing your senses to extend twice as far as normal. You take +1d when tracking or surveying an area. You also gain a defense against surprise." },
+        { "label": "Grit", "text": "You don't go down easy. On a failure when resisting, you can immediately roll an extra 1d that counts towards the roll. If the result is a success, it counts as a critical." },
+        { "label": "Hunting Pet", "text": "You have a hunting pet or pack instead of minions. It has the companion upgrade and knows tricks (choose two): cause confusion - fetch - herd prey - locate prey - surprise attack. Your pet takes +1d when performing known tricks." },
+        { "label": "Scavenger", "text": "On a success while surveying or traversing a risky area, you can (choose one): find a piece of mundane gear - tick an edge crafting clock - harvest a tier 2 concoction." },
+        { "label": "Scout", "text": "You make a habit of roaming the surface and scouting out targets. While choosing a raid plan, you can establish a weakness you know about in your target's defenses. During the raid, you can also spend stress to establish a second fact." },
+        { "label": "Trick Shots", "text": "You can pull off improbable (but not impossible) shots with a ranged weapon, like ricocheting a projectile off a wall or shooting through one target and hitting another. You ignore any circumstances towards effect from the difficulty, but you must explain how you pulled off the shot." },
+        { "label": "Wild Knowledge", "text": "You can spend stress to establish a fact about plants, animals, or the weather. You take +1d when you act on that knowledge." }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 4 }
+  },
+  "related": ["build-overview", "character-overview", "abilities", "minion-packs"],
+  "keywords": ["hunter", "calling", "thrill of the hunt", "tracker", "pet", "scout", "trick shots"]
+}

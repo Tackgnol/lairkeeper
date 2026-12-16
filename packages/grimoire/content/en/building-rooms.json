@@ -1,0 +1,36 @@
+{
+  "key": "building-rooms",
+  "title": "Building rooms",
+  "crumb": ["Dungeon", "Rooms", "Building"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Set the Build project tier equal to the room's tier: 1 action for tier 1, 4 segments for tier 2, or 8 segments for tier 3.",
+      "Use the dungeon theme sheet's material suggestions when the group plans raids to supply a tier 3 room."
+    ],
+    "player": [
+      "Use the Build downtime action at a project tier equal to the tier of the room or structure.",
+      "Acquire needed materials on raids before or while building a tier 3 theme room."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Build a lock, room, trap, or trick. Project tier = the tier of what you're building.",
+    "list": [
+      "Tier 1: A mixed means you pay cost. A critical gives something extra."
+    ],
+    "table": {
+      "caption": "Project tiers",
+      "rows": [
+        { "label": "Tier 1", "text": "1 Action*" },
+        { "label": "Tier 2", "text": "4-Seg Clock" },
+        { "label": "Tier 3", "text": "8-Seg Clock" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Acquire materials for a room is an example raid goal (Rules Reference 1.4, p. 3), and each theme sheet lists sample materials for its tier 3 rooms (Sheets 1.4, pp. 1-5).",
+  "related": ["downtime-build", "rooms", "room-types", "projects", "step-goal-target"],
+  "keywords": ["building rooms", "build", "project tier", "materials", "clock", "construction"]
+}

@@ -1,0 +1,41 @@
+{
+  "key": "raid-stealth",
+  "title": "Stealth",
+  "crumb": ["Raids", "Planning", "Stealth"],
+  "appliesTo": [
+    { "screen": "raid", "state": { "plan": "stealth" } },
+    { "screen": "raid-vote", "state": { "plan": "stealth" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Ask the three Stealth detail questions to establish the entry point, then roll engagement.",
+      "During blowback review, judge how well the group avoided being noticed using the table below."
+    ],
+    "player": [
+      "Answer the Stealth detail questions so the raid opens as you slip inside.",
+      "Stay unseen from start to finish to earn more blowback dice afterward."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Stealth: slip in, find what you're after, and slip out quietly, being noticed as little as possible.",
+    "list": [
+      "Where do you slip in?",
+      "What time of day is it?",
+      "Do you split up?"
+    ],
+    "table": {
+      "caption": "Stealth: Avoid being noticed.",
+      "rows": [
+        { "label": "1d", "text": "You were clearly spotted and identified." },
+        { "label": "2d", "text": "You were spotted, but recovered." },
+        { "label": "3d", "text": "They had no idea of your presence." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "After the raid, review the raid plan together and how well you followed it. The GM is the final judge.",
+  "related": ["raid-overview", "raid-ambush", "raid-trickery", "step-blowback-review", "engagement"],
+  "keywords": ["stealth", "raid plan", "sneak", "unseen", "infiltrate"]
+}

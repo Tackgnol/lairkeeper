@@ -7,11 +7,11 @@
   "now": {
     "gm": [
       "Move the group through the four phases: Lurking, Calamity, Raiding, and Blowback.",
-      "Advance or step back through the twelve steps as the table finishes each one."
+      "Mark the last completed step as the table finishes each one."
     ],
     "player": [
-      "Follow the active phase and step shown at the top of the cycle tracker.",
-      "Pick your downtime action during Lurking and review the plan with the table before Blowback."
+      "Follow the active phase and step shown on the cycle tracker.",
+      "Complete recovery, loot, and downtime during Lurking, then plan and run the next raid."
     ]
   },
   "values": [],
@@ -25,6 +25,6 @@
     ],
     "source": { "doc": "GM Sheet 1.4", "page": 1 }
   },
-  "related": ["downtime-overview", "raid-overview", "fallout-overview"],
+  "related": ["step-recovery", "downtime-overview", "raid-overview", "fallout-overview"],
   "keywords": ["cycle", "phases", "lurking", "calamity", "raiding", "blowback", "steps"]
 }

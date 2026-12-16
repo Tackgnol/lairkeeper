@@ -1,0 +1,43 @@
+{
+  "key": "calling-shadow",
+  "title": "Shadow",
+  "crumb": ["Character", "Callings", "Shadow"],
+  "appliesTo": [
+    { "screen": "build", "state": { "calling": "shadow" } },
+    { "screen": "character", "state": { "calling": "shadow" } },
+    { "screen": "my-sheet", "state": { "calling": "shadow" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track Sticky Fingers for extra loot gold and a higher gold cap, and act as final judge when the Shadow uses Dark Mind to compel another PC.",
+      "Remember Poisoner adds two poison-only supply slots for its four tier 1 poisons."
+    ],
+    "player": [
+      "Spend stress on Prowler to perform an incredible feat of agility, such as slipping through a mob or hiding in plain sight.",
+      "Flash back to snatching something valuable, lying to create opportunity, or stashing items."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Sneaky & Elusive Rogues. Prowler: You can spend stress to perform an incredible feat of agility, like slipping unimpeded through a mob, leaping safely from a high tower, or hiding in plain sight.",
+    "list": [
+      "You can flashback to things such as snatching something valuable, lying to create opportunity, or stashing some items."
+    ],
+    "table": {
+      "caption": "Shadow special abilities",
+      "rows": [
+        { "label": "Dark Mind", "text": "You can compel other PCs to action just as if the GM had compelled them. If they accept, you gain a dark heart. If they decline, you take stress. The GM is still the final judge of what is an appropriate compel." },
+        { "label": "Poisoner", "text": "Making or procuring poisons is second nature for you. You have a steady supply of the following tier 1 concoction poisons: blinding - disorienting - slowing - nauseating. You also gain two supply slots which you can only use for them." },
+        { "label": "Pounce", "text": "You recognize the perfect timing to strike. You take +1d when you catch someone by surprise. On a critical, you clear 1 stress." },
+        { "label": "Slippery", "text": "You're tough to pin down. On a success when resisting an enemy attack, you can also (choose one): disappear from their sight - pick their pocket - reposition behind them." },
+        { "label": "Stalker", "text": "Your lurking presence forces foolish action. On a success while moving stealthily, NPCs near you (choose one): do something stupid due to paranoia - reveal a secret." },
+        { "label": "Sticky Fingers", "text": "You always manage to come away with something of value. You get 1 extra gold each loot roll and can control up to 4 gold without raising suspicion. Also, once during each raid, you can establish the location of some good loot nearby." },
+        { "label": "Unseen Hand", "text": "When you assist an ally, you only take consequences if they roll a failure. If they roll a critical, you clear 1 stress. Why do they not know you're helping them?" }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 6 }
+  },
+  "related": ["build-overview", "character-overview", "gold", "compels"],
+  "keywords": ["shadow", "calling", "prowler", "rogue", "stealth", "poisoner", "sticky fingers"]
+}

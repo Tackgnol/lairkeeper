@@ -1,0 +1,34 @@
+{
+  "key": "faction-clocks",
+  "title": "Faction clocks",
+  "crumb": ["Factions", "Clocks"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track each faction's active clock and tick it using faction rolls or the fallout from raids.",
+      "On a critical faction roll, add 3 ticks or finish the clock."
+    ],
+    "player": [
+      "Watch active faction clocks to spot threats before they finish.",
+      "Pick a raid goal to stop a troublesome clock or to aid, hinder, or pressure a faction."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Roll the faction's tier.",
+    "table": {
+      "caption": "Faction rolls",
+      "rows": [
+        { "label": "Failure", "text": "No ticks." },
+        { "label": "Mixed", "text": "1 tick." },
+        { "label": "Success", "text": "2 ticks." },
+        { "label": "Critical", "text": "3 ticks or finish clock." }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 1 }
+  },
+  "gm": "Players can target raids to aid or hinder a faction, pressure a faction to act, stop a troublesome clock, or subjugate a faction.",
+  "related": ["factions-overview", "faction-rolls", "clocks", "step-goal-target", "raid-overview"],
+  "keywords": ["faction clocks", "clock", "ticks", "finish clock", "troublesome clock", "sandbox"]
+}

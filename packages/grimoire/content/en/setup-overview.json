@@ -6,11 +6,12 @@
   "priority": 0,
   "now": {
     "gm": [
-      "Choose the dungeon theme, name the lair, and set the five steps of the master plan.",
-      "Share the invite link or table QR code so players can join and build their wicked ones."
+      "Pick the dungeon theme, name the lair, and record the five steps and final goal of the master plan.",
+      "Share the invite code so players can join and build their wicked ones, then begin the first cycle."
     ],
     "player": [
-      "Check the dungeon theme, atmosphere details, and master plan your group agreed on."
+      "Review the dungeon theme, lair name, and master plan your group agreed on.",
+      "Confirm your wicked one appears ready in the roster before the GM begins the cycle."
     ]
   },
   "values": [],
@@ -25,6 +26,7 @@
     ],
     "source": { "doc": "Sheets 1.4", "page": 1 }
   },
-  "related": ["cycle-overview", "dungeon-overview", "factions-overview"],
-  "keywords": ["setup", "theme", "master plan", "campaign", "invite", "house rule"]
+  "gm": "Establish the dungeon's entrance, structure, lighting, atmospherics, hoard, and imp traits with the table before the first raid.",
+  "related": ["master-plan", "joining", "atmosphere", "dungeon-overview", "cycle-overview"],
+  "keywords": ["setup", "campaign", "dungeon name", "theme", "master plan", "invite", "roster"]
 }

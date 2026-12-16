@@ -1,0 +1,33 @@
+{
+  "key": "pocketing",
+  "title": "Pocketing fallout",
+  "crumb": ["Fallout", "Pocketing"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Pocket an unresolved minor or major calamity or blowback instead of springing it immediately.",
+      "Bring pocketed fallout out at an opportune time later, either resolved directly or played out as a scene."
+    ],
+    "player": [
+      "The GM can hold a minor or major calamity or blowback in reserve and trigger it later.",
+      "When pocketed fallout comes due, you cannot resist it."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "It can be something that is immediately accepted and resolved or you can jump into a scene to try to deal with the fallout of the situation.",
+    "list": [
+      "The GM decides what form blowback takes.",
+      "It can sometimes result in dungeon invasions.",
+      "It can't be resisted.",
+      "It can be pocketed by the GM and brought out at an opportune time later.",
+      "Minor blowback is an inconvenience, but one that you're likely equipped to ignore or handle.",
+      "Major blowback is an immediately pressing concern that must be dealt with."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "The GM Sheet tracks pocketed minor and major blowback and calamity separately (GM Sheet 1.4, page 1). Both blowback (page 3) and calamity (page 4) can be pocketed and triggered when the timing fits the story.",
+  "related": ["fallout-overview", "calamity", "blowback", "gm-overview"],
+  "keywords": ["pocketing", "pocketed", "reserve", "later", "minor", "major", "fallout"]
+}

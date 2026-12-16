@@ -1,0 +1,32 @@
+{
+  "key": "harm-shock",
+  "title": "Shock and defenses",
+  "crumb": ["Character", "Shock"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Inflict shock as a temporary mental or physical condition tied to Brains, Muscles, or Guts.",
+      "Let the player mark an applicable defense to fully resist a consequence with no stress."
+    ],
+    "player": [
+      "When an attribute has shock, take -1d on your next roll using an action under that attribute, then clear that shock.",
+      "Mark a defense to act as if you rolled a success on a resistance roll without taking stress.",
+      "All shock and used defenses clear during recovery."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Shock: A temporary mental or physical condition. Take -1d to the next roll with an action under the attribute.",
+    "list": [
+      "DEFENSES: Act as if you rolled a success on a resistance roll, but you take no stress.",
+      "You can't use the same action that caused the consequence.",
+      "The action can't have weak effect as a normal action roll.",
+      "You cannot resist a consequences suffered from overdoing it, blowback, or calamity."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "gm": "Do not pull your punches on consequences. The PCs have a lot of defenses at their disposal; make them use them (Rules Reference 1.4, p. 6).",
+  "related": ["bloodied", "stress", "gear-supply", "step-recovery"],
+  "keywords": ["harm", "shock", "condition", "defense", "consequence", "resist"]
+}

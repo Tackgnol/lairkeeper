@@ -1,0 +1,33 @@
+{
+  "key": "step-recovery",
+  "title": "Recovery",
+  "crumb": ["Cycle", "Lurking", "Recovery"],
+  "appliesTo": [{ "screen": "cycle", "step": "lurking.recovery" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Reset once per cycle rooms and attract a creature into the lowest tier empty lair.",
+      "Move on to counting loot once every character finishes recovery."
+    ],
+    "player": [
+      "Clear all stress, shock, and the bloodied condition from your character sheet.",
+      "Refresh your used supply slots, defenses, and once per cycle abilities and items."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "At the beginning of each lurking phase, the following happens:",
+    "list": [
+      "All stress clears.",
+      "Shock clears.",
+      "Bloodied condition clears.",
+      "Used supply slots clear.",
+      "Used defenses clear.",
+      "Once per cycle abilities, items, and rooms refresh.",
+      "Your dungeon attracts a creature if you have an empty lair, filling lower tier lairs first."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "related": ["step-count-loot", "stress", "harm-shock", "bloodied", "gear-supply"],
+  "keywords": ["recovery", "lurking", "heal", "stress", "shock", "bloodied", "refresh", "lair"]
+}

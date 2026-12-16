@@ -1,0 +1,43 @@
+{
+  "key": "calling-conniver",
+  "title": "Conniver",
+  "crumb": ["Character", "Callings", "Conniver"],
+  "appliesTo": [
+    { "screen": "build", "state": { "calling": "conniver" } },
+    { "screen": "character", "state": { "calling": "conniver" } },
+    { "screen": "my-sheet", "state": { "calling": "conniver" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Let the Conniver use Strings to turn an ally's failure around, and check Missed a Spot or Weaving the Web during downtime.",
+      "Ask what advice, error, or secret they establish when their abilities trigger."
+    ],
+    "player": [
+      "Spend stress on Strings so an ally remembers your voice and rerolls a failure; if they roll a success, you gain a dark heart.",
+      "Flash back to manipulating others, setting up contingency plans, or acquiring information."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Manipulative & Controlling Masterminds. Strings: You can spend stress to have an ally remember your voice in their head, allowing them to reroll a failure. If they roll a success, you gain a dark heart. What criticism or advice did you previously impart on them?",
+    "list": [
+      "You can flashback to things such as manipulating others, setting up contingency plans, or acquiring information."
+    ],
+    "table": {
+      "caption": "Conniver special abilities",
+      "rows": [
+        { "label": "Intuition", "text": "Others are an open book to you. You can spend stress to establish a target's emotional state, though it must be a reasonable emotion for them to be feeling. You take +1d when you act on that knowledge." },
+        { "label": "Masterful Liar", "text": "You excel at lying when you go all in on a falsehood. You take +1d when you go hard to tell a lie. On a success, you gain a dark heart." },
+        { "label": "Missed a Spot", "text": "Each downtime, you get two ticks which can be distributed to any project clocks started by your allies. What errors do you point out in their work?" },
+        { "label": "Opportunist", "text": "You take +1d on a roll when acting immediately after an ally fails a resistance roll. How do you leverage their failure to your own advantage?" },
+        { "label": "Tongues", "text": "You can speak the Light Tongue, albeit with a strong, monstrous accent. How does a monster like you even learn to speak the language of civilization?" },
+        { "label": "Weaving the Web", "text": "On a success during a flashback or downtime action to interact with contacts, you gain a dark heart. You also gain a downtime action which you can only use to contact a vile friend, faction, or other NPC." },
+        { "label": "Wordplay", "text": "On a success when resisting with Banter, Threaten, or Trick, you can also (choose one): deflect blame - plant a false idea - have the GM reveal a secret." }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 2 }
+  },
+  "related": ["build-overview", "character-overview", "abilities", "downtime-contact"],
+  "keywords": ["conniver", "calling", "strings", "mastermind", "lies", "contacts", "tongues"]
+}

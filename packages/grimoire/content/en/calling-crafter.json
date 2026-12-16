@@ -1,0 +1,43 @@
+{
+  "key": "calling-crafter",
+  "title": "Crafter",
+  "crumb": ["Character", "Callings", "Crafter"],
+  "appliesTo": [
+    { "screen": "build", "state": { "calling": "crafter" } },
+    { "screen": "character", "state": { "calling": "crafter" } },
+    { "screen": "my-sheet", "state": { "calling": "crafter" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track the Crafter's Prototype crafting clock when they make dire rolls with an unfinished contraption, and remember extra downtime actions from Brewmaster or Creative Frenzy.",
+      "Award a dark heart for Pride whenever anyone rolls a critical using something the Crafter made."
+    ],
+    "player": [
+      "Spend stress on Ingenuity to combine concoctions on the fly, slap together a temporary simple contraption, or ignore monster science volatility.",
+      "Flash back to sabotaging structures, grabbing materials, or brewing a concoction."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Clever & Curious Tinkerers. Ingenuity: You can spend stress to perform an incredible feat of creation, like mixing concoctions on the fly to create a powerful combined effect, slapping together a temporary simple contraption, or ignoring volatility in monster science creations.",
+    "list": [
+      "You can flashback to things such as sabotaging structures, grabbing materials, or brewing a concoction."
+    ],
+    "table": {
+      "caption": "Crafter special abilities",
+      "rows": [
+        { "label": "Brewmaster", "text": "When you make a concoction, you always make 1 extra dose, even on a failure. You gain a downtime action which you can only use to brew concoctions." },
+        { "label": "Creative Frenzy", "text": "On a success while working on a crafting downtime project, the downtime action isn't consumed. You also gain a downtime action which you can only use to craft." },
+        { "label": "Monster Science", "text": "You fully believe in your creations. You take +1d when you go hard with a concoction or contraption, but you can't resist any consequences from the roll. On a critical, you clear 1 stress." },
+        { "label": "Pride", "text": "You instill a deep sense of yourself into anything you create. When you or someone else rolls a critical using something you crafted, you gain a dark heart." },
+        { "label": "Prototype", "text": "Start a single tier 2 or 3 contraption crafting clock. You can use this unfinished contraption as normal. Any time you make a dire roll using it, it ticks the crafting clock once. When the clock is full, the contraption is made and you start a new clock." },
+        { "label": "Scrutiny", "text": "You can spend stress to establish a flaw in a structure or some machinery you can see. You take +1d when you act on that knowledge." },
+        { "label": "Signature Elixir", "text": "You have a steady supply of a single specific tier 2 concoction and you gain 2 supply slots which you can only use for it." }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 3 }
+  },
+  "related": ["build-overview", "character-overview", "downtime-craft", "downtime-brew"],
+  "keywords": ["crafter", "calling", "ingenuity", "tinkerer", "contraption", "concoction", "prototype"]
+}

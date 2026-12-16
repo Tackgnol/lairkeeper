@@ -1,0 +1,34 @@
+{
+  "key": "invasion-process",
+  "title": "Invasion process",
+  "crumb": ["Invasion", "Process"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Follow the seven invasion steps in order from minion starting locations through pathing to the sanctum engagement roll.",
+      "Keep minions unaware until invaders enter an adjacent room or alert them."
+    ],
+    "player": [
+      "Roll your minion pack's starting location, remain in the sanctum, and run every defense on your duties list.",
+      "Once invaders reach the sanctum, the final battle begins after an engagement roll."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "When invaders enter the sanctum, roll engagement and begin the final battle.",
+    "list": [
+      "1. Roll the starting location of minions.",
+      "2. Minions start unaware until invaders enter an adjacent room or they have good reason to suspect an invasion.",
+      "3. Wicked Ones can't leave the sanctum.",
+      "4. Adventurers enter at the entrance unless they know another way.",
+      "5. They follow pathing rolls to move through the dungeon, eventually arriving at the sanctum.",
+      "6. Players roll and narrate anything on their dungeon duties list.",
+      "7. When invaders enter the sanctum, roll engagement and begin the final battle."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 5 }
+  },
+  "gm": "Adventurers recover a heart slash when they first leave a tier 3 room during their trek to the sanctum.",
+  "related": ["invasion-overview", "minion-awareness", "pathing", "duty-overview", "engagement"],
+  "keywords": ["invasion process", "steps", "sanctum", "entrance", "starting location", "sequence"]
+}

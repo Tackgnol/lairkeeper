@@ -1,0 +1,41 @@
+{
+  "key": "minion-packs",
+  "title": "Minion packs",
+  "crumb": ["Dungeon", "Minions"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Use each minion pack's job to inform its gear and its dark impulse to shape consequences.",
+      "During invasions, roll 1d for each pack's starting location unless they are assigned to a Guard Post."
+    ],
+    "player": [
+      "Pay 1 gold to upgrade a minion pack, bring them on a raid, or have them perform a downtime action.",
+      "Recruit a replacement pack into an open minion slot during downtime or by paying gold."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "JOBS (inform what items they carry). DARK IMPULSES (inform consequences): addicted - aggressive - disloyal - greedy - impatient - lazy - moody - superstitious.",
+    "list": [
+      "Jobs: Acolytes, Alchemists, Builders, Cutthroats, Envoys, Grunts, Jesters, Mages, Miners, Priests, Raiders, Sappers, Scouts, Thieves, Trappers, Tricksters, Witches, Workers."
+    ],
+    "table": {
+      "caption": "Upgrades (cost 1 gold)",
+      "rows": [
+        { "label": "Adept", "text": "Can cast a single tier 2 spell per cycle." },
+        { "label": "Equipped", "text": "Have a defense of your choice." },
+        { "label": "Expendable", "text": "Automatically re-recruited without spending gold or taking a downtime action." },
+        { "label": "Fluent", "text": "Speak the light tongue with an accent." },
+        { "label": "Mindset", "text": "Fearless - loyal - zealous - make one up." },
+        { "label": "Strapped", "text": "Have 1 supply slot from your supply." },
+        { "label": "Trained", "text": "Take +1d on one downtime action type." },
+        { "label": "Versatile", "text": "Have extra actions (2d, 1d, 1d)." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "gm": "Players can pay 1 gold to have a minion pack take a downtime action, join a raid, or gain an upgrade.",
+  "related": ["downtime-recruit", "gold", "minion-awareness", "room-types", "dungeon-overview"],
+  "keywords": ["minions", "minion pack", "upgrades", "jobs", "dark impulse", "morale"]
+}

@@ -1,0 +1,44 @@
+{
+  "key": "calling-goldmonger",
+  "title": "Goldmonger",
+  "crumb": ["Character", "Callings", "Goldmonger"],
+  "appliesTo": [
+    { "screen": "build", "state": { "calling": "goldmonger" } },
+    { "screen": "character", "state": { "calling": "goldmonger" } },
+    { "screen": "my-sheet", "state": { "calling": "goldmonger" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "The Goldmonger has no gear, no supply, no revelry, and never spends gold; instead they roll gathered loot for slumber and advance two growth paths when dungeon tier increases.",
+      "Campaign settings normalize the printed size track typo (tier 0, tier 1, tier 3) into four growth steps from tier 0 through tier 3."
+    ],
+    "player": [
+      "Advance 3 growth paths (Breath, Hide, Ferocity, Flight, Lair, Tyranny) by 1 dot at start, and advance 2 more whenever the dungeon tier rises.",
+      "Roll the gathered loot to slumber during Lurking, and award 1 wicked XP at session end to the PC who pleased you most.",
+      "Your size track uses four steps (tier 0 through tier 3) per campaign settings."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Greedy Tyrants. you do not have revelry or count loot, instead rolling the gathered loot to slumber. you do not have gear or supply and can never spend gold. advance 3 paths by 1 dot. when the dungeon tier increases, advance two paths by 1 dot.",
+    "list": [
+      "You can flashback to things such as commanding underlings, terrorizing the countryside, or feasting.",
+      "at the end of each session, you can give 1 wicked xp to the PC that pleased you the most this session.",
+      "type / anti-type: acid - crystal - fire - earth - energy - ice - illusion - lightning - metal - mind - plant - shadow - shimmering - sonic - venom - water - wind"
+    ],
+    "table": {
+      "caption": "Slumber rolls",
+      "rows": [
+        { "label": "Failure", "text": "your slumber is disturbed and you overdo it, wreaking havoc on the dungeon or surrounding countryside in some way." },
+        { "label": "Mixed", "text": "you slumber restlessly, gaining a dark heart." },
+        { "label": "Success", "text": "you slumber deeply, filling all of your dark hearts as you dream of (choose one): an interesting faction scene - the location of great treasure - secrets of the past. establish a fact you saw." },
+        { "label": "Critical", "text": "also, you awaken invigorated and can increase a type effect's tier by 1 once this cycle!" }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 13 }
+  },
+  "gm": "The six Growth Paths are Breath, Hide, Ferocity, Flight, Lair, and Tyranny (3 dots each). Tyranny 1 lets the Goldmonger control what the dungeon's imps work on instead of the GM.",
+  "related": ["build-overview", "character-overview", "dungeon-tier", "step-count-loot", "xp"],
+  "keywords": ["goldmonger", "calling", "primal", "dragon", "slumber", "growth paths", "pleased xp", "house rule"]
+}

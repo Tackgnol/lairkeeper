@@ -1,0 +1,33 @@
+{
+  "key": "projects",
+  "title": "Downtime projects",
+  "crumb": ["Lurking", "Downtime", "Projects"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Resolve tier 1 projects in one action, requiring the player to pay cost on a mixed result.",
+      "Track tier 2 projects on a 4-segment clock and tier 3 projects on an 8-segment clock."
+    ],
+    "player": [
+      "Complete tier 1 projects in one action; pay cost on a mixed result or take something extra on a critical.",
+      "Advance tier 2 projects on a 4-segment clock and tier 3 projects on an 8-segment clock."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Tier 1: A mixed means you pay cost. A critical gives something extra.",
+    "table": {
+      "caption": "Project tiers",
+      "rows": [
+        { "label": "Tier 1", "text": "1 Action*" },
+        { "label": "Tier 2", "text": "4-Seg Clock" },
+        { "label": "Tier 3", "text": "8-Seg Clock" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Tier 2 and tier 3 projects use clocks ticked by action roll results (0 on failure, 1 on mixed, 2 on success, 3+ on critical, +/-1 for strong or weak effect).",
+  "related": ["downtime-overview", "clocks", "downtime-build", "downtime-craft", "imps"],
+  "keywords": ["projects", "project tiers", "clock", "downtime", "tier 1", "tier 2", "tier 3"]
+}

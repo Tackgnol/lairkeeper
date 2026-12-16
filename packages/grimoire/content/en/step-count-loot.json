@@ -1,0 +1,42 @@
+{
+  "key": "step-count-loot",
+  "title": "Count loot",
+  "crumb": ["Cycle", "Lurking", "Count loot"],
+  "appliesTo": [{ "screen": "cycle", "step": "lurking.count_loot" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Have the group roll one die for each loot die earned in the last raid or invasion.",
+      "If the group completed a pillaging raid, raise the dungeon tier before downtime."
+    ],
+    "player": [
+      "Roll the loot pool and resolve each die individually for revelry, gold, or items.",
+      "Combine two successes if you want a powerful item chosen by the GM instead of two valuable items."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "When you count loot, each die rolled gives you something according to its result. Roll dice equal to the amount of loot in the last raid / invasion.",
+    "list": [
+      "Overdo it: If you gain more dark hearts than your max from loot, you suffer a consequence depending on your choice of revelry.",
+      "Valuable item: Tier 1, has an edge, or is something quite rare.",
+      "Powerful item: Tier 2, tier 3, or something very rare.",
+      "If you find something consumable, you usually gain a few doses or a shared supply of it.",
+      "Invasions from blowback add to the loot from raids.",
+      "Invasion from calamity are rolled on their own."
+    ],
+    "table": {
+      "caption": "Loot rolls",
+      "rows": [
+        { "label": "Failure", "text": "Enjoy revelry and gain a dark heart or morale, but possibly overdo it." },
+        { "label": "Mixed", "text": "Gain 1 gold." },
+        { "label": "Success", "text": "Gain a valuable item of the player's choice." },
+        { "label": "Combine two successes", "text": "Gain a powerful item of the GM's choice." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "The dungeon tier increases after counting loot if a pillaging raid was successfully pulled off.",
+  "related": ["loot-dice", "dungeon-tier", "gold", "impulse-revelry", "step-downtime"],
+  "keywords": ["loot", "count loot", "loot roll", "revelry", "overdo it", "gold", "valuable item", "powerful item"]
+}

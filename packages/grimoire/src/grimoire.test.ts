@@ -87,6 +87,32 @@ describe('G1.6 Grimoire content integrity', () => {
     }
   });
 
+  it('resolves a valid entry on every screen for gm, player, and table and enforces Now voice rules', async () => {
+    const index = await loadGrimoire('en');
+    expect(index.list.length).toBeGreaterThanOrEqual(115);
+
+    for (const screen of SCREEN_IDS) {
+      for (const role of [ROLE.Gm, ROLE.Player, ROLE.Table] as const) {
+        const resolved = resolveEntry(index, { screen, role });
+        expect(resolved, `no entry resolved for ${screen} (${role})`).not.toBeNull();
+      }
+    }
+
+    for (const entry of index.list) {
+      const allNow = [
+        ...(entry.now.gm ?? []),
+        ...(entry.now.player ?? []),
+        ...(entry.now.table ?? []),
+      ];
+      for (const line of allNow) {
+        expect(line, `exclamation mark in ${entry.key}: ${line}`).not.toContain('!');
+        expect(line, `forbidden filler word in ${entry.key}: ${line}`).not.toMatch(
+          /\b(simply|just)\b/i
+        );
+      }
+    }
+  });
+
   it('throws with file name when a content file is invalid or key mismatches filename', () => {
     expect(() =>
       buildGrimoireIndex({
