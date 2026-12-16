@@ -9,7 +9,11 @@ import {
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 
 /** Manage selected action, roll drawer, dark-heart toggle, pool calculation, and roll intent submission. */
-export function useCharacterRoll(character: CharacterSheetView, lastRoll: RollResult | null) {
+export function useCharacterRoll(
+  character: CharacterSheetView,
+  lastRoll: RollResult | null,
+  narrow: boolean
+) {
   const { data: intentResult, submitIntent } = useIntentSubmit<{
     ok?: boolean;
     data?: { roll?: RollResult | null };
@@ -21,6 +25,10 @@ export function useCharacterRoll(character: CharacterSheetView, lastRoll: RollRe
   });
   const [spendHeart, setSpendHeart] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // The drawer only exists on narrow screens; close it when the viewport widens so it does not reappear later.
+  if (drawerOpen && !narrow) {
+    setDrawerOpen(false);
+  }
 
   const selectedRating = character.actionRatings[selectedAction.actionKey] ?? 0;
   const isShocked = character.shockedAttribute === selectedAction.attributeKey;

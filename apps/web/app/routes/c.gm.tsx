@@ -17,7 +17,7 @@ import {
   type RouterContextProvider,
 } from 'react-router';
 import { GmScreenPage } from '../components/pages/GmScreenPage/GmScreenPage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '../context';
 import { defineActions } from '../lib/define-action';
 import { requireRole } from '../lib/permissions';

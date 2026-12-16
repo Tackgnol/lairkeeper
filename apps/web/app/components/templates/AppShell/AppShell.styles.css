@@ -73,8 +73,8 @@
 }
 
 /* Players: Rail on wide screens, bottom tabs on narrow ones (breakpoint: --narrow in tokens.css). */
-@media (min-width: 641px) {
-  .wo-app-shell .wo-player-tabs {
+@media (width > 640px) {
+  .wo-app-shell__narrow-only {
     display: none;
   }
 }
@@ -85,7 +85,7 @@
     flex-wrap: wrap;
   }
 
-  .wo-app-shell__rail--wide-only {
+  .wo-app-shell__wide-only {
     display: none;
   }
 

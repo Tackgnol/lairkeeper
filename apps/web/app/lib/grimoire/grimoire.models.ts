@@ -1,11 +1,6 @@
 import type { Role } from '@wo/contracts';
 import type { CycleStepKey } from '@wo/rules';
-import type {
-  GrimoireIndex,
-  GrimoireValues,
-  LoadedGrimoireEntry,
-  ScreenId,
-} from '@wo/grimoire';
+import type { GrimoireIndex, GrimoireValues, LoadedGrimoireEntry, ScreenId } from '@wo/grimoire';
 import type { ReactNode, RefObject } from 'react';
 
 export interface GrimoireMomentInput {
@@ -20,6 +15,8 @@ export type GrimoireOpenVia = 'trigger' | 'key' | 'info' | 'pinned' | 'link';
 export interface GrimoireContextValue {
   open: boolean;
   sheetOpen: boolean;
+  /** Whether the surface for this viewport is showing: the sheet on narrow screens, the panel otherwise. */
+  visible: boolean;
   pinned: boolean;
   pinnedKey: string | null;
   canGoBack: boolean;

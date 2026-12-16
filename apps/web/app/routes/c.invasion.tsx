@@ -18,7 +18,7 @@ import {
 } from 'react-router';
 import { InvasionIdlePage } from '../components/pages/InvasionIdlePage/InvasionIdlePage';
 import { InvasionPage } from '../components/pages/InvasionPage/InvasionPage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '../context';
 import { defineActions } from '../lib/define-action';
 import {

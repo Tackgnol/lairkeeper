@@ -7,7 +7,7 @@ import {
   type RouterContextProvider,
 } from 'react-router';
 import { DutyPage } from '../components/pages/DutyPage/DutyPage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext } from '../context';
 import { defineActions } from '../lib/define-action';
 import { rollDutySchema } from '../lib/route-schemas';

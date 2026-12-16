@@ -18,7 +18,7 @@ import {
   type RouterContextProvider,
 } from 'react-router';
 import { SetupPage } from '../components/pages/SetupPage/SetupPage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext } from '../context';
 import { defineActions } from '../lib/define-action';
 import {

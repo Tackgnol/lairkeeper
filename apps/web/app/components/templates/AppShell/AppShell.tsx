@@ -1,16 +1,13 @@
-import { ROLE } from '@wo/contracts';
-import { clsx } from 'clsx';
-import { useTranslation } from 'react-i18next';
 import { useIsNarrow } from '../../../hooks/useIsNarrow';
-import { useGrimoire } from '../../../lib/grimoire';
-import { buildPlayerNavItems } from '../../../lib/player-nav';
-import { useViewMode } from '../../../lib/view-mode';
+import { GrimoireBody } from '../../organisms/GrimoireBody/GrimoireBody';
+import { GrimoireEntryView } from '../../organisms/GrimoireEntryView/GrimoireEntryView';
 import { GrimoirePanel } from '../../organisms/GrimoirePanel/GrimoirePanel';
+import { GrimoireSearch } from '../../organisms/GrimoireSearch/GrimoireSearch';
 import { GrimoireSheet } from '../../organisms/GrimoireSheet/GrimoireSheet';
 import { GrimoireTrigger } from '../../organisms/GrimoireTrigger/GrimoireTrigger';
 import { PlayerTabs } from '../../organisms/PlayerTabs/PlayerTabs';
 import { Rail } from '../../organisms/Rail/Rail';
-import { GrimoireContents } from '../GrimoireContents/GrimoireContents';
+import { useAppShellNav, useGrimoireView } from './AppShell.hooks';
 import type { AppShellProps } from './AppShell.models';
 import './AppShell.styles.css';
 
@@ -28,36 +25,22 @@ export function AppShell({
   measure,
   children,
 }: AppShellProps) {
-  const { t } = useTranslation();
-  const { effectiveMode } = useViewMode();
   const narrow = useIsNarrow();
-  const grimoire = useGrimoire();
-
-  const isTable = effectiveMode === ROLE.Table;
-  const isPlayer = effectiveMode === ROLE.Player;
-  const playerItems = isPlayer ? buildPlayerNavItems(layout, t) : undefined;
+  const { showRail, isPlayer, nav, rootClassName, railClassName } = useAppShellNav(layout, measure);
+  const { grimoire, bodyState, relatedItems, navigation } = useGrimoireView();
 
   return (
-    <div
-      className={clsx(
-        'wo-app-shell',
-        'wo-sheet',
-        measure && `wo-app-shell--${measure}`,
-        playerItems && 'wo-app-shell--tabs'
-      )}
-    >
-      {isTable ? null : (
+    <div className={rootClassName}>
+      {showRail ? (
         <Rail
-          campaignId={layout.campaignId}
           campaignName={layout.campaignName}
           subtitle={railSubtitle}
           currentPath={currentPath}
-          showGmLink={effectiveMode === ROLE.Gm}
-          firstCharacterId={layout.firstCharacterId}
-          playerItems={playerItems}
-          className={playerItems ? 'wo-app-shell__rail--wide-only' : undefined}
+          items={nav.items}
+          footerItems={nav.footer}
+          className={railClassName}
         />
-      )}
+      ) : null}
 
       <div className="wo-app-shell__column">
         {header ? (
@@ -81,31 +64,77 @@ export function AppShell({
           </div>
         ) : null}
 
-        {playerItems ? <PlayerTabs items={playerItems} currentPath={currentPath} /> : null}
+        {isPlayer ? (
+          <PlayerTabs
+            items={nav.items}
+            currentPath={currentPath}
+            className="wo-app-shell__narrow-only"
+          />
+        ) : null}
       </div>
 
       {narrow ? (
         <GrimoireSheet
           id={grimoire.panelId}
-          isOpen={grimoire.sheetOpen}
+          isOpen={grimoire.visible}
           onOpenChange={(next) => {
             if (!next) {
               grimoire.close();
             }
           }}
-          entryKey={grimoire.entry?.key ?? null}
+          entryKey={grimoire.entry?.key}
+          search={
+            <GrimoireSearch
+              query={grimoire.query}
+              results={grimoire.results}
+              onQueryChange={grimoire.setQuery}
+              onSelectEntry={(key) => grimoire.show(key, 'info')}
+            />
+          }
         >
-          <GrimoireContents />
+          <GrimoireBody state={bodyState} onRetry={grimoire.retryLoad}>
+            {grimoire.entry ? (
+              <GrimoireEntryView
+                entry={grimoire.entry}
+                role={grimoire.role}
+                values={grimoire.momentValues}
+                relatedItems={relatedItems}
+                navigation={navigation}
+                titleRef={grimoire.titleRef}
+                onSelectRelated={(key) => grimoire.show(key, 'info')}
+              />
+            ) : null}
+          </GrimoireBody>
         </GrimoireSheet>
-      ) : grimoire.open ? (
+      ) : grimoire.visible ? (
         <GrimoirePanel
           id={grimoire.panelId}
           pinned={grimoire.pinned}
           onPinnedChange={grimoire.setPinned}
           onClose={grimoire.close}
-          entryKey={grimoire.entry?.key ?? null}
+          entryKey={grimoire.entry?.key}
+          search={
+            <GrimoireSearch
+              query={grimoire.query}
+              results={grimoire.results}
+              onQueryChange={grimoire.setQuery}
+              onSelectEntry={(key) => grimoire.show(key, 'info')}
+            />
+          }
         >
-          <GrimoireContents />
+          <GrimoireBody state={bodyState} onRetry={grimoire.retryLoad}>
+            {grimoire.entry ? (
+              <GrimoireEntryView
+                entry={grimoire.entry}
+                role={grimoire.role}
+                values={grimoire.momentValues}
+                relatedItems={relatedItems}
+                navigation={navigation}
+                titleRef={grimoire.titleRef}
+                onSelectRelated={(key) => grimoire.show(key, 'info')}
+              />
+            ) : null}
+          </GrimoireBody>
         </GrimoirePanel>
       ) : null}
     </div>

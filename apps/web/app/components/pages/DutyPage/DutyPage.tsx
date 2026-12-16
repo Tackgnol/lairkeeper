@@ -35,7 +35,7 @@ export function DutyPage({ layout, request, invaders }: DutyPageProps) {
 
   return (
     <AppShell
-      layout={layout}
+      layout={{ ...layout, pendingDutyRequestId: isPending ? request.id : null }}
       currentPath={`/c/${layout.campaignId}/duty/${request.id}`}
       measure="narrow"
       header={

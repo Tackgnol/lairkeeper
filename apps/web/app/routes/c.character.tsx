@@ -15,7 +15,7 @@ import {
   type RouterContextProvider,
 } from 'react-router';
 import { CharacterPage } from '../components/pages/CharacterPage/CharacterPage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '../context';
 import { loadCharacterSheet } from '../lib/character-sheet.server';
 import { defineActions } from '../lib/define-action';

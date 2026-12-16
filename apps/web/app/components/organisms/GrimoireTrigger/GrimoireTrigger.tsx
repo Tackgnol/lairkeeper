@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { useIsNarrow } from '../../../hooks/useIsNarrow';
 import { useGrimoire } from '../../../lib/grimoire';
 import { Icon } from '../../atoms/Icon/Icon';
 import { InkButton } from '../../atoms/InkButton/InkButton';
@@ -16,9 +15,7 @@ export function GrimoireTrigger({
 }: GrimoireTriggerProps) {
   const { t } = useTranslation('grimoire');
   const grimoire = useGrimoire();
-  const narrow = useIsNarrow();
-  // Narrow viewports show the modal sheet, which a pinned-on-load panel never opens.
-  const expanded = isOpen ?? (narrow ? grimoire.sheetOpen : grimoire.open);
+  const expanded = isOpen ?? grimoire.visible;
   const isPinned = pinned ?? grimoire.pinned;
   const targetId = controlsId ?? grimoire.panelId;
   const handlePress = onPress ?? (() => grimoire.toggle('trigger'));

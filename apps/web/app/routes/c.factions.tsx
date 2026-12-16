@@ -7,14 +7,10 @@ import {
   type RouterContextProvider,
 } from 'react-router';
 import { FactionsPage } from '../components/pages/FactionsPage/FactionsPage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '../context';
 import { defineActions } from '../lib/define-action';
-import {
-  addFactionSchema,
-  clockIdIntentSchema,
-  emptyIntentSchema,
-} from '../lib/route-schemas';
+import { addFactionSchema, clockIdIntentSchema, emptyIntentSchema } from '../lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const ctx = context as Readonly<RouterContextProvider>;

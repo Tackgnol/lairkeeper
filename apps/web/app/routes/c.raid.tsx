@@ -7,7 +7,7 @@ import {
   type RouterContextProvider,
 } from 'react-router';
 import { RaidPage } from '../components/pages/RaidPage/RaidPage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext } from '../context';
 import { defineActions } from '../lib/define-action';
 import { mapRaidBoardView } from '../lib/raid-board';

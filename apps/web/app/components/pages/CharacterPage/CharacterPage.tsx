@@ -30,8 +30,8 @@ export function CharacterPage({
   ownSheet = false,
 }: CharacterPageProps) {
   const { t } = useTranslation();
-  const roll = useCharacterRoll(character, lastRoll);
   const narrow = useIsNarrow();
+  const roll = useCharacterRoll(character, lastRoll, narrow);
   const rollPanelProps = {
     title: roll.selectedAction.actionKey,
     pool: roll.pool,
@@ -71,6 +71,7 @@ export function CharacterPage({
         revelry={character.revelry}
         vileFriend={character.vileFriend}
         partyCharacters={partyCharacters}
+        ownCharacterId={layout.ownCharacterId}
       />
 
       <div className="wo-char__cols">

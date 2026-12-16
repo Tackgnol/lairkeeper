@@ -1,6 +1,7 @@
 import { type GrimoireLocale, search } from '@wo/grimoire';
 import { useCallback, useEffect, useId, useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useIsNarrow } from '../../hooks/useIsNarrow';
 import { trackEvent } from '../analytics';
 import { useViewMode } from '../view-mode';
 import {
@@ -31,7 +32,7 @@ interface GrimoireState {
 }
 
 type GrimoireAction =
-  | { type: 'toggle' }
+  | { type: 'set_open'; open: boolean }
   | { type: 'close' }
   | { type: 'show'; key: string }
   | { type: 'back' }
@@ -42,15 +43,13 @@ type GrimoireAction =
 
 function grimoireReducer(state: GrimoireState, action: GrimoireAction): GrimoireState {
   switch (action.type) {
-    case 'toggle': {
-      const nextOpen = !state.open;
+    case 'set_open':
       return {
         ...state,
-        open: nextOpen,
-        sheetOpen: nextOpen,
-        focusSeq: nextOpen ? state.focusSeq + 1 : state.focusSeq,
+        open: action.open,
+        sheetOpen: action.open,
+        focusSeq: action.open ? state.focusSeq + 1 : state.focusSeq,
       };
-    }
     case 'close':
       return {
         ...state,
@@ -174,14 +173,17 @@ export function GrimoireProvider({
   };
 
   const currentScreen = state.moment?.screen ?? 'unknown';
+  // A panel pinned open on a wide screen is not showing on a narrow one, where the sheet is the surface.
+  const narrow = useIsNarrow();
+  const visible = narrow ? state.sheetOpen : state.open;
 
   const toggle = (via: GrimoireOpenVia = 'trigger') => {
-    const opening = !state.open;
+    const opening = !visible;
     if (opening) {
       captureActiveOpener();
       trackEvent('grimoire_open', { screen: currentScreen, via });
     }
-    dispatch({ type: 'toggle' });
+    dispatch({ type: 'set_open', open: opening });
     if (!opening) {
       openerRef.current?.focus();
     }
@@ -201,7 +203,7 @@ export function GrimoireProvider({
   };
 
   const show = (key: string, via: GrimoireOpenVia = 'info') => {
-    if (!state.open) {
+    if (!visible) {
       captureActiveOpener();
       trackEvent('grimoire_open', { screen: currentScreen, via });
     }
@@ -250,12 +252,7 @@ export function GrimoireProvider({
   );
 
   useGrimoireShortcut(toggle);
-  useGrimoireFocusAndAnalytics(
-    state.open || state.sheetOpen,
-    state.focusSeq,
-    entry?.key ?? null,
-    titleRef
-  );
+  useGrimoireFocusAndAnalytics(visible, state.focusSeq, entry?.key ?? null, titleRef);
 
   // One-time browser side effects: strip ?grimoire=<key> deep link on mount and clear debounce timer on unmount.
   useEffect(() => {
@@ -277,6 +274,7 @@ export function GrimoireProvider({
   const value: GrimoireContextValue = {
     open: state.open,
     sheetOpen: state.sheetOpen,
+    visible,
     pinned: state.pinned,
     pinnedKey: state.pinnedKey,
     canGoBack: state.history.length > 0,

@@ -1,5 +1,5 @@
 import type { RollResult } from '@wo/contracts';
-import type { CampaignLayoutContextData } from '../../templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../../../lib/campaign-layout';
 
 export interface PhaseShortcut {
   href: string;

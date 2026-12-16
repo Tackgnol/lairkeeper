@@ -1,6 +1,7 @@
-import type { PlayerNavItem } from '../../../lib/player-nav';
+import type { NavItem } from '../../../lib/campaign-nav';
 
 export interface PlayerTabsProps {
-  items: readonly PlayerNavItem[];
+  items: readonly NavItem[];
   currentPath: string;
+  className?: string;
 }
