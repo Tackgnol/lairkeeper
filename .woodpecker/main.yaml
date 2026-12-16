@@ -2,6 +2,14 @@ when:
   event: push
   branch: master
 
+services:
+  - name: postgres
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: lairkeeper
+
 steps:
   - name: install
     image: node:22-slim
@@ -11,6 +19,8 @@ steps:
 
   - name: verify
     image: node:22-slim
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/lairkeeper
     commands:
       - corepack enable
       - pnpm lint
@@ -20,7 +30,26 @@ steps:
       - pnpm build
 
   - name: e2e
-    image: mcr.microsoft.com/playwright:v1.52.0-noble
+    # Must equal @playwright/test in package.json exactly
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    environment:
+      CI: "1"
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/lairkeeper
     commands:
-      - corepack enable
+      - command -v corepack >/dev/null && corepack enable || npm install -g pnpm@10.33.4
+      - |
+        for i in $(seq 1 30); do
+          if pnpm --filter @wo/db exec node --input-type=module -e "import pg from 'postgres'; const s = pg(process.env.DATABASE_URL); await s.unsafe('select 1'); await s.end();" 2>/dev/null; then
+            break
+          fi
+          if [ "$i" -eq 30 ]; then
+            echo "Postgres did not become ready in time" >&2
+            exit 1
+          fi
+          sleep 1
+        done
+      - pnpm build
+      - pnpm db:migrate
+      - pnpm seed
+      - pnpm seed:demo
       - pnpm test:e2e

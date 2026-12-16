@@ -47,6 +47,10 @@ export interface DemoCampaignIds {
   pendingDutyRequestId: string;
 }
 
+function demoUuid(group: number, index: number): string {
+  return `01900000-0000-7000-8000-${String(group).padStart(4, '0')}${String(index).padStart(8, '0')}`;
+}
+
 export const DEMO_JOIN_CODE = 'GNAW 7Q4';
 export const DEMO_GM_USER_ID = 'demo-gm-user';
 export const DEMO_PLAYER_USER_IDS = {
@@ -397,8 +401,9 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
   ];
 
   const roomIds = new Map<string, string>();
-  for (const r of roomDefs) {
-    const id = newId();
+  for (const [idx, r] of roomDefs.entries()) {
+    // Deterministic UUIDv7s so Rough.js room/corridor seeds stay identical across fresh CI database seeds.
+    const id = demoUuid(1, idx + 1);
     roomIds.set(r.key, id);
     await db.insert(dungeonRooms).values({
       id,
@@ -436,8 +441,8 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
   ];
 
   await db.insert(roomLinks).values(
-    linkPairs.map(([a, b]) => ({
-      id: newId(),
+    linkPairs.map(([a, b], idx) => ({
+      id: demoUuid(2, idx + 1),
       campaignId,
       fromRoomId: roomIds.get(a)!,
       toRoomId: roomIds.get(b)!,
