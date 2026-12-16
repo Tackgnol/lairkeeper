@@ -1,8 +1,9 @@
 import { clsx } from 'clsx';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import { Button } from 'react-aria-components';
+import { useMeasuredFrameSize } from '../../../hooks/useMeasuredFrameSize';
 import { useInkSeed } from '../../../lib/ink/ink';
-import type { ButtonFrameSize, InkButtonProps } from './InkButton.models';
+import type { InkButtonProps } from './InkButton.models';
 import { buildButtonFrame, defaultButtonFrameSize } from './InkButton.utils';
 import './InkButton.styles.css';
 
@@ -24,34 +25,7 @@ export function InkButton({
   const seed = useInkSeed(seedKey);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const defaultSize = defaultButtonFrameSize(fullWidth, square);
-  const [measuredSize, setMeasuredSize] = useState<ButtonFrameSize | null>(null);
-
-  useEffect(() => {
-    if (!fullWidth || variant === 'ghost' || typeof ResizeObserver === 'undefined') {
-      return;
-    }
-    const element = buttonRef.current;
-    if (!element) {
-      return;
-    }
-
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      const borderBox = entry?.borderBoxSize?.[0];
-      const nextWidth = Math.round(borderBox?.inlineSize || element.offsetWidth);
-      const nextHeight = Math.round(borderBox?.blockSize || element.offsetHeight);
-      if (nextWidth <= 0 || nextHeight <= 0) {
-        return;
-      }
-      setMeasuredSize((prev) =>
-        prev && prev.width === nextWidth && prev.height === nextHeight
-          ? prev
-          : { width: nextWidth, height: nextHeight }
-      );
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [fullWidth, variant]);
+  const measuredSize = useMeasuredFrameSize(buttonRef, fullWidth && variant !== 'ghost');
 
   const frameSize = fullWidth && measuredSize ? measuredSize : defaultSize;
   const paths = useMemo(
