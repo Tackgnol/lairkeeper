@@ -1,11 +1,30 @@
 {
   "key": "calling-doomseeker",
   "title": "Doomseeker",
-  "crumb": ["Character", "Callings", "Doomseeker"],
+  "crumb": [
+    "Character",
+    "Callings",
+    "Doomseeker"
+  ],
   "appliesTo": [
-    { "screen": "build", "state": { "calling": "doomseeker" } },
-    { "screen": "character", "state": { "calling": "doomseeker" } },
-    { "screen": "my-sheet", "state": { "calling": "doomseeker" } }
+    {
+      "screen": "build",
+      "state": {
+        "calling": "doomseeker"
+      }
+    },
+    {
+      "screen": "character",
+      "state": {
+        "calling": "doomseeker"
+      }
+    },
+    {
+      "screen": "my-sheet",
+      "state": {
+        "calling": "doomseeker"
+      }
+    }
   ],
   "priority": 0,
   "now": {
@@ -30,15 +49,47 @@
     "table": {
       "caption": "Doomseeker traits",
       "rows": [
-        { "label": "Paranoia", "text": "Your dark impulse is paranoid which makes it difficult for you to leave the dungeon, strongly preferring to instead send minions on raids. You must spend 2 stress to suppress any compels outside of the dungeon." },
-        { "label": "Bizarre Body", "text": "You can float through the air with supernatural buoyancy. You don't have gear and therefore no gear defense, but you do have supply. Your teeth are also as dangerous as a weapon." },
-        { "label": "Meticulous", "text": "On a success during a flashback, you gain a dark heart and an ally takes +1d on any follow-up roll." },
-        { "label": "Support", "text": "After an ally rolls, you can spend a dark heart to give them an additional +1d on the roll. How did you prepare them for the challenges to come?" },
-        { "label": "Overseer", "text": "Your minions can resist consequences using their actions, though you take or clear stress instead of them when they do. Explain how you warned them ahead of time to handle the consequence. you also get an extra downtime action which you can only use to recruit minions." }
+        {
+          "label": "Paranoia",
+          "text": "Your dark impulse is paranoid which makes it difficult for you to leave the dungeon, strongly preferring to instead send minions on raids. You must spend 2 stress to suppress any compels outside of the dungeon."
+        },
+        {
+          "label": "Bizarre Body",
+          "text": "You can float through the air with supernatural buoyancy. You don't have gear and therefore no gear defense, but you do have supply. Your teeth are also as dangerous as a weapon."
+        },
+        {
+          "label": "Meticulous",
+          "text": "On a success during a flashback, you gain a dark heart and an ally takes +1d on any follow-up roll."
+        },
+        {
+          "label": "Support",
+          "text": "After an ally rolls, you can spend a dark heart to give them an additional +1d on the roll. How did you prepare them for the challenges to come?"
+        },
+        {
+          "label": "Overseer",
+          "text": "Your minions can resist consequences using their actions, though you take or clear stress instead of them when they do. Explain how you warned them ahead of time to handle the consequence. you also get an extra downtime action which you can only use to recruit minions."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 11 }
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 11
+    }
   },
-  "related": ["build-overview", "character-overview", "minion-packs", "xp", "compels"],
-  "keywords": ["doomseeker", "calling", "primal", "eye rays", "guardian xp", "paranoia", "overseer"]
+  "related": [
+    "build-overview",
+    "character-overview",
+    "minion-packs",
+    "xp",
+    "compels"
+  ],
+  "keywords": [
+    "doomseeker",
+    "calling",
+    "primal",
+    "eye rays",
+    "guardian xp",
+    "paranoia",
+    "overseer"
+  ]
 }

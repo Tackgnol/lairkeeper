@@ -1,11 +1,30 @@
 {
   "key": "calling-brute",
   "title": "Brute",
-  "crumb": ["Character", "Callings", "Brute"],
+  "crumb": [
+    "Character",
+    "Callings",
+    "Brute"
+  ],
   "appliesTo": [
-    { "screen": "build", "state": { "calling": "brute" } },
-    { "screen": "character", "state": { "calling": "brute" } },
-    { "screen": "my-sheet", "state": { "calling": "brute" } }
+    {
+      "screen": "build",
+      "state": {
+        "calling": "brute"
+      }
+    },
+    {
+      "screen": "character",
+      "state": {
+        "calling": "brute"
+      }
+    },
+    {
+      "screen": "my-sheet",
+      "state": {
+        "calling": "brute"
+      }
+    }
   ],
   "priority": 0,
   "now": {
@@ -27,17 +46,54 @@
     "table": {
       "caption": "Brute special abilities",
       "rows": [
-        { "label": "Assault", "text": "You're a force to be reckoned with. On a success in close combat, you can also (choose one): cleave into a nearby enemy - destroy their shield or armor - send them flying." },
-        { "label": "Fury", "text": "When you suffer injury or humiliation, you take +1d if you immediately lash out. On a critical, you clear 1 stress." },
-        { "label": "Living Weapon", "text": "Your body is a deadly weapon and has edges (choose two): concealed - longreach - grappling - ranged - pulverizing - terrifying. How did you end up this way?" },
-        { "label": "Menace", "text": "You put the torment of others over your own safety. You take +1d when you go hard to intimidate or humiliate someone. On a critical, you clear 1 stress." },
-        { "label": "Pack Mule", "text": "You can carry an immense amount. You gain two gear slots, a defense based on them, and a supply slot. Where do you keep all of that extra stuff?" },
-        { "label": "Rawhide", "text": "Your thick hide protects you from harm. You take +1d when resisting physical attacks and spend 1 less stress when you do so. What makes your hide so tough?" },
-        { "label": "Taskmaster", "text": "You gain a downtime action which you can only use to recruit minions or sacrifice to have minions perform a downtime action without paying them gold." }
+        {
+          "label": "Assault",
+          "text": "You're a force to be reckoned with. On a success in close combat, you can also (choose one): cleave into a nearby enemy - destroy their shield or armor - send them flying."
+        },
+        {
+          "label": "Fury",
+          "text": "When you suffer injury or humiliation, you take +1d if you immediately lash out. On a critical, you clear 1 stress."
+        },
+        {
+          "label": "Living Weapon",
+          "text": "Your body is a deadly weapon and has edges (choose two): concealed - longreach - grappling - ranged - pulverizing - terrifying. How did you end up this way?"
+        },
+        {
+          "label": "Menace",
+          "text": "You put the torment of others over your own safety. You take +1d when you go hard to intimidate or humiliate someone. On a critical, you clear 1 stress."
+        },
+        {
+          "label": "Pack Mule",
+          "text": "You can carry an immense amount. You gain two gear slots, a defense based on them, and a supply slot. Where do you keep all of that extra stuff?"
+        },
+        {
+          "label": "Rawhide",
+          "text": "Your thick hide protects you from harm. You take +1d when resisting physical attacks and spend 1 less stress when you do so. What makes your hide so tough?"
+        },
+        {
+          "label": "Taskmaster",
+          "text": "You gain a downtime action which you can only use to recruit minions or sacrifice to have minions perform a downtime action without paying them gold."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 1
+    }
   },
-  "related": ["build-overview", "character-overview", "abilities", "stress"],
-  "keywords": ["brute", "calling", "rage", "brawler", "strength", "taskmaster", "pack mule"]
+  "related": [
+    "build-overview",
+    "character-overview",
+    "abilities",
+    "stress"
+  ],
+  "keywords": [
+    "brute",
+    "calling",
+    "rage",
+    "brawler",
+    "strength",
+    "taskmaster",
+    "pack mule"
+  ]
 }

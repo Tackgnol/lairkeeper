@@ -9,6 +9,7 @@ import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../../i18n/config';
+import * as analyticsModule from '../analytics';
 import { GrimoireEntryView } from '../../components/organisms/GrimoireEntryView/GrimoireEntryView';
 import { GrimoireInfoMark } from '../../components/organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { GrimoirePanel } from '../../components/organisms/GrimoirePanel/GrimoirePanel';
@@ -133,6 +134,8 @@ function TestGrimoireHarness({ initialPlan }: { initialPlan?: string }) {
               lines={grimoire.lines}
               relatedItems={related}
               loading={grimoire.loading}
+              loadError={grimoire.loadError}
+              onRetry={grimoire.retryLoad}
               isPinnedEntry={grimoire.pinnedKey !== null}
               canGoBack={grimoire.canGoBack}
               titleRef={grimoire.titleRef}
@@ -332,5 +335,62 @@ describe('G2.6 Grimoire UI', () => {
       (v) => v.impact === 'serious' || v.impact === 'critical'
     );
     expect(phoneSevere).toEqual([]);
+  });
+
+  it('shows a retryable error state when loading fails and recovers on Try again', async () => {
+    let attempts = 0;
+    const flakyLoader = vi.fn(async () => {
+      attempts += 1;
+      if (attempts === 1) {
+        throw new Error('offline');
+      }
+      return FIXTURE_INDEX;
+    });
+
+    render(
+      <GrimoireProvider loader={flakyLoader} roleOverride={ROLE.Gm}>
+        <TestGrimoireHarness initialPlan="ambush" />
+      </GrimoireProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /^Grimoire$/i }));
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Could not open the Grimoire.');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('heading', { level: 2, name: 'Ambush' })).toBeInTheDocument();
+    expect(flakyLoader).toHaveBeenCalledTimes(2);
+  });
+
+  it('debounces grimoire_search analytics until typing pauses and never sends query text', () => {
+    vi.useFakeTimers();
+    const trackSpy = vi.spyOn(analyticsModule, 'trackEvent');
+
+    render(
+      <GrimoireProvider initialIndex={FIXTURE_INDEX} roleOverride={ROLE.Gm}>
+        <TestGrimoireHarness initialPlan="ambush" />
+      </GrimoireProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /^Grimoire$/i }));
+    const searchInput = screen.getByRole('searchbox', { name: 'Search the rules' });
+
+    fireEvent.change(searchInput, { target: { value: 'l' } });
+    fireEvent.change(searchInput, { target: { value: 'lo' } });
+    fireEvent.change(searchInput, { target: { value: 'loo' } });
+    fireEvent.change(searchInput, { target: { value: 'loot' } });
+
+    const beforePause = trackSpy.mock.calls.filter(([name]) => name === 'grimoire_search');
+    expect(beforePause).toHaveLength(0);
+
+    act(() => {
+      vi.advanceTimersByTime(450);
+    });
+
+    const afterPause = trackSpy.mock.calls.filter(([name]) => name === 'grimoire_search');
+    expect(afterPause).toHaveLength(1);
+    expect(afterPause[0]).toEqual(['grimoire_search', { results: 1 }]);
+
+    vi.useRealTimers();
   });
 });

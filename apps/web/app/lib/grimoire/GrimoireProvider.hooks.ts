@@ -3,18 +3,28 @@ import {
   type GrimoireLocale,
   loadGrimoire,
 } from '@wo/grimoire';
-import { type RefObject, useEffect, useState } from 'react';
+import { type RefObject, useCallback, useEffect, useState } from 'react';
 import { trackEvent } from '../analytics';
 import type { GrimoireOpenVia } from './grimoire.models';
 import { isTextInputTarget } from './grimoire.utils';
 
-/** Load the Grimoire locale chunk lazily once needed (first open, or on mount when pinned). */
+export const SEARCH_ANALYTICS_DEBOUNCE_MS = 400;
+
+/** Load the Grimoire locale chunk lazily once needed, tracking failures and supporting retry. */
 export function useLazyGrimoireIndex(
   shouldLoad: boolean,
   locale: GrimoireLocale,
-  initialIndex: GrimoireIndex | null
-): { index: GrimoireIndex | null; loading: boolean } {
+  initialIndex: GrimoireIndex | null,
+  loader: (loc: GrimoireLocale) => Promise<GrimoireIndex> = loadGrimoire
+): { index: GrimoireIndex | null; loading: boolean; loadError: boolean; retryLoad: () => void } {
   const [loaded, setLoaded] = useState<GrimoireIndex | null>(initialIndex);
+  const [failedLocale, setFailedLocale] = useState<GrimoireLocale | null>(null);
+  const [attempt, setAttempt] = useState(0);
+
+  const retryLoad = useCallback(() => {
+    setFailedLocale(null);
+    setAttempt((n) => n + 1);
+  }, []);
 
   useEffect(() => {
     if (!shouldLoad) {
@@ -24,19 +34,27 @@ export function useLazyGrimoireIndex(
       return;
     }
     let cancelled = false;
-    void loadGrimoire(locale).then((next) => {
-      if (!cancelled) {
-        setLoaded(next);
-      }
-    });
+    void loader(locale)
+      .then((next) => {
+        if (!cancelled) {
+          setFailedLocale(null);
+          setLoaded(next);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setFailedLocale(locale);
+        }
+      });
     return () => {
       cancelled = true;
     };
-  }, [shouldLoad, locale, loaded]);
+  }, [shouldLoad, locale, loaded, loader, attempt]);
 
   const index = loaded && loaded.locale === locale ? loaded : initialIndex;
-  const loading = shouldLoad && index === null;
-  return { index, loading };
+  const loadError = shouldLoad && index === null && failedLocale === locale;
+  const loading = shouldLoad && index === null && !loadError;
+  return { index, loading, loadError, retryLoad };
 }
 
 /** Bind global "?" toggle shortcut, ignoring text inputs and modifier keys. */
@@ -79,4 +97,23 @@ export function useGrimoireFocusAndAnalytics(
     }
     trackEvent('grimoire_entry', { key: entryKey });
   }, [open, entryKey]);
+}
+
+/** Emit grimoire_search analytics only after typing pauses (no query text or campaign data). */
+export function useDebouncedSearchAnalytics(
+  query: string,
+  resultCount: number,
+  hasIndex: boolean
+): void {
+  useEffect(() => {
+    if (!hasIndex || !query.trim()) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      trackEvent('grimoire_search', { results: resultCount });
+    }, SEARCH_ANALYTICS_DEBOUNCE_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [query, resultCount, hasIndex]);
 }

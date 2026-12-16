@@ -1,11 +1,30 @@
 {
   "key": "calling-shaman",
   "title": "Shaman",
-  "crumb": ["Character", "Callings", "Shaman"],
+  "crumb": [
+    "Character",
+    "Callings",
+    "Shaman"
+  ],
   "appliesTo": [
-    { "screen": "build", "state": { "calling": "shaman" } },
-    { "screen": "character", "state": { "calling": "shaman" } },
-    { "screen": "my-sheet", "state": { "calling": "shaman" } }
+    {
+      "screen": "build",
+      "state": {
+        "calling": "shaman"
+      }
+    },
+    {
+      "screen": "character",
+      "state": {
+        "calling": "shaman"
+      }
+    },
+    {
+      "screen": "my-sheet",
+      "state": {
+        "calling": "shaman"
+      }
+    }
   ],
   "priority": 0,
   "now": {
@@ -27,17 +46,54 @@
     "table": {
       "caption": "Shaman special abilities",
       "rows": [
-        { "label": "Beastform", "text": "You can spend stress to assume the form of a beast. While in this form, one of your actions swaps ratings with another and you gain either Primal Ability or a special ability from another calling. You also gain a second dark impulse while in this form. All of these are chosen when you first take this ability." },
-        { "label": "Bonded Spirit", "text": "You have a magically bonded spirit or pack instead of minions. It has the companion upgrade and powers (choose two): become invisible - manifest physically - possess the weak-minded - reveal information about the past. It can use each once per cycle." },
-        { "label": "Spirit Whispers", "text": "Your control of chaotic situations pulls information from surrounding spirits. On a success when resisting, you can ask the GM a question or to reveal a secret related to the situation. You also gain a defense against lies, trickery, and stealth." },
-        { "label": "Terror", "text": "Others can't help but reveal their fears. You can spend stress to establish what someone's worst fear is. You take +1d when you act on that knowledge." },
-        { "label": "Weaving", "text": "You effortlessly blend witchcraft with the material or mundane. On a success when casting a spell, you take +1d on any follow-up using a different action." },
-        { "label": "Wild Brews", "text": "You can brew potions of any tier from all witchcraft paths. You also gain a downtime action which you can only use to brew potions." },
-        { "label": "Wrath", "text": "Your desire for payback fuels your witchcraft. When you cast a spell immediately after a resistance roll, you take +1d and it costs no stress to cast." }
+        {
+          "label": "Beastform",
+          "text": "You can spend stress to assume the form of a beast. While in this form, one of your actions swaps ratings with another and you gain either Primal Ability or a special ability from another calling. You also gain a second dark impulse while in this form. All of these are chosen when you first take this ability."
+        },
+        {
+          "label": "Bonded Spirit",
+          "text": "You have a magically bonded spirit or pack instead of minions. It has the companion upgrade and powers (choose two): become invisible - manifest physically - possess the weak-minded - reveal information about the past. It can use each once per cycle."
+        },
+        {
+          "label": "Spirit Whispers",
+          "text": "Your control of chaotic situations pulls information from surrounding spirits. On a success when resisting, you can ask the GM a question or to reveal a secret related to the situation. You also gain a defense against lies, trickery, and stealth."
+        },
+        {
+          "label": "Terror",
+          "text": "Others can't help but reveal their fears. You can spend stress to establish what someone's worst fear is. You take +1d when you act on that knowledge."
+        },
+        {
+          "label": "Weaving",
+          "text": "You effortlessly blend witchcraft with the material or mundane. On a success when casting a spell, you take +1d on any follow-up using a different action."
+        },
+        {
+          "label": "Wild Brews",
+          "text": "You can brew potions of any tier from all witchcraft paths. You also gain a downtime action which you can only use to brew potions."
+        },
+        {
+          "label": "Wrath",
+          "text": "Your desire for payback fuels your witchcraft. When you cast a spell immediately after a resistance roll, you take +1d and it costs no stress to cast."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 7 }
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 7
+    }
   },
-  "related": ["build-overview", "character-overview", "downtime-brew", "abilities"],
-  "keywords": ["shaman", "calling", "witchcraft", "witch", "spirit", "beastform", "potions"]
+  "related": [
+    "build-overview",
+    "character-overview",
+    "downtime-brew",
+    "abilities"
+  ],
+  "keywords": [
+    "shaman",
+    "calling",
+    "witchcraft",
+    "witch",
+    "spirit",
+    "beastform",
+    "potions"
+  ]
 }

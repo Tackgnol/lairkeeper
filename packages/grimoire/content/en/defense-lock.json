@@ -1,8 +1,19 @@
 {
   "key": "defense-lock",
   "title": "Locks",
-  "crumb": ["Dungeon", "Defenses", "Lock"],
-  "appliesTo": [{ "screen": "dungeon", "state": { "defense": "lock" } }],
+  "crumb": [
+    "Dungeon",
+    "Defenses",
+    "Lock"
+  ],
+  "appliesTo": [
+    {
+      "screen": "dungeon",
+      "state": {
+        "defense": "lock"
+      }
+    }
+  ],
   "priority": 0,
   "now": {
     "gm": [
@@ -21,9 +32,25 @@
       "door materials: bars - bone - crystal - ice - iron - magical field - roots - stone - wood",
       "lock mechanisms: arcane - bar - bolt - heavy object - mortise lock - padlock - password - pulley - pressure plate - puzzle - rim lock - timed"
     ],
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
   },
   "gm": "During an invasion, the assigned player rolls the lock's tier; invaders eventually overcome locks if there is no other way forward (Rules Reference 1.4, p. 5).",
-  "related": ["defenses", "duty-lock", "downtime-build", "duties", "repeated-defenses"],
-  "keywords": ["lock", "locks", "door", "mechanism", "defense", "dungeon"]
+  "related": [
+    "defenses",
+    "duty-lock",
+    "downtime-build",
+    "duties",
+    "repeated-defenses"
+  ],
+  "keywords": [
+    "lock",
+    "locks",
+    "door",
+    "mechanism",
+    "defense",
+    "dungeon"
+  ]
 }

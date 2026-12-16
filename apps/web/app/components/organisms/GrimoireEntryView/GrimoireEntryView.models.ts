@@ -10,6 +10,8 @@ export interface GrimoireEntryViewProps {
   values?: GrimoireValues;
   relatedItems?: readonly RelatedLinkItem[];
   loading?: boolean;
+  loadError?: boolean;
+  onRetry?: () => void;
   isPinnedEntry?: boolean;
   canGoBack?: boolean;
   titleRef?: RefObject<HTMLHeadingElement | null>;

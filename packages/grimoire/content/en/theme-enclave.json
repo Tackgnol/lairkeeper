@@ -1,8 +1,19 @@
 {
   "key": "theme-enclave",
   "title": "Enclave",
-  "crumb": ["Setup", "Dungeon theme", "Enclave"],
-  "appliesTo": [{ "screen": "setup", "state": { "theme": "enclave" } }],
+  "crumb": [
+    "Setup",
+    "Dungeon theme",
+    "Enclave"
+  ],
+  "appliesTo": [
+    {
+      "screen": "setup",
+      "state": {
+        "theme": "enclave"
+      }
+    }
+  ],
   "priority": 0,
   "now": {
     "gm": [
@@ -20,18 +31,57 @@
     "table": {
       "caption": "Enclave rooms (Tapping into the Arcane)",
       "rows": [
-        { "label": "Academy", "text": "Young monsters come to study and learn arcane secrets. You can recruit minions from this room. They have Invoke as their primary action and the adept upgrade for free. This room also acts as a creature with a tier equal to the dungeon tier." },
-        { "label": "Crucible", "text": "The mystical power of this room enchants items. Each downtime, it can either produce a single tier 1 magic item or tick a magic item creation clock twice. You must still provide the special requirements for tier 2 and 3 magic items." },
-        { "label": "Greenery", "text": "This garden of voracious plants will devour living prey. Feed them to harvest (choose one): a plant-based shared supply - special ingredients for potions, a few doses of a concoction. The higher the tier, the better the harvest. This room is also a trap equal to your dungeon tier." },
-        { "label": "Library", "text": "Books are the key to knowledge of the world. Once per cycle, the dungeon can establish a fact about the history, cultures, or arcana of the world. You can also flashback to use this again while outside the dungeon." },
-        { "label": "Potion Lab", "text": "Your imps have learned how to make potions. The dungeon chooses a single magic path of which you have a steady supply of all tier 1 potions and a single tier 2 potion." },
-        { "label": "Scrying Pool", "text": "The pool reveals far away scenes. Once per cycle, the dungeon can establish a fact about an NPC's recent activity. You can also flashback to use this again while outside the dungeon. What question or object do you present to the pool to guide its gaze?" },
-        { "label": "Spawning Chamber", "text": "Minions are grown or summoned here, easily replacing your losses. Once per dungeon defense, a copy of a slain minion pack can burst forth from this spawning chamber. You can also add the expendable upgrade to minions for free." }
+        {
+          "label": "Academy",
+          "text": "Young monsters come to study and learn arcane secrets. You can recruit minions from this room. They have Invoke as their primary action and the adept upgrade for free. This room also acts as a creature with a tier equal to the dungeon tier."
+        },
+        {
+          "label": "Crucible",
+          "text": "The mystical power of this room enchants items. Each downtime, it can either produce a single tier 1 magic item or tick a magic item creation clock twice. You must still provide the special requirements for tier 2 and 3 magic items."
+        },
+        {
+          "label": "Greenery",
+          "text": "This garden of voracious plants will devour living prey. Feed them to harvest (choose one): a plant-based shared supply - special ingredients for potions, a few doses of a concoction. The higher the tier, the better the harvest. This room is also a trap equal to your dungeon tier."
+        },
+        {
+          "label": "Library",
+          "text": "Books are the key to knowledge of the world. Once per cycle, the dungeon can establish a fact about the history, cultures, or arcana of the world. You can also flashback to use this again while outside the dungeon."
+        },
+        {
+          "label": "Potion Lab",
+          "text": "Your imps have learned how to make potions. The dungeon chooses a single magic path of which you have a steady supply of all tier 1 potions and a single tier 2 potion."
+        },
+        {
+          "label": "Scrying Pool",
+          "text": "The pool reveals far away scenes. Once per cycle, the dungeon can establish a fact about an NPC's recent activity. You can also flashback to use this again while outside the dungeon. What question or object do you present to the pool to guide its gaze?"
+        },
+        {
+          "label": "Spawning Chamber",
+          "text": "Minions are grown or summoned here, easily replacing your losses. Once per dungeon defense, a copy of a slain minion pack can burst forth from this spawning chamber. You can also add the expendable upgrade to minions for free."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
   },
   "gm": "Enclave rooms center on arcane magic, potions, knowledge, and enchanted items; Twisted Landscape acts as both a trap and a trick at dungeon tier.",
-  "related": ["setup-overview", "dungeon-overview", "rooms", "downtime-incant", "downtime-brew"],
-  "keywords": ["enclave", "theme", "arcane", "twisted landscape", "academy", "crucible", "potion lab", "scrying pool"]
+  "related": [
+    "setup-overview",
+    "dungeon-overview",
+    "rooms",
+    "downtime-incant",
+    "downtime-brew"
+  ],
+  "keywords": [
+    "enclave",
+    "theme",
+    "arcane",
+    "twisted landscape",
+    "academy",
+    "crucible",
+    "potion lab",
+    "scrying pool"
+  ]
 }

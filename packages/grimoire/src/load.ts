@@ -9,8 +9,6 @@ import { grimoireEntrySchema } from './entry.schemas.js';
 
 const PLACEHOLDER_PATTERN = /\{([a-zA-Z0-9_]+)\}/g;
 
-const cache = new Map<GrimoireLocale, Promise<GrimoireIndex>>();
-
 function extractFileKey(filePath: string): string {
   const normalized = filePath.replaceAll('\\', '/');
   const fileName = normalized.slice(normalized.lastIndexOf('/') + 1);
@@ -107,28 +105,58 @@ export function buildGrimoireIndex(
   return { locale, entries, list };
 }
 
-/** Lazily load and validate the Grimoire index for a locale, caching per locale. */
-export function loadGrimoire(locale: GrimoireLocale = 'en'): Promise<GrimoireIndex> {
-  const normalized: GrimoireLocale = locale === 'pl' ? 'pl' : 'en';
-  const cached = cache.get(normalized);
-  if (cached) {
-    return cached;
+export type LocaleFetcher = (locale: GrimoireLocale) => Promise<RawGrimoireModules>;
+
+async function defaultFetchLocale(locale: GrimoireLocale): Promise<RawGrimoireModules> {
+  if (locale === 'pl') {
+    const { plModules } = await import('./locale-pl.js');
+    return plModules;
   }
+  const { enModules } = await import('./locale-en.js');
+  return enModules;
+}
 
-  const promise = (async () => {
-    const { enModules } = await import('./locale-en.js');
-    if (normalized === 'pl') {
-      const { plModules } = await import('./locale-pl.js');
-      return buildGrimoireIndex(enModules, 'pl', plModules);
+/** Create a cached Grimoire loader that evicts rejected promises so failed loads can be retried. */
+export function createGrimoireLoader(fetchLocale: LocaleFetcher = defaultFetchLocale) {
+  const localCache = new Map<GrimoireLocale, Promise<GrimoireIndex>>();
+
+  const load = (locale: GrimoireLocale = 'en'): Promise<GrimoireIndex> => {
+    const normalized: GrimoireLocale = locale === 'pl' ? 'pl' : 'en';
+    const cached = localCache.get(normalized);
+    if (cached) {
+      return cached;
     }
-    return buildGrimoireIndex(enModules, 'en');
-  })();
 
-  cache.set(normalized, promise);
-  return promise;
+    const promise = (async () => {
+      const enRaw = await fetchLocale('en');
+      if (normalized === 'pl') {
+        const plRaw = await fetchLocale('pl');
+        return buildGrimoireIndex(enRaw, 'pl', plRaw);
+      }
+      return buildGrimoireIndex(enRaw, 'en');
+    })().catch((err: unknown) => {
+      localCache.delete(normalized);
+      throw err;
+    });
+
+    localCache.set(normalized, promise);
+    return promise;
+  };
+
+  return {
+    load,
+    clear: () => localCache.clear(),
+  };
+}
+
+const defaultLoader = createGrimoireLoader();
+
+/** Lazily load and validate the Grimoire index for a locale, caching successful loads per locale. */
+export function loadGrimoire(locale: GrimoireLocale = 'en'): Promise<GrimoireIndex> {
+  return defaultLoader.load(locale);
 }
 
 /** Clear cached locale promises (primarily for tests). */
 export function clearGrimoireCache(): void {
-  cache.clear();
+  defaultLoader.clear();
 }

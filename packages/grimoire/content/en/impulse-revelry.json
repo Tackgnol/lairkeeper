@@ -1,7 +1,10 @@
 {
   "key": "impulse-revelry",
   "title": "Dark impulse and revelry",
-  "crumb": ["Character", "Impulse & revelry"],
+  "crumb": [
+    "Character",
+    "Impulse & revelry"
+  ],
   "appliesTo": [],
   "priority": 0,
   "now": {
@@ -21,14 +24,37 @@
     "table": {
       "caption": "Character impulses and revelries",
       "rows": [
-        { "label": "Dark impulse", "text": "bigmouth - cruel - deranged - fickle - obsessed - paranoid - reckless - vengeful" },
-        { "label": "Revelry", "text": "craving - drinking - gambling - occult - violence - worship" },
-        { "label": "Go feral", "text": "immediately compelled; abilities used during this action cost no stress." }
+        {
+          "label": "Dark impulse",
+          "text": "bigmouth - cruel - deranged - fickle - obsessed - paranoid - reckless - vengeful"
+        },
+        {
+          "label": "Revelry",
+          "text": "craving - drinking - gambling - occult - violence - worship"
+        },
+        {
+          "label": "Go feral",
+          "text": "immediately compelled; abilities used during this action cost no stress."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 1
+    }
   },
   "gm": "Rules Reference 1.4 (p. 1, p. 4): Follow a compel to gain a dark heart or spend stress to suppress it. Overdoing it from loot causes an unresistable consequence based on the character's revelry.",
-  "related": ["compels", "stress", "dark-hearts", "step-count-loot"],
-  "keywords": ["dark impulse", "revelry", "compel", "overdo it", "feral"]
+  "related": [
+    "compels",
+    "stress",
+    "dark-hearts",
+    "step-count-loot"
+  ],
+  "keywords": [
+    "dark impulse",
+    "revelry",
+    "compel",
+    "overdo it",
+    "feral"
+  ]
 }

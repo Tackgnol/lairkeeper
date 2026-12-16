@@ -6,6 +6,7 @@ import { renderLines } from './lines.js';
 import {
   buildGrimoireIndex,
   clearGrimoireCache,
+  createGrimoireLoader,
   extractPlaceholders,
   loadGrimoire,
 } from './load.js';
@@ -135,6 +136,22 @@ describe('G1.6 Grimoire content integrity', () => {
     for (const entry of plIndex.list) {
       expect(entry.untranslated).toBe(true);
     }
+  });
+
+  it('evicts a rejected load from the cache so a subsequent call retries and succeeds', async () => {
+    let calls = 0;
+    const loader = createGrimoireLoader(async () => {
+      calls += 1;
+      if (calls === 1) {
+        throw new Error('chunk network error');
+      }
+      return modulesFrom([makeEntry({ key: 'raid-overview', appliesTo: [{ screen: 'raid' }] })]);
+    });
+
+    await expect(loader.load('en')).rejects.toThrow(/chunk network error/);
+    const recovered = await loader.load('en');
+    expect(calls).toBe(2);
+    expect(recovered.entries.has('raid-overview')).toBe(true);
   });
 });
 

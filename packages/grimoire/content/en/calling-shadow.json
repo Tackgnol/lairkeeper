@@ -1,11 +1,30 @@
 {
   "key": "calling-shadow",
   "title": "Shadow",
-  "crumb": ["Character", "Callings", "Shadow"],
+  "crumb": [
+    "Character",
+    "Callings",
+    "Shadow"
+  ],
   "appliesTo": [
-    { "screen": "build", "state": { "calling": "shadow" } },
-    { "screen": "character", "state": { "calling": "shadow" } },
-    { "screen": "my-sheet", "state": { "calling": "shadow" } }
+    {
+      "screen": "build",
+      "state": {
+        "calling": "shadow"
+      }
+    },
+    {
+      "screen": "character",
+      "state": {
+        "calling": "shadow"
+      }
+    },
+    {
+      "screen": "my-sheet",
+      "state": {
+        "calling": "shadow"
+      }
+    }
   ],
   "priority": 0,
   "now": {
@@ -27,17 +46,54 @@
     "table": {
       "caption": "Shadow special abilities",
       "rows": [
-        { "label": "Dark Mind", "text": "You can compel other PCs to action just as if the GM had compelled them. If they accept, you gain a dark heart. If they decline, you take stress. The GM is still the final judge of what is an appropriate compel." },
-        { "label": "Poisoner", "text": "Making or procuring poisons is second nature for you. You have a steady supply of the following tier 1 concoction poisons: blinding - disorienting - slowing - nauseating. You also gain two supply slots which you can only use for them." },
-        { "label": "Pounce", "text": "You recognize the perfect timing to strike. You take +1d when you catch someone by surprise. On a critical, you clear 1 stress." },
-        { "label": "Slippery", "text": "You're tough to pin down. On a success when resisting an enemy attack, you can also (choose one): disappear from their sight - pick their pocket - reposition behind them." },
-        { "label": "Stalker", "text": "Your lurking presence forces foolish action. On a success while moving stealthily, NPCs near you (choose one): do something stupid due to paranoia - reveal a secret." },
-        { "label": "Sticky Fingers", "text": "You always manage to come away with something of value. You get 1 extra gold each loot roll and can control up to 4 gold without raising suspicion. Also, once during each raid, you can establish the location of some good loot nearby." },
-        { "label": "Unseen Hand", "text": "When you assist an ally, you only take consequences if they roll a failure. If they roll a critical, you clear 1 stress. Why do they not know you're helping them?" }
+        {
+          "label": "Dark Mind",
+          "text": "You can compel other PCs to action just as if the GM had compelled them. If they accept, you gain a dark heart. If they decline, you take stress. The GM is still the final judge of what is an appropriate compel."
+        },
+        {
+          "label": "Poisoner",
+          "text": "Making or procuring poisons is second nature for you. You have a steady supply of the following tier 1 concoction poisons: blinding - disorienting - slowing - nauseating. You also gain two supply slots which you can only use for them."
+        },
+        {
+          "label": "Pounce",
+          "text": "You recognize the perfect timing to strike. You take +1d when you catch someone by surprise. On a critical, you clear 1 stress."
+        },
+        {
+          "label": "Slippery",
+          "text": "You're tough to pin down. On a success when resisting an enemy attack, you can also (choose one): disappear from their sight - pick their pocket - reposition behind them."
+        },
+        {
+          "label": "Stalker",
+          "text": "Your lurking presence forces foolish action. On a success while moving stealthily, NPCs near you (choose one): do something stupid due to paranoia - reveal a secret."
+        },
+        {
+          "label": "Sticky Fingers",
+          "text": "You always manage to come away with something of value. You get 1 extra gold each loot roll and can control up to 4 gold without raising suspicion. Also, once during each raid, you can establish the location of some good loot nearby."
+        },
+        {
+          "label": "Unseen Hand",
+          "text": "When you assist an ally, you only take consequences if they roll a failure. If they roll a critical, you clear 1 stress. Why do they not know you're helping them?"
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 6 }
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 6
+    }
   },
-  "related": ["build-overview", "character-overview", "gold", "compels"],
-  "keywords": ["shadow", "calling", "prowler", "rogue", "stealth", "poisoner", "sticky fingers"]
+  "related": [
+    "build-overview",
+    "character-overview",
+    "gold",
+    "compels"
+  ],
+  "keywords": [
+    "shadow",
+    "calling",
+    "prowler",
+    "rogue",
+    "stealth",
+    "poisoner",
+    "sticky fingers"
+  ]
 }

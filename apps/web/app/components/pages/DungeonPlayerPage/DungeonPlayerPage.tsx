@@ -1,4 +1,4 @@
-import { cycleStepKeyAt } from '@wo/contracts';
+import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useDungeonRoomSelection } from '../../../hooks/use-dungeon-room-selection';

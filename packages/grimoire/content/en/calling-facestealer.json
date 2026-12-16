@@ -1,11 +1,30 @@
 {
   "key": "calling-facestealer",
   "title": "Facestealer",
-  "crumb": ["Character", "Callings", "Facestealer"],
+  "crumb": [
+    "Character",
+    "Callings",
+    "Facestealer"
+  ],
   "appliesTo": [
-    { "screen": "build", "state": { "calling": "facestealer" } },
-    { "screen": "character", "state": { "calling": "facestealer" } },
-    { "screen": "my-sheet", "state": { "calling": "facestealer" } }
+    {
+      "screen": "build",
+      "state": {
+        "calling": "facestealer"
+      }
+    },
+    {
+      "screen": "character",
+      "state": {
+        "calling": "facestealer"
+      }
+    },
+    {
+      "screen": "my-sheet",
+      "state": {
+        "calling": "facestealer"
+      }
+    }
   ],
   "priority": 0,
   "now": {
@@ -33,17 +52,55 @@
     "table": {
       "caption": "Facestealer special abilities",
       "rows": [
-        { "label": "Dramatic Reveal", "text": "You can reveal yourself with impeccable timing, taking advantage of people's shock. You take +1d on any action immediately after you reveal your true form." },
-        { "label": "Embodiment", "text": "You take on physical and personality traits of your faces. Each face has one action that it is especially good at and you act as if your rating is always at least 2d with it. On a critical with that action while in that face, you gain 1 wicked xp." },
-        { "label": "Grotesque Mutations", "text": "When you shift into a form, you can instead shift into a grotesque version of the form, such as having multiple heads or the limbs are backwards. You take +1d when horrifying someone with your appearance and on a success, you gain a dark heart." },
-        { "label": "Meddling", "text": "You excel at manipulating factions from within. You gain a downtime action that you can only use to try to tick faction clocks forwards or backwards. You're assumed to be using forms during this time, though you don't need to pay stress." },
-        { "label": "Perfect Entrance", "text": "You can spend stress to appear in any scene already shifted into one of your faces as long as you can reasonably explain how that face got there. When you do so, make a separate engagement roll to determine how good your cover is." },
-        { "label": "Shifting Tricks", "text": "You push your shifting powers to the limit and have learned a few useful tricks. You can spend stress to do one of the following for a few moments (choose one): climb on walls like a spider - grow a weapon from your body - turn into a puddle of goo." },
-        { "label": "Thought Thief", "text": "You can skim the surface thoughts of those unaware of your true nature. When you enter a scene shapeshifted, you can establish a single fact that one of them has on their minds at that moment. You take +1d when you act on that knowledge." }
+        {
+          "label": "Dramatic Reveal",
+          "text": "You can reveal yourself with impeccable timing, taking advantage of people's shock. You take +1d on any action immediately after you reveal your true form."
+        },
+        {
+          "label": "Embodiment",
+          "text": "You take on physical and personality traits of your faces. Each face has one action that it is especially good at and you act as if your rating is always at least 2d with it. On a critical with that action while in that face, you gain 1 wicked xp."
+        },
+        {
+          "label": "Grotesque Mutations",
+          "text": "When you shift into a form, you can instead shift into a grotesque version of the form, such as having multiple heads or the limbs are backwards. You take +1d when horrifying someone with your appearance and on a success, you gain a dark heart."
+        },
+        {
+          "label": "Meddling",
+          "text": "You excel at manipulating factions from within. You gain a downtime action that you can only use to try to tick faction clocks forwards or backwards. You're assumed to be using forms during this time, though you don't need to pay stress."
+        },
+        {
+          "label": "Perfect Entrance",
+          "text": "You can spend stress to appear in any scene already shifted into one of your faces as long as you can reasonably explain how that face got there. When you do so, make a separate engagement roll to determine how good your cover is."
+        },
+        {
+          "label": "Shifting Tricks",
+          "text": "You push your shifting powers to the limit and have learned a few useful tricks. You can spend stress to do one of the following for a few moments (choose one): climb on walls like a spider - grow a weapon from your body - turn into a puddle of goo."
+        },
+        {
+          "label": "Thought Thief",
+          "text": "You can skim the surface thoughts of those unaware of your true nature. When you enter a scene shapeshifted, you can establish a single fact that one of them has on their minds at that moment. You take +1d when you act on that knowledge."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 12 }
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 12
+    }
   },
-  "related": ["build-overview", "character-overview", "impulse-revelry", "pocketing", "factions-overview"],
-  "keywords": ["facestealer", "calling", "primal", "shapeshifting", "faces", "grafting", "hunted"]
+  "related": [
+    "build-overview",
+    "character-overview",
+    "impulse-revelry",
+    "pocketing",
+    "factions-overview"
+  ],
+  "keywords": [
+    "facestealer",
+    "calling",
+    "primal",
+    "shapeshifting",
+    "faces",
+    "grafting",
+    "hunted"
+  ]
 }

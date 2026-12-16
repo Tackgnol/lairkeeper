@@ -13,6 +13,8 @@
   "shortcutHint": "Press ? to open or close",
   "notTranslated": "Not translated yet",
   "opening": "Opening the Grimoire…",
+  "loadError": "Could not open the Grimoire.",
+  "retry": "Try again",
   "noMatches": "No entries match",
   "close": "Close the Grimoire",
   "openHint": "Open the Grimoire",

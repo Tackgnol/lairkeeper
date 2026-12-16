@@ -1,6 +1,7 @@
 import { ROLE } from '@wo/contracts';
 import { renderLines } from '@wo/grimoire';
 import { useTranslation } from 'react-i18next';
+import { InkButton } from '../../atoms/InkButton/InkButton';
 import { GmNote } from '../../molecules/GmNote/GmNote';
 import { GrimoireEntryNav } from '../../molecules/GrimoireEntryNav/GrimoireEntryNav';
 import { GrimoireSectionLabel } from '../../molecules/GrimoireSectionLabel/GrimoireSectionLabel';
@@ -17,6 +18,8 @@ export function GrimoireEntryView({
   values,
   relatedItems = [],
   loading = false,
+  loadError = false,
+  onRetry,
   isPinnedEntry = false,
   canGoBack = false,
   titleRef,
@@ -25,6 +28,19 @@ export function GrimoireEntryView({
   onBackToNow,
 }: GrimoireEntryViewProps) {
   const { t } = useTranslation('grimoire');
+
+  if (loadError) {
+    return (
+      <div role="alert" className="wo-grim-entry__error">
+        <p>{t('loadError')}</p>
+        {onRetry ? (
+          <InkButton variant="secondary" seedKey="grimoire-retry" onPress={onRetry}>
+            {t('retry')}
+          </InkButton>
+        ) : null}
+      </div>
+    );
+  }
 
   if (loading || !entry) {
     return (

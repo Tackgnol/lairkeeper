@@ -30,9 +30,11 @@ export type {
 export {
   buildGrimoireIndex,
   clearGrimoireCache,
+  createGrimoireLoader,
   extractPlaceholders,
   loadGrimoire,
 } from './load.js';
+export type { LocaleFetcher } from './load.js';
 export { canRoleViewEntry, isGmOnlyEntry, isOverviewMoment, resolveEntry } from './resolve.js';
 export { renderLines } from './lines.js';
 export { normalizeSearchText, search } from './search.js';

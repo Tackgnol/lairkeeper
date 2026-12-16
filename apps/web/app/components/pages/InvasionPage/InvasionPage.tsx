@@ -1,5 +1,5 @@
-import { ROLE, cycleStepKeyAt } from '@wo/contracts';
-import { dutyPool } from '@wo/rules';
+import { ROLE } from '@wo/contracts';
+import { cycleStepKeyAt, dutyPool } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { useGrimoireMoment } from '../../../lib/grimoire';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';

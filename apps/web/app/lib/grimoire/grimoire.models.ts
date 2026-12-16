@@ -1,4 +1,5 @@
-import type { CycleStepKey, Role } from '@wo/contracts';
+import type { Role } from '@wo/contracts';
+import type { CycleStepKey } from '@wo/rules';
 import type {
   GrimoireIndex,
   GrimoireValues,
@@ -23,6 +24,8 @@ export interface GrimoireContextValue {
   pinnedKey: string | null;
   canGoBack: boolean;
   loading: boolean;
+  loadError: boolean;
+  retryLoad: () => void;
   index: GrimoireIndex | null;
   entry: LoadedGrimoireEntry | null;
   lines: string[];
@@ -45,6 +48,7 @@ export interface GrimoireContextValue {
 export interface GrimoireProviderProps {
   initialPinned?: boolean;
   initialIndex?: GrimoireIndex | null;
+  loader?: (locale: 'en' | 'pl') => Promise<GrimoireIndex>;
   roleOverride?: Role;
   children: ReactNode;
 }

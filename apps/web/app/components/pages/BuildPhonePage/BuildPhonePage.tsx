@@ -1,4 +1,4 @@
-import { cycleStepKeyAt } from '@wo/contracts';
+import { cycleStepKeyAt } from '@wo/rules';
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { useSubmit } from 'react-router';

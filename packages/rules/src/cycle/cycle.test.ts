@@ -1,18 +1,20 @@
-import { CYCLE_STEP_KEYS } from '@wo/contracts';
 import { describe, expect, it } from 'vitest';
 import {
+  CYCLE_STEP_KEYS,
   CYCLE_STEPS,
   advanceStep,
   countLoot,
+  cycleStepKeyAt,
   dungeonTierAfterPillage,
   recovery,
   revertStep,
 } from '#cycle';
 
 describe('WO-022 cycle of play rules', () => {
-  it('defines 12 steps matching CYCLE_STEP_KEYS and advances/reverts cleanly across cycle boundaries', () => {
+  it('defines 12 steps deriving CYCLE_STEP_KEYS and advances/reverts cleanly across cycle boundaries', () => {
     expect(CYCLE_STEPS).toHaveLength(12);
-    expect(CYCLE_STEPS.map((s) => `${s.phase}.${s.stepKey}`)).toEqual([...CYCLE_STEP_KEYS]);
+    expect(CYCLE_STEP_KEYS).toHaveLength(12);
+    expect(cycleStepKeyAt(7)).toBe('raiding.choose_plan');
     expect(advanceStep({ cycleNumber: 1, step: 0 })).toEqual({ cycleNumber: 1, step: 1 });
     expect(advanceStep({ cycleNumber: 7, step: 11 })).toEqual({ cycleNumber: 8, step: 0 });
     expect(revertStep({ cycleNumber: 7, step: 2 })).toEqual({ cycleNumber: 7, step: 1 });

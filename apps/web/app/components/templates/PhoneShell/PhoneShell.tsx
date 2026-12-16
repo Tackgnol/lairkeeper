@@ -62,6 +62,8 @@ export function PhoneShell({ header, footer, bottomNav, wide = false, children }
             lines={grimoire.lines}
             relatedItems={relatedItems}
             loading={grimoire.loading}
+            loadError={grimoire.loadError}
+            onRetry={grimoire.retryLoad}
             isPinnedEntry={grimoire.pinnedKey !== null}
             canGoBack={grimoire.canGoBack}
             titleRef={grimoire.titleRef}

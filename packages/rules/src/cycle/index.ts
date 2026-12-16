@@ -1,4 +1,5 @@
 import type { RollResult } from '@wo/contracts';
+import { z } from 'zod';
 import type {
   CyclePosition,
   CycleStepDef,
@@ -11,7 +12,7 @@ import type {
 
 export * from '#cycle/cycle.models';
 
-export const CYCLE_STEPS: readonly CycleStepDef[] = [
+export const CYCLE_STEPS = [
   { index: 0, phase: 'lurking', phaseOrder: 0, stepKey: 'recovery' },
   { index: 1, phase: 'lurking', phaseOrder: 0, stepKey: 'count_loot' },
   { index: 2, phase: 'lurking', phaseOrder: 0, stepKey: 'downtime' },
@@ -24,7 +25,21 @@ export const CYCLE_STEPS: readonly CycleStepDef[] = [
   { index: 9, phase: 'blowback', phaseOrder: 3, stepKey: 'review_plan' },
   { index: 10, phase: 'blowback', phaseOrder: 3, stepKey: 'roll_blowback' },
   { index: 11, phase: 'blowback', phaseOrder: 3, stepKey: 'resolve_blowback' },
-];
+] as const satisfies readonly CycleStepDef[];
+
+export type CycleStepKey =
+  `${(typeof CYCLE_STEPS)[number]['phase']}.${(typeof CYCLE_STEPS)[number]['stepKey']}`;
+
+export const CYCLE_STEP_KEYS = CYCLE_STEPS.map(
+  (s) => `${s.phase}.${s.stepKey}` as CycleStepKey
+) as [CycleStepKey, ...CycleStepKey[]];
+
+export const cycleStepKeySchema = z.enum(CYCLE_STEP_KEYS);
+
+/** Map a 0..11 campaign cycle step index to its canonical CycleStepKey. */
+export function cycleStepKeyAt(stepIndex: number): CycleStepKey {
+  return CYCLE_STEP_KEYS[stepIndex] ?? CYCLE_STEP_KEYS[0];
+}
 
 /** Advance one step through the 12-step cycle, incrementing cycleNumber when wrapping from 11 to 0. */
 export function advanceStep(pos: CyclePosition): CyclePosition {

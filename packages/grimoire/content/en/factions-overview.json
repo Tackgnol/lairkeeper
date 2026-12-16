@@ -1,8 +1,14 @@
 {
   "key": "factions-overview",
   "title": "Factions",
-  "crumb": ["Factions"],
-  "appliesTo": [{ "screen": "factions" }],
+  "crumb": [
+    "Factions"
+  ],
+  "appliesTo": [
+    {
+      "screen": "factions"
+    }
+  ],
   "priority": 0,
   "now": {
     "gm": [
@@ -25,15 +31,43 @@
     "table": {
       "caption": "Faction rolls",
       "rows": [
-        { "label": "Failure", "text": "No ticks." },
-        { "label": "Mixed", "text": "1 tick." },
-        { "label": "Success", "text": "2 ticks." },
-        { "label": "Critical", "text": "3 ticks or finish clock." }
+        {
+          "label": "Failure",
+          "text": "No ticks."
+        },
+        {
+          "label": "Mixed",
+          "text": "1 tick."
+        },
+        {
+          "label": "Success",
+          "text": "2 ticks."
+        },
+        {
+          "label": "Critical",
+          "text": "3 ticks or finish clock."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Faction Sheets 1.4",
+      "page": 1
+    }
   },
   "gm": "Mark the dungeon with a symbol, mark raid locations with an X, and draw terrain features such as rivers to connect to the map.",
-  "related": ["faction-tiers", "faction-clocks", "faction-rolls", "clocks", "raid-overview"],
-  "keywords": ["factions", "tier", "clocks", "map", "sandbox", "faction roll"]
+  "related": [
+    "faction-tiers",
+    "faction-clocks",
+    "faction-rolls",
+    "clocks",
+    "raid-overview"
+  ],
+  "keywords": [
+    "factions",
+    "tier",
+    "clocks",
+    "map",
+    "sandbox",
+    "faction roll"
+  ]
 }

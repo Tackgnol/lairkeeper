@@ -1,8 +1,19 @@
 {
   "key": "defense-trap",
   "title": "Traps",
-  "crumb": ["Dungeon", "Defenses", "Trap"],
-  "appliesTo": [{ "screen": "dungeon", "state": { "defense": "trap" } }],
+  "crumb": [
+    "Dungeon",
+    "Defenses",
+    "Trap"
+  ],
+  "appliesTo": [
+    {
+      "screen": "dungeon",
+      "state": {
+        "defense": "trap"
+      }
+    }
+  ],
   "priority": 0,
   "now": {
     "gm": [
@@ -21,9 +32,25 @@
       "mechanisms: crushing wall - darts - spikes - fire - boulder - sawblade - pendulum blade - gas - lightning coil - lightning arc - swing blade - explosive barrel - pitfall - floor blade",
       "triggers: pressure plate - tripwire - magical detection - illusion or disguise - sound - item removal - false door"
     ],
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
   },
   "gm": "During an invasion, traps activate in close proximity and roll their tier; they cannot damage the same adventurer twice in a row unless they are alone (Rules Reference 1.4, p. 5).",
-  "related": ["defenses", "duty-trap", "downtime-build", "duties", "repeated-defenses"],
-  "keywords": ["trap", "traps", "mechanism", "trigger", "defense", "dungeon"]
+  "related": [
+    "defenses",
+    "duty-trap",
+    "downtime-build",
+    "duties",
+    "repeated-defenses"
+  ],
+  "keywords": [
+    "trap",
+    "traps",
+    "mechanism",
+    "trigger",
+    "defense",
+    "dungeon"
+  ]
 }

@@ -11,6 +11,20 @@
   font-size: 16px;
 }
 
+.wo-grim-entry__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  color: var(--wo-blood);
+  font-size: 16px;
+}
+
+.wo-grim-entry__error p {
+  margin: 0;
+}
+
 .wo-grim-entry__nav {
   display: flex;
   align-items: center;

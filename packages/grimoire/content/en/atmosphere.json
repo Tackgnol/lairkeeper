@@ -1,7 +1,10 @@
 {
   "key": "atmosphere",
   "title": "Dungeon atmosphere",
-  "crumb": ["Dungeon", "Atmosphere"],
+  "crumb": [
+    "Dungeon",
+    "Atmosphere"
+  ],
   "appliesTo": [],
   "priority": 0,
   "now": {
@@ -26,8 +29,24 @@
       "hoard: what makes up the piles of treasure in your hoard?",
       "atmospheric traits (choose two): bright - cold - cluttered - crumbling - dim - echoing - hot - noisy - silent - smelly - spooky."
     ],
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
   },
-  "related": ["dungeon-overview", "calamity-questions", "room-types", "setup-overview"],
-  "keywords": ["atmosphere", "atmospherics", "entrance", "structure", "lighting", "hoard", "traits"]
+  "related": [
+    "dungeon-overview",
+    "calamity-questions",
+    "room-types",
+    "setup-overview"
+  ],
+  "keywords": [
+    "atmosphere",
+    "atmospherics",
+    "entrance",
+    "structure",
+    "lighting",
+    "hoard",
+    "traits"
+  ]
 }

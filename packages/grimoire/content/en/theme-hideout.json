@@ -1,8 +1,19 @@
 {
   "key": "theme-hideout",
   "title": "Hideout",
-  "crumb": ["Setup", "Dungeon theme", "Hideout"],
-  "appliesTo": [{ "screen": "setup", "state": { "theme": "hideout" } }],
+  "crumb": [
+    "Setup",
+    "Dungeon theme",
+    "Hideout"
+  ],
+  "appliesTo": [
+    {
+      "screen": "setup",
+      "state": {
+        "theme": "hideout"
+      }
+    }
+  ],
   "priority": 0,
   "now": {
     "gm": [
@@ -20,18 +31,57 @@
     "table": {
       "caption": "Hideout rooms (Keeping Your Head Low)",
       "rows": [
-        { "label": "Dojo", "text": "The dojo master trains you relentlessly, forging you into a unified team. When you team up, you only take stress on a failure and 6s from different participants count towards rolling a critical. This room also acts as a creature with a tier equal to the dungeon tier." },
-        { "label": "Gambling Den", "text": "You set up a small gambling establishment, attracting monsters from outside your dungeon. You can recruit minions from this room. They always have Trick as their 2d primary action and start with the strapped upgrade for free. This room also acts as a creature with a tier equal to the dungeon tier." },
-        { "label": "Gear Locker", "text": "You always get geared up before leaving the dungeon. You gain a supply slot and have a steady supply of the following concoctions and gear: climbing gear - glowsticks - smoke bombs - tar bombs - throwing weapons - thunderstones - traps." },
-        { "label": "Obstacle Course", "text": "Minions train hard here, honing their skills. When recruited, you can add an extra primary action to minions, but only to Finesse, Scan, or Skulk. This room also acts as a trick equal to the dungeon tier, detailed when the room is built." },
-        { "label": "Planning Room", "text": "You plot out your raids in great detail. You take +1d on engagement rolls for negotiation, stealth, or trickery plans. On a success, you gain a dark heart." },
-        { "label": "Roost", "text": "You have bats, ravens, or other small winged beasts at your service. Each time you plan a raid, the dungeon can establish a fact about the target that your beasts saw from the sky. You can also flashback to use this again while outside the dungeon." },
-        { "label": "Tavern", "text": "You have a raucous tavern complete with a bar, shelves of alcohol, a roaring fire, and usually a scuffle. Your minions gain morale during recovery and take +1d when fighting invaders here. Wandering monsters also show up from time to time." }
+        {
+          "label": "Dojo",
+          "text": "The dojo master trains you relentlessly, forging you into a unified team. When you team up, you only take stress on a failure and 6s from different participants count towards rolling a critical. This room also acts as a creature with a tier equal to the dungeon tier."
+        },
+        {
+          "label": "Gambling Den",
+          "text": "You set up a small gambling establishment, attracting monsters from outside your dungeon. You can recruit minions from this room. They always have Trick as their 2d primary action and start with the strapped upgrade for free. This room also acts as a creature with a tier equal to the dungeon tier."
+        },
+        {
+          "label": "Gear Locker",
+          "text": "You always get geared up before leaving the dungeon. You gain a supply slot and have a steady supply of the following concoctions and gear: climbing gear - glowsticks - smoke bombs - tar bombs - throwing weapons - thunderstones - traps."
+        },
+        {
+          "label": "Obstacle Course",
+          "text": "Minions train hard here, honing their skills. When recruited, you can add an extra primary action to minions, but only to Finesse, Scan, or Skulk. This room also acts as a trick equal to the dungeon tier, detailed when the room is built."
+        },
+        {
+          "label": "Planning Room",
+          "text": "You plot out your raids in great detail. You take +1d on engagement rolls for negotiation, stealth, or trickery plans. On a success, you gain a dark heart."
+        },
+        {
+          "label": "Roost",
+          "text": "You have bats, ravens, or other small winged beasts at your service. Each time you plan a raid, the dungeon can establish a fact about the target that your beasts saw from the sky. You can also flashback to use this again while outside the dungeon."
+        },
+        {
+          "label": "Tavern",
+          "text": "You have a raucous tavern complete with a bar, shelves of alcohol, a roaring fire, and usually a scuffle. Your minions gain morale during recovery and take +1d when fighting invaders here. Wandering monsters also show up from time to time."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 3 }
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 3
+    }
   },
   "gm": "Hideout rooms support subtle raids, teamwork, and faction meddling; Agents of Chaos triggers on a blowback success.",
-  "related": ["setup-overview", "dungeon-overview", "rooms", "faction-clocks", "step-blowback-roll"],
-  "keywords": ["hideout", "theme", "agents of chaos", "dojo", "planning room", "roost", "tavern", "gear locker"]
+  "related": [
+    "setup-overview",
+    "dungeon-overview",
+    "rooms",
+    "faction-clocks",
+    "step-blowback-roll"
+  ],
+  "keywords": [
+    "hideout",
+    "theme",
+    "agents of chaos",
+    "dojo",
+    "planning room",
+    "roost",
+    "tavern",
+    "gear locker"
+  ]
 }

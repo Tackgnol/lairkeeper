@@ -1,4 +1,5 @@
-import { cycleStepKeySchema, roleSchema } from '@wo/contracts';
+import { roleSchema } from '@wo/contracts';
+import { cycleStepKeySchema } from '@wo/rules';
 import { z } from 'zod';
 
 export const SCREEN_IDS = [
@@ -44,7 +45,9 @@ export const ruleTableSchema = z.object({
 
 export const ruleSourceDocSchema = z.enum([
   'Rules Reference 1.4',
-  'Sheets 1.4',
+  'Calling Sheets 1.4',
+  'Dungeon Sheets 1.4',
+  'Faction Sheets 1.4',
   'GM Sheet 1.4',
 ]);
 

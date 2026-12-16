@@ -1,7 +1,10 @@
 {
   "key": "xp",
   "title": "Wicked and reckless XP",
-  "crumb": ["Character", "XP"],
+  "crumb": [
+    "Character",
+    "XP"
+  ],
   "appliesTo": [],
   "priority": 0,
   "now": {
@@ -25,9 +28,25 @@
       "you used your gear or supply in creative ways.",
       "take an action dot when full. mark 1 xp if you played into either being bloodied or going feral this session."
     ],
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 1
+    }
   },
   "gm": "GM Sheet 1.4 (p. 1): Once you take XP for something, you cannot get it again in future sessions for the same act. Do not struggle to find a way that you hit a trigger; it should come naturally or skip it.",
-  "related": ["abilities", "bloodied", "stress", "master-plan", "gear-supply"],
-  "keywords": ["xp", "wicked xp", "reckless xp", "guardian xp", "pleased xp", "advancement"]
+  "related": [
+    "abilities",
+    "bloodied",
+    "stress",
+    "master-plan",
+    "gear-supply"
+  ],
+  "keywords": [
+    "xp",
+    "wicked xp",
+    "reckless xp",
+    "guardian xp",
+    "pleased xp",
+    "advancement"
+  ]
 }

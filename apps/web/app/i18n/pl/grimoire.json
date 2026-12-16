@@ -13,6 +13,8 @@
   "shortcutHint": "Naciśnij ?, aby otworzyć lub zamknąć",
   "notTranslated": "Jeszcze nieprzetłumaczone",
   "opening": "Otwieranie Grimuaru…",
+  "loadError": "Nie udało się otworzyć Grimuaru.",
+  "retry": "Spróbuj ponownie",
   "noMatches": "Brak pasujących wpisów",
   "close": "Zamknij Grimuar",
   "openHint": "Otwórz Grimuar",

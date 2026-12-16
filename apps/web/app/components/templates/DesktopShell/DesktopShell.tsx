@@ -70,6 +70,8 @@ export function DesktopShell({
               lines={grimoire.lines}
               relatedItems={relatedItems}
               loading={grimoire.loading}
+              loadError={grimoire.loadError}
+              onRetry={grimoire.retryLoad}
               isPinnedEntry={grimoire.pinnedKey !== null}
               canGoBack={grimoire.canGoBack}
               titleRef={grimoire.titleRef}

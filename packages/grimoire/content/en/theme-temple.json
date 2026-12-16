@@ -1,8 +1,19 @@
 {
   "key": "theme-temple",
   "title": "Temple",
-  "crumb": ["Setup", "Dungeon theme", "Temple"],
-  "appliesTo": [{ "screen": "setup", "state": { "theme": "temple" } }],
+  "crumb": [
+    "Setup",
+    "Dungeon theme",
+    "Temple"
+  ],
+  "appliesTo": [
+    {
+      "screen": "setup",
+      "state": {
+        "theme": "temple"
+      }
+    }
+  ],
   "priority": 0,
   "now": {
     "gm": [
@@ -20,18 +31,57 @@
     "table": {
       "caption": "Temple rooms (Serving a Greater Power)",
       "rows": [
-        { "label": "Altar", "text": "You can make a sacrifice here, paying cost to gain a dark blessing (choose one): take +1d on a single roll with an item this cycle - take +1d on your next resistance roll - your next failure instead becomes a mixed. The sacrifice must be unique each time you ask for a blessing." },
-        { "label": "Antechamber", "text": "Between the stairway and sanctum on the final level is an impressive room glorifying your deeds in the name of your dark god. Adventurers stop to take note of it, giving you a dark heart and +1d on the engagement roll before a sanctum fight." },
-        { "label": "Augury Circle", "text": "You can flashback to time spent in the circle, reading portents of future events. You can establish a fact in the present about an NPC's next likely action. What portent did the circle show you and how does it manifest in the present?" },
-        { "label": "Dormitory", "text": "Fresh cultists flock to serve your god. You can recruit minions from this room. They always have your god's favored action, chosen when this room is built, as their primary action and start with the mindset (zealous) upgrade for free. This room also acts as a creature with a tier equal to the dungeon tier." },
-        { "label": "Penance Chamber", "text": "Your minions fear punishment more than death and will never betray you. When they fight to the death, they ignore the dice penalty from being bloodied." },
-        { "label": "Reliquary", "text": "This room corrupts and amplifies the magic of up to three items of unholy impact placed within it. When an item is placed, it immediately incants a tier 2 ritual causing a persistent effect within your dungeon related to the specific item." },
-        { "label": "Scriptorium", "text": "Your deeds are recorded in unholy scripture, immediately giving you wicked xp equal to your dungeon tier. You also gain a new wicked xp trigger: Were your actions worthy of your god's notice? Each PC must prove their own worth to gain this xp." }
+        {
+          "label": "Altar",
+          "text": "You can make a sacrifice here, paying cost to gain a dark blessing (choose one): take +1d on a single roll with an item this cycle - take +1d on your next resistance roll - your next failure instead becomes a mixed. The sacrifice must be unique each time you ask for a blessing."
+        },
+        {
+          "label": "Antechamber",
+          "text": "Between the stairway and sanctum on the final level is an impressive room glorifying your deeds in the name of your dark god. Adventurers stop to take note of it, giving you a dark heart and +1d on the engagement roll before a sanctum fight."
+        },
+        {
+          "label": "Augury Circle",
+          "text": "You can flashback to time spent in the circle, reading portents of future events. You can establish a fact in the present about an NPC's next likely action. What portent did the circle show you and how does it manifest in the present?"
+        },
+        {
+          "label": "Dormitory",
+          "text": "Fresh cultists flock to serve your god. You can recruit minions from this room. They always have your god's favored action, chosen when this room is built, as their primary action and start with the mindset (zealous) upgrade for free. This room also acts as a creature with a tier equal to the dungeon tier."
+        },
+        {
+          "label": "Penance Chamber",
+          "text": "Your minions fear punishment more than death and will never betray you. When they fight to the death, they ignore the dice penalty from being bloodied."
+        },
+        {
+          "label": "Reliquary",
+          "text": "This room corrupts and amplifies the magic of up to three items of unholy impact placed within it. When an item is placed, it immediately incants a tier 2 ritual causing a persistent effect within your dungeon related to the specific item."
+        },
+        {
+          "label": "Scriptorium",
+          "text": "Your deeds are recorded in unholy scripture, immediately giving you wicked xp equal to your dungeon tier. You also gain a new wicked xp trigger: Were your actions worthy of your god's notice? Each PC must prove their own worth to gain this xp."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 5 }
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 5
+    }
   },
   "gm": "Temple rooms center on devotion to a dark deity; when a player calls for Unholy Intervention, you decide who is open to consequences.",
-  "related": ["setup-overview", "dungeon-overview", "rooms", "xp", "action-roll"],
-  "keywords": ["temple", "theme", "deity", "unholy intervention", "altar", "reliquary", "scriptorium", "dormitory"]
+  "related": [
+    "setup-overview",
+    "dungeon-overview",
+    "rooms",
+    "xp",
+    "action-roll"
+  ],
+  "keywords": [
+    "temple",
+    "theme",
+    "deity",
+    "unholy intervention",
+    "altar",
+    "reliquary",
+    "scriptorium",
+    "dormitory"
+  ]
 }

@@ -1,5 +1,4 @@
-import { cycleStepKeyAt } from '@wo/contracts';
-import { CYCLE_STEPS } from '@wo/rules';
+import { CYCLE_STEPS, cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form, Link } from 'react-router';
 import { useGrimoireMoment } from '../../../lib/grimoire';

@@ -1,8 +1,14 @@
 {
   "key": "setup-overview",
   "title": "Dungeon setup",
-  "crumb": ["Setup"],
-  "appliesTo": [{ "screen": "setup" }],
+  "crumb": [
+    "Setup"
+  ],
+  "appliesTo": [
+    {
+      "screen": "setup"
+    }
+  ],
   "priority": 0,
   "now": {
     "gm": [
@@ -24,9 +30,26 @@
       "Atmospherics: what sounds and smells greet those who enter?",
       "Hoard: what makes up the piles of treasure in your hoard?"
     ],
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
   },
   "gm": "Establish the dungeon's entrance, structure, lighting, atmospherics, hoard, and imp traits with the table before the first raid.",
-  "related": ["master-plan", "joining", "atmosphere", "dungeon-overview", "cycle-overview"],
-  "keywords": ["setup", "campaign", "dungeon name", "theme", "master plan", "invite", "roster"]
+  "related": [
+    "master-plan",
+    "joining",
+    "atmosphere",
+    "dungeon-overview",
+    "cycle-overview"
+  ],
+  "keywords": [
+    "setup",
+    "campaign",
+    "dungeon name",
+    "theme",
+    "master plan",
+    "invite",
+    "roster"
+  ]
 }

@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@wo/contracts": "workspace:*",
+    "@wo/rules": "workspace:*",
     "zod": "^4.6.7"
   }
 }

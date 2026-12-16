@@ -1,4 +1,5 @@
-import { ROLE, cycleStepKeyAt } from '@wo/contracts';
+import { ROLE } from '@wo/contracts';
+import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
 import { useGrimoireMoment } from '../../../lib/grimoire';

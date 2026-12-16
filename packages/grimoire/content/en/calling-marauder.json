@@ -1,11 +1,30 @@
 {
   "key": "calling-marauder",
   "title": "Marauder",
-  "crumb": ["Character", "Callings", "Marauder"],
+  "crumb": [
+    "Character",
+    "Callings",
+    "Marauder"
+  ],
   "appliesTo": [
-    { "screen": "build", "state": { "calling": "marauder" } },
-    { "screen": "character", "state": { "calling": "marauder" } },
-    { "screen": "my-sheet", "state": { "calling": "marauder" } }
+    {
+      "screen": "build",
+      "state": {
+        "calling": "marauder"
+      }
+    },
+    {
+      "screen": "character",
+      "state": {
+        "calling": "marauder"
+      }
+    },
+    {
+      "screen": "my-sheet",
+      "state": {
+        "calling": "marauder"
+      }
+    }
   ],
   "priority": 0,
   "now": {
@@ -27,17 +46,54 @@
     "table": {
       "caption": "Marauder special abilities",
       "rows": [
-        { "label": "Bulwark", "text": "You're the rock on which your allies lean. You take +1d when resisting consequences for an ally. On a success, the ally takes +1d on any follow-up action." },
-        { "label": "Cohort", "text": "Your minions are always elite, with the mindset (loyal) and companion upgrades. They also have an additional upgrade (choose one): equipped - mindset (fearless) - trained - versatile." },
-        { "label": "Commander", "text": "You exert your will to bolster your minions. You can spend stress or a dark heart to give a minion pack +1d on a roll. You also gain a defense against minion failure." },
-        { "label": "Control", "text": "You fluidly control a fight. On a success when resisting an attack in close combat, you can also (choose one): disarm them - redirect the attack - reposition them nearby." },
-        { "label": "Joy of Battle", "text": "You love nothing more than your own excellence in battle. On a critical while engaged in combat, you clear 1 stress and gain a dark heart." },
-        { "label": "Maniac", "text": "You think nothing of risking life and limb. You take +1d when you go hard and put your own body on the line, but you can't resist any consequences from the roll. On a critical, you clear 1 stress." },
-        { "label": "Tactician", "text": "Battle plans are the key to your success. You take +1d on your first action after an engagement roll. You also gain a defense against raid plans going off track." }
+        {
+          "label": "Bulwark",
+          "text": "You're the rock on which your allies lean. You take +1d when resisting consequences for an ally. On a success, the ally takes +1d on any follow-up action."
+        },
+        {
+          "label": "Cohort",
+          "text": "Your minions are always elite, with the mindset (loyal) and companion upgrades. They also have an additional upgrade (choose one): equipped - mindset (fearless) - trained - versatile."
+        },
+        {
+          "label": "Commander",
+          "text": "You exert your will to bolster your minions. You can spend stress or a dark heart to give a minion pack +1d on a roll. You also gain a defense against minion failure."
+        },
+        {
+          "label": "Control",
+          "text": "You fluidly control a fight. On a success when resisting an attack in close combat, you can also (choose one): disarm them - redirect the attack - reposition them nearby."
+        },
+        {
+          "label": "Joy of Battle",
+          "text": "You love nothing more than your own excellence in battle. On a critical while engaged in combat, you clear 1 stress and gain a dark heart."
+        },
+        {
+          "label": "Maniac",
+          "text": "You think nothing of risking life and limb. You take +1d when you go hard and put your own body on the line, but you can't resist any consequences from the roll. On a critical, you clear 1 stress."
+        },
+        {
+          "label": "Tactician",
+          "text": "Battle plans are the key to your success. You take +1d on your first action after an engagement roll. You also gain a defense against raid plans going off track."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 5 }
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 5
+    }
   },
-  "related": ["build-overview", "character-overview", "abilities", "minion-packs"],
-  "keywords": ["marauder", "calling", "battlemaster", "warrior", "cohort", "tactician", "bulwark"]
+  "related": [
+    "build-overview",
+    "character-overview",
+    "abilities",
+    "minion-packs"
+  ],
+  "keywords": [
+    "marauder",
+    "calling",
+    "battlemaster",
+    "warrior",
+    "cohort",
+    "tactician",
+    "bulwark"
+  ]
 }

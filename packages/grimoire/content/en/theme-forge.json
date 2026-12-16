@@ -1,8 +1,19 @@
 {
   "key": "theme-forge",
   "title": "Forge",
-  "crumb": ["Setup", "Dungeon theme", "Forge"],
-  "appliesTo": [{ "screen": "setup", "state": { "theme": "forge" } }],
+  "crumb": [
+    "Setup",
+    "Dungeon theme",
+    "Forge"
+  ],
+  "appliesTo": [
+    {
+      "screen": "setup",
+      "state": {
+        "theme": "forge"
+      }
+    }
+  ],
   "priority": 0,
   "now": {
     "gm": [
@@ -20,18 +31,57 @@
     "table": {
       "caption": "Forge rooms (The Power of Industry)",
       "rows": [
-        { "label": "Alchemist Lab", "text": "Your imps are always hard at work mixing reagents. You have a steady supply of all tier 1 concoctions." },
-        { "label": "Factory", "text": "Your imps relentlessly sweat away in the factory. Each downtime, they can either produce a single tier 1 contraption or tick a contraption clock twice." },
-        { "label": "Guild Hall", "text": "You let your minions organize to better their working and living conditions. In truth, you ignore their demands, but the illusion of having some control reduces grumbling. The dungeon takes +1d on calamity rolls." },
-        { "label": "Mineshaft", "text": "You dig out a mine, gaining a steady supply of a single non-precious material and make an immediate discovery leading away from the mine. You take +1d on this and all future discovery rolls." },
-        { "label": "Testing Chamber", "text": "You can empower your monster science, for a price. You can pay cost related to your testing to (choose one): remove an item's volatility - increase a concoction in size, scope, or duration - take +1d on your next use with a specific item." },
-        { "label": "Vehicle Bay", "text": "The dungeon has an incredible vehicle, such as a submarine, dirigible, or steamcar. Detail the vehicle and give it edges (choose two): armored - camouflaged - dependable - fast - nimble. Give it a flaw (choose one): clumsy - distinct - noisy - rickety - slow. The vehicle is fully repaired or rebuilt by imps each recovery." },
-        { "label": "Workshop", "text": "You have a well-furnished workshop where your imps and minions can toil away. They take +1d when working on crafting or building projects." }
+        {
+          "label": "Alchemist Lab",
+          "text": "Your imps are always hard at work mixing reagents. You have a steady supply of all tier 1 concoctions."
+        },
+        {
+          "label": "Factory",
+          "text": "Your imps relentlessly sweat away in the factory. Each downtime, they can either produce a single tier 1 contraption or tick a contraption clock twice."
+        },
+        {
+          "label": "Guild Hall",
+          "text": "You let your minions organize to better their working and living conditions. In truth, you ignore their demands, but the illusion of having some control reduces grumbling. The dungeon takes +1d on calamity rolls."
+        },
+        {
+          "label": "Mineshaft",
+          "text": "You dig out a mine, gaining a steady supply of a single non-precious material and make an immediate discovery leading away from the mine. You take +1d on this and all future discovery rolls."
+        },
+        {
+          "label": "Testing Chamber",
+          "text": "You can empower your monster science, for a price. You can pay cost related to your testing to (choose one): remove an item's volatility - increase a concoction in size, scope, or duration - take +1d on your next use with a specific item."
+        },
+        {
+          "label": "Vehicle Bay",
+          "text": "The dungeon has an incredible vehicle, such as a submarine, dirigible, or steamcar. Detail the vehicle and give it edges (choose two): armored - camouflaged - dependable - fast - nimble. Give it a flaw (choose one): clumsy - distinct - noisy - rickety - slow. The vehicle is fully repaired or rebuilt by imps each recovery."
+        },
+        {
+          "label": "Workshop",
+          "text": "You have a well-furnished workshop where your imps and minions can toil away. They take +1d when working on crafting or building projects."
+        }
       ]
     },
-    "source": { "doc": "Sheets 1.4", "page": 2 }
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 2
+    }
   },
   "gm": "Forge rooms focus on industry, monster science, contraptions, and concoctions; Power Source grants +1d once in downtime and once in dungeon defense.",
-  "related": ["setup-overview", "dungeon-overview", "rooms", "downtime-craft", "downtime-build"],
-  "keywords": ["forge", "theme", "industry", "power source", "factory", "workshop", "vehicle bay", "mineshaft"]
+  "related": [
+    "setup-overview",
+    "dungeon-overview",
+    "rooms",
+    "downtime-craft",
+    "downtime-build"
+  ],
+  "keywords": [
+    "forge",
+    "theme",
+    "industry",
+    "power source",
+    "factory",
+    "workshop",
+    "vehicle bay",
+    "mineshaft"
+  ]
 }

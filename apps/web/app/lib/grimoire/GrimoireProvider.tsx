@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../analytics';
 import { useViewMode } from '../view-mode';
 import {
+  useDebouncedSearchAnalytics,
   useGrimoireFocusAndAnalytics,
   useGrimoireShortcut,
   useLazyGrimoireIndex,
@@ -135,6 +136,7 @@ function grimoireReducer(state: GrimoireState, action: GrimoireAction): Grimoire
 export function GrimoireProvider({
   initialPinned = false,
   initialIndex = null,
+  loader,
   roleOverride,
   children,
 }: GrimoireProviderProps) {
@@ -157,10 +159,11 @@ export function GrimoireProvider({
     focusSeq: 0,
   });
 
-  const { index, loading } = useLazyGrimoireIndex(
+  const { index, loading, loadError, retryLoad } = useLazyGrimoireIndex(
     state.open || state.sheetOpen || state.pinned,
     locale,
-    initialIndex
+    initialIndex,
+    loader
   );
 
   const captureActiveOpener = useCallback(() => {
@@ -279,18 +282,12 @@ export function GrimoireProvider({
     return search(index, state.query, role);
   }, [index, state.query, role]);
 
-  const setQuery = useCallback(
-    (next: string) => {
-      dispatch({ type: 'set_query', query: next });
-      if (index && next.trim()) {
-        const count = search(index, next, role).length;
-        trackEvent('grimoire_search', { results: count });
-      }
-    },
-    [index, role]
-  );
+  const setQuery = useCallback((next: string) => {
+    dispatch({ type: 'set_query', query: next });
+  }, []);
 
   useGrimoireShortcut(toggle);
+  useDebouncedSearchAnalytics(state.query, results.length, index !== null);
   useGrimoireFocusAndAnalytics(
     state.open || state.sheetOpen,
     state.focusSeq,
@@ -318,6 +315,8 @@ export function GrimoireProvider({
       pinnedKey: state.pinnedKey,
       canGoBack: state.history.length > 0,
       loading,
+      loadError,
+      retryLoad,
       index,
       entry,
       lines,
@@ -344,6 +343,8 @@ export function GrimoireProvider({
       state.history.length,
       state.query,
       loading,
+      loadError,
+      retryLoad,
       index,
       entry,
       lines,

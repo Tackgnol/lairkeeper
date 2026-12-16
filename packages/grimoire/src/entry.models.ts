@@ -1,4 +1,5 @@
-import type { CycleStepKey, Role } from '@wo/contracts';
+import type { Role } from '@wo/contracts';
+import type { CycleStepKey } from '@wo/rules';
 import type { z } from 'zod';
 import type {
   grimoireEntrySchema,

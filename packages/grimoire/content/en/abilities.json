@@ -1,7 +1,10 @@
 {
   "key": "abilities",
   "title": "Calling abilities and flexibility",
-  "crumb": ["Character", "Abilities"],
+  "crumb": [
+    "Character",
+    "Abilities"
+  ],
   "appliesTo": [],
   "priority": 0,
   "now": {
@@ -21,8 +24,22 @@
     "list": [
       "go feral: immediately compelled; abilities used during this action cost no stress."
     ],
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 1
+    }
   },
-  "related": ["xp", "stress", "step-recovery", "build-overview"],
-  "keywords": ["abilities", "calling abilities", "flexibility", "special abilities", "advancement"]
+  "related": [
+    "xp",
+    "stress",
+    "step-recovery",
+    "build-overview"
+  ],
+  "keywords": [
+    "abilities",
+    "calling abilities",
+    "flexibility",
+    "special abilities",
+    "advancement"
+  ]
 }

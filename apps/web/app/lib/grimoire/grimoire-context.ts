@@ -13,6 +13,8 @@ const DEFAULT_GRIMOIRE_CONTEXT: GrimoireContextValue = {
   pinnedKey: null,
   canGoBack: false,
   loading: false,
+  loadError: false,
+  retryLoad: NOOP,
   index: null,
   entry: null,
   lines: [],

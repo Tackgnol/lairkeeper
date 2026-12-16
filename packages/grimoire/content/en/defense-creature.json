@@ -1,8 +1,19 @@
 {
   "key": "defense-creature",
   "title": "Creatures",
-  "crumb": ["Dungeon", "Defenses", "Creature"],
-  "appliesTo": [{ "screen": "dungeon", "state": { "defense": "creature" } }],
+  "crumb": [
+    "Dungeon",
+    "Defenses",
+    "Creature"
+  ],
+  "appliesTo": [
+    {
+      "screen": "dungeon",
+      "state": {
+        "defense": "creature"
+      }
+    }
+  ],
   "priority": 0,
   "now": {
     "gm": [
@@ -20,9 +31,26 @@
     "list": [
       "traits: clever - corrupted - corrosive - diseased - incorporeal - flaming - freezing - magical - oozing - sneaky - strong - swarming - terrifying - tireless - venomous"
     ],
-    "source": { "doc": "Sheets 1.4", "page": 1 }
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
   },
   "gm": "Each dungeon tier increase adds a creature lair of that tier and immediately attracts a creature. Empty lairs also attract a creature each recovery, filling lower tier lairs first (Rules Reference 1.4, p. 4).",
-  "related": ["defenses", "duty-creature", "dungeon-tier", "downtime-recruit", "step-recovery"],
-  "keywords": ["creature", "creatures", "monster", "lair", "traits", "defense", "dungeon"]
+  "related": [
+    "defenses",
+    "duty-creature",
+    "dungeon-tier",
+    "downtime-recruit",
+    "step-recovery"
+  ],
+  "keywords": [
+    "creature",
+    "creatures",
+    "monster",
+    "lair",
+    "traits",
+    "defense",
+    "dungeon"
+  ]
 }
