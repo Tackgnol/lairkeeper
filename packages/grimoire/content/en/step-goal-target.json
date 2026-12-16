@@ -1,0 +1,30 @@
+{
+  "key": "step-goal-target",
+  "title": "Set a goal and target",
+  "crumb": ["Cycle", "Raiding", "Goal and target"],
+  "appliesTo": [{ "screen": "cycle", "step": "raiding.goal_target" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Present faction targets on the map that fit the group's goal and note each target's faction tier.",
+      "If the players cannot agree on a goal or target, settle the dispute with a power struggle."
+    ],
+    "player": [
+      "Choose a raid goal and pick a specific faction target that serves it.",
+      "Compare the target's faction tier with your dungeon tier; equal or higher tier targets add loot dice."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "The players choose a goal and a target. Players come up with a goal to pursue. When indecision or disputes arise, use a power struggle to resolve it.",
+    "list": [
+      "Players look for a target that makes sense for their goal.",
+      "Targets belong to factions, being one small part of the overall faction.",
+      "You are on equal footing with factions at your tier.",
+      "Hitting equal or higher tier targets gives more loot."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "related": ["raid-overview", "step-choose-plan", "pillaging", "faction-tiers", "loot-dice"],
+  "keywords": ["goal", "target", "raid", "factions", "power struggle", "raiding"]
+}

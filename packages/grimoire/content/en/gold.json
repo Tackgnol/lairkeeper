@@ -1,0 +1,32 @@
+{
+  "key": "gold",
+  "title": "Gold and the hoard",
+  "crumb": ["Character", "Gold"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track each character's personal gold up to their cap (normally 3); any extra spills into the dungeon hoard.",
+      "Gold pays for vile friends, factions, minion downtime actions, minion raid support, recruitment, creature attraction, and minion upgrades."
+    ],
+    "player": [
+      "You can control up to three gold at a time unless an ability or campaign mode changes your cap; extra gold goes into the hoard.",
+      "Spend gold on minions, creatures, or help from a vile friend or faction."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Gold is an abstract measure of wealth. It doesn't have to represent actual gold. You can control a max of three gold at a time. Any extra goes into the hoard. Generally gained through loot rolls.",
+    "list": [
+      "A vile friend or faction to help you.",
+      "Minions to perform a downtime action.",
+      "Minions to join you on a raid.",
+      "Recruiting a minion pack.",
+      "Attracting a creature.",
+      "Upgrade a minion pack."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "related": ["step-count-loot", "minion-packs", "vile-friend", "downtime-overview", "loot-dice"],
+  "keywords": ["gold", "hoard", "wealth", "spend gold", "minion upgrade"]
+}

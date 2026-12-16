@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
-export type InkButtonVariant = 'primary' | 'secondary' | 'done' | 'dashed' | 'ghost';
+export type InkButtonVariant = 'primary' | 'secondary' | 'done' | 'dashed' | 'ghost' | 'link';
+export type InkButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonFrameSize {
   width: number;
@@ -10,6 +11,7 @@ export interface ButtonFrameSize {
 export interface InkButtonProps {
   children: ReactNode;
   variant?: InkButtonVariant;
+  size?: InkButtonSize;
   type?: 'button' | 'submit' | 'reset';
   name?: string;
   value?: string;
@@ -18,6 +20,10 @@ export interface InkButtonProps {
   className?: string;
   onPress?: () => void;
   ariaLabel?: string;
+  ariaExpanded?: boolean;
+  ariaControls?: string;
+  ariaKeyshortcuts?: string;
   fullWidth?: boolean;
   square?: boolean;
+  circle?: boolean;
 }

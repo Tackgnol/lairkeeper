@@ -1,0 +1,35 @@
+{
+  "key": "downtime-build",
+  "title": "Build",
+  "crumb": ["Lurking", "Downtime", "Build"],
+  "appliesTo": [{ "screen": "downtime", "state": { "activity": "build" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Set the project tier to match the lock, room, trap, or trick being built.",
+      "Start the roll in dominant position and tick the clock on tier 2 or tier 3 builds."
+    ],
+    "player": [
+      "Build a lock, room, trap, or trick at a project tier equal to its tier.",
+      "Finish tier 1 builds in one action, or tick a 4-segment clock for tier 2 and an 8-segment clock for tier 3."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Build a lock, room, trap, or trick. Project tier = the tier of what you're building.",
+    "list": [
+      "Tier 1: A mixed means you pay cost. A critical gives something extra."
+    ],
+    "table": {
+      "caption": "Project tiers",
+      "rows": [
+        { "label": "Tier 1", "text": "1 Action*" },
+        { "label": "Tier 2", "text": "4-Seg Clock" },
+        { "label": "Tier 3", "text": "8-Seg Clock" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "related": ["downtime-overview", "projects", "building-rooms", "defenses", "rooms"],
+  "keywords": ["build", "downtime", "room", "lock", "trap", "trick", "construction"]
+}

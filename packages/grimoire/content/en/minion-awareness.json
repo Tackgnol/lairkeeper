@@ -1,0 +1,32 @@
+{
+  "key": "minion-awareness",
+  "title": "Minion awareness and starting location",
+  "crumb": ["Invasion", "Minions"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Have players roll 1d for each minion pack's starting location before invaders enter.",
+      "Keep minions unaware until invaders enter a directly adjacent room or something alerts them."
+    ],
+    "player": [
+      "Roll 1d for your minion pack's starting location at the start of an invasion.",
+      "Your minions cannot act on player knowledge until invaders enter an adjacent room or alert them."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Minions can't act on player knowledge until they become aware of invaders. They only become aware when invaders enter rooms directly adjacent to them or they are alerted by some other means.",
+    "table": {
+      "caption": "Starting location rolls (roll 1d for your minion pack)",
+      "rows": [
+        { "label": "Failure", "text": "Start in a terrible situation." },
+        { "label": "Mixed", "text": "Start in a less than ideal situation." },
+        { "label": "Success", "text": "Start in a good situation." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 5 }
+  },
+  "related": ["invasion-process", "invasion-overview", "minion-packs", "pathing"],
+  "keywords": ["minion awareness", "starting location", "unaware", "adjacent", "minion pack", "invasion"]
+}

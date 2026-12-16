@@ -1,0 +1,110 @@
+{
+  "key": "calling-braineater",
+  "title": "Braineater",
+  "crumb": [
+    "Character",
+    "Callings",
+    "Braineater"
+  ],
+  "appliesTo": [
+    {
+      "screen": "build",
+      "state": {
+        "calling": "braineater"
+      }
+    },
+    {
+      "screen": "character",
+      "state": {
+        "calling": "braineater"
+      }
+    },
+    {
+      "screen": "my-sheet",
+      "state": {
+        "calling": "braineater"
+      }
+    }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track whether the Braineater feasted on an intelligent creature's brain during the cycle; if not, mark them bloodied during recovery.",
+      "Braineaters do not clear stress automatically in recovery: weak brains set stress to 3 ticks, and delicious brains clear all stress."
+    ],
+    "player": [
+      "Use your four Psionic Disciplines (Deceive, Dominate, Control, Read) in place of Invoke, spending stress for tier 2 and tier 3 powers with spell dice penalties.",
+      "Feast on a restrained living victim's brain each cycle to clear stress and avoid becoming bloodied in recovery.",
+      "When wicked XP fills, take a discipline dot or a second mastery in a 3-dot discipline."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Voracious Psionic Masters. Psionics: You can spend stress to manifest tier 2 and 3 powers, taking dice penalties like a spell.",
+    "list": [
+      "You can flashback to things such as toying with a prisoner, finding weak brains to munch on, or implanting thoughts.",
+      "deceive / Deception Discipline; dominate / Domination Discipline; control / Telekinesis Discipline; read / Telepathy Discipline",
+      "You no longer clear all stress automatically each recovery. Instead, you feast on brains to handle your stress and hunger. This is possible to do during any scene. This requires a living victim that is subdued or restrained and you're very vulnerable while you take the time to feast.",
+      "Hunger dominates your thoughts. Failing to feast on the brain of a living, intelligent creature at least once per cycle weakens you. You become bloodied during recovery if you failed to feast during the previous cycle.",
+      "Weak brains barely satiate your hunger. This sets your stress clock to 3 ticks regardless of whether you had more or less ticks before.",
+      "Delicious brains from a worthy foe or from a victim with particularly interesting memories completely satiate your hunger. You clear all stress."
+    ],
+    "table": {
+      "caption": "Braineater masteries",
+      "rows": [
+        {
+          "label": "Awareness",
+          "text": "You're constantly scanning the surface thoughts of those around you. You're never surprised by living creatures and can always act first. You can spend stress to have the GM reveal a secret about an NPC the first time you meet them."
+        },
+        {
+          "label": "Devious Intent",
+          "text": "On a critical with a deception power, you gain a dark heart. On a failure, you can choose to spend stress to change the result to a mixed instead."
+        },
+        {
+          "label": "Levitation",
+          "text": "You can levitate as easily as you can walk. You can also spend stress to fly through the sky as swiftly as a hawk for a short time."
+        },
+        {
+          "label": "Mind Blur",
+          "text": "You can spend stress to make anyone not aware of your presence simply unable to notice you until you give them cause to. This lasts for several moments. Once noticed, it is much harder to use it against them again."
+        },
+        {
+          "label": "Null Field",
+          "text": "You can spend stress to create a spherical null-field, within which all magic ceases to function. Anyone who attempts to cast receives a sharp mental rebuke. The sphere itself is crystalline and vulnerable to physical attack or your concentration being broken."
+        },
+        {
+          "label": "Prescience",
+          "text": "Delicious brains can't help but reveal their intentions to you. Any adventurer using a defensive move against your psionic powers takes -1d. When you resist adventurer offensive moves, you take +1d."
+        },
+        {
+          "label": "Thrall",
+          "text": "You can perform a tier 1 ritual to turn a subdued adventurer into a thrall, occupying your minion slot. It has the companion and mindset (loyal) upgrades. It also has an extra action with a rating equal to its tier and a calling ability that represents something it can do. If the ability requires it to spend stress, you can spend stress for them."
+        },
+        {
+          "label": "Warding",
+          "text": "You have honed your telekinetic abilities to maintain a reflexive guard around you. You can spend stress to fully resist a physical attack as if you had used a defense. What form does your guard take?"
+        }
+      ]
+    },
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 10
+    }
+  },
+  "related": [
+    "build-overview",
+    "character-overview",
+    "stress",
+    "step-recovery",
+    "xp"
+  ],
+  "keywords": [
+    "braineater",
+    "calling",
+    "primal",
+    "psionics",
+    "feasting",
+    "disciplines",
+    "thrall"
+  ]
+}

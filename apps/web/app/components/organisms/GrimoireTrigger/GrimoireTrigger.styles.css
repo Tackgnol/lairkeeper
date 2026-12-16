@@ -1,0 +1,49 @@
+.wo-grim-trigger__desktop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wo-grim-trigger__kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  font-family: var(--wo-font-body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--wo-ink-2);
+  border: 1px solid rgba(42, 30, 24, 0.35);
+  border-radius: var(--wo-radius-sm);
+}
+
+.wo-grim-trigger__phone {
+  flex: 0 0 48px;
+  border: 1.5px solid rgba(217, 205, 182, 0.35);
+  color: var(--wo-rail-text);
+}
+
+.wo-grim-trigger__phone:hover,
+.wo-grim-trigger__phone[data-hovered] {
+  border-color: var(--wo-gold);
+  color: var(--wo-paper);
+}
+
+.wo-grim-trigger__phone:focus-visible,
+.wo-grim-trigger__phone[data-focus-visible] {
+  outline-color: var(--wo-gold);
+}
+
+.wo-grim-trigger__pin-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--wo-blood-bright);
+  border: 1.5px solid var(--wo-charcoal);
+}

@@ -1,0 +1,28 @@
+{
+  "key": "compels",
+  "title": "Compels",
+  "crumb": ["GM", "Compels"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Compel the wicked ones' dark impulses and revelries when a scene gives you an opening.",
+      "Award a dark heart when a player follows a compel, or have them spend stress to suppress it."
+    ],
+    "player": [
+      "Follow a compel to gain a dark heart, or spend stress to suppress it.",
+      "You can compel your own wicked one or suggest compels for other players."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Follow a compel and gain a dark heart or spend stress to suppress it.",
+    "list": [
+      "Other players can suggest compels or you can compel your own PC."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "gm": "Keep each character's dark impulse and revelry in front of you on the GM screen and tick them as you compel them during the session.",
+  "related": ["impulse-revelry", "dark-hearts", "stress", "gm-overview", "gm-reminders"],
+  "keywords": ["compels", "dark impulse", "revelry", "dark heart", "suppress", "stress"]
+}

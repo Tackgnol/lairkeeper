@@ -1,0 +1,40 @@
+{
+  "key": "action-roll",
+  "title": "Making an action roll",
+  "crumb": ["Character", "Action roll"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Listen to the player's intention and approach, then leave position and effect at default unless circumstances shift them.",
+      "Offer dark bargains, allow assists or team-ups, and let the player decide to roll or call the action off."
+    ],
+    "player": [
+      "State what you want to accomplish and choose the action that fits your approach.",
+      "Before rolling, you can spend a dark heart, take a dark bargain, go hard, ask for an assist, or team up with allies.",
+      "You can call off the roll after hearing the position and effect."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "1. Detail your intention. What you want to accomplish. 2. Describe your approach. Choose an appropriate action. 3. GM okays the roll or modifies position and effect. 4. You can also modify the roll. 5. Decide to roll or call it off. P/E are left unsaid unless the GM modifies them.",
+    "list": [
+      "Spend a dark heart (+1d)",
+      "Take a dark bargain (+1d)",
+      "Go hard (+effect, -position)",
+      "Get an ally to assist (+effect, but they are open to consequences)",
+      "Team up with allies (all joining roll and you take the best result)"
+    ],
+    "table": {
+      "caption": "Position and effect",
+      "rows": [
+        { "label": "Position", "text": "dominant (light risk), default (some risk), dire (heavy risk), deadly (extreme risk)" },
+        { "label": "Effect", "text": "strong (great results), default (expected results), weak (light results), zero (no results)" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "gm": "When teaming up, take the highest result, and each PC with a mixed or failure takes stress (Sheets 1.4, p. 1).",
+  "related": ["actions", "what-dice-mean", "dark-hearts", "stress", "harm-shock"],
+  "keywords": ["action roll", "position", "effect", "go hard", "assist", "team up", "dark bargain"]
+}

@@ -1,6 +1,8 @@
 import { ROLE } from '@wo/contracts';
+import { computeLootDice, cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
 import { InkButton } from '../../atoms/InkButton/InkButton';
@@ -8,6 +10,7 @@ import { InkSelect } from '../../atoms/InkSelect/InkSelect';
 import { BannerPlate } from '../../molecules/BannerPlate/BannerPlate';
 import { Field } from '../../molecules/Field/Field';
 import { GmOnly } from '../../organisms/GmOnly/GmOnly';
+import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { QuietValleyMap } from '../../organisms/QuietValleyMap/QuietValleyMap';
 import { RaidPlanSidebar } from '../../organisms/RaidPlanSidebar/RaidPlanSidebar';
 import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
@@ -34,6 +37,20 @@ export function RaidPage({
   });
 
   const goodLoot = raid?.goodLootSources ?? 1;
+  const loot = computeLootDice({
+    dungeonTier: layout.dungeonTier,
+    targetFactionTier: selectedFaction?.tier ?? 0,
+    goodLootSources: goodLoot,
+    adventurersTakenOut: 0,
+  });
+
+  useGrimoireMoment({
+    screen: 'raid',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: selectedPlan ? { plan: selectedPlan.key } : undefined,
+    values: { lootDice: loot.total, tier: layout.dungeonTier },
+  });
+
   const isGm = layout.role === ROLE.Gm;
   const voteSuffix = layout.playersVoteOnRaids
     ? t('raid.votesLockedSuffix', { locked: voteSummary.locked, total: voteSummary.total })
@@ -132,6 +149,15 @@ export function RaidPage({
           onSelectPlan={(planKey) => submitIntent({ intent: 'set-plan', planKey })}
           onGoodLootChange={(next) =>
             submitIntent({ intent: 'set-good-loot', goodLootSources: String(next) })
+          }
+          lootInfoMark={<GrimoireInfoMark entryKey="loot-dice" entryTitle={t('raid.lootDice')} />}
+          selectedPlanInfoMark={
+            selectedPlan ? (
+              <GrimoireInfoMark
+                entryKey={`raid-${selectedPlan.key}`}
+                entryTitle={selectedPlan.name}
+              />
+            ) : undefined
           }
         />
       </div>

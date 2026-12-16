@@ -1,0 +1,40 @@
+{
+  "key": "engagement",
+  "title": "Engagement rolls",
+  "crumb": ["Invasion", "Engagement"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Roll 1d, 2d, or 3d for engagement when invaders enter the sanctum or when opening circumstances are unclear.",
+      "Weigh knowledge, tier difference, outside help, environment, and plan quality before setting the pool."
+    ],
+    "player": [
+      "The GM rolls engagement to set whether you start the final battle or raid in a tight spot, on equal footing, or with the upper hand."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Rolled by the GM when the circumstances in a scene are unclear. Consider factors such as these:",
+    "list": [
+      "Knowledge of the target or lack thereof",
+      "Tier, whether it is higher or lower",
+      "Outside help from their side or the enemy's",
+      "Environment helping or hindering them",
+      "Plan, whether it's a good choice or not."
+    ],
+    "table": {
+      "caption": "Engagement rolls (1d Unlikely, 2d Toss-up, 3d Likely)",
+      "rows": [
+        { "label": "Failure", "text": "Start in a tight spot, with consequences already being inflicted." },
+        { "label": "Mixed", "text": "Start on equal footing." },
+        { "label": "Success", "text": "Start with the upper hand." },
+        { "label": "Critical", "text": "Also, get a lucky turn of events!" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 6 }
+  },
+  "gm": "During a raid, also weigh whether the faction has been hit before or recent sandbox events have them on alert (Rules Reference 1.4, page 3).",
+  "related": ["invasion-process", "invasion-overview", "raid-overview", "step-run-raid", "what-dice-mean"],
+  "keywords": ["engagement", "engagement roll", "sanctum", "upper hand", "tight spot", "equal footing"]
+}

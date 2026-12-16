@@ -1,0 +1,38 @@
+{
+  "key": "pathing",
+  "title": "Pathing rolls",
+  "crumb": ["Invasion", "Pathing"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Ask the players which path they want the invaders to take, roll 1d, and narrate their movement.",
+      "Activate nearby traps, tricks, and creature lairs, and heal one heart slash when invaders first leave a tier 3 room."
+    ],
+    "player": [
+      "Tell the GM which way you want the adventurers to go whenever a path splits.",
+      "On a mixed or success they take your desired path; on a failure they go the other way."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "GM asks for the desired path and rolls 1d to see if invaders follow it.",
+    "list": [
+      "The GM narrates their movements.",
+      "Being in close proximity activates traps and tricks and creature lairs pull in nearby invaders.",
+      "Repeated defenses (not only traps) take a -1d penalty on the roll.",
+      "Adventurers recover a heart slash when they first leave a tier 3 room."
+    ],
+    "table": {
+      "caption": "Pathing rolls",
+      "rows": [
+        { "label": "Failure", "text": "They go the other way." },
+        { "label": "Mixed", "text": "They take the desired path." },
+        { "label": "Success", "text": "They take the desired path." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 5 }
+  },
+  "related": ["invasion-process", "repeated-defenses", "duty-lock", "adventurer-hearts"],
+  "keywords": ["pathing", "movement", "desired path", "tier 3 room", "lair", "proximity"]
+}

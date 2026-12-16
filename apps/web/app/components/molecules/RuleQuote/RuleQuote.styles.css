@@ -1,0 +1,32 @@
+.wo-rule-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wo-rule-quote__divider {
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+}
+
+.wo-rule-quote__blockquote {
+  margin: 0;
+  font-style: italic;
+  color: var(--wo-ink);
+  line-height: 1.48;
+  font-size: 16px;
+}
+
+.wo-rule-quote__source {
+  margin: 0;
+  font-size: 14px;
+  color: var(--wo-ink-2);
+}
+
+@media (max-width: 640px) {
+  .wo-rule-quote__source {
+    font-size: 16px;
+  }
+}

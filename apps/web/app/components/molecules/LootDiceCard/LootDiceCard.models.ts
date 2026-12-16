@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export interface LootDiceCardProps {
   total: number;
   atOrAboveTierBonus: number;
@@ -8,4 +10,5 @@ export interface LootDiceCardProps {
   pillageReady: boolean;
   canEdit: boolean;
   onGoodLootChange: (nextCount: number) => void;
+  infoMark?: ReactNode;
 }

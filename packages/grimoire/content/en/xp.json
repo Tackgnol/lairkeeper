@@ -1,0 +1,52 @@
+{
+  "key": "xp",
+  "title": "Wicked and reckless XP",
+  "crumb": [
+    "Character",
+    "XP"
+  ],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Tally XP at the end of each session by going around the table and recounting moments that hit the triggers.",
+      "By the rules players decide whether they take XP, though some groups prefer the GM to make that call."
+    ],
+    "player": [
+      "At the end of each session, mark 1 wicked XP for each trigger you hit; when full, take an ability.",
+      "Mark 1 reckless XP if you played into being bloodied or going feral this session; when full, take an action dot.",
+      "Doomseekers track guardian XP instead, and Goldmongers award pleased XP to another player."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "take an ability when full. mark 1 xp for each you did this session:",
+    "list": [
+      "you made progress on your master plan.",
+      "you jumped into someone else's dungeon scene.",
+      "you acted like a monster.",
+      "you used your gear or supply in creative ways.",
+      "take an action dot when full. mark 1 xp if you played into either being bloodied or going feral this session."
+    ],
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 1
+    }
+  },
+  "gm": "GM Sheet 1.4 (p. 1): Once you take XP for something, you cannot get it again in future sessions for the same act. Do not struggle to find a way that you hit a trigger; it should come naturally or skip it.",
+  "related": [
+    "abilities",
+    "bloodied",
+    "stress",
+    "master-plan",
+    "gear-supply"
+  ],
+  "keywords": [
+    "xp",
+    "wicked xp",
+    "reckless xp",
+    "guardian xp",
+    "pleased xp",
+    "advancement"
+  ]
+}

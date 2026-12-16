@@ -1,0 +1,28 @@
+{
+  "key": "duty-overview",
+  "title": "Dungeon duty",
+  "crumb": ["Invasion", "Duty"],
+  "appliesTo": [{ "screen": "duty" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Hand off locks, traps, tricks, and creatures to the player assigned to that dungeon duty.",
+      "Apply a -1d penalty whenever invaders hit a repeated defense."
+    ],
+    "player": [
+      "Roll the defense's tier and narrate how it confronts the invading adventurers.",
+      "Take -1d on the roll if invaders have already faced the same kind of defense."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Players roll and narrate anything on their dungeon duties list.",
+    "list": [
+      "Being in close proximity activates traps and tricks and creature lairs pull in nearby invaders.",
+      "Repeated defenses (not only traps) take a -1d penalty on the roll."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 5 }
+  },
+  "related": ["duty-lock", "duty-trap", "duty-trick", "duty-creature", "repeated-defenses"],
+  "keywords": ["duty", "duties", "defense", "invasion", "trap", "lock", "trick", "creature"]
+}

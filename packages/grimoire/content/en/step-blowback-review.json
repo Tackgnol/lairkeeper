@@ -1,0 +1,33 @@
+{
+  "key": "step-blowback-review",
+  "title": "Review raid plan",
+  "crumb": ["Cycle", "Blowback", "Review raid plan"],
+  "appliesTo": [{ "screen": "cycle", "step": "blowback.review_plan" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Review the raid plan with the table against its 1d, 2d, and 3d criteria.",
+      "Make the final call on whether the blowback roll uses 1d, 2d, or 3d."
+    ],
+    "player": [
+      "Review how closely the group followed the chosen raid plan's objective.",
+      "Make your case for 1d, 2d, or 3d before the GM sets the blowback pool."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "After the raid, review the raid plan together and how well you followed it. The GM is the final judge.",
+    "list": [
+      "Ambush: Minimize your own losses.",
+      "Assault: Kill or drive off all opposing you.",
+      "Negotiation: Avoid conflict.",
+      "Stealth: Avoid being noticed.",
+      "Strike: Stick to the path and get out quickly.",
+      "Trickery: Don't let on until it's too late."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Use the 1d, 2d, and 3d criteria for the group's chosen raid plan to determine the blowback dice pool.",
+  "related": ["step-blowback-roll", "blowback", "raid-overview", "fallout-overview", "step-run-raid"],
+  "keywords": ["review raid plan", "blowback", "raid plan", "off the rails", "a little awry", "perfectly"]
+}

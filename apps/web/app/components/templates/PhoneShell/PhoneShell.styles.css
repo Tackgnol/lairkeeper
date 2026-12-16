@@ -8,6 +8,15 @@
 
 .wo-phone-shell__header {
   padding: max(16px, env(safe-area-inset-top, 0px)) 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wo-phone-shell__header-body {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .wo-phone-shell__main {

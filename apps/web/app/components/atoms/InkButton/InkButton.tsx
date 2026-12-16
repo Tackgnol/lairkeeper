@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import { Button } from 'react-aria-components';
 import { useMeasuredFrameSize } from '../../../hooks/useMeasuredFrameSize';
 import { useInkSeed } from '../../../lib/ink/ink';
@@ -7,10 +7,11 @@ import type { InkButtonProps } from './InkButton.models';
 import { buildButtonFrame, defaultButtonFrameSize } from './InkButton.utils';
 import './InkButton.styles.css';
 
-/** Hand-drawn ink-styled button built on React Aria Button. */
+/** Hand-drawn ink-styled button atom built on React Aria Button. */
 export function InkButton({
   children,
   variant = 'secondary',
+  size = 'sm',
   type = 'button',
   name,
   value,
@@ -19,19 +20,21 @@ export function InkButton({
   className,
   onPress,
   ariaLabel,
+  ariaExpanded,
+  ariaControls,
+  ariaKeyshortcuts,
   fullWidth = false,
   square = false,
+  circle = false,
 }: InkButtonProps) {
   const seed = useInkSeed(seedKey);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const needsFrame = variant !== 'ghost' && variant !== 'link';
   const defaultSize = defaultButtonFrameSize(fullWidth, square);
-  const measuredSize = useMeasuredFrameSize(buttonRef, fullWidth && variant !== 'ghost');
+  const measuredSize = useMeasuredFrameSize(buttonRef, fullWidth && needsFrame);
 
   const frameSize = fullWidth && measuredSize ? measuredSize : defaultSize;
-  const paths = useMemo(
-    () => buildButtonFrame(seed, variant, frameSize.width, frameSize.height),
-    [seed, variant, frameSize.width, frameSize.height]
-  );
+  const paths = buildButtonFrame(seed, variant, frameSize.width, frameSize.height);
 
   return (
     <Button
@@ -42,12 +45,17 @@ export function InkButton({
       isDisabled={isDisabled}
       onPress={onPress}
       aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
+      aria-keyshortcuts={ariaKeyshortcuts}
       className={clsx(
         'wo-btn',
-        'wo-btn--drawn',
+        needsFrame && 'wo-btn--drawn',
         `wo-btn--${variant}`,
+        size !== 'sm' && `wo-btn--${size}`,
         fullWidth && 'wo-btn--full',
         square && 'wo-btn--square',
+        circle && 'wo-btn--circle',
         className
       )}
     >

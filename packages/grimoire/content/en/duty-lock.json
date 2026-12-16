@@ -1,0 +1,40 @@
+{
+  "key": "duty-lock",
+  "title": "Your lock",
+  "crumb": ["Invasion", "Duty", "Lock"],
+  "appliesTo": [
+    { "screen": "duty", "state": { "duty": "lock" } },
+    { "screen": "invasion", "state": { "duty": "lock" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "The assigned player rolls {pool}d for this tier {tier} lock and narrates how it slows or redirects the invaders.",
+      "If there is no other way forward, invaders try the lock again and eventually overcome it even with no moves left."
+    ],
+    "player": [
+      "Roll {pool}d: the lock is tier {tier}.",
+      "Narrate how the lock turns the invaders away or forces them to waste moves."
+    ]
+  },
+  "values": ["pool", "tier"],
+  "rule": {
+    "quote": "Roll the lock's tier.",
+    "list": [
+      "When there is no other way forward, they will try the lock again.",
+      "They eventually overcome locks, even if they have no moves remaining."
+    ],
+    "table": {
+      "caption": "Lock rolls",
+      "rows": [
+        { "label": "Failure", "text": "They move through the door." },
+        { "label": "Mixed", "text": "They go another way." },
+        { "label": "Success", "text": "An adventurer wastes a move, then they go another way." },
+        { "label": "Critical", "text": "Each adventurer wastes a move, then they go another way." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 5 }
+  },
+  "related": ["duty-overview", "defense-lock", "repeated-defenses", "adventurer-moves", "pathing"],
+  "keywords": ["lock", "door", "duty", "defense", "waste a move", "invasion"]
+}

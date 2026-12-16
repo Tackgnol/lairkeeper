@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export interface RaidPlanRowProps {
   planKey: string;
   name: string;
@@ -6,4 +8,5 @@ export interface RaidPlanRowProps {
   isDisabled: boolean;
   voterPortraits: readonly string[];
   onSelect: () => void;
+  infoMark?: ReactNode;
 }

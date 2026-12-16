@@ -1,0 +1,35 @@
+{
+  "key": "what-dice-mean",
+  "title": "What the dice mean",
+  "crumb": ["Character", "Dice results"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Dice pools roll d6s and keep the highest die; a 0d pool rolls 2d and keeps the lowest die (and cannot critical).",
+      "Read the kept die as 1-3 for failure, 4-5 for mixed, 6 for success, and two or more 6s for a critical.",
+      "Apply the matching outcome row for the roll type, and adjust clock ticks or heart slashes for strong (+1) or weak (-1) effect."
+    ],
+    "player": [
+      "Roll d6s equal to your pool and keep the highest die; if your pool is 0d, roll 2d and keep the lowest (no criticals).",
+      "A kept die of 1-3 is a failure, 4-5 is a mixed result, 6 is a success, and two or more 6s is a critical.",
+      "Check the specific roll table (action, resistance, loot, downtime, or defense) to see what your result does."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Failure: You suffer a consequence. Mixed: You do it + a consequence. Success: You do it. Critical: Also, get +effect or a bonus.",
+    "table": {
+      "caption": "Clock ticks / heart slashes (Strong: +1, Weak: -1, except on a failure)",
+      "rows": [
+        { "label": "Failure", "text": "0" },
+        { "label": "Mixed", "text": "1" },
+        { "label": "Success", "text": "2" },
+        { "label": "Critical", "text": "3+" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "related": ["action-roll", "actions", "clocks", "adventurer-hearts"],
+  "keywords": ["dice", "results", "failure", "mixed", "success", "critical", "1-3", "4-5", "6", "0d", "clock ticks"]
+}

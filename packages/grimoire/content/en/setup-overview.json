@@ -1,0 +1,55 @@
+{
+  "key": "setup-overview",
+  "title": "Dungeon setup",
+  "crumb": [
+    "Setup"
+  ],
+  "appliesTo": [
+    {
+      "screen": "setup"
+    }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Pick the dungeon theme, name the lair, and record the five steps and final goal of the master plan.",
+      "Share the invite code so players can join and build their wicked ones, then begin the first cycle."
+    ],
+    "player": [
+      "Review the dungeon theme, lair name, and master plan your group agreed on.",
+      "Confirm your wicked one appears ready in the roster before the GM begins the cycle."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "When you gain a tier, add a creature lair and the GM rolls a discovery.",
+    "list": [
+      "Entrance: what does the dungeon's entrance look like from the outside?",
+      "Structure: what are the floors and walls made of?",
+      "Lighting: what lights the dungeon and how dark is it?",
+      "Atmospherics: what sounds and smells greet those who enter?",
+      "Hoard: what makes up the piles of treasure in your hoard?"
+    ],
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
+  },
+  "gm": "Establish the dungeon's entrance, structure, lighting, atmospherics, hoard, and imp traits with the table before the first raid.",
+  "related": [
+    "master-plan",
+    "joining",
+    "atmosphere",
+    "dungeon-overview",
+    "cycle-overview"
+  ],
+  "keywords": [
+    "setup",
+    "campaign",
+    "dungeon name",
+    "theme",
+    "master plan",
+    "invite",
+    "roster"
+  ]
+}

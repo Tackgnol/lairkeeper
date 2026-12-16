@@ -14,6 +14,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     env: {
       NODE_ENV: 'test',
+      ENABLE_DEV_AUTH: '1',
       HOST: '127.0.0.1',
       PORT: '3100',
       PUBLIC_URL: 'http://127.0.0.1:3100',

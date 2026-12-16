@@ -1,0 +1,45 @@
+{
+  "key": "abilities",
+  "title": "Calling abilities and flexibility",
+  "crumb": [
+    "Character",
+    "Abilities"
+  ],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Check each wicked one's calling abilities for extra downtime actions, defenses, supply slots, and stress-cost powers.",
+      "When a player fills their wicked XP track, they take a new ability from their calling or via Flexibility."
+    ],
+    "player": [
+      "Your calling gives you a core ability and special abilities that modify rolls, grant extra downtime actions, or spend stress for special effects.",
+      "When your wicked XP track fills, pick a new ability; once-per-cycle abilities refresh during recovery.",
+      "While feral, abilities used during the compelled action cost no stress."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "take an ability when full.",
+    "list": [
+      "go feral: immediately compelled; abilities used during this action cost no stress."
+    ],
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 1
+    }
+  },
+  "related": [
+    "xp",
+    "stress",
+    "step-recovery",
+    "build-overview"
+  ],
+  "keywords": [
+    "abilities",
+    "calling abilities",
+    "flexibility",
+    "special abilities",
+    "advancement"
+  ]
+}

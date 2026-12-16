@@ -18,6 +18,7 @@
     "@sentry/react": "^11.27.0",
     "@wo/contracts": "workspace:*",
     "@wo/db": "workspace:*",
+    "@wo/grimoire": "workspace:*",
     "@wo/rules": "workspace:*",
     "@xyflow/react": "^13.1.0",
     "analytics": "^0.8.19",

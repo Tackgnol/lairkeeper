@@ -1,0 +1,29 @@
+{
+  "key": "joining",
+  "title": "Joining a campaign",
+  "crumb": ["Setup", "Joining"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Share the invite code or link from the Setup screen so players can join the campaign on their own devices.",
+      "Rotate the invite code whenever you want to invalidate old links.",
+      "Use the table view link or QR code on the GM screen when sharing a central display."
+    ],
+    "player": [
+      "Open the invite link from your GM, enter your table name, and join the campaign.",
+      "Once you join, build your wicked one so your character appears ready on the campaign roster."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Anything known by normal people living in an area should be told to the players. Everything else is hidden information.",
+    "list": [
+      "You can act on any knowledge you have, even if your character doesn't know it."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "gm": "Each player who joins populates a slot on the roster with their character name, race, calling, dark impulse, and revelry.",
+  "related": ["setup-overview", "build-overview", "my-sheet-overview", "gm-overview"],
+  "keywords": ["joining", "invite", "invite code", "qr code", "roster", "table view", "players"]
+}

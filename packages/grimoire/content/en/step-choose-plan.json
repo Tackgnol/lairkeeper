@@ -1,0 +1,33 @@
+{
+  "key": "step-choose-plan",
+  "title": "Set a plan and details",
+  "crumb": ["Cycle", "Raiding", "Plan and details"],
+  "appliesTo": [{ "screen": "cycle", "step": "raiding.choose_plan" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Set the raid scene focus on the goal, the approach, or the getaway.",
+      "Ask the detail questions for the chosen raid plan to establish the opening situation."
+    ],
+    "player": [
+      "Choose one of the six raid plans: Ambush, Assault, Negotiation, Stealth, Strike, or Trickery.",
+      "Answer the GM's detail questions to shape how the raid begins."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "The GM sets the raid scene, focusing on the goal, the approach, or the getaway. The GM asks the PCs some questions to set details about the raid and the target.",
+    "list": [
+      "Ambush: hit them when they least expect it, making sure they don't take any of you down in the process.",
+      "Assault: bring full force to bear, driving off or killing all those who stand against you.",
+      "Negotiation: talk it out, tell lies, or offer something to get what you want, spilling as little blood as possible.",
+      "Stealth: slip in, find what you're after, and slip out quietly, being noticed as little as possible.",
+      "Strike: bust in, get what you want, and run out quickly, without deviating from your goal.",
+      "Trickery: confuse, lure, or trick them into doing what you want, without letting on until it's too late."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Decide whether the raid scene focuses on the goal, the approach, or the getaway, then ask the chosen plan's detail questions.",
+  "related": ["raid-vote", "scene-focus", "step-goal-target", "step-run-raid", "raid-overview"],
+  "keywords": ["raid plan", "details", "ambush", "assault", "negotiation", "stealth", "strike", "trickery"]
+}

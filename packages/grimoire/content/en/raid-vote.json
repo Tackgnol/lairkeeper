@@ -1,0 +1,25 @@
+{
+  "key": "raid-vote",
+  "title": "Raid vote",
+  "crumb": ["Raids", "Vote"],
+  "appliesTo": [{ "screen": "raid-vote" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Players can lock a preferred raid plan on their phones when raid voting is enabled in campaign settings.",
+      "If the group still disagrees on a goal or plan, resolve the dispute with a power struggle."
+    ],
+    "player": [
+      "Pick the raid plan you want to pursue and lock your vote before the group sets out.",
+      "Open a selected plan's entry to check its three detail questions and blowback criteria.",
+      "When indecision or disputes arise over a goal, resolve it with a power struggle."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Players come up with a goal to pursue. When indecision or disputes arise, use a power struggle to resolve it.",
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "related": ["raid-overview", "step-goal-target", "step-choose-plan", "raid-ambush", "raid-assault"],
+  "keywords": ["raid vote", "plan", "vote", "power struggle", "goal"]
+}

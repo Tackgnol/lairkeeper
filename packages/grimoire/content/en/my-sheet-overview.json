@@ -1,0 +1,31 @@
+{
+  "key": "my-sheet-overview",
+  "title": "Your sheet",
+  "crumb": ["My sheet"],
+  "appliesTo": [{ "screen": "my-sheet" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "This is the player's phone view of their own wicked one sheet.",
+      "Players roll actions, spend dark hearts, and mark stress, shock, supply, and abilities here."
+    ],
+    "player": [
+      "Tap an action to roll it, spend a dark heart for +1d, or mark stress, shock, supply, and abilities during play.",
+      "Use the tabs at the bottom to open downtime, raid vote, or an active invasion duty."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "You can also modify the roll:",
+    "list": [
+      "Spend a dark heart (+1d)",
+      "Take a dark bargain (+1d)",
+      "Go hard (+effect, -position)",
+      "Get an ally to assist (+effect, but they are open to consequences)",
+      "Team up with allies (all joining roll and you take the best result)"
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "related": ["character-overview", "action-roll", "downtime-overview", "duty-overview", "raid-vote"],
+  "keywords": ["my sheet", "phone", "roll", "stress", "dark heart", "supply"]
+}

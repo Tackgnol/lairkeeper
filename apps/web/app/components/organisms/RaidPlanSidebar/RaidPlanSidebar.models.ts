@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { RaidPlanOption } from '../../../lib/raid-board';
 
 export type { RaidPlanOption };
@@ -13,4 +14,6 @@ export interface RaidPlanSidebarProps {
   isGm: boolean;
   onSelectPlan: (planKey: string) => void;
   onGoodLootChange: (nextCount: number) => void;
+  lootInfoMark?: ReactNode;
+  selectedPlanInfoMark?: ReactNode;
 }

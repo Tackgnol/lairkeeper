@@ -1,0 +1,32 @@
+{
+  "key": "step-downtime",
+  "title": "Perform downtime",
+  "crumb": ["Cycle", "Lurking", "Downtime"],
+  "appliesTo": [{ "screen": "cycle", "step": "lurking.downtime" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Resolve each player's downtime action and any paid minion actions.",
+      "Roll the dungeon tier for the imps' downtime action to wrap up Lurking."
+    ],
+    "player": [
+      "Pick one downtime action, plus any extras from your calling, and resolve its roll or clock.",
+      "Spend 1 gold to have a minion pack take an extra downtime action if needed."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "The players perform their downtime action(s) and can pay minions to do so, too. The GM performs the imps' downtime action.",
+    "list": [
+      "Each player gets one downtime action, plus any extra from calling abilities.",
+      "You can pay a minion 1 gold to perform a downtime action.",
+      "Downtime actions are usually made with dominant position.",
+      "Torture doesn't have dominant position.",
+      "The GM rolls the dungeon tier for the imps' downtime action.",
+      "Risk It: You can reroll any downtime action that has a dominant position with normal position instead."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "related": ["downtime-overview", "projects", "imps", "step-count-loot", "step-calamity-review"],
+  "keywords": ["downtime", "lurking", "projects", "imps", "minions", "risk it"]
+}

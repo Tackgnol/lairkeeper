@@ -1,0 +1,41 @@
+{
+  "key": "raid-assault",
+  "title": "Assault",
+  "crumb": ["Raids", "Planning", "Assault"],
+  "appliesTo": [
+    { "screen": "raid", "state": { "plan": "assault" } },
+    { "screen": "raid-vote", "state": { "plan": "assault" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Ask the three Assault detail questions to establish the opening clash, then roll engagement.",
+      "During blowback review, judge whether the group killed or drove off all opposition using the table below."
+    ],
+    "player": [
+      "Answer the Assault detail questions to launch your attack with full force.",
+      "Kill or drive off every enemy opposing you to earn more blowback dice afterward."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Assault: bring full force to bear, driving off or killing all those who stand against you.",
+    "list": [
+      "Where does the assault begin?",
+      "Who leads the way?",
+      "Do you avoid any targets?"
+    ],
+    "table": {
+      "caption": "Assault: Kill or drive off all opposing you.",
+      "rows": [
+        { "label": "1d", "text": "Significant forces remained when you left." },
+        { "label": "2d", "text": "Most on the scene fled or were killed." },
+        { "label": "3d", "text": "It was a complete slaughter, crushing all." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "After the raid, review the raid plan together and how well you followed it. The GM is the final judge.",
+  "related": ["raid-overview", "raid-ambush", "raid-strike", "step-blowback-review", "engagement"],
+  "keywords": ["assault", "raid plan", "combat", "slaughter", "full force"]
+}

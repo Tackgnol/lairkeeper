@@ -1,0 +1,41 @@
+{
+  "key": "stress",
+  "title": "Stress and going feral",
+  "crumb": ["Character", "Stress"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track the character's stress from abilities, flashbacks, suppressing compels, and resistance rolls.",
+      "When their stress clock fills, pause play as soon as possible and let the table suggest what their dark impulse drives them to do."
+    ],
+    "player": [
+      "Mark stress when you resist consequences, trigger stress-cost abilities, flash back, or suppress a compel.",
+      "When your stress clock fills, you go feral: act on your dark impulse with zero stress cost on abilities, then take a dark heart.",
+      "All stress clears at the start of recovery during Lurking."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "While feral, abilities cost no stress, but you cannot use stress otherwise (including resisting).",
+    "list": [
+      "1. Stop play as soon as possible",
+      "2. Everyone states what they think your impulse would drive you to do",
+      "3. Choose one or come up with your own",
+      "4. Take a dark heart after the action roll"
+    ],
+    "table": {
+      "caption": "Resistance rolls",
+      "rows": [
+        { "label": "Failure", "text": "Partially negate, take 3 stress." },
+        { "label": "Mixed", "text": "Partially negate, take 2 stress." },
+        { "label": "Success", "text": "Fully negate, take 1 stress." },
+        { "label": "Critical", "text": "Fully negate, clear 1 stress." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "gm": "Characters cannot resist consequences suffered from overdoing it, blowback, or calamity. A defense acts as a success on a resistance roll with no stress.",
+  "related": ["harm-shock", "bloodied", "impulse-revelry", "compels", "step-recovery"],
+  "keywords": ["stress", "feral", "going feral", "resistance", "flashback", "defense"]
+}

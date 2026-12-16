@@ -1,0 +1,34 @@
+{
+  "key": "clocks",
+  "title": "Clocks",
+  "crumb": ["Basics", "Clocks"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Tick a clock using the roll result and effect: strong adds 1 tick and weak removes 1 tick, except on a failure.",
+      "Start or tick a clock as a complication when danger mounts or an obstacle takes multiple steps."
+    ],
+    "player": [
+      "Action rolls add 0 ticks on failure, 1 on mixed, 2 on success, and 3 or more on a critical.",
+      "Strong effect adds 1 tick and weak effect removes 1 tick, except on a failure."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Strong: +1, Weak: -1 (except on a failure).",
+    "table": {
+      "caption": "Clock ticks / heart slashes",
+      "rows": [
+        { "label": "Failure", "text": "0" },
+        { "label": "Mixed", "text": "1" },
+        { "label": "Success", "text": "2" },
+        { "label": "Critical", "text": "3+" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "gm": "Downtime projects use 1 action for tier 1, a 4-segment clock for tier 2, and an 8-segment clock for tier 3. Complications can also start or tick a clock.",
+  "related": ["faction-clocks", "projects", "action-roll", "what-dice-mean", "adventurer-hearts"],
+  "keywords": ["clocks", "clock ticks", "segments", "effect", "strong", "weak", "heart slashes"]
+}

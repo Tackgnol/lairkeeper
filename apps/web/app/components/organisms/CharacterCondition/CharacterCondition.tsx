@@ -22,6 +22,8 @@ export function CharacterCondition({
   goldCap,
   canEdit,
   onIntent,
+  shockInfoMark,
+  bloodiedInfoMark,
 }: CharacterConditionProps) {
   const { t } = useTranslation();
 
@@ -62,7 +64,10 @@ export function CharacterCondition({
       ) : null}
 
       <div>
-        <h3>{t('character.harm')}</h3>
+        <h3>
+          {t('character.harm')}
+          {shockInfoMark}
+        </h3>
         <div className="wo-char__shock-chips">
           {(['brains', 'muscles', 'guts'] as const).map((attr) => {
             const shocked = shockedAttribute === attr;
@@ -81,12 +86,17 @@ export function CharacterCondition({
             );
           })}
         </div>
-        <TickBox
-          label={t('character.bloodied')}
-          isSelected={bloodied}
-          isDisabled={!canEdit}
-          onChange={(checked) => onIntent({ intent: 'toggle-bloodied', bloodied: String(checked) })}
-        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <TickBox
+            label={t('character.bloodied')}
+            isSelected={bloodied}
+            isDisabled={!canEdit}
+            onChange={(checked) =>
+              onIntent({ intent: 'toggle-bloodied', bloodied: String(checked) })
+            }
+          />
+          {bloodiedInfoMark}
+        </div>
       </div>
 
       <div>

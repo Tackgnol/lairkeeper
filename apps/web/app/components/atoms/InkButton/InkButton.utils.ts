@@ -25,6 +25,7 @@ export function buildButtonFrame(
 
   switch (variant) {
     case 'ghost':
+    case 'link':
       return [];
     case 'primary':
       return inkRect(2, 2, innerW, innerH, {

@@ -34,7 +34,7 @@ export function QuietValleyMap({
             key={faction.id}
             type="button"
             onPress={() => onSelectFaction?.(faction.id)}
-            aria-label={`${faction.name}, tier ${faction.tier}`}
+            aria-label={compact ? `${faction.tier} ${faction.name}` : undefined}
             aria-pressed={selected}
             className={clsx('wo-qvmap__pin-btn', selected && 'wo-qvmap__pin-btn--selected')}
             style={{ left: `${faction.mapX}%`, top: `${faction.mapY}%` }}

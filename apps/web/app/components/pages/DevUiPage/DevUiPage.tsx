@@ -20,6 +20,7 @@ import { RuledList } from '../../molecules/RuledList/RuledList';
 import { RuledRow } from '../../molecules/RuledRow/RuledRow';
 import { RollPanel } from '../../organisms/RollPanel/RollPanel';
 import { Stage } from '../../organisms/Stage/Stage';
+import { DevGrimoireShowcase } from '../../templates/DevGrimoireShowcase/DevGrimoireShowcase';
 import './DevUiPage.styles.css';
 
 const SWATCHES = [
@@ -266,6 +267,8 @@ export function DevUiPage() {
             }
           />
         </section>
+
+        <DevGrimoireShowcase />
       </main>
     </div>
   );

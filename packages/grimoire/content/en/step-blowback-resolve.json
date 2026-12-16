@@ -1,0 +1,33 @@
+{
+  "key": "step-blowback-resolve",
+  "title": "Deal with blowback",
+  "crumb": ["Cycle", "Blowback", "Deal with blowback"],
+  "appliesTo": [{ "screen": "cycle", "step": "blowback.resolve_blowback" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Decide what form the blowback takes, resolve it immediately, run a scene, or pocket it for later.",
+      "If blowback causes a dungeon invasion, add any invasion loot dice to the raid's loot roll."
+    ],
+    "player": [
+      "Accept the blowback or play out a scene to handle its fallout; blowback cannot be resisted.",
+      "Once blowback is settled or pocketed, start the next cycle in Lurking."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Blowback is a consequence that your dungeon suffers, caused by not following your plan closely enough. It can be something that is immediately accepted and resolved or you can jump into a scene to try to deal with the fallout of the situation.",
+    "list": [
+      "The GM decides what form blowback takes.",
+      "It can sometimes result in dungeon invasions.",
+      "It can't be resisted.",
+      "It can be pocketed by the GM and brought out at an opportune time later.",
+      "Minor blowback is an inconvenience, but one that you're likely equipped to ignore or handle.",
+      "Major blowback is an immediately pressing concern that must be dealt with."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Roll on the random blowback table if you want inspiration, or pocket the blowback for an opportune time later. Loot from a blowback invasion adds to the raid's loot roll.",
+  "related": ["blowback", "random-blowback", "pocketing", "step-blowback-roll", "step-recovery"],
+  "keywords": ["blowback", "deal with blowback", "minor blowback", "major blowback", "pocket", "invasion"]
+}

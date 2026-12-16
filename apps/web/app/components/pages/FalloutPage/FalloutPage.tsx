@@ -1,14 +1,17 @@
 import { ROLE, type RollMode } from '@wo/contracts';
+import { cycleStepKeyAt } from '@wo/rules';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { FALLOUT_KIND, FALLOUT_SEVERITY, type FalloutKind } from '../../../lib/fallout';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 import { useViewMode } from '../../../lib/view-mode';
 import { InkTabs } from '../../molecules/InkTabs/InkTabs';
 import { FalloutOutcomePanel } from '../../organisms/FalloutOutcomePanel/FalloutOutcomePanel';
 import { FalloutReviewPanel } from '../../organisms/FalloutReviewPanel/FalloutReviewPanel';
 import { GmOnly } from '../../organisms/GmOnly/GmOnly';
+import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { RollPanel } from '../../organisms/RollPanel/RollPanel';
 import { ShowTableToggle } from '../../organisms/ShowTableToggle/ShowTableToggle';
 import { Stage } from '../../organisms/Stage/Stage';
@@ -31,6 +34,13 @@ export function FalloutPage({
   const [kind, setKind] = useState<FalloutKind>(() => defaultFalloutKind(layout.currentCycleStep));
   const view = resolveFalloutView(kind, calamity, blowback, pocketedCounts);
   const canEdit = effectiveMode === ROLE.Gm;
+
+  useGrimoireMoment({
+    screen: 'fallout',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: { tab: kind },
+    values: { pool: view.pool },
+  });
 
   const handleRoll = (mode: RollMode) => {
     submitIntent({
@@ -75,6 +85,12 @@ export function FalloutPage({
       <Stage
         figures={view.presentation.figures}
         poolLabel={`${view.pool}d`}
+        poolInfoMark={
+          <GrimoireInfoMark
+            entryKey={kind === FALLOUT_KIND.Calamity ? 'calamity' : 'blowback'}
+            entryTitle={t(`fallout.${kind}Tab`)}
+          />
+        }
         mood={t(`fallout.moods.${kind}.${view.presentation.tier}`)}
         subtitle={
           kind === FALLOUT_KIND.Calamity

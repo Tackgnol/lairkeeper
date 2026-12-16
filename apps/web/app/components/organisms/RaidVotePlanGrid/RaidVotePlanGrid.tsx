@@ -11,6 +11,7 @@ export function RaidVotePlanGrid({
   selectedPlanKey,
   locked,
   onSelectPlan,
+  selectedPlanInfoMark,
 }: RaidVotePlanGridProps) {
   const { t } = useTranslation();
   const selectedPlan = plans.find((p) => p.key === selectedPlanKey) ?? plans[0] ?? null;
@@ -44,7 +45,8 @@ export function RaidVotePlanGrid({
       </div>
       {selectedPlan ? (
         <p className="wo-subtitle wo-raid-plans__desc">
-          {t('raid.planDetailsHint', { desc: selectedPlan.desc })}
+          <strong>{selectedPlan.name}</strong>
+          {selectedPlanInfoMark} {t('raid.planDetailsHint', { desc: selectedPlan.desc })}
         </p>
       ) : null}
     </section>

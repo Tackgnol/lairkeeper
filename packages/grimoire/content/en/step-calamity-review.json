@@ -1,0 +1,32 @@
+{
+  "key": "step-calamity-review",
+  "title": "Check dungeon logic",
+  "crumb": ["Cycle", "Calamity", "Dungeon logic"],
+  "appliesTo": [{ "screen": "cycle", "step": "calamity.review_dungeon" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Go through the five calamity questions with the players to evaluate the state of the dungeon.",
+      "Use the answers to decide whether denizens are grumbling heavily (1d), as usual (2d), or not at all (3d)."
+    ],
+    "player": [
+      "Review atmosphere, growth, hierarchy, loot and revelry, and worthy masters with the GM.",
+      "Point out rooms, growth, and master plan progress that keep denizen grumbling down."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "The group reviews dungeon logic and the GM rolls calamity.",
+    "list": [
+      "Atmosphere: Does the layout feel like a dungeon and do the minions enjoy living there? They want your dungeon to make sense, feel like a dungeon, and have at least some rooms that they can enjoy. They desire a place that feels evil and dungeony.",
+      "Growth: Has the dungeon been steadily growing, increasing in tier and adding rooms and discoveries? They yearn for power as much as their masters do because belonging to a strong dungeon means greater raids and more revelry.",
+      "Hierarchy: Are weaker creatures likely to face adventurers before stronger ones? Powerful monsters, such as upgraded minions, think it's beneath them to face the enemy first.",
+      "Loot and Revelry: Has there been a steady flow of loot into the dungeon and has the dungeon survived your revelry intact? Making sure you go out of your way to increase loot rolls helps keep grumbling down.",
+      "Worthy Masters: Have you formulated a solid master plan and garnered a reputation of evil? You have to present a strong front and any chinks in that armor quickly become apparent to those below you."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Review the five calamity questions together, then decide how much the dungeon denizens are grumbling to set the calamity dice pool.",
+  "related": ["calamity-questions", "step-calamity-roll", "calamity", "atmosphere", "master-plan"],
+  "keywords": ["dungeon logic", "calamity questions", "grumbling", "atmosphere", "growth", "hierarchy", "worthy masters"]
+}

@@ -12,7 +12,8 @@ export type IconName =
   | 'fit-view'
   | 'x-mark'
   | 'language'
-  | 'check';
+  | 'check'
+  | 'book-open';
 
 export interface IconProps {
   name: IconName;

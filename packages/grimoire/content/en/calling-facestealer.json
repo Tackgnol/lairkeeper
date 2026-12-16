@@ -1,0 +1,106 @@
+{
+  "key": "calling-facestealer",
+  "title": "Facestealer",
+  "crumb": [
+    "Character",
+    "Callings",
+    "Facestealer"
+  ],
+  "appliesTo": [
+    {
+      "screen": "build",
+      "state": {
+        "calling": "facestealer"
+      }
+    },
+    {
+      "screen": "character",
+      "state": {
+        "calling": "facestealer"
+      }
+    },
+    {
+      "screen": "my-sheet",
+      "state": {
+        "calling": "facestealer"
+      }
+    }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Compel the Facestealer through their stolen faces instead of a dark impulse, and pocket minor blowback via Hunted whenever their cover blows uncovered.",
+      "If they go feral while wearing a stolen face, that face permanently grafts into its slot and costs 2 stress to resist."
+    ],
+    "player": [
+      "Spend stress to shapeshift briefly into any humanoid you see, or steal a helpless living humanoid's face to wear it without stress and speak their language.",
+      "Track up to three stolen faces, and avoid going feral while shifted unless you want that face grafted permanently.",
+      "Flash back to stealing a face, doing everyday tasks as one of your faces, or covering your tracks."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Devious Impersonators. Shapeshifting: You can spend stress to physically change your appearance and voice for a few moments into the form of a humanoid you can currently see. This includes the clothes they're wearing, but not items they're carrying.",
+    "list": [
+      "You can flashback to things such as stealing a face, doing seemingly everyday tasks as one of your faces, or covering your tracks.",
+      "Faces: You can spend stress to slide a copy of a completely helpless, living humanoid's face off of them. Draw some of its distinguishing features below, then add a few details about the owner. You can shapeshift into a face's owner for as long as you like without spending stress, also gaining the ability to speak their language while shifted. You can only keep three faces at a time and can replace one when you steal a new face.",
+      "Voices: You do not have a dark impulse, instead being compelled to act by the faces.",
+      "Grafting: If you go feral while assuming the forms of one of your faces, that face permanently grafts itself onto you. It can no longer be replaced, taking up one of your three slots. It also costs you two stress to resist compels from it.",
+      "Hunted: Any time your cover is completely blown and you don't cover your tracks, the GM can pocket minor blowback.",
+      "Mindspeak: You can communicate telepathically with anyone you can see, though this communication is one-way and they always know who is speaking to them."
+    ],
+    "table": {
+      "caption": "Facestealer special abilities",
+      "rows": [
+        {
+          "label": "Dramatic Reveal",
+          "text": "You can reveal yourself with impeccable timing, taking advantage of people's shock. You take +1d on any action immediately after you reveal your true form."
+        },
+        {
+          "label": "Embodiment",
+          "text": "You take on physical and personality traits of your faces. Each face has one action that it is especially good at and you act as if your rating is always at least 2d with it. On a critical with that action while in that face, you gain 1 wicked xp."
+        },
+        {
+          "label": "Grotesque Mutations",
+          "text": "When you shift into a form, you can instead shift into a grotesque version of the form, such as having multiple heads or the limbs are backwards. You take +1d when horrifying someone with your appearance and on a success, you gain a dark heart."
+        },
+        {
+          "label": "Meddling",
+          "text": "You excel at manipulating factions from within. You gain a downtime action that you can only use to try to tick faction clocks forwards or backwards. You're assumed to be using forms during this time, though you don't need to pay stress."
+        },
+        {
+          "label": "Perfect Entrance",
+          "text": "You can spend stress to appear in any scene already shifted into one of your faces as long as you can reasonably explain how that face got there. When you do so, make a separate engagement roll to determine how good your cover is."
+        },
+        {
+          "label": "Shifting Tricks",
+          "text": "You push your shifting powers to the limit and have learned a few useful tricks. You can spend stress to do one of the following for a few moments (choose one): climb on walls like a spider - grow a weapon from your body - turn into a puddle of goo."
+        },
+        {
+          "label": "Thought Thief",
+          "text": "You can skim the surface thoughts of those unaware of your true nature. When you enter a scene shapeshifted, you can establish a single fact that one of them has on their minds at that moment. You take +1d when you act on that knowledge."
+        }
+      ]
+    },
+    "source": {
+      "doc": "Calling Sheets 1.4",
+      "page": 12
+    }
+  },
+  "related": [
+    "build-overview",
+    "character-overview",
+    "impulse-revelry",
+    "pocketing",
+    "factions-overview"
+  ],
+  "keywords": [
+    "facestealer",
+    "calling",
+    "primal",
+    "shapeshifting",
+    "faces",
+    "grafting",
+    "hunted"
+  ]
+}

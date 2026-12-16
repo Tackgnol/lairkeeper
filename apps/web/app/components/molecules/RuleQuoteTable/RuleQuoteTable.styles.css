@@ -1,0 +1,35 @@
+.wo-rule-quote-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: var(--wo-ink);
+}
+
+.wo-rule-quote-table__caption {
+  text-align: left;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--wo-ink-2);
+  padding-bottom: 6px;
+}
+
+.wo-rule-quote-table th,
+.wo-rule-quote-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px 6px 0;
+  border-top: var(--wo-rule-row);
+}
+
+.wo-rule-quote-table th {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--wo-blood);
+  padding-right: 12px;
+}
+
+@media (max-width: 640px) {
+  .wo-rule-quote-table {
+    font-size: 16px;
+  }
+}

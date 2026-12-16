@@ -1,0 +1,97 @@
+{
+  "key": "room-types",
+  "title": "Room and structure types",
+  "crumb": [
+    "Dungeon",
+    "Rooms",
+    "Types"
+  ],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Check the tier 1 and tier 2 room definitions below when players add passages, lairs, or utility rooms.",
+      "Consult the active dungeon theme sheet for tier 3 rooms unique to the dungeon."
+    ],
+    "player": [
+      "Build tier 1 structures and minor rooms in one action, or tier 2 utility rooms on a 4-segment clock.",
+      "Check your dungeon theme entry for tier 3 rooms and their special effects."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "A simple room built to please your minions and give your dungeon atmosphere. When you build one, all minions gain morale and you take +1d on your next calamity roll.",
+    "table": {
+      "caption": "Tier 1 and tier 2 rooms & structures",
+      "rows": [
+        {
+          "label": "Crawlway (Tier 1)",
+          "text": "A tiny passage that smaller creatures can move through fairly quickly, but is too tight for day to day laboring within the dungeon."
+        },
+        {
+          "label": "Long tunnel (Tier 1)",
+          "text": "A simple, long passage used to connect areas of the dungeon."
+        },
+        {
+          "label": "Minor room (Tier 1)",
+          "text": "A simple room built to please your minions and give your dungeon atmosphere. When you build one, all minions gain morale and you take +1d on your next calamity roll. Give it two atmospheric traits (choose two): bright - cold - cluttered - crumbling - dim - echoing - hot - noisy - silent - smelly - spooky."
+        },
+        {
+          "label": "Secret tunnel (Tier 1)",
+          "text": "A hidden passage that will likely go unnoticed unless recently used."
+        },
+        {
+          "label": "Traverse (Tier 1)",
+          "text": "A bridge, ladder, rope, swing, pulley lift, or other similar structure that allows safe passage over tough terrain."
+        },
+        {
+          "label": "Window (Tier 1)",
+          "text": "A hole in a wall between rooms."
+        },
+        {
+          "label": "Guard post (Tier 2)",
+          "text": "Assign a single pack of minions to this room. They can always start dungeon defense here regardless of their starting position roll."
+        },
+        {
+          "label": "Minion lair (Tier 2)",
+          "text": "Assign a single pack of minions to this room. These minions get morale each recovery and take +1d when defending the room against invaders. Give it two atmospheric traits."
+        },
+        {
+          "label": "Prison (Tier 2)",
+          "text": "A room with 4 cells that can contain prisoners, who can't escape without opportunity. If invaders enter, make a fortune roll equal to the dungeon tier to determine whether prisoners can be freed and if they join the invaders."
+        },
+        {
+          "label": "Stairway (Tier 2)",
+          "text": "Add another level to your dungeon, with the sanctum remaining at the bottom. This stairway connects them."
+        },
+        {
+          "label": "Torture chamber (Tier 2)",
+          "text": "You gain +position or +effect (your choice) when torturing."
+        }
+      ]
+    },
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
+  },
+  "gm": "Tier 1 and tier 2 rooms and structures are available to every dungeon theme; tier 3 rooms are listed on each theme sheet.",
+  "related": [
+    "rooms",
+    "building-rooms",
+    "atmosphere",
+    "downtime-torture",
+    "minion-packs"
+  ],
+  "keywords": [
+    "room types",
+    "crawlway",
+    "tunnel",
+    "minor room",
+    "guard post",
+    "minion lair",
+    "prison",
+    "stairway",
+    "torture chamber"
+  ]
+}

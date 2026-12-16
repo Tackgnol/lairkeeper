@@ -17,6 +17,7 @@ export function LootDiceCard({
   pillageReady,
   canEdit,
   onGoodLootChange,
+  infoMark,
 }: LootDiceCardProps) {
   const { t } = useTranslation();
   const pillageNote =
@@ -29,7 +30,10 @@ export function LootDiceCard({
   return (
     <section className="wo-loot-card">
       <div className="wo-loot-card__head">
-        <h3>{t('raid.lootDice')}</h3>
+        <h3>
+          {t('raid.lootDice')}
+          {infoMark}
+        </h3>
         <span className="wo-loot-card__total">{total}d</span>
       </div>
       <div className="wo-subtitle">

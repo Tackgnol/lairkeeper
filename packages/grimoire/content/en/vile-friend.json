@@ -1,0 +1,24 @@
+{
+  "key": "vile-friend",
+  "title": "Vile friend",
+  "crumb": ["Character", "Vile friend"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Let a player pay 1 gold for help from their vile friend, or run a Contact downtime action whose project tier depends on the assistance asked.",
+      "Bring vile friends back into play during blowback, sandbox events, or faction scenes."
+    ],
+    "player": [
+      "Name an underworld contact or useful outsider as your vile friend.",
+      "You can pay gold to get help from your vile friend, or take a Contact downtime action to ask for assistance."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Contact a vile friend, faction, or other npc. Project tier = depends on how much assistance you ask for.",
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "related": ["downtime-contact", "gold", "factions-overview", "build-overview"],
+  "keywords": ["vile friend", "contact", "npc", "ally", "gold"]
+}

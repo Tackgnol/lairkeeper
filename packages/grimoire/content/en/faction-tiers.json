@@ -1,0 +1,31 @@
+{
+  "key": "faction-tiers",
+  "title": "Faction tiers",
+  "crumb": ["Factions", "Tiers"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Compare the target faction's tier against the dungeon tier when judging engagement, loot dice, and pillaging eligibility.",
+      "Drop the target faction by one tier after the dungeon completes a successful pillaging raid against it."
+    ],
+    "player": [
+      "You stand on equal footing with factions at your dungeon's tier.",
+      "Hitting equal or higher tier targets earns more loot dice, and pillaging raids require a higher-tier faction."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Targets belong to factions, being one small part of the overall faction.",
+    "list": [
+      "You are on equal footing with factions at your tier.",
+      "Hitting equal or higher tier targets gives more loot.",
+      "Pillaging raid must be against a target belonging to a faction higher tier than your dungeon.",
+      "Drops the target faction a tier after a successful pillaging raid."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Weigh the dungeon's tier against the target faction's tier on engagement rolls, and drop the target faction a tier after a successful pillaging raid.",
+  "related": ["factions-overview", "dungeon-tier", "pillaging", "loot-dice", "faction-rolls"],
+  "keywords": ["faction tier", "tier", "equal footing", "higher tier", "pillaging", "loot"]
+}

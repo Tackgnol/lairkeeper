@@ -1,14 +1,17 @@
-import { computeLootDice } from '@wo/rules';
+import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 import { InkButton } from '../../atoms/InkButton/InkButton';
 import { Portrait } from '../../atoms/Portrait/Portrait';
 import { BannerPlate } from '../../molecules/BannerPlate/BannerPlate';
+import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { PhoneTabs } from '../../organisms/PhoneTabs/PhoneTabs';
 import { QuietValleyMap } from '../../organisms/QuietValleyMap/QuietValleyMap';
 import { RaidVotePlanGrid } from '../../organisms/RaidVotePlanGrid/RaidVotePlanGrid';
 import { PhoneShell } from '../../templates/PhoneShell/PhoneShell';
 import type { RaidPhonePageProps } from './RaidPhonePage.models';
+import { resolveRaidPhoneView } from './RaidPhonePage.utils';
 import './RaidPhonePage.styles.css';
 
 /** Mobile player raid vote screen with Quiet Valley pins, 2-col plan grid, loot preview, and lock CTA (WO-072). */
@@ -24,22 +27,17 @@ export function RaidPhonePage({
   const { t } = useTranslation();
   const { submitIntent: postIntent } = useIntentSubmit();
 
-  const selectedFaction =
-    factions.find((f) => f.id === myVote.targetFactionId) ?? factions[0] ?? null;
-  const selectedPlan = plans.find((p) => p.key === myVote.planKey) ?? plans[0] ?? null;
-  const loot = computeLootDice({
-    dungeonTier: layout.dungeonTier,
-    targetFactionTier: selectedFaction?.tier ?? 0,
-    goodLootSources: 1,
-    adventurersTakenOut: 0,
-  });
+  const { selectedFaction, selectedPlan, loot, canVote, blockedMessage } = resolveRaidPhoneView(
+    { layout, raidId, factions, plans, myVote },
+    { votingDisabled: t('raid.votingDisabled'), noActiveRaid: t('raid.noActiveRaid') }
+  );
 
-  const canVote = layout.playersVoteOnRaids && raidId !== null;
-  const blockedMessage = !layout.playersVoteOnRaids
-    ? t('raid.votingDisabled')
-    : !raidId
-      ? t('raid.noActiveRaid')
-      : null;
+  useGrimoireMoment({
+    screen: 'raid-vote',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: selectedPlan ? { plan: selectedPlan.key } : undefined,
+    values: { lootDice: loot.total, tier: layout.dungeonTier },
+  });
 
   const submitVoteIntent = (fields: Record<string, string>) => {
     if (!raidId) {
@@ -135,6 +133,14 @@ export function RaidPhonePage({
             plans={plans}
             selectedPlanKey={selectedPlan?.key}
             locked={myVote.locked}
+            selectedPlanInfoMark={
+              selectedPlan ? (
+                <GrimoireInfoMark
+                  entryKey={`raid-${selectedPlan.key}`}
+                  entryTitle={selectedPlan.name}
+                />
+              ) : undefined
+            }
             onSelectPlan={(planKey) =>
               submitVoteIntent({
                 intent: 'cast-vote',

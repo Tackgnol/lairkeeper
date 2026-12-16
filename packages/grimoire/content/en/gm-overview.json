@@ -1,0 +1,28 @@
+{
+  "key": "gm-overview",
+  "title": "GM screen",
+  "crumb": ["GM"],
+  "appliesTo": [{ "screen": "gm" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track compels for each character's dark impulse and revelry, session reminders, pocketed fallout, GM clocks, and major invasions.",
+      "Leave position and effect unsaid when the PCs are on equal footing, and match consequence severity to position or fiction.",
+      "Share the table view link or QR code when the group uses a shared screen."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "The severity of a consequence is based on its position or the situation within the fiction.",
+    "list": [
+      "You can mix and match different types of consequences.",
+      "The harshness depends on the overall tone of the game.",
+      "The severities have overlap, so a \"harsh\" frustrating consequence and a \"light\" devastating consequence might be the same.",
+      "Don't pull your punches. The PCs have a lot of defenses at their disposal. Make them use them."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 6 }
+  },
+  "gm": "Mark down the number of adventurers by tier on the major invasion tracker. Each major invasion is tougher than the last.",
+  "related": ["gm-reminders", "compels", "pocketing", "clocks", "major-invasions"],
+  "keywords": ["gm", "gamemaster", "gm screen", "consequences", "position", "effect", "pocketed", "reminders"]
+}

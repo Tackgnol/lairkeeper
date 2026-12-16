@@ -13,26 +13,30 @@ export function RaidPlanRow({
   isDisabled,
   voterPortraits,
   onSelect,
+  infoMark,
 }: RaidPlanRowProps) {
   return (
-    <Button
-      type="button"
-      isDisabled={isDisabled}
-      aria-pressed={selected}
-      onPress={onSelect}
-      className={clsx('wo-plan-row', selected && 'wo-plan-row--selected')}
-    >
-      <div>
-        <div className="wo-plan-row__name">{name}</div>
-        <div className="wo-subtitle">{description}</div>
-      </div>
-      {voterPortraits.length > 0 ? (
-        <div className="wo-plan-row__voters">
-          {voterPortraits.map((file, pos) => (
-            <Portrait key={`${planKey}-v-${pos}-${file}`} file={file} alt="" size="2xs" />
-          ))}
+    <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+      <Button
+        type="button"
+        isDisabled={isDisabled}
+        aria-pressed={selected}
+        onPress={onSelect}
+        className={clsx('wo-plan-row', selected && 'wo-plan-row--selected')}
+      >
+        <div>
+          <div className="wo-plan-row__name">{name}</div>
+          <div className="wo-subtitle">{description}</div>
         </div>
-      ) : null}
-    </Button>
+        {voterPortraits.length > 0 ? (
+          <div className="wo-plan-row__voters">
+            {voterPortraits.map((file, pos) => (
+              <Portrait key={`${planKey}-v-${pos}-${file}`} file={file} alt="" size="2xs" />
+            ))}
+          </div>
+        ) : null}
+      </Button>
+      {selected ? infoMark : null}
+    </div>
   );
 }

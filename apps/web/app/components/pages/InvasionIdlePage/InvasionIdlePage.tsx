@@ -1,5 +1,7 @@
+import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
 import { InkButton } from '../../atoms/InkButton/InkButton';
 import { GmOnly } from '../../organisms/GmOnly/GmOnly';
@@ -11,6 +13,12 @@ import './InvasionIdlePage.styles.css';
 /** Idle state for /invasion when no invasion is underway, letting the GM launch a hunting party. */
 export function InvasionIdlePage({ layout }: InvasionIdlePageProps) {
   const { t } = useTranslation();
+
+  useGrimoireMoment({
+    screen: 'invasion',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    values: { tier: layout.dungeonTier },
+  });
 
   return (
     <DesktopShell

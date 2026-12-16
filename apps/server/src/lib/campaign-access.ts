@@ -20,9 +20,25 @@ export interface CampaignAccess {
   displayName: string;
 }
 
-/** True only outside production; never bypassed by an env flag in production builds. */
+/** True only when explicitly opted in via ENABLE_DEV_AUTH=1 and never in production builds. */
 export function isDevAuthEnabled(): boolean {
-  return process.env.NODE_ENV !== 'production';
+  return process.env.NODE_ENV !== 'production' && process.env.ENABLE_DEV_AUTH === '1';
+}
+
+/** Accept only same-origin relative redirect paths (rejecting //, /\, backslashes, or off-origin URLs). */
+export function sanitizeRelativeRedirect(redirect: string | undefined): string {
+  if (!redirect || !/^\/(?![/\\])/.test(redirect) || /[\r\n\\]/.test(redirect)) {
+    return '/';
+  }
+  try {
+    const parsed = new URL(redirect, 'http://lairkeeper.local');
+    if (parsed.origin !== 'http://lairkeeper.local') {
+      return '/';
+    }
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return '/';
+  }
 }
 
 function cookieSecret(): string {

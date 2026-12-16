@@ -1,13 +1,16 @@
+import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useDungeonRoomSelection } from '../../../hooks/use-dungeon-room-selection';
 import type { DungeonViewProps } from '../../../lib/dungeon';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { InkButton } from '../../atoms/InkButton/InkButton';
 import { PipTrack } from '../../molecules/PipTrack/PipTrack';
 import { DungeonAddRoomForm } from '../../organisms/DungeonAddRoomForm/DungeonAddRoomForm';
 import { DungeonInspector } from '../../organisms/DungeonInspector/DungeonInspector';
 import { DungeonMap } from '../../organisms/DungeonMap/DungeonMap';
 import { DungeonThemeRooms } from '../../organisms/DungeonThemeRooms/DungeonThemeRooms';
+import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
 import { DungeonTemplate } from '../../templates/DungeonTemplate/DungeonTemplate';
 import { useDungeonGmActions } from './DungeonGmPage.hooks';
@@ -25,6 +28,12 @@ export function DungeonGmPage({
   const { t } = useTranslation();
   const selection = useDungeonRoomSelection(rooms, features, packs);
   const gm = useDungeonGmActions();
+
+  useGrimoireMoment({
+    screen: 'dungeon',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    values: { tier: layout.dungeonTier },
+  });
 
   return (
     <DesktopShell
@@ -50,6 +59,7 @@ export function DungeonGmPage({
               interactive
               onSelect={gm.setTier}
             />
+            <GrimoireInfoMark entryKey="dungeon-tier" entryTitle={t('dungeon.tierLabel')} />
             <span className="wo-subtitle">
               {t('dungeon.tierSummary', {
                 tier: layout.dungeonTier,

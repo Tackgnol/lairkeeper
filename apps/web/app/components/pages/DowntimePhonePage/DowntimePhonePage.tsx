@@ -1,6 +1,8 @@
+import { cycleStepKeyAt } from '@wo/rules';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
 import { InkButton } from '../../atoms/InkButton/InkButton';
 import { InkClock } from '../../atoms/InkClock/InkClock';
@@ -24,6 +26,12 @@ export function DowntimePhonePage({
   const [activity, setActivity] = useState(
     () => character?.downtimeActivity ?? activities[0]?.key ?? ''
   );
+
+  useGrimoireMoment({
+    screen: 'downtime',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: activity ? { activity } : undefined,
+  });
 
   return (
     <PhoneShell

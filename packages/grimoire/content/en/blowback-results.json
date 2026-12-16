@@ -1,0 +1,34 @@
+{
+  "key": "blowback-results",
+  "title": "Blowback roll results",
+  "crumb": ["Fallout", "Blowback", "Results"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Read the highest die rolled to apply major blowback, minor blowback, dark hearts, or shifted blame.",
+      "Resolve a minor or major blowback now, open a scene, or pocket it for later."
+    ],
+    "player": [
+      "A success gives each PC a dark heart, and a critical also shifts the blame to another faction.",
+      "A failure or mixed inflicts major or minor blowback that you cannot resist."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Minor blowback is an inconvenience, but one that you're likely equipped to ignore or handle. Major blowback is an immediately pressing concern that must be dealt with.",
+    "table": {
+      "caption": "Blowback rolls",
+      "rows": [
+        { "label": "Failure", "text": "You suffer major blowback!" },
+        { "label": "Mixed", "text": "You suffer minor blowback!" },
+        { "label": "Success", "text": "Each PC gains a dark heart." },
+        { "label": "Critical", "text": "Also, a faction takes the blame." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "If blowback triggers a dungeon invasion, loot from that invasion adds to the loot from the raid (Rules Reference 1.4, page 4).",
+  "related": ["blowback", "random-blowback", "pocketing", "step-blowback-resolve", "dark-hearts"],
+  "keywords": ["blowback", "results", "dark heart", "faction", "blame", "minor", "major"]
+}

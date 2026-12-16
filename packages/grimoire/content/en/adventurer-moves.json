@@ -1,0 +1,38 @@
+{
+  "key": "adventurer-moves",
+  "title": "Adventurer moves",
+  "crumb": ["Invasion", "Adventurers", "Moves"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Each adventurer gets three moves decided on the fly: offensive moves inflict consequences and defensive moves resist PC actions.",
+      "Roll the adventurer's tier for a defensive move, and never use one against a critical."
+    ],
+    "player": [
+      "Each adventurer can spend up to three moves to inflict consequences or resist your actions.",
+      "Adventurers cannot use a defensive move against a critical."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "They can make three moves, decided on the fly. Offensive moves inflict consequences. Defensive moves resist PC actions.",
+    "list": [
+      "Roll the adventurer's tier.",
+      "Can't be used against a critical."
+    ],
+    "table": {
+      "caption": "Defensive move rolls",
+      "rows": [
+        { "label": "Failure", "text": "They resist nothing." },
+        { "label": "Mixed", "text": "They partially resist it." },
+        { "label": "Success", "text": "They fully resist it." },
+        { "label": "Critical", "text": "Also, they immediately make a free offensive move." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 6 }
+  },
+  "gm": "Locks (Rules Reference 1.4, page 5) can force an adventurer to waste a move on a success, or each adventurer to waste a move on a critical.",
+  "related": ["adventurer-hearts", "duty-lock", "invasion-overview", "action-roll"],
+  "keywords": ["adventurer", "moves", "offensive move", "defensive move", "resist", "critical"]
+}

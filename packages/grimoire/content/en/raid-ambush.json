@@ -1,0 +1,41 @@
+{
+  "key": "raid-ambush",
+  "title": "Ambush",
+  "crumb": ["Raids", "Planning", "Ambush"],
+  "appliesTo": [
+    { "screen": "raid", "state": { "plan": "ambush" } },
+    { "screen": "raid-vote", "state": { "plan": "ambush" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Ask the three Ambush detail questions to frame the opening scene, then roll engagement.",
+      "During blowback review, judge how well the group minimized its own losses using the table below."
+    ],
+    "player": [
+      "Answer the Ambush detail questions so the raid opens with your trap ready to spring.",
+      "Keep your group uninjured during the raid to earn more blowback dice afterward."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Ambush: hit them when they least expect it, making sure they don't take any of you down in the process.",
+    "list": [
+      "Why is their guard down?",
+      "Where are you waiting?",
+      "What's the signal?"
+    ],
+    "table": {
+      "caption": "Ambush: Minimize your own losses.",
+      "rows": [
+        { "label": "1d", "text": "You took heavy damage." },
+        { "label": "2d", "text": "There were a few injuries." },
+        { "label": "3d", "text": "Nobody in your group was injured." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "After the raid, review the raid plan together and how well you followed it. The GM is the final judge.",
+  "related": ["raid-overview", "raid-strike", "raid-stealth", "step-blowback-review", "engagement"],
+  "keywords": ["ambush", "raid plan", "losses", "injuries", "signal"]
+}

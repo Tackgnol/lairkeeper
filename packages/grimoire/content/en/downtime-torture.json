@@ -1,0 +1,36 @@
+{
+  "key": "downtime-torture",
+  "title": "Torture",
+  "crumb": ["Lurking", "Downtime", "Torture"],
+  "appliesTo": [{ "screen": "downtime", "state": { "activity": "torture" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Set the project tier to 1 to extract a secret, or to the prisoner's tier to break them.",
+      "Start Torture in default position rather than dominant; each prisoner holds secrets equal to their tier."
+    ],
+    "player": [
+      "Torture a prisoner at tier 1 to learn one secret, or at their tier to break them to your bidding.",
+      "Torture starts in default position unless a Torture Chamber grants +position or +effect."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Torture a prisoner. Project tier = tier 1 to learn a secret or equal to their tier to break them and force them to do your bidding. You learn one secret and prisoners know a number of secrets equal to their tier. Torture does not have dominant position by default.",
+    "list": [
+      "Tier 1: A mixed means you pay cost. A critical gives something extra."
+    ],
+    "table": {
+      "caption": "Project tiers",
+      "rows": [
+        { "label": "Tier 1", "text": "1 Action*" },
+        { "label": "Tier 2", "text": "4-Seg Clock" },
+        { "label": "Tier 3", "text": "8-Seg Clock" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Because Torture does not start in dominant position, Risk It does not apply unless a Torture Chamber raises position to dominant.",
+  "related": ["downtime-overview", "projects", "rooms", "room-types"],
+  "keywords": ["torture", "downtime", "prisoner", "secret", "break", "torture chamber"]
+}

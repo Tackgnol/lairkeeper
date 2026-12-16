@@ -1,0 +1,32 @@
+{
+  "key": "loot-dice",
+  "title": "Loot dice",
+  "crumb": ["Raids", "Loot dice"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track the loot dice earned during the raid so the players can roll them during Lurking.",
+      "This raid currently stands at {lootDice}d.",
+      "Add dice from any blowback invasion to the raid's loot pool."
+    ],
+    "player": [
+      "Start each raid at 0d and add +1d for tier parity, each tier above your dungeon, each source of good loot, and each adventurer taken out.",
+      "This raid currently stands at {lootDice}d."
+    ]
+  },
+  "values": ["lootDice"],
+  "rule": {
+    "quote": "During a raid, you start at 0d and take +1d to your loot roll for each of the following:",
+    "list": [
+      "Target belongs to a faction at least equal to the dungeon tier.",
+      "Each tier the target faction is above the dungeon tier.",
+      "Each source of good loot you grabbed.",
+      "Each adventurer taken out."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Tempt the wicked ones with dangerous good loot during the raid to push them into taking risks (GM Sheet 1.4, p. 1).",
+  "related": ["raid-overview", "step-count-loot", "gold", "pillaging"],
+  "keywords": ["loot", "loot dice", "hoard", "gold", "good loot", "valuable item"]
+}

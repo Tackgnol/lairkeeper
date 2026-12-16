@@ -1,11 +1,14 @@
 import { ROLE } from '@wo/contracts';
+import { cycleStepKeyAt, dutyPool } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 import { useViewMode } from '../../../lib/view-mode';
 import { InkButton } from '../../atoms/InkButton/InkButton';
 import { DiceFaces } from '../../molecules/DiceFaces/DiceFaces';
 import { DungeonMap } from '../../organisms/DungeonMap/DungeonMap';
 import { GmOnly } from '../../organisms/GmOnly/GmOnly';
+import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { InvasionDutiesTable } from '../../organisms/InvasionDutiesTable/InvasionDutiesTable';
 import { InvasionGmControls } from '../../organisms/InvasionGmControls/InvasionGmControls';
 import { InvasionLogPanel } from '../../organisms/InvasionLogPanel/InvasionLogPanel';
@@ -32,6 +35,19 @@ export function InvasionPage({
 
   const view = deriveInvasionView({ invasion, rooms, links, features, packs, adventurers });
   const showGmControls = effectiveMode === ROLE.Gm;
+  const primaryFeature = view.roomFeatures[0] ?? null;
+  const primaryPool = primaryFeature
+    ? dutyPool(primaryFeature.tier, primaryFeature.timesUsedThisInvasion)
+    : undefined;
+
+  useGrimoireMoment({
+    screen: 'invasion',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: primaryFeature ? { duty: primaryFeature.kind } : undefined,
+    values: primaryFeature
+      ? { pool: primaryPool, tier: primaryFeature.tier }
+      : { tier: layout.dungeonTier },
+  });
 
   return (
     <DesktopShell
@@ -129,6 +145,16 @@ export function InvasionPage({
                   featureId: feat.id,
                   pool: String(pool),
                 })
+              }
+              dutyPoolInfoMark={
+                primaryFeature ? (
+                  <GrimoireInfoMark
+                    entryKey={`duty-${primaryFeature.kind}`}
+                    entryTitle={t(`dungeon.kinds.${primaryFeature.kind}`, {
+                      defaultValue: primaryFeature.kind,
+                    })}
+                  />
+                ) : undefined
               }
             />
 

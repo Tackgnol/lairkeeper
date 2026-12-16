@@ -1,5 +1,6 @@
 import { ROLE } from '@wo/contracts';
 import { useCallback, useMemo, useState } from 'react';
+import { GrimoireProvider } from '../../../lib/grimoire';
 import { ViewModeContext } from '../../../lib/view-mode';
 import {
   PresenceContext,
@@ -7,7 +8,7 @@ import {
 } from '../../../realtime/use-campaign-stream';
 import type { CampaignLayoutTemplateProps } from './CampaignLayoutTemplate.models';
 
-/** Provides ViewModeContext and mounts the single campaign SSE stream per WO-042 & WO-053. */
+/** Provides ViewModeContext, GrimoireProvider, and mounts the single campaign SSE stream per WO-042 & WO-053. */
 export function CampaignLayoutTemplate({ data, children }: CampaignLayoutTemplateProps) {
   const [isTablePreview, setIsTablePreview] = useState(false);
   const stream = useCampaignStream(data.campaignId, true);
@@ -29,7 +30,9 @@ export function CampaignLayoutTemplate({ data, children }: CampaignLayoutTemplat
   return (
     <PresenceContext.Provider value={stream}>
       <ViewModeContext.Provider value={viewModeValue}>
-        {children}
+        <GrimoireProvider initialPinned={Boolean(data.grimoirePinned)}>
+          {children}
+        </GrimoireProvider>
       </ViewModeContext.Provider>
     </PresenceContext.Provider>
   );

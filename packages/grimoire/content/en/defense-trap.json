@@ -1,0 +1,56 @@
+{
+  "key": "defense-trap",
+  "title": "Traps",
+  "crumb": [
+    "Dungeon",
+    "Defenses",
+    "Trap"
+  ],
+  "appliesTo": [
+    {
+      "screen": "dungeon",
+      "state": {
+        "defense": "trap"
+      }
+    }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Place traps in corridors or rooms where invading adventurers pass close enough to activate them.",
+      "Assign each trap to a player's dungeon duties list and record its tier."
+    ],
+    "player": [
+      "Choose a trap mechanism and its trigger when detailing a trap.",
+      "Build a trap during downtime at a project tier equal to the trap's tier."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "traps : choose the mechanism and its trigger",
+    "list": [
+      "mechanisms: crushing wall - darts - spikes - fire - boulder - sawblade - pendulum blade - gas - lightning coil - lightning arc - swing blade - explosive barrel - pitfall - floor blade",
+      "triggers: pressure plate - tripwire - magical detection - illusion or disguise - sound - item removal - false door"
+    ],
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
+  },
+  "gm": "During an invasion, traps activate in close proximity and roll their tier; they cannot damage the same adventurer twice in a row unless they are alone (Rules Reference 1.4, p. 5).",
+  "related": [
+    "defenses",
+    "duty-trap",
+    "downtime-build",
+    "duties",
+    "repeated-defenses"
+  ],
+  "keywords": [
+    "trap",
+    "traps",
+    "mechanism",
+    "trigger",
+    "defense",
+    "dungeon"
+  ]
+}

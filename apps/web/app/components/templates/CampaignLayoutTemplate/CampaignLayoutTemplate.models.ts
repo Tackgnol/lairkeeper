@@ -16,6 +16,7 @@ export interface CampaignLayoutContextData {
   ownCharacterId: string | null;
   hasActiveInvasion: boolean;
   pendingDutyRequestId: string | null;
+  grimoirePinned?: boolean;
 }
 
 export interface CampaignLayoutTemplateProps {

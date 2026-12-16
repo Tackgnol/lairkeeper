@@ -11,7 +11,8 @@ const DEMO_CAMPAIGN_CODE = 'GNAW 7Q4';
 
 export async function loader({ context }: LoaderFunctionArgs) {
   const app = getAppContext(context as Readonly<RouterContextProvider>);
-  const demoEnabled = process.env.NODE_ENV !== 'production';
+  const demoEnabled =
+    process.env.NODE_ENV !== 'production' && process.env.ENABLE_DEV_AUTH === '1';
   const demoCampaign = demoEnabled
     ? await getCampaignByJoinCode(app.db, DEMO_CAMPAIGN_CODE)
     : null;

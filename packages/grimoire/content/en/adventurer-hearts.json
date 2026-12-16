@@ -1,0 +1,31 @@
+{
+  "key": "adventurer-hearts",
+  "title": "Adventurer hearts",
+  "crumb": ["Invasion", "Adventurers", "Hearts"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Give each adventurer hearts equal to their tier plus one, with two slashes per heart, and one heart for each hireling.",
+      "Knock out, kill, or force an adventurer to flee when all hearts are gone, and recover one slash when they first leave a tier 3 room."
+    ],
+    "player": [
+      "Each adventurer has hearts equal to their tier plus one, and each heart takes two slashes to remove.",
+      "An adventurer is taken out when all hearts are gone, and each adventurer taken out adds +1d to raid loot."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Hearts equal to their tier + 1. Each heart takes two slashes to take out and an adventurer is knocked out, killed, or forced to flee when all hearts are gone.",
+    "list": [
+      "Class, which defines their equipment, role in an adventuring party, and what moves they can make.",
+      "Passive, which represents something that is always true about them.",
+      "Traits and motivations can give them more depth and might affect position and effect.",
+      "Hirelings are like a mini-adventurer. They have 1 heart and can either make 1 move or have a passive."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 6 }
+  },
+  "gm": "Heart slashes from action rolls (Rules Reference 1.4, page 1): Failure 0, Mixed 1, Success 2, Critical 3+, modified by Strong +1 or Weak -1 except on a failure. Adventurers recover a heart slash when they first leave a tier 3 room (page 5).",
+  "related": ["adventurer-moves", "invasion-overview", "duty-trap", "duty-creature", "loot-dice"],
+  "keywords": ["adventurer", "hearts", "slashes", "tier", "hireling", "knocked out", "damage"]
+}

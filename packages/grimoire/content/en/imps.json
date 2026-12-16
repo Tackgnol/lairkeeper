@@ -1,0 +1,25 @@
+{
+  "key": "imps",
+  "title": "Imps",
+  "crumb": ["Lurking", "Downtime", "Imps"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Take one downtime action for the imps each Lurking phase, rolling dice equal to the dungeon tier.",
+      "Apply any room bonuses that affect the imps, such as a Workshop or War Drums."
+    ],
+    "player": [
+      "The imps take their own downtime action every Lurking phase, rolling the dungeon tier.",
+      "Use the imp traits chosen on the dungeon sheet to show how they carry out maintenance and work."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Each lurking phase, the imps take a downtime action rolling the dungeon tier.",
+    "source": { "doc": "Rules Reference 1.4", "page": 6 }
+  },
+  "gm": "Perform the imp downtime each lurking phase (GM Sheet 1.4, p. 1) and reflect the imp traits chosen during dungeon setup.",
+  "related": ["downtime-overview", "step-downtime", "dungeon-tier", "projects", "gm-reminders"],
+  "keywords": ["imps", "imp downtime", "lurking", "dungeon tier", "maintenance"]
+}

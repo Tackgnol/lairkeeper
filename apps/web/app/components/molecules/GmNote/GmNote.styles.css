@@ -1,0 +1,41 @@
+.wo-gm-note {
+  position: relative;
+  padding: 14px 16px;
+  background-color: var(--wo-blood-tint);
+  border: 1.5px dashed var(--wo-blood);
+  border-radius: var(--wo-radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wo-gm-note--drawn {
+  border-color: transparent;
+}
+
+.wo-gm-note__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wo-gm-note__tag {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--wo-ink-2);
+}
+
+.wo-gm-note__body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--wo-ink);
+}
+
+@media (max-width: 640px) {
+  .wo-gm-note__tag {
+    font-size: 16px;
+  }
+}

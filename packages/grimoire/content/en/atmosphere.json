@@ -1,0 +1,52 @@
+{
+  "key": "atmosphere",
+  "title": "Dungeon atmosphere",
+  "crumb": [
+    "Dungeon",
+    "Atmosphere"
+  ],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Refer to the dungeon's entrance, structure, lighting, atmospherics, imps, and hoard when framing lair scenes.",
+      "Check whether the layout feels like a dungeon during the Calamity phase."
+    ],
+    "player": [
+      "Establish the dungeon's entrance, structure, lighting, sounds, smells, imps, and hoard at setup.",
+      "Build minor rooms with two atmospheric traits to grant minions morale and add +1d to the next calamity roll."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "atmosphere: does the layout feel like a dungeon and do the minions enjoy living there?",
+    "list": [
+      "entrance: what does the dungeon's entrance look like from the outside?",
+      "imps: clever - cowardly - cruel - manic - noisy - stupid - surly - troublesome",
+      "structure: what are the floors and walls made of?",
+      "lighting: what lights the dungeon and how dark is it?",
+      "atmospherics: what sounds and smells greet those who enter?",
+      "hoard: what makes up the piles of treasure in your hoard?",
+      "atmospheric traits (choose two): bright - cold - cluttered - crumbling - dim - echoing - hot - noisy - silent - smelly - spooky."
+    ],
+    "source": {
+      "doc": "Dungeon Sheets 1.4",
+      "page": 1
+    }
+  },
+  "related": [
+    "dungeon-overview",
+    "calamity-questions",
+    "room-types",
+    "setup-overview"
+  ],
+  "keywords": [
+    "atmosphere",
+    "atmospherics",
+    "entrance",
+    "structure",
+    "lighting",
+    "hoard",
+    "traits"
+  ]
+}

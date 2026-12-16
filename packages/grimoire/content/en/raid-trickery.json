@@ -1,0 +1,41 @@
+{
+  "key": "raid-trickery",
+  "title": "Trickery",
+  "crumb": ["Raids", "Planning", "Trickery"],
+  "appliesTo": [
+    { "screen": "raid", "state": { "plan": "trickery" } },
+    { "screen": "raid-vote", "state": { "plan": "trickery" } }
+  ],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Ask the three Trickery detail questions to establish the ruse, then roll engagement.",
+      "During blowback review, judge whether the target saw through your intentions using the table below."
+    ],
+    "player": [
+      "Answer the Trickery detail questions to set up your deception.",
+      "Keep your target playing along without tipping your hand to earn more blowback dice afterward."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Trickery: confuse, lure, or trick them into doing what you want, without letting on until it's too late.",
+    "list": [
+      "What do you want them to do?",
+      "Why would they do that?",
+      "Does it matter if they know after?"
+    ],
+    "table": {
+      "caption": "Trickery: Don't let on until it's too late.",
+      "rows": [
+        { "label": "1d", "text": "They saw right through your intentions." },
+        { "label": "2d", "text": "They did as you wanted, but were suspicious." },
+        { "label": "3d", "text": "They did exactly as you wanted." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "After the raid, review the raid plan together and how well you followed it. The GM is the final judge.",
+  "related": ["raid-overview", "raid-negotiation", "raid-stealth", "step-blowback-review", "engagement"],
+  "keywords": ["trickery", "raid plan", "deception", "lure", "ruse"]
+}

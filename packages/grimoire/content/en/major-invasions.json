@@ -1,0 +1,31 @@
+{
+  "key": "major-invasions",
+  "title": "Major invasions",
+  "crumb": ["Invasion", "Major invasions"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Record the number of adventurers by tier (0 to 4) and hirelings for each major invasion on the tracker.",
+      "Escalate the invading party so each major invasion is tougher than the last."
+    ],
+    "player": [
+      "Major invasions grow stronger across the campaign as higher-tier adventurers and hirelings come for your dungeon."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Mark down the number of adventurers by tier. Each major invasion is tougher than the last.",
+    "table": {
+      "caption": "Major invasion tracker",
+      "rows": [
+        { "label": "Inv #", "text": "1st, 2nd, 3rd, 4th, 5th, 6th" },
+        { "label": "Tier columns", "text": "0, 1, 2, 3, 4, Hirelings" }
+      ]
+    },
+    "source": { "doc": "GM Sheet 1.4", "page": 1 }
+  },
+  "gm": "Use the Major Invasion Tracker on GM Sheet 1.4 page 1 to log party composition across up to six major invasions and ensure each wave escalates over the previous one.",
+  "related": ["invasion-overview", "invasion-process", "adventurer-hearts", "adventurer-moves", "gm-overview"],
+  "keywords": ["major invasion", "tracker", "escalation", "adventurers", "tier", "hirelings"]
+}

@@ -1,6 +1,8 @@
 import { ROLE } from '@wo/contracts';
+import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
 import { InkButton } from '../../atoms/InkButton/InkButton';
@@ -30,6 +32,13 @@ export function SetupPage({
   const players = roster.filter((r) => r.role === ROLE.Player);
   const readyCount = players.filter((r) => r.character !== null).length;
   const isGm = layout.role === ROLE.Gm;
+
+  useGrimoireMoment({
+    screen: 'setup',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: layout.themeKey ? { theme: layout.themeKey } : undefined,
+    values: { tier: layout.dungeonTier },
+  });
 
   return (
     <DesktopShell

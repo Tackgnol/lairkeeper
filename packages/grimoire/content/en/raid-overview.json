@@ -1,0 +1,26 @@
+{
+  "key": "raid-overview",
+  "title": "Raiding",
+  "crumb": ["Raids"],
+  "appliesTo": [{ "screen": "raid" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Set a goal and target faction with the group, choose a raid plan, and ask the plan's three detail questions.",
+      "Decide whether the raid scene focuses on the goal, the approach, or the getaway, then roll engagement.",
+      "Start the raid with the first step already in progress, and review the plan for blowback when it ends."
+    ],
+    "player": [
+      "Choose a goal and a target faction with your group, pick a raid plan, and answer the detail questions.",
+      "Track sources of good loot and defeated adventurers during the raid to build your loot dice."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "1. The players choose a goal and a target. 2. The GM sets the raid scene, focusing on the goal, the approach, or the getaway. 3. The GM asks the PCs some questions to set details about the raid and the target. 4. The GM rolls engagement and starts the raid with the first step already in progress. 5. The group reviews the raid plan and the GM rolls blowback.",
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Roll engagement considering dungeon tier vs. target faction tier, strength or weakness against the chosen plan, information quality, prior hits on the faction, and recent sandbox events.",
+  "related": ["scene-focus", "loot-dice", "pillaging", "raid-vote", "step-choose-plan"],
+  "keywords": ["raid", "raiding", "plan", "engagement", "goal", "target"]
+}

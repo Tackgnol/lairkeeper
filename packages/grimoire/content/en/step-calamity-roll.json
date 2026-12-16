@@ -1,0 +1,34 @@
+{
+  "key": "step-calamity-roll",
+  "title": "Make a calamity roll",
+  "crumb": ["Cycle", "Calamity", "Calamity roll"],
+  "appliesTo": [{ "screen": "cycle", "step": "calamity.roll_grumbling" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Roll 1d, 2d, or 3d based on how much the dungeon denizens are grumbling, plus any room bonuses.",
+      "Apply the result: major calamity on a failure, minor on a mixed, or morale and free raid help on a success."
+    ],
+    "player": [
+      "Check whether a newly built minor room or Guild Hall adds +1d to the calamity roll.",
+      "On a success, mark morale on your minions; they join the next raid without charging gold."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "How much are denizens grumbling? 1d: Heavily. 2d: As usual. 3d: Not at all.",
+    "table": {
+      "caption": "Calamity rolls",
+      "rows": [
+        { "label": "Failure", "text": "You suffer major calamity!" },
+        { "label": "Mixed", "text": "You suffer minor calamity!" },
+        { "label": "Success", "text": "Minions gain morale and join the next raid for free." },
+        { "label": "Critical", "text": "Also, a \"success\" discovery." }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "Add +1d if the group built a minor room since the last calamity roll, or +1d permanently if the Forge has a Guild Hall.",
+  "related": ["step-calamity-review", "step-calamity-resolve", "calamity-results", "calamity", "random-calamity"],
+  "keywords": ["calamity roll", "grumbling", "morale", "discovery", "major calamity", "minor calamity"]
+}

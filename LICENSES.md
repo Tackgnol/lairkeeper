@@ -2,7 +2,7 @@
 
 ## Wicked Ones (CC0 1.0 Universal)
 
-Game rules data and illustrations used in this companion app are drawn from the public-domain **Wicked Ones** Free Edition repository:
+Game rules data, illustrations, and the quoted rulebook text inside the in-app **Grimoire** (`packages/grimoire/content/`) are drawn from the public-domain **Wicked Ones** Free Edition (version 1.4 rules references, play sheets, and GM sheet):
 
 - Source: https://github.com/chuckdee68/WickedOnes (pinned to commit `4ea8fba5c2d097fb8127cff553e11fd45c8b3074`)
 - License: CC0 1.0 Universal (Public Domain Dedication)

@@ -1,0 +1,30 @@
+{
+  "key": "dark-hearts",
+  "title": "Dark hearts",
+  "crumb": ["Character", "Dark hearts"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Award a dark heart when a player accepts a compel, goes feral, rolls a blowback success, or rolls a failure on a loot die.",
+      "Watch for overdoing it when a player gains more dark hearts than their maximum from loot."
+    ],
+    "player": [
+      "Spend a dark heart before rolling to take +1d on a roll.",
+      "You gain dark hearts from accepting compels, going feral, blowback successes, calling abilities, and loot rolls.",
+      "If you die with dark hearts remaining, each one adds +1d to your final death knell action."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Spend a dark heart (+1d)",
+    "list": [
+      "Follow a compel and gain a dark heart or spend stress to suppress it.",
+      "Take a dark heart after the action roll",
+      "When you die with dark hearts remaining, you can take one final action. Take +1d for each dark heart left. Any ally watching gains a dark heart."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "related": ["action-roll", "compels", "bloodied", "impulse-revelry", "step-count-loot"],
+  "keywords": ["dark heart", "dark hearts", "bonus die", "+1d", "compel", "death knell"]
+}

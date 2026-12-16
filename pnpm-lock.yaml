@@ -160,6 +160,9 @@ importers:
       '@wo/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@wo/grimoire':
+        specifier: workspace:*
+        version: link:../../packages/grimoire
       '@wo/rules':
         specifier: workspace:*
         version: link:../../packages/rules
@@ -273,6 +276,18 @@ importers:
       drizzle-kit:
         specifier: ^0.31.11
         version: 0.31.11
+
+  packages/grimoire:
+    dependencies:
+      '@wo/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@wo/rules':
+        specifier: workspace:*
+        version: link:../rules
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
 
   packages/rules:
     dependencies:

@@ -1,0 +1,41 @@
+{
+  "key": "blowback",
+  "title": "Blowback",
+  "crumb": ["Fallout", "Blowback"],
+  "appliesTo": [{ "screen": "fallout", "state": { "tab": "blowback" } }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Roll {pool}d for blowback after reviewing how closely the group followed the raid plan.",
+      "Judge the chosen plan's criteria with the table as the final judge, then resolve or pocket any blowback."
+    ],
+    "player": [
+      "The GM rolls {pool}d for blowback based on how closely your group followed the raid plan.",
+      "You cannot resist consequences from blowback."
+    ]
+  },
+  "values": ["pool"],
+  "rule": {
+    "quote": "After the raid, review the raid plan together and how well you followed it. The GM is the final judge. Blowback is a consequence that your dungeon suffers, caused by not following your plan closely enough. It can be something that is immediately accepted and resolved or you can jump into a scene to try to deal with the fallout of the situation.",
+    "list": [
+      "The GM decides what form blowback takes.",
+      "It can sometimes result in dungeon invasions.",
+      "It can't be resisted.",
+      "It can be pocketed by the GM and brought out at an opportune time later.",
+      "Minor blowback is an inconvenience, but one that you're likely equipped to ignore or handle.",
+      "Major blowback is an immediately pressing concern that must be dealt with."
+    ],
+    "table": {
+      "caption": "How did the raid plan go?",
+      "rows": [
+        { "label": "1d", "text": "Off the rails" },
+        { "label": "2d", "text": "A little awry" },
+        { "label": "3d", "text": "Perfectly" }
+      ]
+    },
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Check the chosen raid plan's 1d, 2d, and 3d criteria on Rules Reference 1.4 page 3 to set the dice pool. Invasions from blowback add to the loot from raids (page 4).",
+  "related": ["blowback-results", "random-blowback", "pocketing", "step-blowback-review", "step-blowback-roll"],
+  "keywords": ["blowback", "raid plan", "review", "fallout", "minor", "major"]
+}

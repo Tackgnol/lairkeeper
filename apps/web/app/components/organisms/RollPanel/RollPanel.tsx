@@ -21,7 +21,9 @@ const getServerRollMode = (): RollMode => ROLL_MODE.App;
 export function RollPanel({
   title,
   pool,
+  poolInfoMark,
   formulaNote,
+  formulaInfoMark,
   canSpendHeart = false,
   spendHeart = false,
   onSpendHeartChange,
@@ -50,10 +52,17 @@ export function RollPanel({
     <section className={clsx('wo-roll-panel', className)} aria-label={title}>
       <div className="wo-roll-panel__header">
         <h3>{title}</h3>
-        <span className="wo-roll-panel__pool">{effectivePool}d</span>
+        <span className="wo-roll-panel__pool">
+          {effectivePool}d{poolInfoMark}
+        </span>
       </div>
 
-      {formulaNote ? <p className="wo-roll-panel__formula">{formulaNote}</p> : null}
+      {formulaNote ? (
+        <p className="wo-roll-panel__formula">
+          {formulaNote}
+          {formulaInfoMark}
+        </p>
+      ) : null}
 
       <InkTabs
         ariaLabel="Roll mode"

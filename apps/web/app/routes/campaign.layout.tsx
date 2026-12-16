@@ -8,11 +8,12 @@ import {
 import { CampaignLayoutTemplate } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate';
 import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
 import { getAppContext, getCampaignAccess } from '../context';
+import { readGrimoirePinnedFromCookieHeader } from '../lib/grimoire';
 import { campaignAccessMiddleware } from '../middleware/campaign';
 
 export const middleware = [campaignAccessMiddleware];
 
-export async function loader({ params, context }: LoaderFunctionArgs) {
+export async function loader({ params, context, request }: LoaderFunctionArgs) {
   const ctx = context as Readonly<RouterContextProvider>;
   const app = getAppContext(ctx);
   const access = getCampaignAccess(ctx);
@@ -41,6 +42,7 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
     ownCharacterId: summary.ownCharacterId,
     hasActiveInvasion: summary.hasActiveInvasion,
     pendingDutyRequestId: summary.pendingDutyRequestId,
+    grimoirePinned: readGrimoirePinnedFromCookieHeader(request.headers.get('cookie')),
   };
 
   return layoutData;

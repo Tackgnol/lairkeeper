@@ -1,0 +1,32 @@
+{
+  "key": "bloodied",
+  "title": "Bloodied, death, and death knell",
+  "crumb": ["Character", "Bloodied"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Mark a wicked one bloodied on a severe injury, applying shock to Brains, Muscles, and Guts.",
+      "If they suffer bloodied while already bloodied, they die unless they resist death; if they die with dark hearts left, offer a death knell."
+    ],
+    "player": [
+      "Becoming bloodied gives you shock on all three attributes; bloodied clears when all shock clears or during recovery.",
+      "If you would become bloodied again while already bloodied, you die unless you resist death.",
+      "When you die with dark hearts left, take one final action at +1d per dark heart left, and each watching ally gains a dark heart."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Bloodied / death: A severe injury, giving shock to all attributes.",
+    "list": [
+      "RESISTING DEATH — Failure: You die. Mixed: You're knocked out of the scene, possibly severely injured.",
+      "DEATH KNELL: When you die with dark hearts remaining, you can take one final action.",
+      "Take +1d for each dark heart left.",
+      "Any ally watching gains a dark heart."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "gm": "Rules Reference 1.4 (p. 6): Bloodied / Death represents severe injury. If suffered while already bloodied, they die instead.",
+  "related": ["harm-shock", "stress", "dark-hearts", "xp", "step-recovery"],
+  "keywords": ["bloodied", "injury", "death", "resisting death", "death knell"]
+}
