@@ -85,14 +85,14 @@ test.describe('Grimoire end-to-end across GM, player phone, and table view', () 
     await page.goto(`/api/dev/persona?userId=demo-player-skarra&redirect=/c/${campaignId}/me`);
     await expect(page.getByRole('heading', { name: 'Skarra' })).toBeVisible();
 
-    // Navigate to Skarra's pending trap duty via bottom Duty tab
-    const dutyTab = page.getByRole('link', { name: /Duty/i });
+    // Navigate to Skarra's pending trap duty via bottom Invasion tab
+    const dutyTab = page.getByRole('link', { name: 'Invasion' });
     await expect(dutyTab).toBeVisible();
     await dutyTab.click();
     await expect(page).toHaveURL(/\/duty\//);
 
     // Open Grimoire phone sheet via header trigger
-    const trigger = page.getByRole('button', { name: 'Grimoire' });
+    const trigger = page.getByRole('button', { name: 'Grimoire', exact: true });
     await trigger.focus();
     await trigger.click();
 

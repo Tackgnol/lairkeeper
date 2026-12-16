@@ -70,12 +70,7 @@ export function useGrimoireFocusAndAnalytics(
     if (!open || focusSeq === 0 || !entryKey) {
       return;
     }
-    const id = window.requestAnimationFrame(() => {
-      titleRef.current?.focus();
-    });
-    return () => {
-      window.cancelAnimationFrame(id);
-    };
+    titleRef.current?.focus();
   }, [open, focusSeq, entryKey, titleRef]);
 
   useEffect(() => {

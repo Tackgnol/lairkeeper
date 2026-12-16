@@ -34,7 +34,7 @@ export function QuietValleyMap({
             key={faction.id}
             type="button"
             onPress={() => onSelectFaction?.(faction.id)}
-            aria-label={`${faction.name}, tier ${faction.tier}`}
+            aria-label={compact ? `${faction.tier} ${faction.name}` : undefined}
             aria-pressed={selected}
             className={clsx('wo-qvmap__pin-btn', selected && 'wo-qvmap__pin-btn--selected')}
             style={{ left: `${faction.mapX}%`, top: `${faction.mapY}%` }}
@@ -42,7 +42,12 @@ export function QuietValleyMap({
             <span className={`wo-qvmap__circle wo-qvmap__circle--${faction.alignment}`}>
               {faction.tier}
             </span>
-            {!compact ? <span className="wo-qvmap__tag">{faction.shortName}</span> : null}
+            {!compact ? (
+              <>
+                {' '}
+                <span className="wo-qvmap__tag">{faction.shortName}</span>
+              </>
+            ) : null}
             {faction.voterPortraits && faction.voterPortraits.length > 0 ? (
               <span className="wo-qvmap__voters" aria-hidden="true">
                 {faction.voterPortraits.map((file, idx) => (
