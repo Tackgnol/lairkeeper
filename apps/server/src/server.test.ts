@@ -7,6 +7,8 @@ import {
   TABLE_COOKIE_NAME,
   canSeeEvent,
   createTableToken,
+  isDevAuthEnabled,
+  sanitizeRelativeRedirect,
   signDevUserCookie,
   verifyDevUserCookie,
   verifyTableToken,
@@ -15,8 +17,11 @@ import {
 describe('apps/server core routes and security (WO-002, WO-030..WO-032, WO-041)', () => {
   let handle: TestDbHandle;
   let app: FastifyInstance;
+  let prevEnableDevAuth: string | undefined;
 
   beforeAll(async () => {
+    prevEnableDevAuth = process.env.ENABLE_DEV_AUTH;
+    process.env.ENABLE_DEV_AUTH = '1';
     handle = await createTestDb();
     app = await buildApp({
       db: handle.db,
@@ -29,6 +34,11 @@ describe('apps/server core routes and security (WO-002, WO-030..WO-032, WO-041)'
   }, 30000);
 
   afterAll(async () => {
+    if (prevEnableDevAuth === undefined) {
+      delete process.env.ENABLE_DEV_AUTH;
+    } else {
+      process.env.ENABLE_DEV_AUTH = prevEnableDevAuth;
+    }
     if (app) {
       await app.close();
     }
@@ -58,6 +68,57 @@ describe('apps/server core routes and security (WO-002, WO-030..WO-032, WO-041)'
     expect(verifyDevUserCookie(signed)).toBe('player-a');
     expect(verifyDevUserCookie('player-a')).toBeNull();
     expect(verifyDevUserCookie(`${signed}tampered`)).toBeNull();
+
+    expect(sanitizeRelativeRedirect('/c/123/me?tab=1')).toBe('/c/123/me?tab=1');
+    expect(sanitizeRelativeRedirect('/\\evil.com')).toBe('/');
+    expect(sanitizeRelativeRedirect('//evil.com')).toBe('/');
+    expect(sanitizeRelativeRedirect('https://evil.com')).toBe('/');
+    expect(sanitizeRelativeRedirect('/safe\\path')).toBe('/');
+  });
+
+  it('requires explicit ENABLE_DEV_AUTH=1 (never in production) and blocks /\\ open redirects on /api/dev/persona', async () => {
+    const backslashRes = await app.inject({
+      method: 'GET',
+      url: '/api/dev/persona?userId=demo-gm-user&redirect=/%5Cevil.com',
+    });
+    expect(backslashRes.statusCode).toBe(302);
+    expect(backslashRes.headers.location).toBe('/');
+
+    const protocolRelativeRes = await app.inject({
+      method: 'GET',
+      url: '/api/dev/persona?userId=demo-gm-user&redirect=//evil.com',
+    });
+    expect(protocolRelativeRes.statusCode).toBe(302);
+    expect(protocolRelativeRes.headers.location).toBe('/');
+
+    const savedNodeEnv = process.env.NODE_ENV;
+    const savedOptIn = process.env.ENABLE_DEV_AUTH;
+    try {
+      delete process.env.ENABLE_DEV_AUTH;
+      process.env.NODE_ENV = 'development';
+      expect(isDevAuthEnabled()).toBe(false);
+
+      const lockedApp = await buildApp({
+        db: handle.db,
+        mountWeb: false,
+        logger: false,
+        rateLimitMax: 1000,
+      });
+      await lockedApp.ready();
+      const disabledRes = await lockedApp.inject({
+        method: 'GET',
+        url: '/api/dev/persona?userId=demo-gm-user',
+      });
+      expect(disabledRes.statusCode).toBe(404);
+      await lockedApp.close();
+
+      process.env.ENABLE_DEV_AUTH = '1';
+      process.env.NODE_ENV = 'production';
+      expect(isDevAuthEnabled()).toBe(false);
+    } finally {
+      process.env.NODE_ENV = savedNodeEnv;
+      process.env.ENABLE_DEV_AUTH = savedOptIn;
+    }
   });
 
   it('returns 404 to strangers on SSE stream and rate-limits /api/join per visitor IP', async () => {

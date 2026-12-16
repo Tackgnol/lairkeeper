@@ -4,6 +4,7 @@ import {
   DEV_USER_COOKIE_NAME,
   TABLE_COOKIE_NAME,
   isDevAuthEnabled,
+  sanitizeRelativeRedirect,
   signDevUserCookie,
   verifyTableToken,
 } from '#lib/campaign-access';
@@ -79,8 +80,7 @@ export async function tableRoutes(fastify: FastifyInstance): Promise<void> {
             maxAge: 30 * 24 * 60 * 60,
           });
         }
-        const safeRedirect =
-          redirect && redirect.startsWith('/') && !redirect.startsWith('//') ? redirect : '/';
+        const safeRedirect = sanitizeRelativeRedirect(redirect);
         return reply.redirect(safeRedirect);
       }
     );
