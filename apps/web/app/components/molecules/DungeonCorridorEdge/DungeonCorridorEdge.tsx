@@ -1,9 +1,8 @@
 import { BaseEdge, EdgeLabelRenderer, useInternalNode, type EdgeProps } from '@xyflow/react';
-import { useMemo } from 'react';
 import { Button } from 'react-aria-components';
 import { useCorridorGeometry } from '../../../lib/dungeon-geometry/map-geometry-context';
+import { useCorridorPlanFallback, useCorridorPlanWithGeometry } from './DungeonCorridorEdge.hooks';
 import type { DungeonCorridorFlowEdge } from './DungeonCorridorEdge.models';
-import { buildCorridorRenderPlan } from './DungeonCorridorEdge.utils';
 import './DungeonCorridorEdge.styles.css';
 
 /** Hand-drawn flared curved corridor edge with paper floor fill; draws clean paths while an attached room is dragged. */
@@ -26,37 +25,25 @@ export function DungeonCorridorEdge({
   const isSelected = Boolean(selected);
   const isTraversed = Boolean(data?.isTraversed);
 
-  const plan = useMemo(
-    () =>
-      buildCorridorRenderPlan({
-        id,
-        geo,
-        isDragging,
-        selected: isSelected,
-        isTraversed,
-        markerEnd,
-        sourceNode,
-        targetNode,
-        sourceX,
-        sourceY,
-        targetX,
-        targetY,
-      }),
-    [
-      id,
-      geo,
-      isDragging,
-      isSelected,
-      isTraversed,
-      markerEnd,
-      sourceNode,
-      targetNode,
-      sourceX,
-      sourceY,
-      targetX,
-      targetY,
-    ]
-  );
+  const geometryPlan = useCorridorPlanWithGeometry(id, geo, isDragging, isSelected, isTraversed);
+  const fallbackPlan = useCorridorPlanFallback({
+    enabled: geometryPlan === null,
+    id,
+    isDragging,
+    selected: isSelected,
+    isTraversed,
+    markerEnd,
+    sourceNode,
+    targetNode,
+    sourceX,
+    sourceY,
+    targetX,
+    targetY,
+  });
+  const plan = geometryPlan ?? fallbackPlan;
+  if (!plan) {
+    return null;
+  }
 
   const canDelete = Boolean(isSelected && data?.editable && data.onDelete);
 

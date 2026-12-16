@@ -158,4 +158,80 @@ describe('DungeonCorridorEdge geometry, dragging, and fallback (Step 8.2)', () =
     expect(inkPathSpy).toHaveBeenCalledTimes(2);
     expect(inkCurveSpy).not.toHaveBeenCalled();
   });
+
+  it('skips Rough.js inkCurve for equal or sub-pixel geometry changes and rebuilds when moved by 1 px', () => {
+    const inkCurveSpy = vi.spyOn(inkModule, 'inkCurve');
+    mockNodes.byId = {
+      'room-a': makeInternalNode('room-a', 0, 0, false),
+      'room-b': makeInternalNode('room-b', 400, 150, false),
+    };
+
+    const initialGeo = computeMapGeometry(
+      [
+        { id: 'room-a', x: 0, y: 0, tilt: 0 },
+        { id: 'room-b', x: 400, y: 150, tilt: 0 },
+      ],
+      [{ id: 'link-1', source: 'room-a', target: 'room-b' }]
+    );
+
+    const view = render(
+      <MapGeometryContext.Provider value={initialGeo}>
+        <svg>
+          <DungeonCorridorEdge {...makeEdgeProps()} />
+        </svg>
+      </MapGeometryContext.Provider>
+    );
+    expect(inkCurveSpy).toHaveBeenCalledTimes(2);
+
+    // New geometry object with equal values -> no additional Rough.js calls
+    const equalGeo = computeMapGeometry(
+      [
+        { id: 'room-a', x: 0, y: 0, tilt: 0 },
+        { id: 'room-b', x: 400, y: 150, tilt: 0 },
+      ],
+      [{ id: 'link-1', source: 'room-a', target: 'room-b' }]
+    );
+    view.rerender(
+      <MapGeometryContext.Provider value={equalGeo}>
+        <svg>
+          <DungeonCorridorEdge {...makeEdgeProps()} />
+        </svg>
+      </MapGeometryContext.Provider>
+    );
+    expect(inkCurveSpy).toHaveBeenCalledTimes(2);
+
+    // Sub-pixel jitter (0.2 px) -> same rounded geoKey, no additional Rough.js calls
+    const jitterGeo = computeMapGeometry(
+      [
+        { id: 'room-a', x: 0.2, y: 0.2, tilt: 0 },
+        { id: 'room-b', x: 400.2, y: 150.2, tilt: 0 },
+      ],
+      [{ id: 'link-1', source: 'room-a', target: 'room-b' }]
+    );
+    view.rerender(
+      <MapGeometryContext.Provider value={jitterGeo}>
+        <svg>
+          <DungeonCorridorEdge {...makeEdgeProps()} />
+        </svg>
+      </MapGeometryContext.Provider>
+    );
+    expect(inkCurveSpy).toHaveBeenCalledTimes(2);
+
+    // Moved by 1 px -> geoKey changes, two new calls (one per rail)
+    const movedGeo = computeMapGeometry(
+      [
+        { id: 'room-a', x: 1, y: 0, tilt: 0 },
+        { id: 'room-b', x: 400, y: 150, tilt: 0 },
+      ],
+      [{ id: 'link-1', source: 'room-a', target: 'room-b' }]
+    );
+    view.rerender(
+      <MapGeometryContext.Provider value={movedGeo}>
+        <svg>
+          <DungeonCorridorEdge {...makeEdgeProps()} />
+        </svg>
+      </MapGeometryContext.Provider>
+    );
+    expect(inkCurveSpy).toHaveBeenCalledTimes(4);
+  });
 });
