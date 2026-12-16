@@ -293,12 +293,26 @@ export function buildCorridorShape(g: CorridorGeometry): CorridorShape {
   const p3 = g.b.point;
 
   if (g.straight) {
-    const dx = g.a.along.x * MOUTH_HALF;
-    const dy = g.a.along.y * MOUTH_HALF;
-    const l0: [number, number] = [p0.x + dx, p0.y + dy];
-    const l1: [number, number] = [p3.x + dx, p3.y + dy];
-    const r0: [number, number] = [p0.x - dx, p0.y - dy];
-    const r1: [number, number] = [p3.x - dx, p3.y - dy];
+    const vx = p3.x - p0.x;
+    const vy = p3.y - p0.y;
+    const vLen = Math.hypot(vx, vy);
+    const u: Vec = vLen < DERIVATIVE_EPS ? g.a.normal : { x: vx / vLen, y: vy / vLen };
+    const n: Vec = { x: -u.y, y: u.x };
+
+    const dotA = n.x * g.a.along.x + n.y * g.a.along.y;
+    const sA = dotA < 0 ? -1 : 1;
+    const dotB = n.x * g.b.along.x + n.y * g.b.along.y;
+    const sB = dotB < 0 ? -1 : 1;
+
+    const aDx = g.a.along.x * MOUTH_HALF * sA;
+    const aDy = g.a.along.y * MOUTH_HALF * sA;
+    const bDx = g.b.along.x * MOUTH_HALF * sB;
+    const bDy = g.b.along.y * MOUTH_HALF * sB;
+
+    const l0: [number, number] = [p0.x + aDx, p0.y + aDy];
+    const r0: [number, number] = [p0.x - aDx, p0.y - aDy];
+    const l1: [number, number] = [p3.x + bDx, p3.y + bDy];
+    const r1: [number, number] = [p3.x - bDx, p3.y - bDy];
     const centre = `M ${roundTenth(p0.x)} ${roundTenth(p0.y)} L ${roundTenth(p3.x)} ${roundTenth(p3.y)}`;
     return {
       centre,

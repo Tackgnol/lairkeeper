@@ -6,7 +6,7 @@
   "scripts": {
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc -p tsconfig.json --noEmit",
-    "doctor": "npx react-doctor@latest ."
+    "doctor": "npx react-doctor@0.9.23 ."
   },
   "dependencies": {
     "@fontsource/alegreya-sans": "^5.3.1",

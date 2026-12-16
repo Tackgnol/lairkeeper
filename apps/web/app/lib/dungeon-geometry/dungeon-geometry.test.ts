@@ -31,6 +31,35 @@ function rotatePointAround(p: Vec, center: Vec, degrees: number): Vec {
   };
 }
 
+function cross(o: [number, number], a: [number, number], b: [number, number]): number {
+  return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+}
+
+function segmentsIntersect(
+  a1: [number, number],
+  a2: [number, number],
+  b1: [number, number],
+  b2: [number, number]
+): boolean {
+  const d1 = cross(b1, b2, a1);
+  const d2 = cross(b1, b2, a2);
+  const d3 = cross(a1, a2, b1);
+  const d4 = cross(a1, a2, b2);
+  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) {
+    return true;
+  }
+  const onSeg = (p: [number, number], q: [number, number], r: [number, number]) =>
+    q[0] <= Math.max(p[0], r[0]) &&
+    q[0] >= Math.min(p[0], r[0]) &&
+    q[1] <= Math.max(p[1], r[1]) &&
+    q[1] >= Math.min(p[1], r[1]);
+  if (d1 === 0 && onSeg(b1, a1, b2)) return true;
+  if (d2 === 0 && onSeg(b1, a2, b2)) return true;
+  if (d3 === 0 && onSeg(a1, b1, a2)) return true;
+  if (d4 === 0 && onSeg(a1, b2, a2)) return true;
+  return false;
+}
+
 function assertRailEndsMeetGap(
   leftPt: [number, number],
   rightPt: [number, number],
@@ -274,6 +303,29 @@ describe('dungeon-geometry', () => {
     expect(dist(shape.left[RAIL_SAMPLES]!, shape.right[RAIL_SAMPLES]!)).toBeCloseTo(
       2 * MOUTH_HALF,
       2
+    );
+  });
+
+  it('10. aligns both ends of a straight fallback to their own walls without crossing rails', () => {
+    // Tilting B by 90 deg rotates its left wall horizontal in map space while A stays vertical,
+    // and unrotated boxes (0,0) vs (150,-90) overlap so straight = true.
+    const rooms: RoomBox[] = [
+      { id: 'A', x: 0, y: 0, tilt: 0 },
+      { id: 'B', x: 150, y: -90, tilt: 90 },
+    ];
+    const geo = computeMapGeometry(rooms, [{ id: 'c1', source: 'A', target: 'B' }]);
+    const corridor = geo.corridors.c1!;
+    expect(corridor.straight).toBe(true);
+    expect(Math.abs(corridor.a.along.x)).not.toBe(Math.abs(corridor.b.along.x));
+
+    const shape = buildCorridorShape(corridor);
+    expect(shape.left).toHaveLength(2);
+    expect(shape.right).toHaveLength(2);
+
+    assertRailEndsMeetGap(shape.left[0]!, shape.right[0]!, corridor.a);
+    assertRailEndsMeetGap(shape.left[1]!, shape.right[1]!, corridor.b);
+    expect(segmentsIntersect(shape.left[0]!, shape.left[1]!, shape.right[0]!, shape.right[1]!)).toBe(
+      false
     );
   });
 });

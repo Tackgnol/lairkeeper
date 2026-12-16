@@ -57,15 +57,21 @@
 
 .wo-select__popover {
   width: var(--trigger-width);
-  max-height: 260px;
-  overflow-y: auto;
   border: 2px solid var(--wo-ink);
   background-color: var(--wo-paper);
   box-shadow: var(--wo-shadow-panel);
   z-index: 60;
 }
 
+.wo-select__popover--drawn {
+  border: 0;
+}
+
 .wo-select__listbox {
+  position: relative;
+  z-index: 1;
+  max-height: 260px;
+  overflow-y: auto;
   outline: none;
   padding: 4px 0;
 }

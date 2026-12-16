@@ -1,14 +1,15 @@
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { clsx } from 'clsx';
-import { useMemo } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Button, ListBox, ListBoxItem, Popover, Select, SelectValue } from 'react-aria-components';
+import { useMeasuredFrameSize } from '../../../hooks/useMeasuredFrameSize';
 import { useInkSeed } from '../../../lib/ink/ink';
 import { ICON_SIZE } from '../../../lib/sizes';
 import type { InkSelectProps } from './InkSelect.models';
-import { buildSelectRule } from './InkSelect.utils';
+import { buildSelectPopoverFrame, buildSelectRule } from './InkSelect.utils';
 import './InkSelect.styles.css';
 
-/** Hand-drawn write-in line select built on React Aria Select with keyboard navigation and popover. */
+/** Hand-drawn write-in line select built on React Aria Select with keyboard navigation and drawn popover frame. */
 export function InkSelect({
   id,
   name,
@@ -24,13 +25,26 @@ export function InkSelect({
   className,
 }: InkSelectProps) {
   const seed = useInkSeed(seedKey ?? name);
+  const popoverSeed = useInkSeed(name ? `select-popover:${name}` : undefined);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const popoverSize = useMeasuredFrameSize(popoverRef, isOpen);
+
   const paths = useMemo(() => buildSelectRule(seed), [seed]);
+  const popoverPaths = useMemo(
+    () =>
+      popoverSize
+        ? buildSelectPopoverFrame(popoverSeed, popoverSize.width, popoverSize.height)
+        : [],
+    [popoverSeed, popoverSize]
+  );
 
   return (
     <Select
       name={name}
       selectedKey={value}
       defaultSelectedKey={defaultValue}
+      onOpenChange={setIsOpen}
       onSelectionChange={(key) => {
         if (key !== null) {
           onValueChange?.(String(key));
@@ -68,7 +82,29 @@ export function InkSelect({
           />
         ))}
       </svg>
-      <Popover className="wo-select__popover">
+      <Popover
+        ref={popoverRef}
+        className={clsx('wo-select__popover', popoverSize && 'wo-select__popover--drawn')}
+      >
+        {popoverSize && popoverPaths.length > 0 ? (
+          <svg
+            viewBox={`0 0 ${popoverSize.width} ${popoverSize.height}`}
+            width="100%"
+            height="100%"
+            className="wo-ink-layer"
+            aria-hidden="true"
+          >
+            {popoverPaths.map((p, i) => (
+              <path
+                key={i}
+                d={p.d}
+                strokeWidth={p.strokeWidth}
+                strokeDasharray={p.strokeDasharray}
+                className={`wo-ink-stroke-${p.stroke} wo-ink-fill-${p.fill}`}
+              />
+            ))}
+          </svg>
+        ) : null}
         <ListBox className="wo-select__listbox">
           {options.map((opt) => (
             <ListBoxItem

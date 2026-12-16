@@ -17,7 +17,8 @@ Project-specific decisions and documented exceptions to `AGENTS.md` (STD-001 thr
 
 ## React Doctor Baseline (STD-009)
 
-- Baseline score: **90 / 100** (Great — 0 errors, 1 minor maintainability warning across 161 files; floor 80, preferred 90+).
+- Baseline score: **100 / 100** (Great — 0 errors, 0 warnings across 311 files; floor 80, preferred 90+).
+- The gate (`tools/doctor-gate.mjs`) fails if the score drops below `.react-doctor-score`. A pull request that raises the score updates that file.
 
 ## Open Assumptions Implemented Behind Named Constants
 
