@@ -25,7 +25,7 @@ steps:
     image: node:22-slim
     commands:
       - corepack enable
-      - npx react-doctor@latest apps/web --fail-on-error --min-score 80
+      - node tools/doctor-gate.mjs
 
   - name: build
     image: node:22-slim

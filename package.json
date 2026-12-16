@@ -29,7 +29,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "doctor": "npx react-doctor@latest apps/web",
+    "doctor": "npx react-doctor@0.9.23 apps/web",
     "art:fetch": "tsx tools/art/build-art.ts",
     "db:generate": "pnpm --filter @wo/db db:generate",
     "db:migrate": "pnpm --filter @wo/db db:migrate",
