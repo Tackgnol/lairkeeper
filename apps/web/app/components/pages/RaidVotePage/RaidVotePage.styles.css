@@ -1,0 +1,25 @@
+.wo-raidvote__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wo-raidvote__title {
+  font-size: 28px;
+  color: var(--wo-paper);
+}
+
+.wo-raidvote__sub {
+  color: var(--wo-rail-muted);
+  font-size: 16px;
+}
+
+.wo-raidvote__heading {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.wo-raidvote__banner {
+  margin-top: 10px;
+}

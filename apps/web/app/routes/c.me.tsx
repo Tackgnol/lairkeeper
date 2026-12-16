@@ -1,20 +1,16 @@
 import { ROLE } from '@wo/contracts';
-import {
-  getCharacterForMember,
-  getCharacterSheet,
-  listCampaignCharacters,
-} from '@wo/db';
-import { applyGrants } from '@wo/rules';
+import { getCharacterForMember, listCampaignCharacters } from '@wo/db';
 import {
   useLoaderData,
   useOutletContext,
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { CharPhoneEmptyPage } from '../components/pages/CharPhoneEmptyPage/CharPhoneEmptyPage';
-import { CharPhonePage } from '../components/pages/CharPhonePage/CharPhonePage';
+import { CharacterEmptyPage } from '../components/pages/CharacterEmptyPage/CharacterEmptyPage';
+import { CharacterPage } from '../components/pages/CharacterPage/CharacterPage';
 import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
 import { getAppContext, getCampaignAccess } from '../context';
+import { loadCharacterSheet } from '../lib/character-sheet.server';
 import { action as characterAction } from './c.character';
 
 export { characterAction as action };
@@ -36,36 +32,15 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
     ownChar = all[0] ?? null;
   }
 
-  if (!ownChar) {
-    return { character: null, abilities: [] };
-  }
-
-  const sheet = await getCharacterSheet(app.db, campaignId, ownChar.id);
-  if (!sheet) {
-    return { character: null, abilities: [] };
-  }
-
-  const limits = applyGrants(
-    sheet.character.callingKey,
-    sheet.abilities.map((a) => ({ key: a.abilityKey }))
-  );
-
-  return {
-    character: {
-      ...sheet.character,
-      maxHearts: limits.maxHearts,
-      goldCap: limits.goldCap,
-    },
-    abilities: sheet.abilities,
-  };
+  return { sheet: ownChar ? await loadCharacterSheet(app, access, campaignId, ownChar.id) : null };
 }
 
-/** Route module for /c/:campaignId/me (WO-071). */
+/** Route module for /c/:campaignId/me (WO-071): the viewer's own sheet. */
 export default function MeRoute() {
   const layout = useOutletContext<CampaignLayoutContextData>();
-  const data = useLoaderData<typeof loader>();
-  if (!data.character) {
-    return <CharPhoneEmptyPage layout={layout} />;
+  const { sheet } = useLoaderData<typeof loader>();
+  if (!sheet) {
+    return <CharacterEmptyPage layout={layout} />;
   }
-  return <CharPhonePage layout={layout} character={data.character} abilities={data.abilities} />;
+  return <CharacterPage layout={layout} ownSheet {...sheet} />;
 }

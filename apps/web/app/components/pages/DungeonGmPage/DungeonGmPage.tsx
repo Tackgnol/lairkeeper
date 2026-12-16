@@ -11,7 +11,7 @@ import { DungeonInspector } from '../../organisms/DungeonInspector/DungeonInspec
 import { DungeonMap } from '../../organisms/DungeonMap/DungeonMap';
 import { DungeonThemeRooms } from '../../organisms/DungeonThemeRooms/DungeonThemeRooms';
 import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import { DungeonTemplate } from '../../templates/DungeonTemplate/DungeonTemplate';
 import { useDungeonGmActions } from './DungeonGmPage.hooks';
 
@@ -36,15 +36,13 @@ export function DungeonGmPage({
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={t('dungeon.railSubtitle', {
         tier: layout.dungeonTier,
         theme: layout.themeKey,
       })}
       currentPath={`/c/${layout.campaignId}/dungeon`}
-      firstCharacterId={layout.firstCharacterId}
     >
       <DungeonTemplate
         title={layout.campaignName}
@@ -113,6 +111,6 @@ export function DungeonGmPage({
           ) : null
         }
       />
-    </DesktopShell>
+    </AppShell>
   );
 }

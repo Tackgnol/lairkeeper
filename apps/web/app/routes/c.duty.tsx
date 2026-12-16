@@ -6,7 +6,7 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { DutyPhonePage } from '../components/pages/DutyPhonePage/DutyPhonePage';
+import { DutyPage } from '../components/pages/DutyPage/DutyPage';
 import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
 import { getAppContext } from '../context';
 import { defineActions } from '../lib/define-action';
@@ -50,5 +50,5 @@ export const action = defineActions({
 export default function DutyRoute() {
   const layout = useOutletContext<CampaignLayoutContextData>();
   const data = useLoaderData<typeof loader>();
-  return <DutyPhonePage layout={layout} {...data} />;
+  return <DutyPage layout={layout} {...data} />;
 }

@@ -8,7 +8,7 @@ import {
 } from '../../../lib/character-sheet';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 
-/** Manage selected action, dark-heart toggle, pool calculation, and roll intent submission. */
+/** Manage selected action, roll drawer, dark-heart toggle, pool calculation, and roll intent submission. */
 export function useCharacterRoll(character: CharacterSheetView, lastRoll: RollResult | null) {
   const { data: intentResult, submitIntent } = useIntentSubmit<{
     ok?: boolean;
@@ -20,6 +20,7 @@ export function useCharacterRoll(character: CharacterSheetView, lastRoll: RollRe
     attributeKey: 'brains',
   });
   const [spendHeart, setSpendHeart] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const selectedRating = character.actionRatings[selectedAction.actionKey] ?? 0;
   const isShocked = character.shockedAttribute === selectedAction.attributeKey;
@@ -44,10 +45,18 @@ export function useCharacterRoll(character: CharacterSheetView, lastRoll: RollRe
   return {
     selectedAction,
     setSelectedAction,
+    drawerOpen,
+    openDrawer: () => setDrawerOpen(true),
+    closeDrawer: () => setDrawerOpen(false),
     spendHeart,
     setSpendHeart,
     pool,
-    formulaNote: formatActionFormula(selectedAction.actionKey, selectedRating, usingHeart, isShocked),
+    formulaNote: formatActionFormula(
+      selectedAction.actionKey,
+      selectedRating,
+      usingHeart,
+      isShocked
+    ),
     activeResult: intentResult?.data?.roll ?? lastRoll,
     submitIntent,
     handleActionRoll,

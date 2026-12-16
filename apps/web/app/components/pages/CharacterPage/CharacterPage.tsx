@@ -1,6 +1,10 @@
 import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
+import { useIsNarrow } from '../../../hooks/useIsNarrow';
 import { useGrimoireMoment } from '../../../lib/grimoire';
+import { BottomDrawer } from '../../atoms/BottomDrawer/BottomDrawer';
+import { Icon } from '../../atoms/Icon/Icon';
+import { InkButton } from '../../atoms/InkButton/InkButton';
 import { CharacterActionsList } from '../../organisms/CharacterActionsList/CharacterActionsList';
 import { CharacterCondition } from '../../organisms/CharacterCondition/CharacterCondition';
 import { CharacterGearAndAbilities } from '../../organisms/CharacterGearAndAbilities/CharacterGearAndAbilities';
@@ -8,12 +12,12 @@ import { CharacterHero } from '../../organisms/CharacterHero/CharacterHero';
 import { CharacterProgressPanel } from '../../organisms/CharacterProgressPanel/CharacterProgressPanel';
 import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { RollPanel } from '../../organisms/RollPanel/RollPanel';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import { useCharacterRoll } from './CharacterPage.hooks';
 import type { CharacterPageProps } from './CharacterPage.models';
 import './CharacterPage.styles.css';
 
-/** Desktop character sheet for any Wicked One with full condition tracks, action roll panel, and calling notes (WO-068). */
+/** Character sheet for any Wicked One (WO-068) and the viewer's own sheet at /me (WO-071); the roll panel sits inline, or in a bottom drawer on narrow screens. */
 export function CharacterPage({
   layout,
   canEdit,
@@ -23,23 +27,37 @@ export function CharacterPage({
   minionPacks,
   partyCharacters,
   lastRoll = null,
+  ownSheet = false,
 }: CharacterPageProps) {
   const { t } = useTranslation();
   const roll = useCharacterRoll(character, lastRoll);
+  const narrow = useIsNarrow();
+  const rollPanelProps = {
+    title: roll.selectedAction.actionKey,
+    pool: roll.pool,
+    formulaNote: roll.formulaNote,
+    canSpendHeart: character.hearts > 0,
+    spendHeart: roll.spendHeart,
+    onSpendHeartChange: roll.setSpendHeart,
+    result: roll.activeResult,
+    onRoll: roll.handleActionRoll,
+  };
 
   useGrimoireMoment({
-    screen: 'character',
+    screen: ownSheet ? 'my-sheet' : 'character',
     step: cycleStepKeyAt(layout.currentCycleStep),
     state: character.callingKey ? { calling: character.callingKey } : undefined,
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={character.name}
-      currentPath={`/c/${layout.campaignId}/characters/${character.id}`}
-      firstCharacterId={layout.firstCharacterId}
+      currentPath={
+        ownSheet
+          ? `/c/${layout.campaignId}/me`
+          : `/c/${layout.campaignId}/characters/${character.id}`
+      }
     >
       <CharacterHero
         campaignId={layout.campaignId}
@@ -67,7 +85,9 @@ export function CharacterPage({
           goldCap={character.goldCap}
           canEdit={canEdit}
           onIntent={roll.submitIntent}
-          shockInfoMark={<GrimoireInfoMark entryKey="harm-shock" entryTitle={t('character.harm')} />}
+          shockInfoMark={
+            <GrimoireInfoMark entryKey="harm-shock" entryTitle={t('character.harm')} />
+          }
           bloodiedInfoMark={
             <GrimoireInfoMark entryKey="bloodied" entryTitle={t('character.bloodied')} />
           }
@@ -77,20 +97,14 @@ export function CharacterPage({
           <CharacterActionsList
             actionRatings={character.actionRatings}
             selectedActionKey={roll.selectedAction.actionKey}
-            onSelectAction={roll.setSelectedAction}
+            onSelectAction={(next) => {
+              roll.setSelectedAction(next);
+              if (narrow && canEdit) {
+                roll.openDrawer();
+              }
+            }}
           />
-          {canEdit ? (
-            <RollPanel
-              title={roll.selectedAction.actionKey}
-              pool={roll.pool}
-              formulaNote={roll.formulaNote}
-              canSpendHeart={character.hearts > 0}
-              spendHeart={roll.spendHeart}
-              onSpendHeartChange={roll.setSpendHeart}
-              result={roll.activeResult}
-              onRoll={roll.handleActionRoll}
-            />
-          ) : null}
+          {canEdit && !narrow ? <RollPanel {...rollPanelProps} /> : null}
         </section>
 
         <section className="wo-char__col wo-char__col--wide">
@@ -116,6 +130,29 @@ export function CharacterPage({
           />
         </section>
       </div>
-    </DesktopShell>
+
+      {canEdit && narrow ? (
+        <BottomDrawer
+          isOpen={roll.drawerOpen}
+          onOpenChange={(open) => {
+            if (!open) {
+              roll.closeDrawer();
+            }
+          }}
+          ariaLabel={t('character.rollActionAria', { action: roll.selectedAction.actionKey })}
+        >
+          <div className="wo-char__drawer-close">
+            <InkButton
+              variant="ghost"
+              ariaLabel={t('character.closeRollDrawer')}
+              onPress={roll.closeDrawer}
+            >
+              <Icon name="x-mark" size="lg" />
+            </InkButton>
+          </div>
+          <RollPanel {...rollPanelProps} />
+        </BottomDrawer>
+      ) : null}
+    </AppShell>
   );
 }

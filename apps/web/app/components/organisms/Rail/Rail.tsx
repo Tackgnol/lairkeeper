@@ -16,6 +16,8 @@ export function Rail({
   currentPath,
   showGmLink = true,
   firstCharacterId,
+  playerItems,
+  className,
 }: RailProps) {
   const { t, i18n } = useTranslation();
   const { status, reconnect } = usePresence();
@@ -24,12 +26,32 @@ export function Rail({
     ? `/c/${campaignId}/characters/${firstCharacterId}`
     : `/c/${campaignId}/me`;
 
-  const items = [
-    { href: `/c/${campaignId}/cycle`, label: t('nav.cycle'), icon: 'nav-cycle.png', match: '/cycle' },
-    { href: `/c/${campaignId}/dungeon`, label: t('nav.dungeon'), icon: 'nav-dungeon.png', match: '/dungeon' },
-    { href: characterHref, label: t('nav.characters'), icon: 'nav-characters.png', match: '/characters' },
+  const items = playerItems ?? [
+    {
+      href: `/c/${campaignId}/cycle`,
+      label: t('nav.cycle'),
+      icon: 'nav-cycle.png',
+      match: '/cycle',
+    },
+    {
+      href: `/c/${campaignId}/dungeon`,
+      label: t('nav.dungeon'),
+      icon: 'nav-dungeon.png',
+      match: '/dungeon',
+    },
+    {
+      href: characterHref,
+      label: t('nav.characters'),
+      icon: 'nav-characters.png',
+      match: '/characters',
+    },
     { href: `/c/${campaignId}/raid`, label: t('nav.raids'), icon: 'nav-raids.png', match: '/raid' },
-    { href: `/c/${campaignId}/factions`, label: t('nav.factions'), icon: 'nav-factions.png', match: '/factions' },
+    {
+      href: `/c/${campaignId}/factions`,
+      label: t('nav.factions'),
+      icon: 'nav-factions.png',
+      match: '/factions',
+    },
     ...(showGmLink
       ? [{ href: `/c/${campaignId}/gm`, label: t('nav.gm'), icon: 'nav-gm.png', match: '/gm' }]
       : []),
@@ -38,7 +60,7 @@ export function Rail({
   const lang = i18n.language.startsWith('pl') ? 'pl' : 'en';
 
   return (
-    <nav className="wo-rail wo-rail-surface" aria-label="Campaign navigation">
+    <nav className={clsx('wo-rail', 'wo-rail-surface', className)} aria-label="Campaign navigation">
       <div className="wo-rail__brand">
         <p className="wo-rail__title">{campaignName}</p>
         {subtitle ? <p className="wo-rail__sub">{subtitle}</p> : null}
@@ -51,7 +73,11 @@ export function Rail({
             key={item.href}
             to={item.href}
             aria-current={active ? 'page' : undefined}
-            className={clsx('wo-rail__link', active && 'wo-rail__link--active')}
+            className={clsx(
+              'wo-rail__link',
+              active && 'wo-rail__link--active',
+              'urgent' in item && item.urgent && 'wo-rail__link--urgent'
+            )}
           >
             <Token file={item.icon} alt="" size="sm" />
             <span>{item.label}</span>
@@ -64,7 +90,9 @@ export function Rail({
           <span>{t('nav.setup')}</span>
         </Link>
         <Link to={`/c/${campaignId}/fallout`} className="wo-rail__link">
-          <span>{t('fallout.calamityTab')} / {t('fallout.blowbackTab')}</span>
+          <span>
+            {t('fallout.calamityTab')} / {t('fallout.blowbackTab')}
+          </span>
         </Link>
         <Link to={`/c/${campaignId}/invasion`} className="wo-rail__link">
           <span>{t('nav.invasion')}</span>

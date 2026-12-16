@@ -6,7 +6,7 @@ import { Token } from '../../atoms/Token/Token';
 import type { CharacterHeroProps } from './CharacterHero.models';
 import './CharacterHero.styles.css';
 
-/** Party switcher bar and Wicked One portrait/identity header on the desktop character sheet. */
+/** Party switcher bar and Wicked One portrait/identity header on the character sheet. */
 export function CharacterHero({
   campaignId,
   characterId,

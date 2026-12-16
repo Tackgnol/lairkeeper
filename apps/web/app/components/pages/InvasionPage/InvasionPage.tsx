@@ -14,7 +14,7 @@ import { InvasionGmControls } from '../../organisms/InvasionGmControls/InvasionG
 import { InvasionLogPanel } from '../../organisms/InvasionLogPanel/InvasionLogPanel';
 import { InvasionPartyList } from '../../organisms/InvasionPartyList/InvasionPartyList';
 import { ShowTableToggle } from '../../organisms/ShowTableToggle/ShowTableToggle';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import type { InvasionPageProps } from './InvasionPage.models';
 import { deriveInvasionView } from './InvasionPage.utils';
 import './InvasionPage.styles.css';
@@ -50,12 +50,10 @@ export function InvasionPage({
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={t('invasion.title')}
       currentPath={`/c/${layout.campaignId}/invasion`}
-      firstCharacterId={layout.firstCharacterId}
     >
       <header className="wo-inv__head">
         <div>
@@ -177,6 +175,6 @@ export function InvasionPage({
           }
         />
       </div>
-    </DesktopShell>
+    </AppShell>
   );
 }

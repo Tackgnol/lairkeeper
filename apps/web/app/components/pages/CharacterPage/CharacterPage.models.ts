@@ -11,4 +11,6 @@ export interface CharacterPageProps {
   minionPacks: readonly { id: string; name: string; summary: string; tokenFile: string }[];
   partyCharacters: readonly { id: string; name: string; callingKey: string }[];
   lastRoll?: RollResult | null;
+  /** Rendered at /me: the viewer's own sheet, highlighted as "My sheet" in the nav. */
+  ownSheet?: boolean;
 }

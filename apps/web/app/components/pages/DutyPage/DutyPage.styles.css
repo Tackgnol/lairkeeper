@@ -1,0 +1,34 @@
+.wo-duty__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 112px;
+}
+
+.wo-duty__title {
+  font-size: 36px;
+  color: var(--wo-paper);
+}
+
+.wo-duty__room {
+  color: var(--wo-rail-muted);
+  font-size: 16px;
+}
+
+.wo-duty__invaders {
+  display: flex;
+  align-items: flex-end;
+}
+
+.wo-duty__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: var(--wo-rule-heavy);
+}
+
+.wo-duty__duty-title {
+  font-size: 28px;
+}

@@ -110,7 +110,7 @@ function TestGrimoireHarness({ initialPlan }: { initialPlan?: string }) {
       <button type="button" onClick={() => setPlan(undefined)}>
         Clear plan
       </button>
-      <GrimoireTrigger variant="desktop" />
+      <GrimoireTrigger variant="labelled" />
       <GrimoireInfoMark entryKey="loot-dice" entryTitle="Loot dice" />
       {grimoire.open ? (
         <GrimoirePanel
@@ -317,12 +317,7 @@ describe('G2.6 Grimoire UI', () => {
         entryKey="raid-ambush"
         inlinePreview
         search={
-          <GrimoireSearch
-            query=""
-            results={[]}
-            onQueryChange={() => {}}
-            onSelectEntry={() => {}}
-          />
+          <GrimoireSearch query="" results={[]} onQueryChange={() => {}} onSelectEntry={() => {}} />
         }
       >
         <GrimoireEntryView

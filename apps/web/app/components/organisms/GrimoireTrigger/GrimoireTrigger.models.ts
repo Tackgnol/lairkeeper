@@ -1,5 +1,6 @@
 export interface GrimoireTriggerProps {
-  variant: 'desktop' | 'phone';
+  /** `labelled` sits on parchment; `icon` is the square button for a charcoal masthead. */
+  variant: 'labelled' | 'icon';
   isOpen?: boolean;
   pinned?: boolean;
   controlsId?: string;

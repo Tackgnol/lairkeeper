@@ -1,0 +1,36 @@
+.wo-player-tabs {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 2px solid var(--wo-ink);
+  z-index: 20;
+}
+
+.wo-player-tabs__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 6px 4px;
+  text-decoration: none;
+  color: var(--wo-rail-text);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.wo-player-tabs__tab--active {
+  color: var(--wo-paper);
+  background-color: rgba(232, 220, 195, 0.16);
+  box-shadow: inset 0 3px 0 var(--wo-blood-bright);
+}
+
+.wo-player-tabs__tab--urgent {
+  background-color: var(--wo-blood);
+  color: var(--wo-paper);
+}

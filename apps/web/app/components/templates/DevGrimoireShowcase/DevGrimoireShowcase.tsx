@@ -20,10 +20,10 @@ export function DevGrimoireShowcase() {
     <section className="wo-dev-ui__section">
       <h2>Grimoire — Trigger, Info Mark, Desktop Panel &amp; Phone Sheet (GM + Player)</h2>
       <div className="wo-dev-ui__row">
-        <GrimoireTrigger variant="desktop" isOpen={false} controlsId="dev-grim-panel-gm" />
+        <GrimoireTrigger variant="labelled" isOpen={false} controlsId="dev-grim-panel-gm" />
         <div className="wo-rail-surface wo-dev-grim__phone-wrap">
           <GrimoireTrigger
-            variant="phone"
+            variant="icon"
             isOpen={false}
             pinned={grimoirePinned}
             controlsId="dev-grim-sheet-player"

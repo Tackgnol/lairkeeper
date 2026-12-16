@@ -15,7 +15,7 @@ import { RuledList } from '../../molecules/RuledList/RuledList';
 import { RuledRow } from '../../molecules/RuledRow/RuledRow';
 import { GmClocksPanel } from '../../organisms/GmClocksPanel/GmClocksPanel';
 import { GmPocketedPanel } from '../../organisms/GmPocketedPanel/GmPocketedPanel';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import type { GmScreenPageProps } from './GmScreenPage.models';
 import './GmScreenPage.styles.css';
 
@@ -42,13 +42,7 @@ export function GmScreenPage({
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
-      railSubtitle={t('nav.gm')}
-      currentPath={`/c/${layout.campaignId}/gm`}
-      firstCharacterId={layout.firstCharacterId}
-    >
+    <AppShell layout={layout} railSubtitle={t('nav.gm')} currentPath={`/c/${layout.campaignId}/gm`}>
       <header className="wo-gm__head">
         <div>
           <h1>{t('gm.title')}</h1>
@@ -197,6 +191,6 @@ export function GmScreenPage({
           </section>
         </aside>
       </div>
-    </DesktopShell>
+    </AppShell>
   );
 }

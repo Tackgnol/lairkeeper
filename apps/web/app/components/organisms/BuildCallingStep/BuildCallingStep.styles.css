@@ -10,7 +10,7 @@
   gap: 8px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   .wo-calling-step {
     grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
     align-items: start;

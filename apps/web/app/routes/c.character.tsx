@@ -1,6 +1,5 @@
 import { ROLE } from '@wo/contracts';
 import {
-  getCharacterSheet,
   markCharacterXp,
   rollCharacterAction,
   toggleCharacterSupply,
@@ -9,7 +8,6 @@ import {
   updateCharacterShock,
   updateCharacterStress,
 } from '@wo/db';
-import { applyGrants } from '@wo/rules';
 import {
   useLoaderData,
   useOutletContext,
@@ -19,6 +17,7 @@ import {
 import { CharacterPage } from '../components/pages/CharacterPage/CharacterPage';
 import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
 import { getAppContext, getCampaignAccess } from '../context';
+import { loadCharacterSheet } from '../lib/character-sheet.server';
 import { defineActions } from '../lib/define-action';
 import {
   markXpSchema,
@@ -32,35 +31,20 @@ import {
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const ctx = context as Readonly<RouterContextProvider>;
-  const app = getAppContext(ctx);
-  const access = getCampaignAccess(ctx);
   const { campaignId, characterId } = params;
   if (!campaignId || !characterId) {
     throw new Response('Not found', { status: 404 });
   }
-  const sheet = await getCharacterSheet(app.db, campaignId, characterId);
-  if (!sheet) {
+  const data = await loadCharacterSheet(
+    getAppContext(ctx),
+    getCampaignAccess(ctx),
+    campaignId,
+    characterId
+  );
+  if (!data) {
     throw new Response('Not found', { status: 404 });
   }
-
-  const limits = applyGrants(
-    sheet.character.callingKey,
-    sheet.abilities.map((a) => ({ key: a.abilityKey }))
-  );
-  const canEdit = access.role === ROLE.Gm || access.memberId === sheet.character.memberId;
-
-  return {
-    canEdit,
-    character: {
-      ...sheet.character,
-      maxHearts: limits.maxHearts,
-      goldCap: limits.goldCap,
-    },
-    abilities: sheet.abilities,
-    clocks: sheet.clocks,
-    minionPacks: sheet.minionPacks,
-    partyCharacters: sheet.partyCharacters,
-  };
+  return data;
 }
 
 export const action = defineActions({
@@ -83,7 +67,13 @@ export const action = defineActions({
     schema: setShockSchema,
     run: async ({ input, commitCtx, campaignId, access, params }) => {
       const shockedAttribute = input.attribute === '' ? null : input.attribute;
-      await updateCharacterShock(commitCtx, campaignId, access, shockedAttribute, params.characterId);
+      await updateCharacterShock(
+        commitCtx,
+        campaignId,
+        access,
+        shockedAttribute,
+        params.characterId
+      );
     },
   },
   'toggle-bloodied': {
