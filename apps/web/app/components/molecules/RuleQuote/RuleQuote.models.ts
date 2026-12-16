@@ -1,9 +1,9 @@
-import type { RuleSource, RuleTable } from '@wo/grimoire';
+import type { RuleSource } from '@wo/grimoire';
+import type { ReactNode } from 'react';
 
 export interface RuleQuoteProps {
   quote: string;
-  list?: readonly string[];
-  table?: RuleTable;
   source: RuleSource;
   seedKey?: string;
+  children?: ReactNode;
 }

@@ -42,12 +42,7 @@ export function QuietValleyMap({
             <span className={`wo-qvmap__circle wo-qvmap__circle--${faction.alignment}`}>
               {faction.tier}
             </span>
-            {!compact ? (
-              <>
-                {' '}
-                <span className="wo-qvmap__tag">{faction.shortName}</span>
-              </>
-            ) : null}
+            {!compact ? <span className="wo-qvmap__tag">{faction.shortName}</span> : null}
             {faction.voterPortraits && faction.voterPortraits.length > 0 ? (
               <span className="wo-qvmap__voters" aria-hidden="true">
                 {faction.voterPortraits.map((file, idx) => (

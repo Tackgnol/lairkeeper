@@ -1,4 +1,4 @@
-import { Button } from 'react-aria-components';
+import { InkButton } from '../../atoms/InkButton/InkButton';
 import type { RelatedLinksProps } from './RelatedLinks.models';
 import './RelatedLinks.styles.css';
 
@@ -12,13 +12,9 @@ export function RelatedLinks({ items, onSelect }: RelatedLinksProps) {
     <ul className="wo-related-links">
       {items.map((item) => (
         <li key={item.key}>
-          <Button
-            type="button"
-            className="wo-related-links__btn"
-            onPress={() => onSelect(item.key)}
-          >
+          <InkButton variant="link" onPress={() => onSelect(item.key)}>
             {item.title}
-          </Button>
+          </InkButton>
         </li>
       ))}
     </ul>

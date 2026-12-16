@@ -1,14 +1,13 @@
 import { clsx } from 'clsx';
-import { useMemo } from 'react';
-import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
 import { useGrimoire } from '../../../lib/grimoire';
 import { useInkSeed } from '../../../lib/ink/ink';
+import { InkButton } from '../../atoms/InkButton/InkButton';
 import type { GrimoireInfoMarkProps } from './GrimoireInfoMark.models';
 import { buildInfoMarkRing } from './GrimoireInfoMark.utils';
 import './GrimoireInfoMark.styles.css';
 
-/** Hand-drawn blood info ring (26px drawing inside a 44px touch target) opening a specific Grimoire entry. */
+/** Hand-drawn blood info ring (26px drawing inside a 44px InkButton circle) opening a specific Grimoire entry. */
 export function GrimoireInfoMark({
   entryKey,
   entryTitle,
@@ -18,13 +17,14 @@ export function GrimoireInfoMark({
   const { t } = useTranslation('grimoire');
   const { show } = useGrimoire();
   const seed = useInkSeed(`info-mark:${entryKey}`);
-  const ringPaths = useMemo(() => buildInfoMarkRing(seed), [seed]);
+  const ringPaths = buildInfoMarkRing(seed);
 
   return (
-    <Button
-      type="button"
+    <InkButton
+      variant="ghost"
+      circle
       className={clsx('wo-grim-info', className)}
-      aria-label={t('infoMarkLabel', { title: entryTitle })}
+      ariaLabel={t('infoMarkLabel', { title: entryTitle })}
       onPress={() => {
         if (onPress) {
           onPress();
@@ -47,6 +47,6 @@ export function GrimoireInfoMark({
         </svg>
         <span className="wo-grim-info__glyph">i</span>
       </span>
-    </Button>
+    </InkButton>
   );
 }

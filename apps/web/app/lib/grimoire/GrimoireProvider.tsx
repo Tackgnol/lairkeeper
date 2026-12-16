@@ -1,16 +1,10 @@
-import {
-  type GrimoireLocale,
-  canRoleViewEntry,
-  renderLines,
-  resolveEntry,
-  search,
-} from '@wo/grimoire';
-import { useCallback, useEffect, useId, useMemo, useReducer, useRef } from 'react';
+import { type GrimoireLocale, search } from '@wo/grimoire';
+import { useCallback, useEffect, useId, useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '../analytics';
 import { useViewMode } from '../view-mode';
 import {
-  useDebouncedSearchAnalytics,
+  SEARCH_ANALYTICS_DEBOUNCE_MS,
   useGrimoireFocusAndAnalytics,
   useGrimoireShortcut,
   useLazyGrimoireIndex,
@@ -23,7 +17,7 @@ import type {
   GrimoireOpenVia,
   GrimoireProviderProps,
 } from './grimoire.models';
-import { momentsEqual } from './grimoire.utils';
+import { deriveGrimoireView, momentsEqual } from './grimoire.utils';
 
 interface GrimoireState {
   open: boolean;
@@ -147,6 +141,7 @@ export function GrimoireProvider({
   const panelId = useId();
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const searchTimerRef = useRef<number | null>(null);
 
   const [state, dispatch] = useReducer(grimoireReducer, {
     open: initialPinned,
@@ -166,128 +161,95 @@ export function GrimoireProvider({
     loader
   );
 
-  const captureActiveOpener = useCallback(() => {
+  const captureActiveOpener = () => {
     if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
       openerRef.current = document.activeElement;
     }
-  }, []);
+  };
 
-  const registerOpener = useCallback((el: HTMLElement | null) => {
+  const registerOpener = (el: HTMLElement | null) => {
     if (el) {
       openerRef.current = el;
     }
-  }, []);
+  };
 
   const currentScreen = state.moment?.screen ?? 'unknown';
 
-  const toggle = useCallback(
-    (via: GrimoireOpenVia = 'trigger') => {
-      const opening = !state.open;
-      if (opening) {
-        captureActiveOpener();
-        trackEvent('grimoire_open', {
-          screen: currentScreen,
-          via,
-        });
-      }
-      dispatch({ type: 'toggle' });
-      if (!opening) {
-        openerRef.current?.focus();
-      }
-    },
-    [captureActiveOpener, currentScreen, state.open]
-  );
+  const toggle = (via: GrimoireOpenVia = 'trigger') => {
+    const opening = !state.open;
+    if (opening) {
+      captureActiveOpener();
+      trackEvent('grimoire_open', { screen: currentScreen, via });
+    }
+    dispatch({ type: 'toggle' });
+    if (!opening) {
+      openerRef.current?.focus();
+    }
+  };
 
-  const close = useCallback(() => {
+  const clearSearchTimer = () => {
+    if (searchTimerRef.current !== null) {
+      window.clearTimeout(searchTimerRef.current);
+      searchTimerRef.current = null;
+    }
+  };
+
+  const close = () => {
+    clearSearchTimer();
     dispatch({ type: 'close' });
     openerRef.current?.focus();
-  }, []);
+  };
 
-  const show = useCallback(
-    (key: string, via: GrimoireOpenVia = 'info') => {
-      if (!state.open) {
-        captureActiveOpener();
-        trackEvent('grimoire_open', {
-          screen: currentScreen,
-          via,
-        });
-      }
-      dispatch({ type: 'show', key });
-    },
-    [captureActiveOpener, currentScreen, state.open]
-  );
+  const show = (key: string, via: GrimoireOpenVia = 'info') => {
+    if (!state.open) {
+      captureActiveOpener();
+      trackEvent('grimoire_open', { screen: currentScreen, via });
+    }
+    dispatch({ type: 'show', key });
+  };
 
-  const back = useCallback(() => {
+  const back = () => {
     dispatch({ type: 'back' });
-  }, []);
+  };
 
-  const clearPinnedEntry = useCallback(() => {
+  const clearPinnedEntry = () => {
     dispatch({ type: 'clear_pinned_entry' });
-  }, []);
+  };
 
-  const setPinned = useCallback(
-    (next: boolean) => {
-      writeGrimoirePinnedCookie(next);
-      if (next && !state.open) {
-        trackEvent('grimoire_open', {
-          screen: currentScreen,
-          via: 'pinned',
-        });
-      }
-      dispatch({ type: 'set_pinned', pinned: next });
-    },
-    [currentScreen, state.open]
-  );
+  const setPinned = (next: boolean) => {
+    writeGrimoirePinnedCookie(next);
+    if (next && !state.open) {
+      trackEvent('grimoire_open', { screen: currentScreen, via: 'pinned' });
+    }
+    dispatch({ type: 'set_pinned', pinned: next });
+  };
 
+  // Keep referentially stable in Vitest (which skips React Compiler) so useGrimoireMoment cleanup only fires on unmount.
   const setMoment = useCallback((moment: GrimoireMomentInput | null) => {
     dispatch({ type: 'set_moment', moment });
   }, []);
 
-  const resolvedEntry = useMemo(() => {
-    if (!index || !state.moment) {
-      return null;
-    }
-    return resolveEntry(index, {
-      screen: state.moment.screen,
-      step: state.moment.step,
-      role,
-      state: state.moment.state,
-    });
-  }, [index, state.moment, role]);
-
-  const entry = useMemo(() => {
-    if (!index) {
-      return null;
-    }
-    if (state.pinnedKey) {
-      const candidate = index.entries.get(state.pinnedKey);
-      if (candidate && canRoleViewEntry(candidate, role)) {
-        return candidate;
-      }
-    }
-    return resolvedEntry;
-  }, [index, state.pinnedKey, role, resolvedEntry]);
-
-  const lines = useMemo(() => {
-    if (!entry) {
-      return [];
-    }
-    return renderLines(entry, role, state.moment?.values ?? {});
-  }, [entry, role, state.moment]);
-
-  const results = useMemo(() => {
-    if (!index || !state.query.trim()) {
-      return [];
-    }
-    return search(index, state.query, role);
-  }, [index, state.query, role]);
-
-  const setQuery = useCallback((next: string) => {
+  const setQuery = (next: string) => {
     dispatch({ type: 'set_query', query: next });
-  }, []);
+    clearSearchTimer();
+    if (index && next.trim()) {
+      const count = search(index, next, role).length;
+      searchTimerRef.current = window.setTimeout(() => {
+        searchTimerRef.current = null;
+        trackEvent('grimoire_search', { results: count });
+      }, SEARCH_ANALYTICS_DEBOUNCE_MS);
+    }
+  };
+
+  const { entry, results } = deriveGrimoireView(
+    index,
+    state.moment,
+    state.pinnedKey,
+    state.query,
+    role
+  );
 
   useGrimoireShortcut(toggle);
-  useDebouncedSearchAnalytics(state.query, results.length, index !== null);
   useGrimoireFocusAndAnalytics(
     state.open || state.sheetOpen,
     state.focusSeq,
@@ -295,73 +257,50 @@ export function GrimoireProvider({
     titleRef
   );
 
+  // One-time browser side effects: strip ?grimoire=<key> deep link on mount and clear debounce timer on unmount.
   useEffect(() => {
     const url = new URL(window.location.href);
     const key = url.searchParams.get('grimoire');
-    if (!key) {
-      return;
+    if (key) {
+      trackEvent('grimoire_open', { screen: 'link', via: 'link' });
+      dispatch({ type: 'show', key });
+      url.searchParams.delete('grimoire');
+      window.history.replaceState(window.history.state, '', url.toString());
     }
-    trackEvent('grimoire_open', { screen: 'link', via: 'link' });
-    dispatch({ type: 'show', key });
-    url.searchParams.delete('grimoire');
-    window.history.replaceState(window.history.state, '', url.toString());
+    return () => {
+      if (searchTimerRef.current !== null) {
+        window.clearTimeout(searchTimerRef.current);
+      }
+    };
   }, []);
 
-  const value = useMemo<GrimoireContextValue>(
-    () => ({
-      open: state.open,
-      sheetOpen: state.sheetOpen,
-      pinned: state.pinned,
-      pinnedKey: state.pinnedKey,
-      canGoBack: state.history.length > 0,
-      loading,
-      loadError,
-      retryLoad,
-      index,
-      entry,
-      lines,
-      role,
-      query: state.query,
-      results,
-      panelId,
-      titleRef,
-      toggle,
-      close,
-      show,
-      back,
-      clearPinnedEntry,
-      setPinned,
-      setQuery,
-      setMoment,
-      registerOpener,
-    }),
-    [
-      state.open,
-      state.sheetOpen,
-      state.pinned,
-      state.pinnedKey,
-      state.history.length,
-      state.query,
-      loading,
-      loadError,
-      retryLoad,
-      index,
-      entry,
-      lines,
-      role,
-      results,
-      panelId,
-      toggle,
-      close,
-      show,
-      back,
-      clearPinnedEntry,
-      setPinned,
-      setQuery,
-      setMoment,
-      registerOpener,
-    ]
-  );
+  const value: GrimoireContextValue = {
+    open: state.open,
+    sheetOpen: state.sheetOpen,
+    pinned: state.pinned,
+    pinnedKey: state.pinnedKey,
+    canGoBack: state.history.length > 0,
+    loading,
+    loadError,
+    retryLoad,
+    index,
+    entry,
+    momentValues: state.moment?.values ?? {},
+    role,
+    query: state.query,
+    results,
+    panelId,
+    titleRef,
+    toggle,
+    close,
+    show,
+    back,
+    clearPinnedEntry,
+    setPinned,
+    setQuery,
+    setMoment,
+    registerOpener,
+  };
 
   return <GrimoireContext.Provider value={value}>{children}</GrimoireContext.Provider>;
 }

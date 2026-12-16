@@ -51,7 +51,7 @@ test.describe('Grimoire end-to-end across GM, player phone, and table view', () 
     await expect(aside.getByRole('heading', { level: 2, name: 'Loot dice' })).toBeVisible();
 
     // Follow a Related link
-    const firstRelated = aside.locator('.wo-related-links__btn').first();
+    const firstRelated = aside.locator('.wo-related-links button').first();
     await expect(firstRelated).toBeVisible();
     const relatedTitle = (await firstRelated.innerText()).trim();
     await firstRelated.click();
@@ -113,7 +113,7 @@ test.describe('Grimoire end-to-end across GM, player phone, and table view', () 
     expect(severe).toEqual([]);
 
     // Follow Related link, then Back to now, then close with Escape
-    const firstRelated = dialog.locator('.wo-related-links__btn').first();
+    const firstRelated = dialog.locator('.wo-related-links button').first();
     await expect(firstRelated).toBeVisible();
     await firstRelated.click();
     await expect(dialog.getByRole('button', { name: 'Back to now' })).toBeVisible();
@@ -157,7 +157,7 @@ test.describe('Grimoire end-to-end across GM, player phone, and table view', () 
     await expect(aside.getByText('For the GM')).toHaveCount(0);
     await expect(aside.getByText('Only you see this')).toHaveCount(0);
 
-    const firstRelated = aside.locator('.wo-related-links__btn').first();
+    const firstRelated = aside.locator('.wo-related-links button').first();
     await expect(firstRelated).toBeVisible();
     await firstRelated.click();
     await aside.getByRole('button', { name: 'Back to now' }).click();

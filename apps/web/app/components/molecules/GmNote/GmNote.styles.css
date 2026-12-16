@@ -21,15 +21,6 @@
   flex-wrap: wrap;
 }
 
-.wo-gm-note__label {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--wo-blood);
-}
-
 .wo-gm-note__tag {
   font-size: 13px;
   font-style: italic;
@@ -44,7 +35,6 @@
 }
 
 @media (max-width: 640px) {
-  .wo-gm-note__label,
   .wo-gm-note__tag {
     font-size: 16px;
   }

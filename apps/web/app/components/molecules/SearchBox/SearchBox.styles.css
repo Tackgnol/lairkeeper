@@ -1,0 +1,10 @@
+.wo-search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wo-search-box__input {
+  flex: 1 1 auto;
+  min-width: 0;
+}

@@ -76,6 +76,32 @@
   color: var(--wo-ink-2);
 }
 
+.wo-btn--ghost:hover:not([data-disabled]),
+.wo-btn--ghost[data-hovered]:not([data-disabled]) {
+  color: var(--wo-blood);
+}
+
+.wo-btn--link {
+  min-height: 44px;
+  padding: 6px 4px;
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--wo-blood);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wo-btn--link:hover:not([data-disabled]),
+.wo-btn--link[data-hovered]:not([data-disabled]) {
+  color: var(--wo-blood-hover);
+}
+
+.wo-btn:focus-visible,
+.wo-btn[data-focus-visible] {
+  outline: 2px solid var(--wo-blood);
+  outline-offset: 2px;
+}
+
 /* InkButton renders its own Rough.js SVG frame; strip CSS box chrome so borders never duplicate. */
 .wo-btn--drawn,
 .wo-btn--drawn:hover:not([data-disabled]) {
@@ -114,8 +140,28 @@
   padding: 0;
 }
 
+.wo-btn--square.wo-btn--md {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+
+.wo-btn--square.wo-btn--lg {
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+}
+
+.wo-btn--circle {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 999px;
+}
+
 @media (max-width: 640px) {
-  .wo-btn:not(.wo-btn--square) {
+  .wo-btn:not(.wo-btn--square):not(.wo-btn--circle):not(.wo-btn--link) {
     min-height: 50px;
   }
 }

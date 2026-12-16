@@ -3,56 +3,62 @@ import {
   type GrimoireLocale,
   loadGrimoire,
 } from '@wo/grimoire';
-import { type RefObject, useCallback, useEffect, useState } from 'react';
+import { type RefObject, useEffect, useState } from 'react';
 import { trackEvent } from '../analytics';
 import type { GrimoireOpenVia } from './grimoire.models';
 import { isTextInputTarget } from './grimoire.utils';
 
 export const SEARCH_ANALYTICS_DEBOUNCE_MS = 400;
 
-/** Load the Grimoire locale chunk lazily once needed, tracking failures and supporting retry. */
+interface LoadState {
+  loaded: GrimoireIndex | null;
+  failedLocale: GrimoireLocale | null;
+  attempt: number;
+}
+
+/** Load the Grimoire locale chunk lazily when opened or pinned, tracking failures and retry attempts. */
 export function useLazyGrimoireIndex(
   shouldLoad: boolean,
   locale: GrimoireLocale,
   initialIndex: GrimoireIndex | null,
   loader: (loc: GrimoireLocale) => Promise<GrimoireIndex> = loadGrimoire
 ): { index: GrimoireIndex | null; loading: boolean; loadError: boolean; retryLoad: () => void } {
-  const [loaded, setLoaded] = useState<GrimoireIndex | null>(initialIndex);
-  const [failedLocale, setFailedLocale] = useState<GrimoireLocale | null>(null);
-  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<LoadState>({
+    loaded: initialIndex,
+    failedLocale: null,
+    attempt: 0,
+  });
 
-  const retryLoad = useCallback(() => {
-    setFailedLocale(null);
-    setAttempt((n) => n + 1);
-  }, []);
+  const retryLoad = () => {
+    setState((prev) => ({ ...prev, failedLocale: null, attempt: prev.attempt + 1 }));
+  };
 
   useEffect(() => {
     if (!shouldLoad) {
       return;
     }
-    if (loaded && loaded.locale === locale) {
+    if (state.loaded && state.loaded.locale === locale) {
       return;
     }
     let cancelled = false;
     void loader(locale)
       .then((next) => {
         if (!cancelled) {
-          setFailedLocale(null);
-          setLoaded(next);
+          setState((prev) => ({ ...prev, loaded: next, failedLocale: null }));
         }
       })
       .catch(() => {
         if (!cancelled) {
-          setFailedLocale(locale);
+          setState((prev) => ({ ...prev, failedLocale: locale }));
         }
       });
     return () => {
       cancelled = true;
     };
-  }, [shouldLoad, locale, loaded, loader, attempt]);
+  }, [shouldLoad, locale, state.loaded, state.attempt, loader]);
 
-  const index = loaded && loaded.locale === locale ? loaded : initialIndex;
-  const loadError = shouldLoad && index === null && failedLocale === locale;
+  const index = state.loaded && state.loaded.locale === locale ? state.loaded : initialIndex;
+  const loadError = shouldLoad && index === null && state.failedLocale === locale;
   const loading = shouldLoad && index === null && !loadError;
   return { index, loading, loadError, retryLoad };
 }
@@ -77,7 +83,7 @@ export function useGrimoireShortcut(toggle: (via: GrimoireOpenVia) => void): voi
   }, [toggle]);
 }
 
-/** Move focus to the Grimoire entry title on active open and emit entry analytics. */
+/** Sync DOM focus onto the entry title when opened/navigated and record entry view analytics. */
 export function useGrimoireFocusAndAnalytics(
   open: boolean,
   focusSeq: number,
@@ -97,23 +103,4 @@ export function useGrimoireFocusAndAnalytics(
     }
     trackEvent('grimoire_entry', { key: entryKey });
   }, [open, entryKey]);
-}
-
-/** Emit grimoire_search analytics only after typing pauses (no query text or campaign data). */
-export function useDebouncedSearchAnalytics(
-  query: string,
-  resultCount: number,
-  hasIndex: boolean
-): void {
-  useEffect(() => {
-    if (!hasIndex || !query.trim()) {
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      trackEvent('grimoire_search', { results: resultCount });
-    }, SEARCH_ANALYTICS_DEBOUNCE_MS);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [query, resultCount, hasIndex]);
 }

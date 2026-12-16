@@ -4,58 +4,6 @@
   gap: 18px;
 }
 
-.wo-grim-entry__loading {
-  margin: 12px 0;
-  font-style: italic;
-  color: var(--wo-ink-2);
-  font-size: 16px;
-}
-
-.wo-grim-entry__error {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 0;
-  color: var(--wo-blood);
-  font-size: 16px;
-}
-
-.wo-grim-entry__error p {
-  margin: 0;
-}
-
-.wo-grim-entry__nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.wo-grim-entry__nav-btn {
-  min-height: 44px;
-  padding: 6px 8px;
-  background: transparent;
-  border: none;
-  font-family: var(--wo-font-body);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--wo-blood);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.wo-grim-entry__nav-btn:focus-visible,
-.wo-grim-entry__nav-btn[data-focus-visible] {
-  outline: 2px solid var(--wo-blood);
-  outline-offset: 2px;
-  border-radius: var(--wo-radius-sm);
-}
-
 .wo-grim-entry__header {
   display: flex;
   flex-direction: column;
@@ -112,8 +60,7 @@
 
 @media (max-width: 640px) {
   .wo-grim-entry__crumb,
-  .wo-grim-entry__untranslated,
-  .wo-grim-entry__nav-btn {
+  .wo-grim-entry__untranslated {
     font-size: 16px;
   }
 

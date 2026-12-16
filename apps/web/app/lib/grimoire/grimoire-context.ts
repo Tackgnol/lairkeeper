@@ -17,7 +17,7 @@ const DEFAULT_GRIMOIRE_CONTEXT: GrimoireContextValue = {
   retryLoad: NOOP,
   index: null,
   entry: null,
-  lines: [],
+  momentValues: {},
   role: ROLE.Player,
   query: '',
   results: [],

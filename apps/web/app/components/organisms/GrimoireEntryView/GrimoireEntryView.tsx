@@ -1,12 +1,13 @@
 import { ROLE } from '@wo/contracts';
 import { renderLines } from '@wo/grimoire';
 import { useTranslation } from 'react-i18next';
-import { InkButton } from '../../atoms/InkButton/InkButton';
+import { GrimoireSectionLabel } from '../../atoms/GrimoireSectionLabel/GrimoireSectionLabel';
 import { GmNote } from '../../molecules/GmNote/GmNote';
 import { GrimoireEntryNav } from '../../molecules/GrimoireEntryNav/GrimoireEntryNav';
-import { GrimoireSectionLabel } from '../../molecules/GrimoireSectionLabel/GrimoireSectionLabel';
 import { RelatedLinks } from '../../molecules/RelatedLinks/RelatedLinks';
 import { RuleQuote } from '../../molecules/RuleQuote/RuleQuote';
+import { RuleQuoteList } from '../../molecules/RuleQuoteList/RuleQuoteList';
+import { RuleQuoteTable } from '../../molecules/RuleQuoteTable/RuleQuoteTable';
 import type { GrimoireEntryViewProps } from './GrimoireEntryView.models';
 import './GrimoireEntryView.styles.css';
 
@@ -14,54 +15,25 @@ import './GrimoireEntryView.styles.css';
 export function GrimoireEntryView({
   entry,
   role,
-  lines,
   values,
   relatedItems = [],
-  loading = false,
-  loadError = false,
-  onRetry,
-  isPinnedEntry = false,
-  canGoBack = false,
+  navigation,
   titleRef,
   onSelectRelated,
-  onBack,
-  onBackToNow,
 }: GrimoireEntryViewProps) {
   const { t } = useTranslation('grimoire');
-
-  if (loadError) {
-    return (
-      <div role="alert" className="wo-grim-entry__error">
-        <p>{t('loadError')}</p>
-        {onRetry ? (
-          <InkButton variant="secondary" seedKey="grimoire-retry" onPress={onRetry}>
-            {t('retry')}
-          </InkButton>
-        ) : null}
-      </div>
-    );
-  }
-
-  if (loading || !entry) {
-    return (
-      <div className="wo-grim-entry">
-        <p className="wo-grim-entry__loading">{t('opening')}</p>
-      </div>
-    );
-  }
-
-  const nowLines = lines ?? renderLines(entry, role, values ?? {});
+  const nowLines = renderLines(entry, role, values);
   const gmText = role === ROLE.Gm ? entry.gm : undefined;
-  const hasRelated = relatedItems.length > 0 && Boolean(onSelectRelated);
+  const ruleList = entry.rule.list;
 
   return (
     <article className="wo-grim-entry">
-      <GrimoireEntryNav
-        visible={isPinnedEntry}
-        canGoBack={canGoBack}
-        onBack={onBack}
-        onBackToNow={onBackToNow}
-      />
+      {navigation ? (
+        <GrimoireEntryNav
+          onBack={navigation.onBack}
+          onBackToNow={navigation.onBackToNow}
+        />
+      ) : null}
 
       <header className="wo-grim-entry__header">
         <p className="wo-grim-entry__crumb">{entry.crumb.join(' › ')}</p>
@@ -88,16 +60,17 @@ export function GrimoireEntryView({
         <GrimoireSectionLabel>{t('rule')}</GrimoireSectionLabel>
         <RuleQuote
           quote={entry.rule.quote}
-          list={entry.rule.list}
-          table={entry.rule.table}
           source={entry.rule.source}
           seedKey={`rule-quote:${entry.key}`}
-        />
+        >
+          {ruleList && ruleList.length > 0 ? <RuleQuoteList items={ruleList} /> : null}
+          {entry.rule.table ? <RuleQuoteTable table={entry.rule.table} /> : null}
+        </RuleQuote>
       </section>
 
       {gmText ? <GmNote text={gmText} seedKey={`gm-note:${entry.key}`} /> : null}
 
-      {hasRelated && onSelectRelated ? (
+      {relatedItems.length > 0 && onSelectRelated ? (
         <section className="wo-grim-entry__section">
           <GrimoireSectionLabel>{t('related')}</GrimoireSectionLabel>
           <RelatedLinks items={relatedItems} onSelect={onSelectRelated} />

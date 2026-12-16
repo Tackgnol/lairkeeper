@@ -1,15 +1,14 @@
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useInkSeed } from '../../../lib/ink/ink';
 import type { RuleQuoteProps } from './RuleQuote.models';
 import { buildRuleQuoteDivider } from './RuleQuote.utils';
 import './RuleQuote.styles.css';
 
-/** Quoted CC0 rulebook passage with hand-drawn rule above, optional list/table, and source page. */
-export function RuleQuote({ quote, list, table, source, seedKey }: RuleQuoteProps) {
+/** Quoted CC0 rulebook passage with a hand-drawn rule above and its source page below. */
+export function RuleQuote({ quote, source, seedKey, children }: RuleQuoteProps) {
   const { t } = useTranslation('grimoire');
   const seed = useInkSeed(seedKey);
-  const dividerPaths = useMemo(() => buildRuleQuoteDivider(seed), [seed]);
+  const dividerPaths = buildRuleQuoteDivider(seed);
 
   return (
     <div className="wo-rule-quote">
@@ -32,27 +31,7 @@ export function RuleQuote({ quote, list, table, source, seedKey }: RuleQuoteProp
 
       <blockquote className="wo-rule-quote__blockquote">{quote}</blockquote>
 
-      {list && list.length > 0 ? (
-        <ul className="wo-rule-quote__list">
-          {list.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      ) : null}
-
-      {table ? (
-        <table className="wo-rule-quote__table">
-          <caption className="wo-rule-quote__caption">{table.caption}</caption>
-          <tbody>
-            {table.rows.map((row) => (
-              <tr key={`${row.label}-${row.text}`}>
-                <th scope="row">{row.label}</th>
-                <td>{row.text}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ) : null}
+      {children}
 
       <p className="wo-rule-quote__source">
         {t('sourceLabel', { doc: source.doc, page: source.page })}

@@ -3,8 +3,10 @@ import {
   type GrimoireIndex,
   type LoadedGrimoireEntry,
   canRoleViewEntry,
+  resolveEntry,
+  search,
 } from '@wo/grimoire';
-import type { GrimoireMomentInput } from './grimoire.models';
+import type { GrimoireContextValue, GrimoireMomentInput } from './grimoire.models';
 
 function recordsEqual(
   a: Readonly<Record<string, unknown>> | undefined,
@@ -78,4 +80,59 @@ export function resolveRelatedItems(
     }
   }
   return items;
+}
+
+/** Resolve the currently visible Grimoire entry and search matches for the viewer's moment and role. */
+export function deriveGrimoireView(
+  index: GrimoireIndex | null,
+  moment: GrimoireMomentInput | null,
+  pinnedKey: string | null,
+  query: string,
+  role: Role
+): { entry: LoadedGrimoireEntry | null; results: LoadedGrimoireEntry[] } {
+  if (!index) {
+    return { entry: null, results: [] };
+  }
+  const resolvedEntry = moment
+    ? resolveEntry(index, {
+        screen: moment.screen,
+        step: moment.step,
+        role,
+        state: moment.state,
+      })
+    : null;
+  const pinnedEntry = pinnedKey ? index.entries.get(pinnedKey) : undefined;
+  const entry =
+    pinnedEntry && canRoleViewEntry(pinnedEntry, role) ? pinnedEntry : resolvedEntry;
+  const results = query.trim() ? search(index, query, role) : [];
+  return { entry, results };
+}
+
+/** Build the Back / Back to now navigation prop when a Grimoire entry is pinned. */
+export function buildGrimoireNavigation(
+  grimoire: Pick<GrimoireContextValue, 'pinnedKey' | 'canGoBack' | 'back' | 'clearPinnedEntry'>
+) {
+  if (!grimoire.pinnedKey) {
+    return undefined;
+  }
+  return {
+    onBack: grimoire.canGoBack ? grimoire.back : undefined,
+    onBackToNow: grimoire.clearPinnedEntry,
+  };
+}
+
+/** Decide which body state a Grimoire container should show below the search bar. */
+export function resolveGrimoireBodyState(
+  grimoire: Pick<GrimoireContextValue, 'query' | 'loadError' | 'loading' | 'entry'>
+): 'search' | 'error' | 'loading' | 'entry' {
+  if (grimoire.query.trim().length > 0) {
+    return 'search';
+  }
+  if (grimoire.loadError) {
+    return 'error';
+  }
+  if (grimoire.loading || !grimoire.entry) {
+    return 'loading';
+  }
+  return 'entry';
 }

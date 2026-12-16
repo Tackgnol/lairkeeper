@@ -28,7 +28,7 @@ export interface GrimoireContextValue {
   retryLoad: () => void;
   index: GrimoireIndex | null;
   entry: LoadedGrimoireEntry | null;
-  lines: string[];
+  momentValues: GrimoireValues;
   role: Role;
   query: string;
   results: LoadedGrimoireEntry[];

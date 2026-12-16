@@ -1,11 +1,12 @@
 import { clsx } from 'clsx';
-import { useMemo, useRef } from 'react';
-import { Button, Dialog, Modal, ModalOverlay } from 'react-aria-components';
+import { useRef } from 'react';
+import { Dialog, Modal, ModalOverlay } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
 import { useMeasuredFrameSize } from '../../../hooks/useMeasuredFrameSize';
 import { useResetScrollOnEntry } from '../../../hooks/useResetScrollOnEntry';
 import { useInkSeed } from '../../../lib/ink/ink';
 import { Icon } from '../../atoms/Icon/Icon';
+import { InkButton } from '../../atoms/InkButton/InkButton';
 import type { GrimoireSheetProps } from './GrimoireSheet.models';
 import { buildGrimoireSheetEdge } from './GrimoireSheet.utils';
 import './GrimoireSheet.styles.css';
@@ -25,10 +26,7 @@ export function GrimoireSheet({
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const size = useMeasuredFrameSize(sheetRef, isOpen || inlinePreview);
   const seed = useInkSeed(inlinePreview ? 'grimoire-sheet-preview' : 'grimoire-sheet');
-  const edgePaths = useMemo(
-    () => (size ? buildGrimoireSheetEdge(seed, size.width) : []),
-    [seed, size]
-  );
+  const edgePaths = size ? buildGrimoireSheetEdge(seed, size.width) : [];
 
   useResetScrollOnEntry(scrollRef, entryKey);
 
@@ -46,11 +44,7 @@ export function GrimoireSheet({
         )}
       >
         {size && edgePaths.length > 0 ? (
-          <svg
-            viewBox={`0 0 ${size.width} 6`}
-            className="wo-grim-sheet__edge"
-            aria-hidden="true"
-          >
+          <svg viewBox={`0 0 ${size.width} 6`} className="wo-grim-sheet__edge" aria-hidden="true">
             {edgePaths.map((p, i) => (
               <path
                 key={i}
@@ -72,14 +66,15 @@ export function GrimoireSheet({
             <Icon name="book-open" size="lg" />
             <span>{t('title')}</span>
           </span>
-          <Button
-            type="button"
-            className="wo-grim-sheet__close"
-            aria-label={t('close')}
+          <InkButton
+            variant="ghost"
+            size="md"
+            square
+            ariaLabel={t('close')}
             onPress={() => onOpenChange(false)}
           >
             <Icon name="x-mark" size="lg" />
-          </Button>
+          </InkButton>
         </header>
 
         <div ref={scrollRef} className="wo-grim-sheet__scroll">
@@ -133,14 +128,15 @@ export function GrimoireSheet({
                 <Icon name="book-open" size="lg" />
                 <span>{t('title')}</span>
               </span>
-              <Button
-                type="button"
-                className="wo-grim-sheet__close"
-                aria-label={t('close')}
+              <InkButton
+                variant="ghost"
+                size="md"
+                square
+                ariaLabel={t('close')}
                 onPress={() => onOpenChange(false)}
               >
                 <Icon name="x-mark" size="lg" />
-              </Button>
+              </InkButton>
             </header>
 
             <div ref={scrollRef} className="wo-grim-sheet__scroll">

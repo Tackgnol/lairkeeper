@@ -1,8 +1,9 @@
 import { clsx } from 'clsx';
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMeasuredFrameSize } from '../../../hooks/useMeasuredFrameSize';
 import { useInkSeed } from '../../../lib/ink/ink';
+import { GrimoireSectionLabel } from '../../atoms/GrimoireSectionLabel/GrimoireSectionLabel';
 import type { GmNoteProps } from './GmNote.models';
 import { buildGmNoteFrame } from './GmNote.utils';
 import './GmNote.styles.css';
@@ -13,10 +14,7 @@ export function GmNote({ text, seedKey }: GmNoteProps) {
   const boxRef = useRef<HTMLDivElement | null>(null);
   const size = useMeasuredFrameSize(boxRef, true);
   const seed = useInkSeed(seedKey);
-  const paths = useMemo(
-    () => (size ? buildGmNoteFrame(seed, size.width, size.height) : []),
-    [seed, size]
-  );
+  const paths = size ? buildGmNoteFrame(seed, size.width, size.height) : [];
 
   return (
     <section
@@ -43,7 +41,7 @@ export function GmNote({ text, seedKey }: GmNoteProps) {
       ) : null}
 
       <div className="wo-gm-note__head">
-        <h3 className="wo-gm-note__label">{t('forGm')}</h3>
+        <GrimoireSectionLabel>{t('forGm')}</GrimoireSectionLabel>
         <span className="wo-gm-note__tag">{t('onlyYouSeeThis')}</span>
       </div>
       <p className="wo-gm-note__body">{text}</p>

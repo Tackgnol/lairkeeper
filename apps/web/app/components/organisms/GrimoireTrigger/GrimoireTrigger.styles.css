@@ -21,19 +21,9 @@
 }
 
 .wo-grim-trigger__phone {
-  position: relative;
   flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
-  padding: 0;
   border: 1.5px solid rgba(217, 205, 182, 0.35);
-  border-radius: var(--wo-radius-md);
-  background: transparent;
   color: var(--wo-rail-text);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .wo-grim-trigger__phone:hover,
@@ -44,8 +34,7 @@
 
 .wo-grim-trigger__phone:focus-visible,
 .wo-grim-trigger__phone[data-focus-visible] {
-  outline: 2px solid var(--wo-gold);
-  outline-offset: 2px;
+  outline-color: var(--wo-gold);
 }
 
 .wo-grim-trigger__pin-dot {

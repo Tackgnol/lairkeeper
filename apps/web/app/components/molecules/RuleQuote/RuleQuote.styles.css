@@ -19,48 +19,6 @@
   font-size: 16px;
 }
 
-.wo-rule-quote__list {
-  margin: 0;
-  padding-left: 20px;
-  font-style: italic;
-  color: var(--wo-ink);
-  line-height: 1.45;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 16px;
-}
-
-.wo-rule-quote__table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-  color: var(--wo-ink);
-}
-
-.wo-rule-quote__caption {
-  text-align: left;
-  font-weight: 700;
-  font-style: italic;
-  color: var(--wo-ink-2);
-  padding-bottom: 6px;
-}
-
-.wo-rule-quote__table th,
-.wo-rule-quote__table td {
-  text-align: left;
-  vertical-align: top;
-  padding: 6px 8px 6px 0;
-  border-top: var(--wo-rule-row);
-}
-
-.wo-rule-quote__table th {
-  white-space: nowrap;
-  font-weight: 700;
-  color: var(--wo-blood);
-  padding-right: 12px;
-}
-
 .wo-rule-quote__source {
   margin: 0;
   font-size: 14px;
@@ -68,7 +26,6 @@
 }
 
 @media (max-width: 640px) {
-  .wo-rule-quote__table,
   .wo-rule-quote__source {
     font-size: 16px;
   }

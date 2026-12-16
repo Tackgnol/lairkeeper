@@ -89,31 +89,6 @@
   color: var(--wo-ink);
 }
 
-.wo-grim-sheet__close {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  color: var(--wo-ink);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.wo-grim-sheet__close:hover,
-.wo-grim-sheet__close[data-hovered] {
-  color: var(--wo-blood);
-}
-
-.wo-grim-sheet__close:focus-visible,
-.wo-grim-sheet__close[data-focus-visible] {
-  outline: 2px solid var(--wo-blood);
-  outline-offset: 2px;
-  border-radius: var(--wo-radius-sm);
-}
-
 .wo-grim-sheet__scroll {
   flex: 1 1 auto;
   min-height: 0;

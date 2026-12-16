@@ -11,4 +11,11 @@ export type {
   GrimoireOpenVia,
   GrimoireProviderProps,
 } from './grimoire.models';
-export { isTextInputTarget, momentsEqual, resolveRelatedItems } from './grimoire.utils';
+export {
+  buildGrimoireNavigation,
+  deriveGrimoireView,
+  isTextInputTarget,
+  momentsEqual,
+  resolveGrimoireBodyState,
+  resolveRelatedItems,
+} from './grimoire.utils';

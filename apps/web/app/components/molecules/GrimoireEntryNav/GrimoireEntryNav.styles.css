@@ -4,33 +4,3 @@
   gap: 8px;
   flex-wrap: wrap;
 }
-
-.wo-grim-entry-nav__btn {
-  min-height: 44px;
-  padding: 6px 8px;
-  background: transparent;
-  border: none;
-  font-family: var(--wo-font-body);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--wo-blood);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.wo-grim-entry-nav__btn:focus-visible,
-.wo-grim-entry-nav__btn[data-focus-visible] {
-  outline: 2px solid var(--wo-blood);
-  outline-offset: 2px;
-  border-radius: var(--wo-radius-sm);
-}
-
-@media (max-width: 640px) {
-  .wo-grim-entry-nav__btn {
-    font-size: 16px;
-  }
-}

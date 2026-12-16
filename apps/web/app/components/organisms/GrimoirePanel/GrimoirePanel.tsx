@@ -1,11 +1,11 @@
 import { clsx } from 'clsx';
-import { useMemo, useRef } from 'react';
-import { Button } from 'react-aria-components';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMeasuredFrameSize } from '../../../hooks/useMeasuredFrameSize';
 import { useResetScrollOnEntry } from '../../../hooks/useResetScrollOnEntry';
 import { useInkSeed } from '../../../lib/ink/ink';
 import { Icon } from '../../atoms/Icon/Icon';
+import { InkButton } from '../../atoms/InkButton/InkButton';
 import { TickBox } from '../../atoms/TickBox/TickBox';
 import type { GrimoirePanelProps } from './GrimoirePanel.models';
 import { buildGrimoirePanelEdge } from './GrimoirePanel.utils';
@@ -27,10 +27,7 @@ export function GrimoirePanel({
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const size = useMeasuredFrameSize(asideRef, true);
   const seed = useInkSeed(inlinePreview ? 'grimoire-panel-preview' : 'grimoire-panel');
-  const edgePaths = useMemo(
-    () => (size ? buildGrimoirePanelEdge(seed, size.height) : []),
-    [seed, size]
-  );
+  const edgePaths = size ? buildGrimoirePanelEdge(seed, size.height) : [];
 
   useResetScrollOnEntry(scrollRef, entryKey);
 
@@ -75,14 +72,9 @@ export function GrimoirePanel({
           <Icon name="book-open" size="lg" />
           <span>{t('title')}</span>
         </span>
-        <Button
-          type="button"
-          className="wo-grim-panel__close"
-          aria-label={t('close')}
-          onPress={onClose}
-        >
+        <InkButton variant="ghost" size="md" square ariaLabel={t('close')} onPress={onClose}>
           <Icon name="x-mark" size="lg" />
-        </Button>
+        </InkButton>
       </header>
 
       <div ref={scrollRef} className="wo-grim-panel__scroll">

@@ -1,4 +1,3 @@
-import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
 import { useGrimoire } from '../../../lib/grimoire';
 import { Icon } from '../../atoms/Icon/Icon';
@@ -23,18 +22,20 @@ export function GrimoireTrigger({
 
   if (variant === 'phone') {
     return (
-      <Button
-        type="button"
+      <InkButton
+        variant="ghost"
+        size="lg"
+        square
         className="wo-grim-trigger__phone"
-        aria-label={t('title')}
-        aria-expanded={expanded}
-        aria-controls={targetId}
-        aria-keyshortcuts="?"
+        ariaLabel={t('title')}
+        ariaExpanded={expanded}
+        ariaControls={targetId}
+        ariaKeyshortcuts="?"
         onPress={handlePress}
       >
         <Icon name="book-open" size="lg" />
         {isPinned ? <span className="wo-grim-trigger__pin-dot" aria-hidden="true" /> : null}
-      </Button>
+      </InkButton>
     );
   }
 

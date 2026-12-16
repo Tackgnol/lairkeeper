@@ -10,6 +10,7 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../../i18n/config';
 import * as analyticsModule from '../analytics';
+import { GrimoireLoadError } from '../../components/molecules/GrimoireLoadError/GrimoireLoadError';
 import { GrimoireEntryView } from '../../components/organisms/GrimoireEntryView/GrimoireEntryView';
 import { GrimoireInfoMark } from '../../components/organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { GrimoirePanel } from '../../components/organisms/GrimoirePanel/GrimoirePanel';
@@ -127,21 +128,26 @@ function TestGrimoireHarness({ initialPlan }: { initialPlan?: string }) {
             />
           }
         >
-          {grimoire.query.trim() ? null : (
+          {grimoire.query.trim() ? null : grimoire.loadError ? (
+            <GrimoireLoadError onRetry={grimoire.retryLoad} />
+          ) : grimoire.loading || !grimoire.entry ? (
+            <p>Opening the Grimoire…</p>
+          ) : (
             <GrimoireEntryView
               entry={grimoire.entry}
               role={grimoire.role}
-              lines={grimoire.lines}
+              values={grimoire.momentValues}
               relatedItems={related}
-              loading={grimoire.loading}
-              loadError={grimoire.loadError}
-              onRetry={grimoire.retryLoad}
-              isPinnedEntry={grimoire.pinnedKey !== null}
-              canGoBack={grimoire.canGoBack}
+              navigation={
+                grimoire.pinnedKey
+                  ? {
+                      onBack: grimoire.canGoBack ? grimoire.back : undefined,
+                      onBackToNow: grimoire.clearPinnedEntry,
+                    }
+                  : undefined
+              }
               titleRef={grimoire.titleRef}
               onSelectRelated={(key) => grimoire.show(key, 'info')}
-              onBack={grimoire.back}
-              onBackToNow={grimoire.clearPinnedEntry}
             />
           )}
         </GrimoirePanel>

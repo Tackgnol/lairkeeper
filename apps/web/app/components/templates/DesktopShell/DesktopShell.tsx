@@ -1,7 +1,13 @@
 import { ROLE } from '@wo/contracts';
-import { useMemo } from 'react';
-import { resolveRelatedItems, useGrimoire } from '../../../lib/grimoire';
+import { useTranslation } from 'react-i18next';
+import {
+  buildGrimoireNavigation,
+  resolveGrimoireBodyState,
+  resolveRelatedItems,
+  useGrimoire,
+} from '../../../lib/grimoire';
 import { useViewMode } from '../../../lib/view-mode';
+import { GrimoireLoadError } from '../../molecules/GrimoireLoadError/GrimoireLoadError';
 import { GrimoireEntryView } from '../../organisms/GrimoireEntryView/GrimoireEntryView';
 import { GrimoirePanel } from '../../organisms/GrimoirePanel/GrimoirePanel';
 import { GrimoireSearch } from '../../organisms/GrimoireSearch/GrimoireSearch';
@@ -19,19 +25,16 @@ export function DesktopShell({
   firstCharacterId,
   children,
 }: DesktopShellProps) {
+  const { t } = useTranslation('grimoire');
   const { effectiveMode } = useViewMode();
   const grimoire = useGrimoire();
-  const showRail = effectiveMode !== ROLE.Table;
-  const hasSearchQuery = grimoire.query.trim().length > 0;
-
-  const relatedItems = useMemo(
-    () => resolveRelatedItems(grimoire.entry, grimoire.index, grimoire.role),
-    [grimoire.entry, grimoire.index, grimoire.role]
-  );
+  const bodyState = resolveGrimoireBodyState(grimoire);
+  const relatedItems = resolveRelatedItems(grimoire.entry, grimoire.index, grimoire.role);
+  const navigation = buildGrimoireNavigation(grimoire);
 
   return (
     <div className="wo-desktop-shell wo-sheet">
-      {showRail ? (
+      {effectiveMode !== ROLE.Table ? (
         <Rail
           campaignId={campaignId}
           campaignName={campaignName}
@@ -63,23 +66,19 @@ export function DesktopShell({
             />
           }
         >
-          {hasSearchQuery ? null : (
+          {bodyState === 'error' ? <GrimoireLoadError onRetry={grimoire.retryLoad} /> : null}
+          {bodyState === 'loading' ? <p className="wo-subtitle">{t('opening')}</p> : null}
+          {bodyState === 'entry' && grimoire.entry ? (
             <GrimoireEntryView
               entry={grimoire.entry}
               role={grimoire.role}
-              lines={grimoire.lines}
+              values={grimoire.momentValues}
               relatedItems={relatedItems}
-              loading={grimoire.loading}
-              loadError={grimoire.loadError}
-              onRetry={grimoire.retryLoad}
-              isPinnedEntry={grimoire.pinnedKey !== null}
-              canGoBack={grimoire.canGoBack}
+              navigation={navigation}
               titleRef={grimoire.titleRef}
               onSelectRelated={(key) => grimoire.show(key, 'info')}
-              onBack={grimoire.back}
-              onBackToNow={grimoire.clearPinnedEntry}
             />
-          )}
+          ) : null}
         </GrimoirePanel>
       ) : null}
     </div>
