@@ -1,19 +1,30 @@
 .wo-desktop-shell {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   min-height: 100vh;
 }
 
 .wo-desktop-shell__main {
   flex: 999 1 560px;
   min-width: 0;
-  padding: 32px 44px 48px;
+  padding: 20px 44px 48px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
+}
+
+.wo-desktop-shell__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
 
 @media (max-width: 640px) {
+  .wo-desktop-shell {
+    flex-wrap: wrap;
+  }
+
   .wo-desktop-shell__main {
     padding: 20px 16px 88px;
     gap: 20px;

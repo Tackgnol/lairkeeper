@@ -18,6 +18,9 @@ export interface InkButtonProps {
   className?: string;
   onPress?: () => void;
   ariaLabel?: string;
+  ariaExpanded?: boolean;
+  ariaControls?: string;
+  ariaKeyshortcuts?: string;
   fullWidth?: boolean;
   square?: boolean;
 }

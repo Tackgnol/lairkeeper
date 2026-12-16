@@ -1,8 +1,10 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import enCommon from './en/common.json';
+import enGrimoire from './en/grimoire.json';
 import enRules from './en/rules.json';
 import plCommon from './pl/common.json';
+import plGrimoire from './pl/grimoire.json';
 
 const LANG_STORAGE_KEY = 'wo_lang';
 
@@ -10,12 +12,13 @@ const LANG_STORAGE_KEY = 'wo_lang';
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
     resources: {
-      en: { common: enCommon, rules: enRules },
-      pl: { common: plCommon, rules: enRules },
+      en: { common: enCommon, rules: enRules, grimoire: enGrimoire },
+      pl: { common: plCommon, rules: enRules, grimoire: plGrimoire },
     },
     lng: 'en',
     fallbackLng: 'en',
     defaultNS: 'common',
+    ns: ['common', 'rules', 'grimoire'],
     interpolation: { escapeValue: false },
   });
 }

@@ -1,6 +1,7 @@
 import {
   ArrowPathIcon,
   ArrowsPointingOutIcon,
+  BookOpenIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
@@ -30,6 +31,7 @@ const ICON_MAP = {
   'x-mark': XMarkIcon,
   language: LanguageIcon,
   check: CheckIcon,
+  'book-open': BookOpenIcon,
 } as const;
 
 /** Single HeroIcons wrapper atom for all interface glyphs (STD-003). */

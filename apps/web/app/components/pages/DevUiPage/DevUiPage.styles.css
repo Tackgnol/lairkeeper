@@ -37,3 +37,10 @@
   font-size: 13px;
   font-weight: 700;
 }
+
+.wo-dev-ui__grimoire-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}

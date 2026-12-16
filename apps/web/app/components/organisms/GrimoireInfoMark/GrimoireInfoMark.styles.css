@@ -1,0 +1,44 @@
+.wo-grim-info {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: -9px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.wo-grim-info__ring {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wo-grim-info__glyph {
+  font-family: var(--wo-font-display);
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--wo-blood);
+}
+
+.wo-grim-info:hover .wo-grim-info__glyph,
+.wo-grim-info[data-hovered] .wo-grim-info__glyph {
+  color: var(--wo-blood-hover);
+}
+
+.wo-grim-info:focus-visible,
+.wo-grim-info[data-focus-visible] {
+  outline: 2px solid var(--wo-blood);
+  outline-offset: 1px;
+  border-radius: 999px;
+}

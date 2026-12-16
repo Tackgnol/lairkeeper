@@ -1,0 +1,22 @@
+{
+  "title": "Grimuar",
+  "searchPlaceholder": "Szukaj w zasadach",
+  "searchLabel": "Szukaj w zasadach",
+  "now": "Teraz",
+  "rule": "Zasada",
+  "forGm": "Dla MG",
+  "onlyYouSeeThis": "Widzisz to tylko ty",
+  "related": "Powiązane",
+  "backToNow": "Wróć do teraz",
+  "back": "Wstecz",
+  "keepOpen": "Zostaw otwarty podczas gry",
+  "shortcutHint": "Naciśnij ?, aby otworzyć lub zamknąć",
+  "notTranslated": "Jeszcze nieprzetłumaczone",
+  "opening": "Otwieranie Grimuaru…",
+  "noMatches": "Brak pasujących wpisów",
+  "close": "Zamknij Grimuar",
+  "openHint": "Otwórz Grimuar",
+  "infoMarkLabel": "Grimuar: {{title}}",
+  "sourceLabel": "{{doc}}, s. {{page}}",
+  "clearSearch": "Wyczyść wyszukiwanie"
+}

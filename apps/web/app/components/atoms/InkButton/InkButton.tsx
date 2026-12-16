@@ -19,6 +19,9 @@ export function InkButton({
   className,
   onPress,
   ariaLabel,
+  ariaExpanded,
+  ariaControls,
+  ariaKeyshortcuts,
   fullWidth = false,
   square = false,
 }: InkButtonProps) {
@@ -42,6 +45,9 @@ export function InkButton({
       isDisabled={isDisabled}
       onPress={onPress}
       aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
+      aria-keyshortcuts={ariaKeyshortcuts}
       className={clsx(
         'wo-btn',
         'wo-btn--drawn',

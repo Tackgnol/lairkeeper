@@ -1,0 +1,16 @@
+.wo-grim-section-label {
+  margin: 0;
+  font-family: var(--wo-font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--wo-blood);
+}
+
+@media (max-width: 640px) {
+  .wo-grim-section-label {
+    font-size: 16px;
+    letter-spacing: 0.06em;
+  }
+}

@@ -1,0 +1,11 @@
+.wo-dev-grim__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.wo-dev-grim__phone-wrap {
+  padding: 8px;
+  border-radius: 4px;
+}

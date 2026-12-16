@@ -20,7 +20,10 @@ const reactCompilerPreset = defineRolldownBabelPreset({
 
 export default defineConfig({
   plugins: [reactRouter(), babel({ presets: [reactCompilerPreset] })],
+  optimizeDeps: {
+    exclude: ['@wo/grimoire'],
+  },
   ssr: {
-    noExternal: ['@heroicons/react'],
+    noExternal: ['@heroicons/react', '@wo/grimoire'],
   },
 });
