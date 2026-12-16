@@ -14,6 +14,7 @@ Project-specific decisions and documented exceptions to `AGENTS.md` (STD-001 thr
 - **Internationalization:** `i18next` and `react-i18next` (English and Polish), matching SCVMrack.
 - **Rough.js:** hand-drawn strokes for clocks, boxes and rules. No STD-007 baseline library draws these.
 - **Custom hooks (STD-004 / STD-006):** Keep `Component.tsx` render-only — component-private hooks live in `Component.hooks.ts` inside the component's folder, and lift to `apps/web/app/hooks/` once shared by 2+ components.
+- **Local dev persona switching:** `/api/dev/persona` and the home demo launcher require explicit `ENABLE_DEV_AUTH=1` in `.env` (and remain disabled whenever `NODE_ENV=production`). `playwright.config.ts` sets `ENABLE_DEV_AUTH=1` automatically for E2E runs.
 
 ## React Doctor Baseline (STD-009)
 
