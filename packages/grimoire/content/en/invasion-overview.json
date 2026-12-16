@@ -1,0 +1,25 @@
+{
+  "key": "invasion-overview",
+  "title": "Dungeon invasion",
+  "crumb": ["Invasion"],
+  "appliesTo": [{ "screen": "invasion" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Roll starting locations for minions, move adventurers room by room with pathing rolls, and hand defense rolls to the players.",
+      "Once invaders reach the sanctum, roll engagement and begin the final battle."
+    ],
+    "player": [
+      "Wicked Ones cannot leave the sanctum during an invasion.",
+      "Roll and narrate each defense on your dungeon duties list when invaders trigger it."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "1. Roll the starting location of minions. 2. Minions start unaware until invaders enter an adjacent room or they have good reason to suspect an invasion. 3. Wicked Ones can't leave the sanctum. 4. Adventurers enter at the entrance unless they know another way. 5. They follow pathing rolls to move through the dungeon, eventually arriving at the sanctum. 6. Players roll and narrate anything on their dungeon duties list. 7. When invaders enter the sanctum, roll engagement and begin the final battle.",
+    "source": { "doc": "Rules Reference 1.4", "page": 5 }
+  },
+  "gm": "Adventurers recover a heart slash when they first leave a tier 3 room. Repeated defenses take a -1d penalty on the roll.",
+  "related": ["duty-overview", "duty-trap", "dungeon-overview"],
+  "keywords": ["invasion", "adventurers", "pathing", "sanctum", "dungeon defense"]
+}

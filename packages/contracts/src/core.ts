@@ -72,6 +72,29 @@ export const dutyRequestStatusSchema = z.enum([
 ]);
 export type DutyRequestStatus = z.infer<typeof dutyRequestStatusSchema>;
 
+export const CYCLE_STEP_KEYS = [
+  'lurking.recovery',
+  'lurking.count_loot',
+  'lurking.downtime',
+  'calamity.review_dungeon',
+  'calamity.roll_grumbling',
+  'calamity.resolve_calamity',
+  'raiding.goal_target',
+  'raiding.choose_plan',
+  'raiding.run_raid',
+  'blowback.review_plan',
+  'blowback.roll_blowback',
+  'blowback.resolve_blowback',
+] as const;
+
+export const cycleStepKeySchema = z.enum(CYCLE_STEP_KEYS);
+export type CycleStepKey = z.infer<typeof cycleStepKeySchema>;
+
+/** Map a 0..11 campaign cycle step index to its canonical CycleStepKey. */
+export function cycleStepKeyAt(stepIndex: number): CycleStepKey {
+  return CYCLE_STEP_KEYS[stepIndex] ?? CYCLE_STEP_KEYS[0];
+}
+
 export const realtimeMessageSchema = z.object({
   seq: z.number().int().nonnegative(),
   type: z.string().min(1),

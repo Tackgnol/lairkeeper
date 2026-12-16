@@ -1,0 +1,23 @@
+{
+  "key": "build-overview",
+  "title": "Build a Wicked One",
+  "crumb": ["Character", "Build"],
+  "appliesTo": [{ "screen": "build" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Help the player choose a calling, assign starting action dots per campaign settings, and pick gear, impulse, and revelry."
+    ],
+    "player": [
+      "Choose your calling, distribute your starting action dots, and name your dark impulse, revelry, and vile friend.",
+      "Your GM sets starting action dots for this campaign."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Gear: The 4 items you carry on you at all times. These items as a whole provide you with a defense. Supply: Items that can fit into a backpack and sometimes carry on you. You have two supply slots and when you mark one of them, you can declare that you're carrying one of the items you have listed in supply.",
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "related": ["character-overview", "my-sheet-overview", "setup-overview"],
+  "keywords": ["build", "create character", "calling", "starting dots", "house rule"]
+}

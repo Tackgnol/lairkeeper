@@ -1,0 +1,21 @@
+{
+  "key": "gm-overview",
+  "title": "GM screen",
+  "crumb": ["GM"],
+  "appliesTo": [{ "screen": "gm" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track pocketed calamity and blowback, active clocks, major invasions, and the players' dark impulses and revelries.",
+      "Keep the camera moving, offer dark bargains, and bring quieter players into the spotlight."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Don't forget to perform the imp downtime each lurking phase, compel their dark impulses and revelries, offer enticing dark bargains, tempt them with dangerous good loot, keep the camera and action moving, and bring quieter players into the spotlight.",
+    "source": { "doc": "GM Sheet 1.4", "page": 1 }
+  },
+  "gm": "Mark down the number of adventurers by tier on the major invasion tracker. Each major invasion is tougher than the last.",
+  "related": ["fallout-overview", "invasion-overview", "cycle-overview"],
+  "keywords": ["gm", "gamemaster", "reminders", "compels", "pocketed", "clocks"]
+}

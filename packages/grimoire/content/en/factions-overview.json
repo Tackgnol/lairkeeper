@@ -1,0 +1,33 @@
+{
+  "key": "factions-overview",
+  "title": "Factions",
+  "crumb": ["Factions"],
+  "appliesTo": [{ "screen": "factions" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Track each faction's tier, stance, and clocks, and roll each faction's tier to tick its clocks.",
+      "Mark the dungeon, raid locations, and terrain features on the sandbox map."
+    ],
+    "player": [
+      "Check faction tiers and active clocks to plan raids and judge who stands on equal footing with your dungeon."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Roll the faction's tier.",
+    "table": {
+      "caption": "Faction rolls",
+      "rows": [
+        { "label": "Failure", "text": "No ticks." },
+        { "label": "Mixed", "text": "1 tick." },
+        { "label": "Success", "text": "2 ticks." },
+        { "label": "Critical", "text": "3 ticks or finish clock." }
+      ]
+    },
+    "source": { "doc": "Sheets 1.4", "page": 1 }
+  },
+  "gm": "Mark the dungeon with a symbol, mark raid locations with an X, and draw terrain features such as rivers to connect to the map.",
+  "related": ["raid-overview", "dungeon-overview", "cycle-overview"],
+  "keywords": ["factions", "tier", "clocks", "map", "sandbox"]
+}

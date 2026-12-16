@@ -1,0 +1,24 @@
+{
+  "key": "raid-overview",
+  "title": "Raiding",
+  "crumb": ["Raids"],
+  "appliesTo": [{ "screen": "raid" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Set the goal and target faction with the table, choose a raid plan, and ask the three detail questions.",
+      "Decide whether the raid scene focuses on the goal, the approach, or the getaway, then roll engagement."
+    ],
+    "player": [
+      "Agree on a goal and target faction, choose a raid plan, and answer the detail questions before setting out."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "1. The players choose a goal and a target. 2. The GM sets the raid scene, focusing on the goal, the approach, or the getaway. 3. The GM asks the PCs some questions to set details about the raid and the target. 4. The GM rolls engagement and starts the raid with the first step already in progress. 5. The group reviews the raid plan and the GM rolls blowback.",
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "gm": "Roll engagement considering dungeon tier vs. target faction tier, strength or weakness against the plan, information quality, prior hits on the faction, and recent sandbox events.",
+  "related": ["raid-ambush", "loot-dice", "fallout-overview"],
+  "keywords": ["raid", "raiding", "plan", "engagement", "goal", "target"]
+}

@@ -1,0 +1,30 @@
+{
+  "key": "setup-overview",
+  "title": "Dungeon setup",
+  "crumb": ["Setup"],
+  "appliesTo": [{ "screen": "setup" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Choose the dungeon theme, name the lair, and set the five steps of the master plan.",
+      "Share the invite link or table QR code so players can join and build their wicked ones."
+    ],
+    "player": [
+      "Check the dungeon theme, atmosphere details, and master plan your group agreed on."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "When you gain a tier, add a creature lair and the GM rolls a discovery.",
+    "list": [
+      "Entrance: what does the dungeon's entrance look like from the outside?",
+      "Structure: what are the floors and walls made of?",
+      "Lighting: what lights the dungeon and how dark is it?",
+      "Atmospherics: what sounds and smells greet those who enter?",
+      "Hoard: what makes up the piles of treasure in your hoard?"
+    ],
+    "source": { "doc": "Sheets 1.4", "page": 1 }
+  },
+  "related": ["cycle-overview", "dungeon-overview", "factions-overview"],
+  "keywords": ["setup", "theme", "master plan", "campaign", "invite", "house rule"]
+}

@@ -1,0 +1,30 @@
+{
+  "key": "cycle-overview",
+  "title": "Cycle of play",
+  "crumb": ["Cycle"],
+  "appliesTo": [{ "screen": "cycle" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Move the group through the four phases: Lurking, Calamity, Raiding, and Blowback.",
+      "Advance or step back through the twelve steps as the table finishes each one."
+    ],
+    "player": [
+      "Follow the active phase and step shown at the top of the cycle tracker.",
+      "Pick your downtime action during Lurking and review the plan with the table before Blowback."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Mark the last thing completed to remember progress for the next session.",
+    "list": [
+      "Lurking: heal up in recovery, count your loot, perform downtime.",
+      "Calamity: check dungeon logic, make a calamity roll, deal with calamity.",
+      "Raiding: set a goal and target, set a plan and details, roll engagement.",
+      "Blowback: review raid plan, make a blowback roll, deal with blowback."
+    ],
+    "source": { "doc": "GM Sheet 1.4", "page": 1 }
+  },
+  "related": ["downtime-overview", "raid-overview", "fallout-overview"],
+  "keywords": ["cycle", "phases", "lurking", "calamity", "raiding", "blowback", "steps"]
+}

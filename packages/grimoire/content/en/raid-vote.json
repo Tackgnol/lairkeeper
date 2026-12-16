@@ -1,0 +1,23 @@
+{
+  "key": "raid-vote",
+  "title": "Raid vote",
+  "crumb": ["Raids", "Vote"],
+  "appliesTo": [{ "screen": "raid-vote" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Players can lock their preferred raid plan on their phones when voting is enabled in campaign settings."
+    ],
+    "player": [
+      "Pick the raid plan you want to pursue and lock your vote before the group sets out.",
+      "Tap the info mark on a selected plan to read its three detail questions and blowback criteria."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Players come up with a goal to pursue. When indecision or disputes arise, use a power struggle to resolve it.",
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "related": ["raid-overview", "raid-ambush", "loot-dice"],
+  "keywords": ["raid vote", "plan", "vote", "power struggle"]
+}

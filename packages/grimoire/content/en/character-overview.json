@@ -1,0 +1,24 @@
+{
+  "key": "character-overview",
+  "title": "Wicked One sheet",
+  "crumb": ["Character"],
+  "appliesTo": [{ "screen": "character" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Review this wicked one's actions, dark impulse, revelry, stress, shock, bloodied status, and dark hearts.",
+      "Offer compels on their dark impulse or revelry and track their calling subsystem."
+    ],
+    "player": [
+      "Roll actions under Brains, Muscles, or Guts and track stress, shock, bloodied, dark hearts, gold, gear, and supply.",
+      "Spend a dark heart for +1d or spend stress on flashbacks, abilities, and resistance rolls."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "1. Detail your intention. What you want to accomplish. 2. Describe your approach. Choose an appropriate action. 3. GM okays the roll or modifies position and effect. 4. You can also modify the roll. 5. Decide to roll or call it off.",
+    "source": { "doc": "Rules Reference 1.4", "page": 1 }
+  },
+  "related": ["my-sheet-overview", "build-overview", "cycle-overview"],
+  "keywords": ["character", "sheet", "wicked one", "actions", "stress", "dark hearts"]
+}

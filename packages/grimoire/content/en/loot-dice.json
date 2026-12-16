@@ -1,0 +1,30 @@
+{
+  "key": "loot-dice",
+  "title": "Loot dice",
+  "crumb": ["Raids", "Loot dice"],
+  "appliesTo": [],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Count the loot dice earned during the raid so the table can roll them during Lurking.",
+      "This raid currently stands at {lootDice}d."
+    ],
+    "player": [
+      "Track each source of good loot and each adventurer taken out to add dice to the loot roll.",
+      "This raid currently stands at {lootDice}d."
+    ]
+  },
+  "values": ["lootDice"],
+  "rule": {
+    "quote": "During a raid, you start at 0d and take +1d to your loot roll for each of the following:",
+    "list": [
+      "Target belongs to a faction at least equal to the dungeon tier.",
+      "Each tier the target faction is above the dungeon tier.",
+      "Each source of good loot you grabbed.",
+      "Each adventurer taken out."
+    ],
+    "source": { "doc": "Rules Reference 1.4", "page": 3 }
+  },
+  "related": ["raid-overview", "raid-ambush", "cycle-overview"],
+  "keywords": ["loot", "loot dice", "hoard", "gold", "valuable item"]
+}

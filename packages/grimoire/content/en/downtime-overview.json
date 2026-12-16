@@ -1,0 +1,24 @@
+{
+  "key": "downtime-overview",
+  "title": "Downtime",
+  "crumb": ["Lurking", "Downtime"],
+  "appliesTo": [{ "screen": "downtime" }],
+  "priority": 0,
+  "now": {
+    "gm": [
+      "Each player takes one downtime action plus any calling extras, and the GM rolls dungeon tier for the imps."
+    ],
+    "player": [
+      "Choose one downtime activity for this cycle; most downtime actions start in dominant position.",
+      "You can pay a minion 1 gold to perform an extra downtime action, or risk it to reroll in normal position."
+    ]
+  },
+  "values": [],
+  "rule": {
+    "quote": "Each player gets one downtime action, plus any extra from calling abilities. You can pay a minion 1 gold to perform a downtime action. Downtime actions are usually made with dominant position. Torture doesn't have dominant position. Risk It: You can reroll any downtime action that has a dominant position with normal position instead.",
+    "source": { "doc": "Rules Reference 1.4", "page": 4 }
+  },
+  "gm": "The GM rolls the dungeon tier for the imps' downtime action during each lurking phase.",
+  "related": ["cycle-overview", "my-sheet-overview", "dungeon-overview"],
+  "keywords": ["downtime", "lurking", "brew", "build", "contact", "craft", "incant", "recruit", "torture", "risk it"]
+}
