@@ -1,6 +1,8 @@
+import { cycleStepKeyAt } from '@wo/contracts';
 import { CYCLE_STEPS } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form, Link } from 'react-router';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
 import { InkButton } from '../../atoms/InkButton/InkButton';
 import { CycleClocksSection } from '../../organisms/CycleClocksSection/CycleClocksSection';
@@ -31,6 +33,12 @@ export function CyclePage({
   const currentPhaseLabel = t(`phases.${current.phase}`);
   const currentStepLabel = t(`steps.${current.stepKey}`);
   const chosenCount = characters.filter((c) => c.downtimeActivity !== null).length;
+
+  useGrimoireMoment({
+    screen: 'cycle',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    values: { tier: layout.dungeonTier },
+  });
 
   const phaseLink = resolvePhaseShortcut(current.phase, layout.campaignId, {
     openFallout: t('cycle.openPhase', { phase: currentPhaseLabel }),

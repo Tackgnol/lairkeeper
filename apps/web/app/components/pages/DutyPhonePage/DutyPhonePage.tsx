@@ -1,9 +1,11 @@
-import { DUTY_REQUEST_STATUS, type RollMode } from '@wo/contracts';
+import { DUTY_REQUEST_STATUS, type RollMode, cycleStepKeyAt } from '@wo/contracts';
 import { useTranslation } from 'react-i18next';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 import { Portrait } from '../../atoms/Portrait/Portrait';
 import { Token } from '../../atoms/Token/Token';
 import { DiceFaces } from '../../molecules/DiceFaces/DiceFaces';
+import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { PhoneTabs } from '../../organisms/PhoneTabs/PhoneTabs';
 import { RollPanel } from '../../organisms/RollPanel/RollPanel';
 import { PhoneShell } from '../../templates/PhoneShell/PhoneShell';
@@ -19,6 +21,13 @@ export function DutyPhonePage({ layout, request, invaders }: DutyPhonePageProps)
   const isRolled = request.status === DUTY_REQUEST_STATUS.Rolled;
 
   useDutyHapticCue(isPending);
+
+  useGrimoireMoment({
+    screen: 'duty',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: { duty: request.featureKind },
+    values: { pool: request.pool, tier: request.featureTier },
+  });
 
   const handleRoll = (mode: RollMode) => {
     submitIntent({ intent: 'roll-duty', mode });
@@ -83,10 +92,21 @@ export function DutyPhonePage({ layout, request, invaders }: DutyPhonePageProps)
             kind: t(`dungeon.kinds.${request.featureKind}`, { defaultValue: request.featureKind }),
           })}
           pool={request.pool}
+          poolInfoMark={
+            <GrimoireInfoMark
+              entryKey={`duty-${request.featureKind}`}
+              entryTitle={t(`dungeon.kinds.${request.featureKind}`, {
+                defaultValue: request.featureKind,
+              })}
+            />
+          }
           formulaNote={
             request.timesUsedBefore > 0
               ? t('invasion.dutyUsedBeforeFormula', { tier: request.featureTier })
               : t('invasion.dutyFreshFormula', { tier: request.featureTier })
+          }
+          formulaInfoMark={
+            <GrimoireInfoMark entryKey="repeated-defenses" entryTitle="Repeated defenses" />
           }
           onRoll={handleRoll}
           tableConfirmLabel={t('actions.rolledIt')}

@@ -1,7 +1,8 @@
-import { ROLE } from '@wo/contracts';
+import { ROLE, cycleStepKeyAt } from '@wo/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
 import { Die } from '../../atoms/Die/Die';
@@ -9,6 +10,7 @@ import { InkButton } from '../../atoms/InkButton/InkButton';
 import { InkClock } from '../../atoms/InkClock/InkClock';
 import { FactionAddForm } from '../../organisms/FactionAddForm/FactionAddForm';
 import { GmOnly } from '../../organisms/GmOnly/GmOnly';
+import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { QuietValleyMap } from '../../organisms/QuietValleyMap/QuietValleyMap';
 import { ShowTableToggle } from '../../organisms/ShowTableToggle/ShowTableToggle';
 import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
@@ -21,6 +23,12 @@ export function FactionsPage({ layout, factions }: FactionsPageProps) {
   const { submitIntent } = useIntentSubmit();
   const [selectedId, setSelectedId] = useState<string>(factions[0]?.id ?? '');
   const [adding, setAdding] = useState(false);
+
+  useGrimoireMoment({
+    screen: 'factions',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    values: { tier: layout.dungeonTier },
+  });
 
   return (
     <DesktopShell
@@ -44,12 +52,13 @@ export function FactionsPage({ layout, factions }: FactionsPageProps) {
             <InkButton variant="secondary" onPress={() => setAdding((v) => !v)}>
               {t('factions.addFaction')}
             </InkButton>
-            <Form method="post">
+            <Form method="post" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               <CsrfInput />
               <input type="hidden" name="intent" value="roll-all" />
               <InkButton type="submit" variant="primary">
                 {t('factions.rollAll')}
               </InkButton>
+              <GrimoireInfoMark entryKey="faction-rolls" entryTitle={t('factions.rollAll')} />
             </Form>
           </GmOnly>
         </div>

@@ -1,4 +1,5 @@
 import type { DungeonFeatureKind } from '@wo/contracts';
+import type { ReactNode } from 'react';
 
 export interface InvasionDutyRow {
   id: string;
@@ -20,4 +21,5 @@ export interface InvasionDutiesTableProps {
   showGmControls: boolean;
   onRequestDuty: (feature: InvasionDutyRow, pool: number) => void;
   onGmRollDuty: (feature: InvasionDutyRow, pool: number) => void;
+  dutyPoolInfoMark?: ReactNode;
 }

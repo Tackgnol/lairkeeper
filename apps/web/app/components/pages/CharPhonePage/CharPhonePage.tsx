@@ -1,4 +1,6 @@
+import { cycleStepKeyAt } from '@wo/contracts';
 import { useTranslation } from 'react-i18next';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { BottomDrawer } from '../../atoms/BottomDrawer/BottomDrawer';
 import { Icon } from '../../atoms/Icon/Icon';
 import { InkButton } from '../../atoms/InkButton/InkButton';
@@ -6,6 +8,7 @@ import { CharPhoneActions } from '../../organisms/CharPhoneActions/CharPhoneActi
 import { CharPhoneDetails } from '../../organisms/CharPhoneDetails/CharPhoneDetails';
 import { CharPhoneHeader } from '../../organisms/CharPhoneHeader/CharPhoneHeader';
 import { CharPhoneStatus } from '../../organisms/CharPhoneStatus/CharPhoneStatus';
+import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { PhoneTabs } from '../../organisms/PhoneTabs/PhoneTabs';
 import { RollPanel } from '../../organisms/RollPanel/RollPanel';
 import { PhoneShell } from '../../templates/PhoneShell/PhoneShell';
@@ -18,6 +21,12 @@ export function CharPhonePage({ layout, character, abilities }: CharPhonePagePro
   const { t } = useTranslation();
   const roll = useCharPhoneRoll(character);
   const { activeRoll } = roll;
+
+  useGrimoireMoment({
+    screen: 'my-sheet',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: character.callingKey ? { calling: character.callingKey } : undefined,
+  });
 
   return (
     <PhoneShell
@@ -48,6 +57,11 @@ export function CharPhonePage({ layout, character, abilities }: CharPhonePagePro
         hearts={character.hearts}
         maxHearts={character.maxHearts}
         shockedAttribute={character.shockedAttribute}
+        bloodied={character.bloodied}
+        shockInfoMark={<GrimoireInfoMark entryKey="harm-shock" entryTitle={t('character.harm')} />}
+        bloodiedInfoMark={
+          <GrimoireInfoMark entryKey="bloodied" entryTitle={t('character.bloodied')} />
+        }
         onAdjustStress={(delta) => roll.submitIntent({ intent: 'set-stress', delta: String(delta) })}
         onToggleHeart={(hearts) =>
           roll.submitIntent({ intent: 'toggle-heart', hearts: String(hearts) })

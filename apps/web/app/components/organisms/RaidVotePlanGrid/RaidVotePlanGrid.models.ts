@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export interface RaidVotePlanOption {
   key: string;
   name: string;
@@ -10,4 +12,5 @@ export interface RaidVotePlanGridProps {
   selectedPlanKey: string | undefined;
   locked: boolean;
   onSelectPlan: (planKey: string) => void;
+  selectedPlanInfoMark?: ReactNode;
 }

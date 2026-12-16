@@ -7,6 +7,7 @@ import './Stage.styles.css';
 export function Stage({
   figures,
   poolLabel,
+  poolInfoMark,
   mood,
   subtitle,
   enlarged = false,
@@ -29,7 +30,10 @@ export function Stage({
         ))}
       </div>
       <div className="wo-stage__readout">
-        <div className="wo-stage__pool">{poolLabel}</div>
+        <div className="wo-stage__pool">
+          {poolLabel}
+          {poolInfoMark}
+        </div>
         <p className="wo-stage__mood">{mood}</p>
         {subtitle ? <p className="wo-stage__sub">{subtitle}</p> : null}
       </div>

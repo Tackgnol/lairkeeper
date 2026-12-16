@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export interface CharacterConditionProps {
   stress: number;
   feral: boolean;
@@ -9,4 +11,6 @@ export interface CharacterConditionProps {
   goldCap: number;
   canEdit: boolean;
   onIntent: (fields: Record<string, string>) => void;
+  shockInfoMark?: ReactNode;
+  bloodiedInfoMark?: ReactNode;
 }

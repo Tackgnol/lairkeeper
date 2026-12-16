@@ -1,6 +1,8 @@
+import { cycleStepKeyAt } from '@wo/contracts';
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { QR_CODE_SIZE } from '../../../lib/sizes';
 import { useIntentSubmit } from '../../../lib/use-intent-submit';
 import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
@@ -32,6 +34,12 @@ export function GmScreenPage({
 }: GmScreenPageProps) {
   const { t } = useTranslation();
   const { submitIntent } = useIntentSubmit();
+
+  useGrimoireMoment({
+    screen: 'gm',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    values: { tier: layout.dungeonTier },
+  });
 
   return (
     <DesktopShell

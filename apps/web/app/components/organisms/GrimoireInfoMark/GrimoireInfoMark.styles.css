@@ -42,3 +42,11 @@
   outline-offset: 1px;
   border-radius: 999px;
 }
+
+.wo-rail-surface .wo-grim-info__glyph {
+  color: var(--wo-gold);
+}
+
+.wo-rail-surface .wo-grim-info .wo-ink-stroke-blood {
+  stroke: var(--wo-gold);
+}

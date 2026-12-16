@@ -12,6 +12,7 @@ export function InvasionDutiesTable({
   showGmControls,
   onRequestDuty,
   onGmRollDuty,
+  dutyPoolInfoMark,
 }: InvasionDutiesTableProps) {
   const { t } = useTranslation();
 
@@ -29,7 +30,10 @@ export function InvasionDutiesTable({
               <th>{t('invasion.columns.defense')}</th>
               <th>{t('invasion.columns.tier')}</th>
               <th>{t('invasion.columns.rolledBy')}</th>
-              <th>{t('invasion.columns.roll')}</th>
+              <th>
+                {t('invasion.columns.roll')}
+                {dutyPoolInfoMark}
+              </th>
             </tr>
           </thead>
           <tbody>

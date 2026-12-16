@@ -1,7 +1,9 @@
+import { cycleStepKeyAt } from '@wo/contracts';
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { useSubmit } from 'react-router';
 import { useCsrfToken } from '../../../lib/csrf';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { BuildActionsStep } from '../../organisms/BuildActionsStep/BuildActionsStep';
 import { BuildCallingStep } from '../../organisms/BuildCallingStep/BuildCallingStep';
 import { BuildIdentityStep } from '../../organisms/BuildIdentityStep/BuildIdentityStep';
@@ -30,6 +32,12 @@ export function BuildPhonePage({
   const csrfToken = useCsrfToken();
   const wizard = useBuildWizard({ callings, impulses, revelries });
   const { draft, step } = wizard;
+
+  useGrimoireMoment({
+    screen: 'build',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: draft.callingKey ? { calling: draft.callingKey } : undefined,
+  });
 
   const handleFinish = () => {
     submit(

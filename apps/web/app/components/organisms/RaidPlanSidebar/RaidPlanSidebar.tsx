@@ -22,6 +22,8 @@ export function RaidPlanSidebar({
   isGm,
   onSelectPlan,
   onGoodLootChange,
+  lootInfoMark,
+  selectedPlanInfoMark,
 }: RaidPlanSidebarProps) {
   const { t } = useTranslation();
   const selectedPlan = plans.find((p) => p.key === selectedPlanKey) ?? plans[0] ?? null;
@@ -48,6 +50,7 @@ export function RaidPlanSidebar({
               isDisabled={!isGm}
               voterPortraits={showVotes ? plan.voterPortraits : []}
               onSelect={() => onSelectPlan(plan.key)}
+              infoMark={plan.key === selectedPlan?.key ? selectedPlanInfoMark : undefined}
             />
           ))}
         </RuledList>
@@ -74,6 +77,7 @@ export function RaidPlanSidebar({
         pillageReady={pillageReady}
         canEdit={isGm}
         onGoodLootChange={onGoodLootChange}
+        infoMark={lootInfoMark}
       />
 
       {selectedPlan ? (

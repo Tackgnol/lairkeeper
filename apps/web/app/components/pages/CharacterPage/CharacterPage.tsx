@@ -1,8 +1,12 @@
+import { cycleStepKeyAt } from '@wo/contracts';
+import { useTranslation } from 'react-i18next';
+import { useGrimoireMoment } from '../../../lib/grimoire';
 import { CharacterActionsList } from '../../organisms/CharacterActionsList/CharacterActionsList';
 import { CharacterCondition } from '../../organisms/CharacterCondition/CharacterCondition';
 import { CharacterGearAndAbilities } from '../../organisms/CharacterGearAndAbilities/CharacterGearAndAbilities';
 import { CharacterHero } from '../../organisms/CharacterHero/CharacterHero';
 import { CharacterProgressPanel } from '../../organisms/CharacterProgressPanel/CharacterProgressPanel';
+import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { RollPanel } from '../../organisms/RollPanel/RollPanel';
 import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
 import { useCharacterRoll } from './CharacterPage.hooks';
@@ -20,7 +24,14 @@ export function CharacterPage({
   partyCharacters,
   lastRoll = null,
 }: CharacterPageProps) {
+  const { t } = useTranslation();
   const roll = useCharacterRoll(character, lastRoll);
+
+  useGrimoireMoment({
+    screen: 'character',
+    step: cycleStepKeyAt(layout.currentCycleStep),
+    state: character.callingKey ? { calling: character.callingKey } : undefined,
+  });
 
   return (
     <DesktopShell
@@ -56,6 +67,10 @@ export function CharacterPage({
           goldCap={character.goldCap}
           canEdit={canEdit}
           onIntent={roll.submitIntent}
+          shockInfoMark={<GrimoireInfoMark entryKey="harm-shock" entryTitle={t('character.harm')} />}
+          bloodiedInfoMark={
+            <GrimoireInfoMark entryKey="bloodied" entryTitle={t('character.bloodied')} />
+          }
         />
 
         <section className="wo-char__col">

@@ -14,6 +14,9 @@ export function CharPhoneStatus({
   hearts,
   maxHearts,
   shockedAttribute,
+  bloodied = false,
+  shockInfoMark,
+  bloodiedInfoMark,
   onAdjustStress,
   onToggleHeart,
 }: CharPhoneStatusProps) {
@@ -60,7 +63,15 @@ export function CharPhoneStatus({
 
       {shockedAttribute ? (
         <div role="status" className="wo-charphone-status__shock">
-          {t('character.shockedBanner', { attr: shockedAttribute })}
+          <span>{t('character.shockedBanner', { attr: shockedAttribute })}</span>
+          {shockInfoMark}
+        </div>
+      ) : null}
+
+      {bloodied ? (
+        <div role="status" className="wo-charphone-status__shock">
+          <span>{t('character.bloodied')}</span>
+          {bloodiedInfoMark}
         </div>
       ) : null}
     </>
