@@ -13,20 +13,13 @@ import { GmOnly } from '../../organisms/GmOnly/GmOnly';
 import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { QuietValleyMap } from '../../organisms/QuietValleyMap/QuietValleyMap';
 import { RaidPlanSidebar } from '../../organisms/RaidPlanSidebar/RaidPlanSidebar';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import type { RaidPageProps } from './RaidPage.models';
 import { resolveRaidSelection } from './RaidPage.utils';
 import './RaidPage.styles.css';
 
 /** Plan a raid screen with Quiet Valley map, faction banner, goal/plan selector, talk-it-through prompts, loot dice, and blowback preview (WO-063). */
-export function RaidPage({
-  layout,
-  raid,
-  factions,
-  plans,
-  goals,
-  voteSummary,
-}: RaidPageProps) {
+export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: RaidPageProps) {
   const { t } = useTranslation();
   const { submitIntent } = useIntentSubmit();
   const { selectedFaction, selectedPlan } = resolveRaidSelection({
@@ -61,15 +54,13 @@ export function RaidPage({
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={t('cycle.railSubtitle', {
         cycle: layout.cycleNumber,
         phase: t('phases.raiding'),
       })}
       currentPath={`/c/${layout.campaignId}/raid`}
-      firstCharacterId={layout.firstCharacterId}
     >
       <header className="wo-raid__head">
         <div>
@@ -161,6 +152,6 @@ export function RaidPage({
           }
         />
       </div>
-    </DesktopShell>
+    </AppShell>
   );
 }

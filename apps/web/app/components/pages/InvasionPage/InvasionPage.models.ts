@@ -2,7 +2,7 @@ import type { RollResult } from '@wo/contracts';
 import type { InvasionDutyRow } from '../../organisms/InvasionDutiesTable/InvasionDutiesTable.models';
 import type { InvasionLogEntry } from '../../organisms/InvasionLogPanel/InvasionLogPanel.models';
 import type { InvasionPartyMember } from '../../organisms/InvasionPartyList/InvasionPartyList.models';
-import type { CampaignLayoutContextData } from '../../templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../../../lib/campaign-layout';
 
 export interface InvasionAdventurerView extends InvasionPartyMember {
   tokenFile: string;

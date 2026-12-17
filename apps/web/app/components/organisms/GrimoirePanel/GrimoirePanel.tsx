@@ -11,7 +11,7 @@ import type { GrimoirePanelProps } from './GrimoirePanel.models';
 import { buildGrimoirePanelEdge } from './GrimoirePanel.utils';
 import './GrimoirePanel.styles.css';
 
-/** Desktop non-modal Grimoire side panel with hand-drawn left edge, search slot, entry view, and pin toggle. */
+/** Wide-viewport non-modal Grimoire side panel with hand-drawn left edge, search slot, entry view, and pin toggle. */
 export function GrimoirePanel({
   id,
   pinned,

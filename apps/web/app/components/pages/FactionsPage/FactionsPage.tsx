@@ -14,7 +14,7 @@ import { GmOnly } from '../../organisms/GmOnly/GmOnly';
 import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { QuietValleyMap } from '../../organisms/QuietValleyMap/QuietValleyMap';
 import { ShowTableToggle } from '../../organisms/ShowTableToggle/ShowTableToggle';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import type { FactionsPageProps } from './FactionsPage.models';
 import './FactionsPage.styles.css';
 
@@ -32,12 +32,10 @@ export function FactionsPage({ layout, factions }: FactionsPageProps) {
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={t('nav.factions')}
       currentPath={`/c/${layout.campaignId}/factions`}
-      firstCharacterId={layout.firstCharacterId}
     >
       <header className="wo-factions__head">
         <div>
@@ -65,9 +63,7 @@ export function FactionsPage({ layout, factions }: FactionsPageProps) {
         </div>
       </header>
 
-      <GmOnly>
-        {adding ? <FactionAddForm onSubmitted={() => setAdding(false)} /> : null}
-      </GmOnly>
+      <GmOnly>{adding ? <FactionAddForm onSubmitted={() => setAdding(false)} /> : null}</GmOnly>
 
       <div className="wo-factions__cols">
         <div className="wo-factions__map">
@@ -189,6 +185,6 @@ export function FactionsPage({ layout, factions }: FactionsPageProps) {
           </table>
         </div>
       </div>
-    </DesktopShell>
+    </AppShell>
   );
 }

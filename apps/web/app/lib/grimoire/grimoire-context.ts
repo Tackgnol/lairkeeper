@@ -9,6 +9,7 @@ const FALLBACK_TITLE_REF = { current: null };
 const DEFAULT_GRIMOIRE_CONTEXT: GrimoireContextValue = {
   open: false,
   sheetOpen: false,
+  visible: false,
   pinned: false,
   pinnedKey: null,
   canGoBack: false,

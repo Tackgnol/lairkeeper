@@ -14,7 +14,7 @@ import {
   type RouterContextProvider,
 } from 'react-router';
 import { FalloutPage } from '../components/pages/FalloutPage/FalloutPage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '../context';
 import { defineActions } from '../lib/define-action';
 import {

@@ -1,0 +1,109 @@
+.wo-app-shell {
+  --wo-shell-measure: none;
+  --wo-shell-gutter: 44px;
+  position: relative;
+  display: flex;
+  min-height: 100dvh;
+}
+
+.wo-app-shell--narrow {
+  --wo-shell-measure: 640px;
+  --wo-shell-gutter: 24px;
+}
+
+.wo-app-shell--wide {
+  --wo-shell-measure: 960px;
+  --wo-shell-gutter: 36px;
+}
+
+.wo-app-shell__column {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Every row of the column shares one reading width and gutter, so masthead, page and footer align. */
+.wo-app-shell__measure {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--wo-shell-measure) + 2 * var(--wo-shell-gutter));
+  margin-inline: auto;
+  padding-inline: var(--wo-shell-gutter);
+}
+
+.wo-app-shell__masthead {
+  padding-block: max(20px, env(safe-area-inset-top, 0px)) 20px;
+}
+
+.wo-app-shell__masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wo-app-shell__masthead-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wo-app-shell__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-block-start: 20px;
+}
+
+.wo-app-shell__main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 20px 48px;
+}
+
+.wo-app-shell__footer {
+  position: sticky;
+  bottom: 0;
+  padding-block: 14px max(14px, env(safe-area-inset-bottom, 0px));
+  background-color: var(--wo-parchment);
+  border-top: var(--wo-rule-heavy);
+  z-index: 15;
+}
+
+/* Players: Rail on wide screens, bottom tabs on narrow ones (breakpoint: --narrow in tokens.css). */
+@media (width > 640px) {
+  .wo-app-shell__narrow-only {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .wo-app-shell {
+    --wo-shell-gutter: 16px;
+    flex-wrap: wrap;
+  }
+
+  .wo-app-shell__wide-only {
+    display: none;
+  }
+
+  .wo-app-shell__masthead {
+    padding-block: max(16px, env(safe-area-inset-top, 0px)) 16px;
+  }
+
+  .wo-app-shell__main {
+    gap: 20px;
+    padding-block: 16px 88px;
+  }
+
+  .wo-app-shell--tabs .wo-app-shell__main {
+    padding-block-end: 24px;
+  }
+
+  .wo-app-shell--tabs .wo-app-shell__footer {
+    bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+    padding-block-end: 12px;
+  }
+}

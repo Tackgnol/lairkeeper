@@ -17,7 +17,7 @@ import {
 } from 'react-router';
 import { DungeonGmPage } from '../components/pages/DungeonGmPage/DungeonGmPage';
 import { DungeonPlayerPage } from '../components/pages/DungeonPlayerPage/DungeonPlayerPage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext } from '../context';
 import { defineActions } from '../lib/define-action';
 import type { DungeonThemeBuildStatus } from '../lib/dungeon';

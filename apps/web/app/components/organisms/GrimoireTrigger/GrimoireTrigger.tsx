@@ -5,7 +5,7 @@ import { InkButton } from '../../atoms/InkButton/InkButton';
 import type { GrimoireTriggerProps } from './GrimoireTrigger.models';
 import './GrimoireTrigger.styles.css';
 
-/** Desktop button or phone 48px header icon button that toggles the Grimoire. */
+/** Labelled toolbar button or 48px masthead icon button that toggles the Grimoire. */
 export function GrimoireTrigger({
   variant,
   isOpen,
@@ -15,18 +15,18 @@ export function GrimoireTrigger({
 }: GrimoireTriggerProps) {
   const { t } = useTranslation('grimoire');
   const grimoire = useGrimoire();
-  const expanded = isOpen ?? (variant === 'phone' ? grimoire.sheetOpen : grimoire.open);
+  const expanded = isOpen ?? grimoire.visible;
   const isPinned = pinned ?? grimoire.pinned;
   const targetId = controlsId ?? grimoire.panelId;
   const handlePress = onPress ?? (() => grimoire.toggle('trigger'));
 
-  if (variant === 'phone') {
+  if (variant === 'icon') {
     return (
       <InkButton
         variant="ghost"
         size="lg"
         square
-        className="wo-grim-trigger__phone"
+        className="wo-grim-trigger__icon"
         ariaLabel={t('title')}
         ariaExpanded={expanded}
         ariaControls={targetId}
@@ -43,7 +43,7 @@ export function GrimoireTrigger({
     <InkButton
       variant="secondary"
       seedKey="grimoire-trigger"
-      className="wo-grim-trigger__desktop"
+      className="wo-grim-trigger__labelled"
       ariaExpanded={expanded}
       ariaControls={targetId}
       ariaKeyshortcuts="?"

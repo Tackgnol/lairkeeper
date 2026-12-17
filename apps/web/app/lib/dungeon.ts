@@ -2,7 +2,7 @@ import type {
   DungeonInspectorFeature,
   DungeonInspectorOwner,
 } from '../components/organisms/DungeonInspector/DungeonInspector.models';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from './campaign-layout';
 
 export interface DungeonRoomDetail {
   id: string;

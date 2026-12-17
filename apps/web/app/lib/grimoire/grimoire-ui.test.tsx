@@ -110,7 +110,7 @@ function TestGrimoireHarness({ initialPlan }: { initialPlan?: string }) {
       <button type="button" onClick={() => setPlan(undefined)}>
         Clear plan
       </button>
-      <GrimoireTrigger variant="desktop" />
+      <GrimoireTrigger variant="labelled" />
       <GrimoireInfoMark entryKey="loot-dice" entryTitle="Loot dice" />
       {grimoire.open ? (
         <GrimoirePanel
@@ -238,6 +238,38 @@ describe('G2.6 Grimoire UI', () => {
     expect(trigger).toHaveFocus();
   });
 
+  it('opens the sheet on the first press on a narrow viewport even when the panel is pinned', () => {
+    const matchMedia = vi.fn((query: string) => ({
+      matches: true,
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    vi.stubGlobal('matchMedia', matchMedia);
+    try {
+      function VisibleProbe() {
+        const grimoire = useGrimoire();
+        return <output aria-label="visible">{String(grimoire.visible)}</output>;
+      }
+      render(
+        <GrimoireProvider initialPinned initialIndex={FIXTURE_INDEX} roleOverride={ROLE.Player}>
+          <GrimoireTrigger variant="icon" />
+          <VisibleProbe />
+        </GrimoireProvider>
+      );
+
+      const trigger = screen.getByRole('button', { name: /^Grimoire$/i });
+      expect(screen.getByLabelText('visible')).toHaveTextContent('false');
+      expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+      fireEvent.click(trigger);
+      expect(screen.getByLabelText('visible')).toHaveTextContent('true');
+      expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('renders open on SSR when wo_grimoire_pinned=1 and hydrates without mismatch', () => {
     expect(readGrimoirePinnedFromCookieHeader('other=2; wo_grimoire_pinned=1')).toBe(true);
     expect(readGrimoirePinnedFromCookieHeader('other=2')).toBe(false);
@@ -317,12 +349,7 @@ describe('G2.6 Grimoire UI', () => {
         entryKey="raid-ambush"
         inlinePreview
         search={
-          <GrimoireSearch
-            query=""
-            results={[]}
-            onQueryChange={() => {}}
-            onSelectEntry={() => {}}
-          />
+          <GrimoireSearch query="" results={[]} onQueryChange={() => {}} onSelectEntry={() => {}} />
         }
       >
         <GrimoireEntryView

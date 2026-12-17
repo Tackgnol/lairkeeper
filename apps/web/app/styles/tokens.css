@@ -45,6 +45,13 @@
   --wo-shadow-stage: 0 8px 22px rgba(30, 27, 26, 0.35);
 }
 
+/*
+ * Breakpoints (custom properties cannot drive @media, so these are the only literals to use):
+ *   --narrow  max-width: 640px   phone layouts: bottom tabs, Grimoire sheet, stacked columns.
+ *                                Mirrored by NARROW_MEDIA_QUERY in hooks/useIsNarrow.ts.
+ *   --wide    max-width: 1100px  the Grimoire panel overlays the page instead of docking.
+ * Size touch targets with @media (pointer: coarse), not with width.
+ */
 @media (max-width: 640px) {
   :root {
     --wo-text-display: 38px;

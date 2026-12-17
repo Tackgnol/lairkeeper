@@ -15,3 +15,15 @@
 .wo-char__col--wide {
   flex: 1.4 1 320px;
 }
+
+.wo-char__drawer-close {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .wo-char__inline-roll {
+    display: none;
+  }
+}

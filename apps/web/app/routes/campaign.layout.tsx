@@ -6,7 +6,7 @@ import {
   type RouterContextProvider,
 } from 'react-router';
 import { CampaignLayoutTemplate } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '../context';
 import { readGrimoirePinnedFromCookieHeader } from '../lib/grimoire';
 import { campaignAccessMiddleware } from '../middleware/campaign';

@@ -12,7 +12,7 @@ import { Field } from '../../molecules/Field/Field';
 import { SetupInviteRoster } from '../../organisms/SetupInviteRoster/SetupInviteRoster';
 import { SetupMasterPlan } from '../../organisms/SetupMasterPlan/SetupMasterPlan';
 import { SetupThemePicker } from '../../organisms/SetupThemePicker/SetupThemePicker';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import type { SetupPageProps } from './SetupPage.models';
 import './SetupPage.styles.css';
 
@@ -41,12 +41,10 @@ export function SetupPage({
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={t('nav.setup')}
       currentPath={`/c/${layout.campaignId}/setup`}
-      firstCharacterId={layout.firstCharacterId}
     >
       <header className="wo-setup__head">
         <div>
@@ -137,6 +135,6 @@ export function SetupPage({
           />
         </aside>
       </div>
-    </DesktopShell>
+    </AppShell>
   );
 }

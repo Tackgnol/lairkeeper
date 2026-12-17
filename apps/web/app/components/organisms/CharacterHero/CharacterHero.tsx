@@ -6,7 +6,7 @@ import { Token } from '../../atoms/Token/Token';
 import type { CharacterHeroProps } from './CharacterHero.models';
 import './CharacterHero.styles.css';
 
-/** Party switcher bar and Wicked One portrait/identity header on the desktop character sheet. */
+/** Party switcher bar and Wicked One portrait/identity header on the character sheet. */
 export function CharacterHero({
   campaignId,
   characterId,
@@ -19,6 +19,7 @@ export function CharacterHero({
   revelry,
   vileFriend,
   partyCharacters,
+  ownCharacterId = null,
 }: CharacterHeroProps) {
   const { t } = useTranslation();
 
@@ -28,7 +29,11 @@ export function CharacterHero({
         {partyCharacters.map((pc) => (
           <Link
             key={pc.id}
-            to={`/c/${campaignId}/characters/${pc.id}`}
+            to={
+              pc.id === ownCharacterId
+                ? `/c/${campaignId}/me`
+                : `/c/${campaignId}/characters/${pc.id}`
+            }
             className={clsx(
               'wo-btn',
               pc.id === characterId ? 'wo-btn--primary' : 'wo-btn--secondary'

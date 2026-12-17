@@ -6,8 +6,8 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { DowntimePhonePage } from '../components/pages/DowntimePhonePage/DowntimePhonePage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import { DowntimePage } from '../components/pages/DowntimePage/DowntimePage';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '../context';
 import { defineActions } from '../lib/define-action';
 import { chooseDowntimeSchema, emptyIntentSchema } from '../lib/route-schemas';
@@ -44,5 +44,5 @@ export const action = defineActions({
 export default function DowntimeRoute() {
   const layout = useOutletContext<CampaignLayoutContextData>();
   const data = useLoaderData<typeof loader>();
-  return <DowntimePhonePage layout={layout} {...data} />;
+  return <DowntimePage layout={layout} {...data} />;
 }

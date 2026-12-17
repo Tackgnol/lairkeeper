@@ -24,7 +24,7 @@
   stroke: var(--wo-blood);
 }
 
-@media (max-width: 640px) {
+@media (pointer: coarse) {
   .wo-pip--interactive {
     min-width: 44px;
     min-height: 44px;

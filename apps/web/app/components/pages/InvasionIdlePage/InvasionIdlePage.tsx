@@ -6,7 +6,7 @@ import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
 import { InkButton } from '../../atoms/InkButton/InkButton';
 import { GmOnly } from '../../organisms/GmOnly/GmOnly';
 import { ShowTableToggle } from '../../organisms/ShowTableToggle/ShowTableToggle';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import type { InvasionIdlePageProps } from './InvasionIdlePage.models';
 import './InvasionIdlePage.styles.css';
 
@@ -21,12 +21,10 @@ export function InvasionIdlePage({ layout }: InvasionIdlePageProps) {
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={t('invasion.title')}
       currentPath={`/c/${layout.campaignId}/invasion`}
-      firstCharacterId={layout.firstCharacterId}
     >
       <header className="wo-inv-idle__head">
         <div>
@@ -47,6 +45,6 @@ export function InvasionIdlePage({ layout }: InvasionIdlePageProps) {
           </GmOnly>
         </div>
       </header>
-    </DesktopShell>
+    </AppShell>
   );
 }

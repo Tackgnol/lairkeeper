@@ -8,7 +8,7 @@ import { CycleClocksSection } from '../../organisms/CycleClocksSection/CycleCloc
 import { CycleDowntimeRoster } from '../../organisms/CycleDowntimeRoster/CycleDowntimeRoster';
 import { CyclePhaseStrip } from '../../organisms/CyclePhaseStrip/CyclePhaseStrip';
 import { GmOnly } from '../../organisms/GmOnly/GmOnly';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import type { CyclePageProps } from './CyclePage.models';
 import { resolvePhaseShortcut } from './CyclePage.utils';
 import './CyclePage.styles.css';
@@ -45,15 +45,13 @@ export function CyclePage({
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={t('cycle.railSubtitle', {
         cycle: layout.cycleNumber,
         phase: currentPhaseLabel,
       })}
       currentPath={`/c/${layout.campaignId}/cycle`}
-      firstCharacterId={layout.firstCharacterId}
     >
       <header className="wo-cycle__head">
         <div>
@@ -154,6 +152,6 @@ export function CyclePage({
           </GmOnly>
         </aside>
       </div>
-    </DesktopShell>
+    </AppShell>
   );
 }

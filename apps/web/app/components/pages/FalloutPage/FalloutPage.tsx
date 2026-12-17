@@ -15,18 +15,13 @@ import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoM
 import { RollPanel } from '../../organisms/RollPanel/RollPanel';
 import { ShowTableToggle } from '../../organisms/ShowTableToggle/ShowTableToggle';
 import { Stage } from '../../organisms/Stage/Stage';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import type { FalloutPageProps } from './FalloutPage.models';
 import { defaultFalloutKind, resolveFalloutView } from './FalloutPage.utils';
 import './FalloutPage.styles.css';
 
 /** Calamity & Blowback screen with charcoal stage, dungeon review, dual-mode roll panel, and Show-the-table toggle (WO-064). */
-export function FalloutPage({
-  layout,
-  calamity,
-  blowback,
-  pocketedCounts,
-}: FalloutPageProps) {
+export function FalloutPage({ layout, calamity, blowback, pocketedCounts }: FalloutPageProps) {
   const { t } = useTranslation();
   const { effectiveMode } = useViewMode();
   const { submitIntent } = useIntentSubmit();
@@ -52,12 +47,10 @@ export function FalloutPage({
   };
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={t(`fallout.${kind}Tab`)}
       currentPath={`/c/${layout.campaignId}/fallout`}
-      firstCharacterId={layout.firstCharacterId}
     >
       <header className="wo-fallout__head">
         <InkTabs
@@ -158,6 +151,6 @@ export function FalloutPage({
           </GmOnly>
         </aside>
       </div>
-    </DesktopShell>
+    </AppShell>
   );
 }

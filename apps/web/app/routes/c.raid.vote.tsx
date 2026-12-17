@@ -6,8 +6,8 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { RaidPhonePage } from '../components/pages/RaidPhonePage/RaidPhonePage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import { RaidVotePage } from '../components/pages/RaidVotePage/RaidVotePage';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '../context';
 import { defineActions } from '../lib/define-action';
 import { mapRaidBoardView } from '../lib/raid-board';
@@ -76,5 +76,5 @@ export const action = defineActions({
 export default function RaidVoteRoute() {
   const layout = useOutletContext<CampaignLayoutContextData>();
   const data = useLoaderData<typeof loader>();
-  return <RaidPhonePage layout={layout} {...data} />;
+  return <RaidVotePage layout={layout} {...data} />;
 }

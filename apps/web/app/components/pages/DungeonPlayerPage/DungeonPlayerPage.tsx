@@ -9,7 +9,7 @@ import { DungeonInspector } from '../../organisms/DungeonInspector/DungeonInspec
 import { DungeonMap } from '../../organisms/DungeonMap/DungeonMap';
 import { DungeonThemeRooms } from '../../organisms/DungeonThemeRooms/DungeonThemeRooms';
 import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
-import { DesktopShell } from '../../templates/DesktopShell/DesktopShell';
+import { AppShell } from '../../templates/AppShell/AppShell';
 import { DungeonTemplate } from '../../templates/DungeonTemplate/DungeonTemplate';
 
 /** Read-only player and table view of the dungeon map, theme rooms, and room inspector (WO-062). */
@@ -32,15 +32,13 @@ export function DungeonPlayerPage({
   });
 
   return (
-    <DesktopShell
-      campaignId={layout.campaignId}
-      campaignName={layout.campaignName}
+    <AppShell
+      layout={layout}
       railSubtitle={t('dungeon.railSubtitle', {
         tier: layout.dungeonTier,
         theme: layout.themeKey,
       })}
       currentPath={`/c/${layout.campaignId}/dungeon`}
-      firstCharacterId={layout.firstCharacterId}
     >
       <DungeonTemplate
         title={layout.campaignName}
@@ -89,6 +87,6 @@ export function DungeonPlayerPage({
           ) : null
         }
       />
-    </DesktopShell>
+    </AppShell>
   );
 }

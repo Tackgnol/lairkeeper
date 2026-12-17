@@ -1,8 +1,10 @@
+import type { NavItem } from '../../../lib/campaign-nav';
+
 export interface RailProps {
-  campaignId: string;
   campaignName: string;
   subtitle?: string;
   currentPath: string;
-  showGmLink?: boolean;
-  firstCharacterId?: string | null;
+  items: readonly NavItem[];
+  footerItems: readonly NavItem[];
+  className?: string;
 }

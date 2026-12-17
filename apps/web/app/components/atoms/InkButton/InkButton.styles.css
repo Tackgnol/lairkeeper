@@ -14,7 +14,10 @@
   line-height: 1.1;
   text-decoration: none;
   border: 1.5px solid var(--wo-ink);
-  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
 }
 
 .wo-btn__content {
@@ -160,7 +163,7 @@
   border-radius: 999px;
 }
 
-@media (max-width: 640px) {
+@media (pointer: coarse) {
   .wo-btn:not(.wo-btn--square):not(.wo-btn--circle):not(.wo-btn--link) {
     min-height: 50px;
   }

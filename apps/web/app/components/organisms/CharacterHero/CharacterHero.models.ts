@@ -16,4 +16,6 @@ export interface CharacterHeroProps {
   revelry: string;
   vileFriend: string;
   partyCharacters: readonly PartyCharacterLink[];
+  /** The viewer's own character, linked to /me so "My sheet" stays current. */
+  ownCharacterId?: string | null;
 }

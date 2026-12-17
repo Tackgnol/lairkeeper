@@ -5,7 +5,7 @@ import { Portrait } from '../../atoms/Portrait/Portrait';
 import type { RaidVotePlanGridProps } from './RaidVotePlanGrid.models';
 import './RaidVotePlanGrid.styles.css';
 
-/** 2-column mobile raid plan selector with voter portrait chips and selected plan hint. */
+/** 2-column raid plan selector with voter portrait chips and selected plan hint. */
 export function RaidVotePlanGrid({
   plans,
   selectedPlanKey,

@@ -8,8 +8,8 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { BuildPhonePage } from '../components/pages/BuildPhonePage/BuildPhonePage';
-import type { CampaignLayoutContextData } from '../components/templates/CampaignLayoutTemplate/CampaignLayoutTemplate.models';
+import { BuildPage } from '../components/pages/BuildPage/BuildPage';
+import type { CampaignLayoutContextData } from '../lib/campaign-layout';
 import { getAppContext } from '../context';
 import { defineActions } from '../lib/define-action';
 import { createCharacterSchema } from '../lib/route-schemas';
@@ -52,5 +52,5 @@ export const action = defineActions({
 export default function BuildRoute() {
   const layout = useOutletContext<CampaignLayoutContextData>();
   const data = useLoaderData<typeof loader>();
-  return <BuildPhonePage layout={layout} {...data} />;
+  return <BuildPage layout={layout} {...data} />;
 }

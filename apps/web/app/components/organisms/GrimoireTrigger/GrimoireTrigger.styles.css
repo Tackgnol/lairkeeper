@@ -1,4 +1,4 @@
-.wo-grim-trigger__desktop {
+.wo-grim-trigger__labelled {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -20,20 +20,27 @@
   border-radius: var(--wo-radius-sm);
 }
 
-.wo-grim-trigger__phone {
+/* The ? shortcut means nothing without a keyboard. */
+@media (pointer: coarse) {
+  .wo-grim-trigger__kbd {
+    display: none;
+  }
+}
+
+.wo-grim-trigger__icon {
   flex: 0 0 48px;
   border: 1.5px solid rgba(217, 205, 182, 0.35);
   color: var(--wo-rail-text);
 }
 
-.wo-grim-trigger__phone:hover,
-.wo-grim-trigger__phone[data-hovered] {
+.wo-grim-trigger__icon:hover,
+.wo-grim-trigger__icon[data-hovered] {
   border-color: var(--wo-gold);
   color: var(--wo-paper);
 }
 
-.wo-grim-trigger__phone:focus-visible,
-.wo-grim-trigger__phone[data-focus-visible] {
+.wo-grim-trigger__icon:focus-visible,
+.wo-grim-trigger__icon[data-focus-visible] {
   outline-color: var(--wo-gold);
 }
 

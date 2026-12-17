@@ -11,7 +11,7 @@ import type { GrimoireSheetProps } from './GrimoireSheet.models';
 import { buildGrimoireSheetEdge } from './GrimoireSheet.utils';
 import './GrimoireSheet.styles.css';
 
-/** Modal bottom-sheet Grimoire for phone viewports built on React Aria ModalOverlay, Modal, and Dialog. */
+/** Modal bottom-sheet Grimoire for narrow viewports built on React Aria ModalOverlay, Modal, and Dialog. */
 export function GrimoireSheet({
   id,
   isOpen,
