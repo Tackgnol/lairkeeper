@@ -105,7 +105,9 @@ export function CharacterPage({
               }
             }}
           />
-          {canEdit && !narrow ? <RollPanel {...rollPanelProps} /> : null}
+          {canEdit && !narrow ? (
+            <RollPanel {...rollPanelProps} className="wo-char__inline-roll" />
+          ) : null}
         </section>
 
         <section className="wo-char__col wo-char__col--wide">

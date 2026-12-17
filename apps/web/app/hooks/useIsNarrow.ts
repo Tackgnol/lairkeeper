@@ -3,9 +3,11 @@ import { useSyncExternalStore } from 'react';
 /** Mirrors the `--narrow` breakpoint documented in styles/tokens.css; keep the two in step. */
 export const NARROW_MEDIA_QUERY = '(max-width: 640px)';
 
-// jsdom has no matchMedia; treat it as wide.
+// Node and jsdom lack matchMedia; treat them as wide.
 const query = () =>
-  typeof window.matchMedia === 'function' ? window.matchMedia(NARROW_MEDIA_QUERY) : null;
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia(NARROW_MEDIA_QUERY)
+    : null;
 
 function subscribe(onChange: () => void) {
   const mql = query();

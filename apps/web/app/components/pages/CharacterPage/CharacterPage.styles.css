@@ -21,3 +21,9 @@
   justify-content: flex-end;
   margin-bottom: 8px;
 }
+
+@media (max-width: 640px) {
+  .wo-char__inline-roll {
+    display: none;
+  }
+}
