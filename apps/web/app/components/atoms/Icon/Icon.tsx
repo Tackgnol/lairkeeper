@@ -14,7 +14,7 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { clsx } from 'clsx';
-import { ICON_SIZE } from '../../../lib/sizes';
+import { ICON_SIZE } from '~/lib/sizes';
 import type { IconProps } from './Icon.models';
 import './Icon.styles.css';
 

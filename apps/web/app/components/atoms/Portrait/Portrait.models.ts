@@ -1,4 +1,4 @@
-import type { PortraitSize } from '../../../lib/sizes';
+import type { PortraitSize } from '~/lib/sizes';
 
 export interface PortraitProps {
   file: string;

@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { DungeonThemeRoomsProps } from './DungeonThemeRooms.models';
 import './DungeonThemeRooms.styles.css';
 

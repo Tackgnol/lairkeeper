@@ -1,4 +1,4 @@
-import { ATTRIBUTE_GROUPS } from '../../../lib/attributes';
+import { ATTRIBUTE_GROUPS } from '~/lib/attributes';
 
 export const MAX_STARTING_ACTION_RATING = 2;
 

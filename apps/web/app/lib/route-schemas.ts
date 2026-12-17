@@ -5,7 +5,7 @@ import {
 } from '@wo/contracts';
 import { CALLING_KEYS } from '@wo/rules';
 import { z } from 'zod';
-import { DUNGEON_THEME_KEYS } from '../components/pages/CampaignsPage/CampaignsPage.schemas';
+import { DUNGEON_THEME_KEYS } from '@pages/CampaignsPage/CampaignsPage.schemas';
 import { FALLOUT_KIND, FALLOUT_SEVERITY } from './fallout';
 
 /** Shared Zod schemas for React Router route action intents, reusing @wo/contracts & @wo/rules enums. */

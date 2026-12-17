@@ -1,5 +1,5 @@
 import type { Edge } from '@xyflow/react';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import type { InkPath } from '~/lib/ink/ink.models';
 
 export interface DungeonCorridorEdgeData extends Record<string, unknown> {
   isTraversed: boolean;

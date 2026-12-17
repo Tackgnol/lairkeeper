@@ -2,10 +2,10 @@ import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { FALLOUT_SEVERITIES, RANDOM_TABLE_SLOTS } from '../../../lib/fallout';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+import { FALLOUT_SEVERITIES, RANDOM_TABLE_SLOTS } from '~/lib/fallout';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { FalloutOutcomePanelProps } from './FalloutOutcomePanel.models';
 import './FalloutOutcomePanel.styles.css';
 

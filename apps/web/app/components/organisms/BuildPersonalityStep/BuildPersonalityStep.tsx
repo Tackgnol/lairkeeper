@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { InkSelect } from '../../atoms/InkSelect/InkSelect';
-import { WriteInLine } from '../../atoms/WriteInLine/WriteInLine';
-import { Field } from '../../molecules/Field/Field';
+import { InkSelect } from '@atoms/InkSelect/InkSelect';
+import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
+import { Field } from '@molecules/Field/Field';
 import type { BuildPersonalityStepProps } from './BuildPersonalityStep.models';
 
 /** Step 4 organism of Build a Wicked One: dark impulse, revelry, and vile friend. */

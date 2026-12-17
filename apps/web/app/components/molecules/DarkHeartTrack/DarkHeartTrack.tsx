@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
-import { InkHeart } from '../../atoms/InkHeart/InkHeart';
+import { InkHeart } from '@atoms/InkHeart/InkHeart';
 import type { DarkHeartTrackProps } from './DarkHeartTrack.models';
 import './DarkHeartTrack.styles.css';
 

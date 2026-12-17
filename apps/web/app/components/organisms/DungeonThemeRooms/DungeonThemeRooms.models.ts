@@ -1,4 +1,4 @@
-import type { DungeonThemeRoomRef } from '../../../lib/dungeon';
+import type { DungeonThemeRoomRef } from '~/lib/dungeon';
 
 export interface DungeonThemeRoomsProps {
   themeKey: string;

@@ -1,5 +1,5 @@
-import { inkRect } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import { inkRect } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 
 /** Build the Rough.js square frame for TickBox in a 22×22 viewBox. */
 export function buildTickBoxFrame(seed: number, isSelected: boolean): InkPath[] {

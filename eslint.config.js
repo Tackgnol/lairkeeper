@@ -88,6 +88,83 @@ const stdPlugin = {
   },
 };
 
+const webAliasPatterns = [
+  {
+    group: ['..', '../**'],
+    message:
+      'Use path aliases (@atoms, @molecules, @organisms, @templates, @pages, ~) instead of parent-relative imports.',
+  },
+  {
+    group: ['~/components', '~/components/**'],
+    message:
+      'Import components via layer aliases (@atoms, @molecules, @organisms, @templates, @pages) instead of ~/components.',
+  },
+];
+
+const atomLayerPatterns = [
+  {
+    group: [
+      '**/atoms/**',
+      '**/molecules/**',
+      '**/organisms/**',
+      '**/templates/**',
+      '**/pages/**',
+      '@atoms/**',
+      '@molecules/**',
+      '@organisms/**',
+      '@templates/**',
+      '@pages/**',
+    ],
+    message:
+      'STD-003: Atoms may not import other atoms, molecules, organisms, templates, or pages.',
+  },
+];
+
+const moleculeLayerPatterns = [
+  {
+    group: [
+      '**/molecules/**',
+      '**/organisms/**',
+      '**/templates/**',
+      '**/pages/**',
+      '@molecules/**',
+      '@organisms/**',
+      '@templates/**',
+      '@pages/**',
+    ],
+    message: 'STD-003: Molecules may only import atoms.',
+  },
+];
+
+const organismLayerPatterns = [
+  {
+    group: [
+      '**/organisms/**',
+      '**/templates/**',
+      '**/pages/**',
+      '@organisms/**',
+      '@templates/**',
+      '@pages/**',
+    ],
+    message:
+      'STD-003: Organisms may only import atoms and molecules (no sideways or upward imports).',
+  },
+];
+
+const templateLayerPatterns = [
+  {
+    group: ['**/templates/**', '**/pages/**', '@templates/**', '@pages/**'],
+    message: 'STD-003: Templates may only import atoms, molecules, and organisms.',
+  },
+];
+
+const pageLayerPatterns = [
+  {
+    group: ['**/pages/**', '@pages/**'],
+    message: 'STD-003: Pages may not import other pages.',
+  },
+];
+
 export default tseslint.config(
   {
     ignores: [
@@ -125,11 +202,35 @@ export default tseslint.config(
     settings: {
       'boundaries/include': ['apps/web/app/components/**/*', 'tools/lint-fixtures/components/**/*'],
       'boundaries/elements': [
-        { type: 'atom', pattern: ['apps/web/app/components/atoms/*', 'tools/lint-fixtures/components/atoms/*'] },
-        { type: 'molecule', pattern: ['apps/web/app/components/molecules/*', 'tools/lint-fixtures/components/molecules/*'] },
-        { type: 'organism', pattern: ['apps/web/app/components/organisms/*', 'tools/lint-fixtures/components/organisms/*'] },
-        { type: 'template', pattern: ['apps/web/app/components/templates/*', 'tools/lint-fixtures/components/templates/*'] },
-        { type: 'page', pattern: ['apps/web/app/components/pages/*', 'tools/lint-fixtures/components/pages/*'] },
+        {
+          type: 'atom',
+          pattern: ['apps/web/app/components/atoms/*', 'tools/lint-fixtures/components/atoms/*'],
+        },
+        {
+          type: 'molecule',
+          pattern: [
+            'apps/web/app/components/molecules/*',
+            'tools/lint-fixtures/components/molecules/*',
+          ],
+        },
+        {
+          type: 'organism',
+          pattern: [
+            'apps/web/app/components/organisms/*',
+            'tools/lint-fixtures/components/organisms/*',
+          ],
+        },
+        {
+          type: 'template',
+          pattern: [
+            'apps/web/app/components/templates/*',
+            'tools/lint-fixtures/components/templates/*',
+          ],
+        },
+        {
+          type: 'page',
+          pattern: ['apps/web/app/components/pages/*', 'tools/lint-fixtures/components/pages/*'],
+        },
       ],
     },
     rules: {
@@ -189,67 +290,78 @@ export default tseslint.config(
     },
   },
   {
+    files: ['apps/web/app/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: webAliasPatterns }],
+    },
+  },
+  {
     files: ['**/components/atoms/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['**/molecules/**', '**/organisms/**', '**/templates/**', '**/pages/**'],
-              message: 'STD-003: Atoms may not import molecules, organisms, templates, or pages.',
-            },
-          ],
-        },
-      ],
+      'no-restricted-imports': ['error', { patterns: atomLayerPatterns }],
+    },
+  },
+  {
+    files: ['apps/web/app/components/atoms/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [...webAliasPatterns, ...atomLayerPatterns] }],
     },
   },
   {
     files: ['**/components/molecules/**/*.{ts,tsx}'],
     rules: {
+      'no-restricted-imports': ['error', { patterns: moleculeLayerPatterns }],
+    },
+  },
+  {
+    files: ['apps/web/app/components/molecules/**/*.{ts,tsx}'],
+    rules: {
       'no-restricted-imports': [
         'error',
-        {
-          patterns: [
-            {
-              group: ['**/organisms/**', '**/templates/**', '**/pages/**'],
-              message: 'STD-003: Molecules may only import atoms.',
-            },
-          ],
-        },
+        { patterns: [...webAliasPatterns, ...moleculeLayerPatterns] },
       ],
     },
   },
   {
     files: ['**/components/organisms/**/*.{ts,tsx}'],
     rules: {
+      'no-restricted-imports': ['error', { patterns: organismLayerPatterns }],
+    },
+  },
+  {
+    files: ['apps/web/app/components/organisms/**/*.{ts,tsx}'],
+    rules: {
       'no-restricted-imports': [
         'error',
-        {
-          patterns: [
-            {
-              group: ['**/organisms/**', '**/templates/**', '**/pages/**'],
-              message: 'STD-003: Organisms may only import atoms and molecules (no sideways or upward imports).',
-            },
-          ],
-        },
+        { patterns: [...webAliasPatterns, ...organismLayerPatterns] },
       ],
     },
   },
   {
     files: ['**/components/templates/**/*.{ts,tsx}'],
     rules: {
+      'no-restricted-imports': ['error', { patterns: templateLayerPatterns }],
+    },
+  },
+  {
+    files: ['apps/web/app/components/templates/**/*.{ts,tsx}'],
+    rules: {
       'no-restricted-imports': [
         'error',
-        {
-          patterns: [
-            {
-              group: ['**/pages/**'],
-              message: 'STD-003: Templates may not import pages.',
-            },
-          ],
-        },
+        { patterns: [...webAliasPatterns, ...templateLayerPatterns] },
       ],
+    },
+  },
+  {
+    files: ['**/components/pages/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: pageLayerPatterns }],
+    },
+  },
+  {
+    files: ['apps/web/app/components/pages/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [...webAliasPatterns, ...pageLayerPatterns] }],
     },
   }
 );

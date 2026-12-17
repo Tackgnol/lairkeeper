@@ -1,4 +1,4 @@
-import type { DieSize } from '../../../lib/sizes';
+import type { DieSize } from '~/lib/sizes';
 
 export interface DieProps {
   value: number;

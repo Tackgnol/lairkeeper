@@ -1,4 +1,4 @@
-import type { IconSize } from '../../../lib/sizes';
+import type { IconSize } from '~/lib/sizes';
 
 export type IconName =
   | 'chevron-down'

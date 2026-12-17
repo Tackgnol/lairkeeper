@@ -6,11 +6,11 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { DutyPage } from '../components/pages/DutyPage/DutyPage';
-import type { CampaignLayoutContextData } from '../lib/campaign-layout';
-import { getAppContext } from '../context';
-import { defineActions } from '../lib/define-action';
-import { rollDutySchema } from '../lib/route-schemas';
+import { DutyPage } from '@pages/DutyPage/DutyPage';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { getAppContext } from '~/context';
+import { defineActions } from '~/lib/define-action';
+import { rollDutySchema } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const app = getAppContext(context as Readonly<RouterContextProvider>);

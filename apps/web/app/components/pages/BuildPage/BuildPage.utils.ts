@@ -1,4 +1,4 @@
-import { DEFAULT_RACE_KEY } from '../../../lib/races';
+import { DEFAULT_RACE_KEY } from '~/lib/races';
 import type { BuildDraftAction, BuildDraftSeed, BuildDraftState } from './BuildPage.models';
 
 export const BUILD_STEP = {

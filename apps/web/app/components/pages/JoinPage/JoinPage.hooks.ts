@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import { useNavigate } from 'react-router';
-import { useCsrfToken } from '../../../lib/csrf';
+import { useCsrfToken } from '~/lib/csrf';
 import type { JoinCampaignSummary } from './JoinPage.models';
 import { INITIAL_JOIN_STATE, joinFormReducer, submitJoinRequest } from './JoinPage.utils';
 

@@ -7,9 +7,9 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { CampaignsPage } from '../components/pages/CampaignsPage/CampaignsPage';
-import { createCampaignSchema } from '../components/pages/CampaignsPage/CampaignsPage.schemas';
-import { getAppContext } from '../context';
+import { CampaignsPage } from '@pages/CampaignsPage/CampaignsPage';
+import { createCampaignSchema } from '@pages/CampaignsPage/CampaignsPage.schemas';
+import { getAppContext } from '~/context';
 
 export async function loader({ context }: LoaderFunctionArgs) {
   const app = getAppContext(context as Readonly<RouterContextProvider>);

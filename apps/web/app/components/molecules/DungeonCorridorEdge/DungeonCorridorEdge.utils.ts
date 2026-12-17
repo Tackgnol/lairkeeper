@@ -1,11 +1,11 @@
 import type { InternalNode } from '@xyflow/react';
-import { buildCorridorShape } from '../../../lib/dungeon-geometry/dungeon-geometry';
+import { buildCorridorShape } from '~/lib/dungeon-geometry/dungeon-geometry';
 import type {
   CorridorGeometry,
   CorridorShape,
-} from '../../../lib/dungeon-geometry/dungeon-geometry.models';
-import { inkCurve, inkPath, inkPolygon, seedFrom } from '../../../lib/ink/ink';
-import type { InkPath, InkRole } from '../../../lib/ink/ink.models';
+} from '~/lib/dungeon-geometry/dungeon-geometry.models';
+import { inkCurve, inkPath, inkPolygon, seedFrom } from '~/lib/ink/ink';
+import type { InkPath, InkRole } from '~/lib/ink/ink.models';
 import type {
   CorridorRenderPlan,
   FallbackCorridorGeometry,

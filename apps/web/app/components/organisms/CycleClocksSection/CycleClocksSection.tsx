@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { InkClock } from '../../atoms/InkClock/InkClock';
-import { Token } from '../../atoms/Token/Token';
-import { PipTrack } from '../../molecules/PipTrack/PipTrack';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+import { InkClock } from '@atoms/InkClock/InkClock';
+import { Token } from '@atoms/Token/Token';
+import { PipTrack } from '@molecules/PipTrack/PipTrack';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { CycleClocksSectionProps } from './CycleClocksSection.models';
 import './CycleClocksSection.styles.css';
 

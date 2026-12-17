@@ -1,8 +1,8 @@
 import { dutyPool } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
-import { DutyActionsCell } from '../../molecules/DutyActionsCell/DutyActionsCell';
-import { DutyDefenseCell } from '../../molecules/DutyDefenseCell/DutyDefenseCell';
-import { DutyOwnerCell } from '../../molecules/DutyOwnerCell/DutyOwnerCell';
+import { DutyActionsCell } from '@molecules/DutyActionsCell/DutyActionsCell';
+import { DutyDefenseCell } from '@molecules/DutyDefenseCell/DutyDefenseCell';
+import { DutyOwnerCell } from '@molecules/DutyOwnerCell/DutyOwnerCell';
 import type { InvasionDutiesTableProps } from './InvasionDutiesTable.models';
 
 /** Current-room defenses table for Invasion Runner with Ask-to-roll and GM-roll actions. */

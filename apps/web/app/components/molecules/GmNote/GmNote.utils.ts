@@ -1,5 +1,5 @@
-import { inkRect } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import { inkRect } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 
 /** Build the dashed hand-drawn blood frame around a GM-only rulebook note. */
 export function buildGmNoteFrame(seed: number, width: number, height: number): InkPath[] {

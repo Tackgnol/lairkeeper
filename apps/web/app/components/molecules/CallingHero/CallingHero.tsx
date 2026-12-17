@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Portrait } from '../../atoms/Portrait/Portrait';
+import { Portrait } from '@atoms/Portrait/Portrait';
 import type { CallingHeroProps } from './CallingHero.models';
 import './CallingHero.styles.css';
 

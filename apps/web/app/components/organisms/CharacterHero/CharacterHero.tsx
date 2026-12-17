@@ -1,8 +1,8 @@
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Portrait } from '../../atoms/Portrait/Portrait';
-import { Token } from '../../atoms/Token/Token';
+import { Portrait } from '@atoms/Portrait/Portrait';
+import { Token } from '@atoms/Token/Token';
 import type { CharacterHeroProps } from './CharacterHero.models';
 import './CharacterHero.styles.css';
 

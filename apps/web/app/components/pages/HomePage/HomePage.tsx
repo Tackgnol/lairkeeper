@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { Portrait } from '../../atoms/Portrait/Portrait';
-import { WriteInLine } from '../../atoms/WriteInLine/WriteInLine';
-import { Field } from '../../molecules/Field/Field';
-import { DemoLauncher } from '../../organisms/DemoLauncher/DemoLauncher';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { Portrait } from '@atoms/Portrait/Portrait';
+import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
+import { Field } from '@molecules/Field/Field';
+import { DemoLauncher } from '@organisms/DemoLauncher/DemoLauncher';
 import type { HomePageProps } from './HomePage.models';
 import './HomePage.styles.css';
 

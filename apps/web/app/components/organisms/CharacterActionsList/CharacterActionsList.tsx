@@ -1,8 +1,8 @@
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
-import { ATTRIBUTE_GROUPS } from '../../../lib/attributes';
-import { PipTrack } from '../../molecules/PipTrack/PipTrack';
+import { ATTRIBUTE_GROUPS } from '~/lib/attributes';
+import { PipTrack } from '@molecules/PipTrack/PipTrack';
 import type { CharacterActionsListProps } from './CharacterActionsList.models';
 import './CharacterActionsList.styles.css';
 

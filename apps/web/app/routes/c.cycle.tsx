@@ -12,11 +12,11 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { CyclePage } from '../components/pages/CyclePage/CyclePage';
-import type { CampaignLayoutContextData } from '../lib/campaign-layout';
-import { getAppContext, getCampaignAccess } from '../context';
-import { defineActions } from '../lib/define-action';
-import { emptyIntentSchema } from '../lib/route-schemas';
+import { CyclePage } from '@pages/CyclePage/CyclePage';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { getAppContext, getCampaignAccess } from '~/context';
+import { defineActions } from '~/lib/define-action';
+import { emptyIntentSchema } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const ctx = context as Readonly<RouterContextProvider>;

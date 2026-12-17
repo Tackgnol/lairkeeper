@@ -1,6 +1,6 @@
 import type { RollResult } from '@wo/contracts';
-import type { CharacterSheetView } from '../../../lib/character-sheet';
-import type { CampaignLayoutContextData } from '../../../lib/campaign-layout';
+import type { CharacterSheetView } from '~/lib/character-sheet';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 
 export interface CharacterPageProps {
   layout: CampaignLayoutContextData;

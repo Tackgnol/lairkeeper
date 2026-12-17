@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
-import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { InkSelect } from '../../atoms/InkSelect/InkSelect';
-import { WriteInLine } from '../../atoms/WriteInLine/WriteInLine';
-import { Field } from '../../molecules/Field/Field';
+import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { InkSelect } from '@atoms/InkSelect/InkSelect';
+import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
+import { Field } from '@molecules/Field/Field';
 import type { DungeonAddRoomFormProps } from './DungeonAddRoomForm.models';
 import './DungeonAddRoomForm.styles.css';
 

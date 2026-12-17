@@ -1,4 +1,4 @@
-import type { ClockSize } from '../../../lib/sizes';
+import type { ClockSize } from '~/lib/sizes';
 
 export interface InkClockProps {
   name: string;

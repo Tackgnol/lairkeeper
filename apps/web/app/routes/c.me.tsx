@@ -6,11 +6,11 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { CharacterEmptyPage } from '../components/pages/CharacterEmptyPage/CharacterEmptyPage';
-import { CharacterPage } from '../components/pages/CharacterPage/CharacterPage';
-import type { CampaignLayoutContextData } from '../lib/campaign-layout';
-import { getAppContext, getCampaignAccess } from '../context';
-import { loadCharacterSheet } from '../lib/character-sheet.server';
+import { CharacterEmptyPage } from '@pages/CharacterEmptyPage/CharacterEmptyPage';
+import { CharacterPage } from '@pages/CharacterPage/CharacterPage';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { getAppContext, getCampaignAccess } from '~/context';
+import { loadCharacterSheet } from '~/lib/character-sheet.server';
 import { action as characterAction } from './c.character';
 
 export { characterAction as action };

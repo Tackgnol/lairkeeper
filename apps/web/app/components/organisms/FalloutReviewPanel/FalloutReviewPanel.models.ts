@@ -1,4 +1,4 @@
-import type { CalamityQuestionKey, FalloutKind, FalloutTier } from '../../../lib/fallout';
+import type { CalamityQuestionKey, FalloutKind, FalloutTier } from '~/lib/fallout';
 
 export interface FalloutReviewPanelProps {
   kind: FalloutKind;

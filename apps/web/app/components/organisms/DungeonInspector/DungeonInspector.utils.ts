@@ -1,4 +1,4 @@
-import type { InkSelectOption } from '../../atoms/InkSelect/InkSelect.models';
+import type { InkSelectOption } from '@atoms/InkSelect/InkSelect.models';
 import type { DungeonInspectorOwner } from './DungeonInspector.models';
 
 export const DEFENSE_TIERS = [1, 2, 3] as const;

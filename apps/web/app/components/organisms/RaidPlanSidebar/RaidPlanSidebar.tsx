@@ -1,12 +1,12 @@
 import { canPillage, computeLootDice } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
-import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { BlowbackReviewTable } from '../../molecules/BlowbackReviewTable/BlowbackReviewTable';
-import { LootDiceCard } from '../../molecules/LootDiceCard/LootDiceCard';
-import { RaidPlanRow } from '../../molecules/RaidPlanRow/RaidPlanRow';
-import { RuledList } from '../../molecules/RuledList/RuledList';
+import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { BlowbackReviewTable } from '@molecules/BlowbackReviewTable/BlowbackReviewTable';
+import { LootDiceCard } from '@molecules/LootDiceCard/LootDiceCard';
+import { RaidPlanRow } from '@molecules/RaidPlanRow/RaidPlanRow';
+import { RuledList } from '@molecules/RuledList/RuledList';
 import type { RaidPlanSidebarProps } from './RaidPlanSidebar.models';
 import './RaidPlanSidebar.styles.css';
 

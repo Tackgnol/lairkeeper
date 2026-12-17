@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { RaidPlanOption } from '../../../lib/raid-board';
+import type { RaidPlanOption } from '~/lib/raid-board';
 
 export type { RaidPlanOption };
 

@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
-import { artUrl, artWebpUrl } from '../../../lib/art-url';
-import { PORTRAIT_SIZE } from '../../../lib/sizes';
+import { artUrl, artWebpUrl } from '~/lib/art-url';
+import { PORTRAIT_SIZE } from '~/lib/sizes';
 import type { PortraitProps } from './Portrait.models';
 import './Portrait.styles.css';
 

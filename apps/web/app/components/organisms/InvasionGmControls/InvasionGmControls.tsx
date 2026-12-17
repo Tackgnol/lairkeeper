@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
-import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
-import { InkButton } from '../../atoms/InkButton/InkButton';
+import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
+import { InkButton } from '@atoms/InkButton/InkButton';
 import type { InvasionGmControlsProps } from './InvasionGmControls.models';
 
 /** Header GM action buttons for an invasion: start new party, pathing roll, or sanctum engagement/end. */

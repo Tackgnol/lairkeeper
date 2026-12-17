@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { useGrimoire } from '../../../lib/grimoire';
-import { Icon } from '../../atoms/Icon/Icon';
-import { InkButton } from '../../atoms/InkButton/InkButton';
+import { useGrimoire } from '~/lib/grimoire';
+import { Icon } from '@atoms/Icon/Icon';
+import { InkButton } from '@atoms/InkButton/InkButton';
 import type { GrimoireTriggerProps } from './GrimoireTrigger.models';
 import './GrimoireTrigger.styles.css';
 

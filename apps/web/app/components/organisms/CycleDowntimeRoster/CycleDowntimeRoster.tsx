@@ -1,11 +1,11 @@
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Portrait } from '../../atoms/Portrait/Portrait';
-import { Token } from '../../atoms/Token/Token';
-import { DiceFaces } from '../../molecules/DiceFaces/DiceFaces';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+import { Portrait } from '@atoms/Portrait/Portrait';
+import { Token } from '@atoms/Token/Token';
+import { DiceFaces } from '@molecules/DiceFaces/DiceFaces';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { CycleDowntimeRosterProps } from './CycleDowntimeRoster.models';
 import './CycleDowntimeRoster.styles.css';
 

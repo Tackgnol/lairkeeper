@@ -1,12 +1,12 @@
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
-import { Icon } from '../../atoms/Icon/Icon';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { InkClock } from '../../atoms/InkClock/InkClock';
-import { TickBox } from '../../atoms/TickBox/TickBox';
-import { Token } from '../../atoms/Token/Token';
-import { DarkHeartTrack } from '../../molecules/DarkHeartTrack/DarkHeartTrack';
+import { Icon } from '@atoms/Icon/Icon';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { InkClock } from '@atoms/InkClock/InkClock';
+import { TickBox } from '@atoms/TickBox/TickBox';
+import { Token } from '@atoms/Token/Token';
+import { DarkHeartTrack } from '@molecules/DarkHeartTrack/DarkHeartTrack';
 import type { CharacterConditionProps } from './CharacterCondition.models';
 import './CharacterCondition.styles.css';
 

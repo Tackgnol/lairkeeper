@@ -1,4 +1,4 @@
-import { useCsrfToken } from '../../../lib/csrf';
+import { useCsrfToken } from '~/lib/csrf';
 
 /** Hidden CSRF input reading the request-scoped token from CsrfContext. */
 export function CsrfInput() {

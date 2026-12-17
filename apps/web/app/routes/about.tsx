@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { useLoaderData } from 'react-router';
-import { AboutPage } from '../components/pages/AboutPage/AboutPage';
+import { AboutPage } from '@pages/AboutPage/AboutPage';
 
 export async function loader() {
   const candidates = [

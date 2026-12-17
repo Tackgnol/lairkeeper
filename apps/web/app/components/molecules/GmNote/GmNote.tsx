@@ -1,9 +1,9 @@
 import { clsx } from 'clsx';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMeasuredFrameSize } from '../../../hooks/useMeasuredFrameSize';
-import { useInkSeed } from '../../../lib/ink/ink';
-import { GrimoireSectionLabel } from '../../atoms/GrimoireSectionLabel/GrimoireSectionLabel';
+import { useMeasuredFrameSize } from '~/hooks/useMeasuredFrameSize';
+import { useInkSeed } from '~/lib/ink/ink';
+import { GrimoireSectionLabel } from '@atoms/GrimoireSectionLabel/GrimoireSectionLabel';
 import type { GmNoteProps } from './GmNote.models';
 import { buildGmNoteFrame } from './GmNote.utils';
 import './GmNote.styles.css';

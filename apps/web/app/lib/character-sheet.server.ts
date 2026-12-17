@@ -1,7 +1,7 @@
 import { ROLE } from '@wo/contracts';
 import { getCharacterSheet } from '@wo/db';
 import { applyGrants } from '@wo/rules';
-import type { getAppContext, getCampaignAccess } from '../context';
+import type { getAppContext, getCampaignAccess } from '~/context';
 
 /** Load a character sheet with grant-derived limits and whether this viewer may edit it; null when missing. */
 export async function loadCharacterSheet(

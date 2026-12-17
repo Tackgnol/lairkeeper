@@ -1,5 +1,5 @@
-import type { PipSize } from '../../../lib/sizes';
-import type { PipAccent } from '../../atoms/InkPip/InkPip.models';
+import type { PipSize } from '~/lib/sizes';
+import type { PipAccent } from '@atoms/InkPip/InkPip.models';
 
 export interface PipTrackProps {
   label: string;

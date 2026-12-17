@@ -8,15 +8,15 @@ import { useState } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import '../../i18n/config';
-import * as analyticsModule from '../analytics';
-import { GrimoireLoadError } from '../../components/molecules/GrimoireLoadError/GrimoireLoadError';
-import { GrimoireEntryView } from '../../components/organisms/GrimoireEntryView/GrimoireEntryView';
-import { GrimoireInfoMark } from '../../components/organisms/GrimoireInfoMark/GrimoireInfoMark';
-import { GrimoirePanel } from '../../components/organisms/GrimoirePanel/GrimoirePanel';
-import { GrimoireSearch } from '../../components/organisms/GrimoireSearch/GrimoireSearch';
-import { GrimoireSheet } from '../../components/organisms/GrimoireSheet/GrimoireSheet';
-import { GrimoireTrigger } from '../../components/organisms/GrimoireTrigger/GrimoireTrigger';
+import '~/i18n/config';
+import * as analyticsModule from '~/lib/analytics';
+import { GrimoireLoadError } from '@molecules/GrimoireLoadError/GrimoireLoadError';
+import { GrimoireEntryView } from '@organisms/GrimoireEntryView/GrimoireEntryView';
+import { GrimoireInfoMark } from '@organisms/GrimoireInfoMark/GrimoireInfoMark';
+import { GrimoirePanel } from '@organisms/GrimoirePanel/GrimoirePanel';
+import { GrimoireSearch } from '@organisms/GrimoireSearch/GrimoireSearch';
+import { GrimoireSheet } from '@organisms/GrimoireSheet/GrimoireSheet';
+import { GrimoireTrigger } from '@organisms/GrimoireTrigger/GrimoireTrigger';
 import {
   GrimoireProvider,
   readGrimoirePinnedFromCookieHeader,

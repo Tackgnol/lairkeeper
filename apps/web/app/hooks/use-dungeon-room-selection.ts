@@ -5,7 +5,7 @@ import {
   type DungeonFeatureDetail,
   type DungeonPackItem,
   type DungeonRoomDetail,
-} from '../lib/dungeon';
+} from '~/lib/dungeon';
 
 /** Manage selected room state and derive map nodes, features, and stationed packs for that room. */
 export function useDungeonRoomSelection(

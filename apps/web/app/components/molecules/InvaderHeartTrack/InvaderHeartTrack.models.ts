@@ -1,4 +1,4 @@
-import type { HeartSize } from '../../../lib/sizes';
+import type { HeartSize } from '~/lib/sizes';
 
 export interface InvaderHeartTrackProps {
   label: string;

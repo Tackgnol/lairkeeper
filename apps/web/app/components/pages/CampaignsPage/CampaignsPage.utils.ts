@@ -1,4 +1,4 @@
-import type { InkSelectOption } from '../../atoms/InkSelect/InkSelect.models';
+import type { InkSelectOption } from '@atoms/InkSelect/InkSelect.models';
 import { DUNGEON_THEME_KEYS } from './CampaignsPage.schemas';
 
 /** Build translated dungeon theme options for the create-campaign select. */

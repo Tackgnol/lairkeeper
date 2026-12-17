@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { InkButton } from '../../atoms/InkButton/InkButton';
+import { InkButton } from '@atoms/InkButton/InkButton';
 import type { DutyActionsCellProps } from './DutyActionsCell.models';
 import './DutyActionsCell.styles.css';
 

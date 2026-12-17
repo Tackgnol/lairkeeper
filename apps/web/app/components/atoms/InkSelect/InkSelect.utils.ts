@@ -1,5 +1,5 @@
-import { inkLine, inkRect } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import { inkLine, inkRect } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 
 const POPOVER_INSET = 2;
 

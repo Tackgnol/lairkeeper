@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { InkPip } from '../../atoms/InkPip/InkPip';
+import { InkPip } from '@atoms/InkPip/InkPip';
 import type { PipTrackProps } from './PipTrack.models';
 import { buildPipSlots, nextPipValue } from './PipTrack.utils';
 import './PipTrack.styles.css';

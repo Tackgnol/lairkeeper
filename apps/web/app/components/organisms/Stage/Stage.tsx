@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { Portrait } from '../../atoms/Portrait/Portrait';
+import { Portrait } from '@atoms/Portrait/Portrait';
 import type { StageProps } from './Stage.models';
 import './Stage.styles.css';
 

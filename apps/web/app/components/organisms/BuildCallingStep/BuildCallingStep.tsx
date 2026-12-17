@@ -1,6 +1,6 @@
 import { RadioGroup } from 'react-aria-components';
-import { CallingCard } from '../../molecules/CallingCard/CallingCard';
-import { CallingHero } from '../../molecules/CallingHero/CallingHero';
+import { CallingCard } from '@molecules/CallingCard/CallingCard';
+import { CallingHero } from '@molecules/CallingHero/CallingHero';
 import type { BuildCallingStepProps } from './BuildCallingStep.models';
 import './BuildCallingStep.styles.css';
 

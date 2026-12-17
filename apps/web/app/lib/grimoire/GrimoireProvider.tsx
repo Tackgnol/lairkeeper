@@ -1,9 +1,9 @@
 import { type GrimoireLocale, search } from '@wo/grimoire';
 import { useCallback, useEffect, useId, useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useIsNarrow } from '../../hooks/useIsNarrow';
-import { trackEvent } from '../analytics';
-import { useViewMode } from '../view-mode';
+import { useIsNarrow } from '~/hooks/useIsNarrow';
+import { trackEvent } from '~/lib/analytics';
+import { useViewMode } from '~/lib/view-mode';
 import {
   SEARCH_ANALYTICS_DEBOUNCE_MS,
   useGrimoireFocusAndAnalytics,

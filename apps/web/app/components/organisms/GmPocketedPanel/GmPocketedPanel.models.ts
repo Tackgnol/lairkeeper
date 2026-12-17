@@ -1,4 +1,4 @@
-import type { FalloutKind } from '../../../lib/fallout';
+import type { FalloutKind } from '~/lib/fallout';
 
 export interface GmPocketSlotItem {
   id: string;

@@ -1,5 +1,5 @@
-import { inkRect } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import { inkRect } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 import type { PipAccent } from './InkPip.models';
 
 /** Build Rough.js fill and outline as separate shapes so toggling filled never shifts the outline. */

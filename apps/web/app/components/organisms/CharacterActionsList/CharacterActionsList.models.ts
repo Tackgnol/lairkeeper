@@ -1,4 +1,4 @@
-import type { SelectedAction } from '../../../lib/character-sheet';
+import type { SelectedAction } from '~/lib/character-sheet';
 
 export interface CharacterActionsListProps {
   actionRatings: Record<string, number>;

@@ -1,6 +1,6 @@
-import type { RaceKey } from '../../../lib/races';
-import type { BuildCallingItem } from '../../organisms/BuildCallingStep/BuildCallingStep.models';
-import type { CampaignLayoutContextData } from '../../../lib/campaign-layout';
+import type { RaceKey } from '~/lib/races';
+import type { BuildCallingItem } from '@organisms/BuildCallingStep/BuildCallingStep.models';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 import type { BUILD_STEP } from './BuildPage.utils';
 
 export type BuildStep = (typeof BUILD_STEP)[keyof typeof BUILD_STEP];

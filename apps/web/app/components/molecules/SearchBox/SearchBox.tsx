@@ -1,6 +1,6 @@
-import { Icon } from '../../atoms/Icon/Icon';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { WriteInLine } from '../../atoms/WriteInLine/WriteInLine';
+import { Icon } from '@atoms/Icon/Icon';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
 import type { SearchBoxProps } from './SearchBox.models';
 import './SearchBox.styles.css';
 

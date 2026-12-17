@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
 import { Input } from 'react-aria-components';
-import { useInkSeed } from '../../../lib/ink/ink';
+import { useInkSeed } from '~/lib/ink/ink';
 import type { WriteInLineProps } from './WriteInLine.models';
 import { buildWriteInRule } from './WriteInLine.utils';
 import './WriteInLine.styles.css';

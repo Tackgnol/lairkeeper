@@ -1,8 +1,8 @@
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
 import { Button } from 'react-aria-components';
-import { useInkSeed } from '../../../lib/ink/ink';
-import { PIP_SIZE } from '../../../lib/sizes';
+import { useInkSeed } from '~/lib/ink/ink';
+import { PIP_SIZE } from '~/lib/sizes';
 import type { InkPipProps } from './InkPip.models';
 import { buildInkPip } from './InkPip.utils';
 import './InkPip.styles.css';

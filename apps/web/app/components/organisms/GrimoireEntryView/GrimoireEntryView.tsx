@@ -1,13 +1,13 @@
 import { ROLE } from '@wo/contracts';
 import { renderLines } from '@wo/grimoire';
 import { useTranslation } from 'react-i18next';
-import { GrimoireSectionLabel } from '../../atoms/GrimoireSectionLabel/GrimoireSectionLabel';
-import { GmNote } from '../../molecules/GmNote/GmNote';
-import { GrimoireEntryNav } from '../../molecules/GrimoireEntryNav/GrimoireEntryNav';
-import { RelatedLinks } from '../../molecules/RelatedLinks/RelatedLinks';
-import { RuleQuote } from '../../molecules/RuleQuote/RuleQuote';
-import { RuleQuoteList } from '../../molecules/RuleQuoteList/RuleQuoteList';
-import { RuleQuoteTable } from '../../molecules/RuleQuoteTable/RuleQuoteTable';
+import { GrimoireSectionLabel } from '@atoms/GrimoireSectionLabel/GrimoireSectionLabel';
+import { GmNote } from '@molecules/GmNote/GmNote';
+import { GrimoireEntryNav } from '@molecules/GrimoireEntryNav/GrimoireEntryNav';
+import { RelatedLinks } from '@molecules/RelatedLinks/RelatedLinks';
+import { RuleQuote } from '@molecules/RuleQuote/RuleQuote';
+import { RuleQuoteList } from '@molecules/RuleQuoteList/RuleQuoteList';
+import { RuleQuoteTable } from '@molecules/RuleQuoteTable/RuleQuoteTable';
 import type { GrimoireEntryViewProps } from './GrimoireEntryView.models';
 import './GrimoireEntryView.styles.css';
 

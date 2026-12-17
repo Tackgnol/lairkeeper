@@ -7,7 +7,7 @@ import {
   getCampaignAccess,
   type AppLoadContext,
   type CampaignAccess,
-} from '../context';
+} from '~/context';
 import { requireRole } from './permissions';
 
 export type ActionErrorResult = {

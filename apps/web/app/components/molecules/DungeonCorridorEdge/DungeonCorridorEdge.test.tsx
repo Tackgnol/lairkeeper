@@ -3,9 +3,9 @@ import { cleanup, render } from '@testing-library/react';
 import type { EdgeProps, InternalNode } from '@xyflow/react';
 import { Position } from '@xyflow/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { computeMapGeometry } from '../../../lib/dungeon-geometry/dungeon-geometry';
-import { MapGeometryContext } from '../../../lib/dungeon-geometry/map-geometry-context';
-import * as inkModule from '../../../lib/ink/ink';
+import { computeMapGeometry } from '~/lib/dungeon-geometry/dungeon-geometry';
+import { MapGeometryContext } from '~/lib/dungeon-geometry/map-geometry-context';
+import * as inkModule from '~/lib/ink/ink';
 import { DungeonCorridorEdge } from './DungeonCorridorEdge';
 import type { DungeonCorridorFlowEdge } from './DungeonCorridorEdge.models';
 

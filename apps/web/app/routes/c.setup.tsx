@@ -17,17 +17,17 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { SetupPage } from '../components/pages/SetupPage/SetupPage';
-import type { CampaignLayoutContextData } from '../lib/campaign-layout';
-import { getAppContext } from '../context';
-import { defineActions } from '../lib/define-action';
+import { SetupPage } from '@pages/SetupPage/SetupPage';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { getAppContext } from '~/context';
+import { defineActions } from '~/lib/define-action';
 import {
   emptyIntentSchema,
   setCampaignNameSchema,
   setCampaignSettingsSchema,
   setCampaignThemeSchema,
   setMasterPlanStepSchema,
-} from '../lib/route-schemas';
+} from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const app = getAppContext(context as Readonly<RouterContextProvider>);

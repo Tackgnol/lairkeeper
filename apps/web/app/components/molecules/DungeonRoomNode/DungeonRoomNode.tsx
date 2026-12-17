@@ -1,10 +1,10 @@
 import { Handle, Position, type NodeProps } from '@xyflow/react';
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
-import { ROOM_H, ROOM_W } from '../../../lib/dungeon-geometry/dungeon-geometry.constants';
-import { useRoomDoorways } from '../../../lib/dungeon-geometry/map-geometry-context';
-import { seedFrom } from '../../../lib/ink/ink';
-import { Token } from '../../atoms/Token/Token';
+import { ROOM_H, ROOM_W } from '~/lib/dungeon-geometry/dungeon-geometry.constants';
+import { useRoomDoorways } from '~/lib/dungeon-geometry/map-geometry-context';
+import { seedFrom } from '~/lib/ink/ink';
+import { Token } from '@atoms/Token/Token';
 import type { DungeonRoomFlowNode } from './DungeonRoomNode.models';
 import { buildDoorwayMaskRects, buildRoomFrame, buildRoomMaskId } from './DungeonRoomNode.utils';
 import './DungeonRoomNode.styles.css';

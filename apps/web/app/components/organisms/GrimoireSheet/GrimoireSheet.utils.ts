@@ -1,5 +1,5 @@
-import { inkLine } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import { inkLine } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 
 /** Build the hand-drawn horizontal ink edge across the top of the Grimoire bottom sheet. */
 export function buildGrimoireSheetEdge(seed: number, width: number): InkPath[] {

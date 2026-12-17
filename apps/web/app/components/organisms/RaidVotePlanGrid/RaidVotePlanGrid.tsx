@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
-import { Portrait } from '../../atoms/Portrait/Portrait';
+import { Portrait } from '@atoms/Portrait/Portrait';
 import type { RaidVotePlanGridProps } from './RaidVotePlanGrid.models';
 import './RaidVotePlanGrid.styles.css';
 

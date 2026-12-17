@@ -3,12 +3,12 @@ import { act } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { InkButton } from '../../components/atoms/InkButton/InkButton';
-import { InkClock } from '../../components/atoms/InkClock/InkClock';
-import { InkPip } from '../../components/atoms/InkPip/InkPip';
-import { InkSelect } from '../../components/atoms/InkSelect/InkSelect';
-import { TickBox } from '../../components/atoms/TickBox/TickBox';
-import { WriteInLine } from '../../components/atoms/WriteInLine/WriteInLine';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { InkClock } from '@atoms/InkClock/InkClock';
+import { InkPip } from '@atoms/InkPip/InkPip';
+import { InkSelect } from '@atoms/InkSelect/InkSelect';
+import { TickBox } from '@atoms/TickBox/TickBox';
+import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
 
 const CASES = [
   {

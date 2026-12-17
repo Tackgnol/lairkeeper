@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Token } from '../../atoms/Token/Token';
+import { Token } from '@atoms/Token/Token';
 import type { DutyDefenseCellProps } from './DutyDefenseCell.models';
 import './DutyDefenseCell.styles.css';
 

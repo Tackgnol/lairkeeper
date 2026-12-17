@@ -1,15 +1,15 @@
 import { ROLE } from '@wo/contracts';
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
-import type { CampaignLayoutContextData } from '../../../lib/campaign-layout';
-import { buildGmNav, buildPlayerNav } from '../../../lib/campaign-nav';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { buildGmNav, buildPlayerNav } from '~/lib/campaign-nav';
 import {
   buildGrimoireNavigation,
   resolveGrimoireBodyState,
   resolveRelatedItems,
   useGrimoire,
-} from '../../../lib/grimoire';
-import { useViewMode } from '../../../lib/view-mode';
+} from '~/lib/grimoire';
+import { useViewMode } from '~/lib/view-mode';
 import type { AppShellProps } from './AppShell.models';
 
 /** Role-driven navigation and shell classes: GM Rail everywhere, player Rail on wide plus tabs on narrow, none for the table. */

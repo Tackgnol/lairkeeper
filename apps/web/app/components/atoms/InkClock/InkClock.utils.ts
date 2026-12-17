@@ -1,5 +1,5 @@
-import { inkCircle, inkLine, inkPath } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import { inkCircle, inkLine, inkPath } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 
 const CLOCK_CENTER = 64;
 const CLOCK_RADIUS = 56;

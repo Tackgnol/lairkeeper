@@ -1,4 +1,4 @@
-import { InkButton } from '../../atoms/InkButton/InkButton';
+import { InkButton } from '@atoms/InkButton/InkButton';
 import type { RelatedLinksProps } from './RelatedLinks.models';
 import './RelatedLinks.styles.css';
 

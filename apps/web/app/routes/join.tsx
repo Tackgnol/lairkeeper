@@ -4,8 +4,8 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { JoinPage } from '../components/pages/JoinPage/JoinPage';
-import { getAppContext } from '../context';
+import { JoinPage } from '@pages/JoinPage/JoinPage';
+import { getAppContext } from '~/context';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const app = getAppContext(context as Readonly<RouterContextProvider>);

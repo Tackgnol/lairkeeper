@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
-import { Die } from '../../atoms/Die/Die';
+import { Die } from '@atoms/Die/Die';
 import type { DiceFacesProps } from './DiceFaces.models';
 import { buildDieEntries } from './DiceFaces.utils';
 import './DiceFaces.styles.css';

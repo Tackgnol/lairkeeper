@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { CampaignLayoutContextData } from '../../../lib/campaign-layout';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 
 export interface AppShellProps {
   layout: CampaignLayoutContextData;

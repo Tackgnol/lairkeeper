@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useIntentSubmit } from '../../../lib/use-intent-submit';
+import { useIntentSubmit } from '~/lib/use-intent-submit';
 
 /** Manage GM-only room drawer state and dungeon mutation intents (tier, drag, corridor links). */
 export function useDungeonGmActions() {

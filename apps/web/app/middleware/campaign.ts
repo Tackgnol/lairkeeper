@@ -1,5 +1,5 @@
 import type { MiddlewareFunction } from 'react-router';
-import { campaignAccessKey, getAppContext } from '../context';
+import { campaignAccessKey, getAppContext } from '~/context';
 
 /** Campaign layout middleware enforcing membership or signed table cookie (404 on stranger). */
 export const campaignAccessMiddleware: MiddlewareFunction<Response> = async (
