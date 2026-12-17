@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { GrimoireLoadError } from '../../molecules/GrimoireLoadError/GrimoireLoadError';
+import { GrimoireLoadError } from '@molecules/GrimoireLoadError/GrimoireLoadError';
 import type { GrimoireBodyProps } from './GrimoireBody.models';
 
 /** Grimoire body below the search: load error, opening notice, or the current entry. */

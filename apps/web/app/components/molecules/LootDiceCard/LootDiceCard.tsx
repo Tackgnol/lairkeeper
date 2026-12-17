@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Icon } from '../../atoms/Icon/Icon';
-import { InkButton } from '../../atoms/InkButton/InkButton';
+import { Icon } from '@atoms/Icon/Icon';
+import { InkButton } from '@atoms/InkButton/InkButton';
 import type { LootDiceCardProps } from './LootDiceCard.models';
 import './LootDiceCard.styles.css';
 

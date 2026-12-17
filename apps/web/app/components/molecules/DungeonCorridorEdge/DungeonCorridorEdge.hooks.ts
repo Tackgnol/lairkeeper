@@ -1,6 +1,6 @@
 import type { InternalNode } from '@xyflow/react';
 import { useMemo } from 'react';
-import type { CorridorGeometry } from '../../../lib/dungeon-geometry/dungeon-geometry.models';
+import type { CorridorGeometry } from '~/lib/dungeon-geometry/dungeon-geometry.models';
 import type { CorridorRenderPlan } from './DungeonCorridorEdge.models';
 import { buildCorridorGeoKey, buildCorridorRenderPlan } from './DungeonCorridorEdge.utils';
 

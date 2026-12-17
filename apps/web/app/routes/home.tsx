@@ -4,8 +4,8 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { HomePage } from '../components/pages/HomePage/HomePage';
-import { getAppContext } from '../context';
+import { HomePage } from '@pages/HomePage/HomePage';
+import { getAppContext } from '~/context';
 
 const DEMO_CAMPAIGN_CODE = 'GNAW 7Q4';
 

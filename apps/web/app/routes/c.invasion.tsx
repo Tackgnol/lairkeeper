@@ -16,11 +16,11 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { InvasionIdlePage } from '../components/pages/InvasionIdlePage/InvasionIdlePage';
-import { InvasionPage } from '../components/pages/InvasionPage/InvasionPage';
-import type { CampaignLayoutContextData } from '../lib/campaign-layout';
-import { getAppContext, getCampaignAccess } from '../context';
-import { defineActions } from '../lib/define-action';
+import { InvasionIdlePage } from '@pages/InvasionIdlePage/InvasionIdlePage';
+import { InvasionPage } from '@pages/InvasionPage/InvasionPage';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { getAppContext, getCampaignAccess } from '~/context';
+import { defineActions } from '~/lib/define-action';
 import {
   addAdventurerSlashSchema,
   emptyIntentSchema,
@@ -28,7 +28,7 @@ import {
   invasionIdIntentSchema,
   moveInvasionSchema,
   requestInvasionDutySchema,
-} from '../lib/route-schemas';
+} from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const ctx = context as Readonly<RouterContextProvider>;

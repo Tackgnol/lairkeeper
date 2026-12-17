@@ -1,18 +1,18 @@
 import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { useDungeonRoomSelection } from '../../../hooks/use-dungeon-room-selection';
-import type { DungeonViewProps } from '../../../lib/dungeon';
-import { useGrimoireMoment } from '../../../lib/grimoire';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { PipTrack } from '../../molecules/PipTrack/PipTrack';
-import { DungeonAddRoomForm } from '../../organisms/DungeonAddRoomForm/DungeonAddRoomForm';
-import { DungeonInspector } from '../../organisms/DungeonInspector/DungeonInspector';
-import { DungeonMap } from '../../organisms/DungeonMap/DungeonMap';
-import { DungeonThemeRooms } from '../../organisms/DungeonThemeRooms/DungeonThemeRooms';
-import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
-import { AppShell } from '../../templates/AppShell/AppShell';
-import { DungeonTemplate } from '../../templates/DungeonTemplate/DungeonTemplate';
+import { useDungeonRoomSelection } from '~/hooks/use-dungeon-room-selection';
+import type { DungeonViewProps } from '~/lib/dungeon';
+import { useGrimoireMoment } from '~/lib/grimoire';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { PipTrack } from '@molecules/PipTrack/PipTrack';
+import { DungeonAddRoomForm } from '@organisms/DungeonAddRoomForm/DungeonAddRoomForm';
+import { DungeonInspector } from '@organisms/DungeonInspector/DungeonInspector';
+import { DungeonMap } from '@organisms/DungeonMap/DungeonMap';
+import { DungeonThemeRooms } from '@organisms/DungeonThemeRooms/DungeonThemeRooms';
+import { GrimoireInfoMark } from '@organisms/GrimoireInfoMark/GrimoireInfoMark';
+import { AppShell } from '@templates/AppShell/AppShell';
+import { DungeonTemplate } from '@templates/DungeonTemplate/DungeonTemplate';
 import { useDungeonGmActions } from './DungeonGmPage.hooks';
 
 /** GM dungeon builder with interactive tier pips, room drawer, editable map, and defense editor (WO-062). */

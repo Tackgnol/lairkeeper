@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { HEART_SIZE } from '../../../lib/sizes';
+import { HEART_SIZE } from '~/lib/sizes';
 import type { InkHeartProps } from './InkHeart.models';
 import './InkHeart.styles.css';
 

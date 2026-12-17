@@ -1,5 +1,5 @@
-import { inkLine } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import { inkLine } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 
 /** Build the hand-drawn horizontal rule above a quoted rule passage. */
 export function buildRuleQuoteDivider(seed: number): InkPath[] {

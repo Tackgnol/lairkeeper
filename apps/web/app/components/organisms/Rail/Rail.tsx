@@ -1,10 +1,10 @@
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { setPreferredLanguage } from '../../../i18n/config';
-import { usePresence } from '../../../realtime/use-campaign-stream';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { Token } from '../../atoms/Token/Token';
+import { setPreferredLanguage } from '~/i18n/config';
+import { usePresence } from '~/realtime/use-campaign-stream';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { Token } from '@atoms/Token/Token';
 import type { RailProps } from './Rail.models';
 import './Rail.styles.css';
 

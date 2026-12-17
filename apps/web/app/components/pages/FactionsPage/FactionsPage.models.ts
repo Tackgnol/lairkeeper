@@ -1,5 +1,5 @@
 import type { FactionAlignment } from '@wo/contracts';
-import type { CampaignLayoutContextData } from '../../../lib/campaign-layout';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 
 export interface FactionRowView {
   id: string;

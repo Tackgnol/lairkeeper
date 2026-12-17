@@ -7,13 +7,13 @@ import {
   type OnNodesChange,
 } from '@xyflow/react';
 import { useMemo, useState } from 'react';
-import { computeMapGeometry } from '../../../lib/dungeon-geometry/dungeon-geometry';
-import { MapGeometryContext } from '../../../lib/dungeon-geometry/map-geometry-context';
-import { DungeonCorridorEdge } from '../../molecules/DungeonCorridorEdge/DungeonCorridorEdge';
-import type { DungeonCorridorFlowEdge } from '../../molecules/DungeonCorridorEdge/DungeonCorridorEdge.models';
-import { DungeonMapControls } from '../../molecules/DungeonMapControls/DungeonMapControls';
-import { DungeonRoomNode } from '../../molecules/DungeonRoomNode/DungeonRoomNode';
-import type { DungeonRoomFlowNode } from '../../molecules/DungeonRoomNode/DungeonRoomNode.models';
+import { computeMapGeometry } from '~/lib/dungeon-geometry/dungeon-geometry';
+import { MapGeometryContext } from '~/lib/dungeon-geometry/map-geometry-context';
+import { DungeonCorridorEdge } from '@molecules/DungeonCorridorEdge/DungeonCorridorEdge';
+import type { DungeonCorridorFlowEdge } from '@molecules/DungeonCorridorEdge/DungeonCorridorEdge.models';
+import { DungeonMapControls } from '@molecules/DungeonMapControls/DungeonMapControls';
+import { DungeonRoomNode } from '@molecules/DungeonRoomNode/DungeonRoomNode';
+import type { DungeonRoomFlowNode } from '@molecules/DungeonRoomNode/DungeonRoomNode.models';
 import type { DungeonMapProps, RoomDragOverride } from './DungeonMap.models';
 import {
   applyPositionChanges,

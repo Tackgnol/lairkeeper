@@ -13,17 +13,17 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { FalloutPage } from '../components/pages/FalloutPage/FalloutPage';
-import type { CampaignLayoutContextData } from '../lib/campaign-layout';
-import { getAppContext, getCampaignAccess } from '../context';
-import { defineActions } from '../lib/define-action';
+import { FalloutPage } from '@pages/FalloutPage/FalloutPage';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { getAppContext, getCampaignAccess } from '~/context';
+import { defineActions } from '~/lib/define-action';
 import {
   pocketFalloutSchema,
   recordFalloutOutcomeSchema,
   rollFalloutSchema,
   rollRandomTableSchema,
   setFalloutReviewSchema,
-} from '../lib/route-schemas';
+} from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const ctx = context as Readonly<RouterContextProvider>;

@@ -3,9 +3,9 @@ import '@fontsource/alegreya-sans/500.css';
 import '@fontsource/alegreya-sans/700.css';
 import '@fontsource/grenze-gotisch/600.css';
 import '@fontsource/grenze-gotisch/700.css';
-import './styles/tokens.css';
-import './styles/base.css';
-import './i18n/config';
+import '~/styles/tokens.css';
+import '~/styles/base.css';
+import '~/i18n/config';
 
 import { useEffect } from 'react';
 import {
@@ -14,11 +14,11 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { RootErrorBoundary } from './components/templates/RootErrorBoundary/RootErrorBoundary';
-import { RootLayout } from './components/templates/RootLayout/RootLayout';
+import { RootErrorBoundary } from '@templates/RootErrorBoundary/RootErrorBoundary';
+import { RootLayout } from '@templates/RootLayout/RootLayout';
 import { getAppContext } from './context';
-import { restorePreferredLanguage } from './i18n/config';
-import { CsrfContext } from './lib/csrf';
+import { restorePreferredLanguage } from '~/i18n/config';
+import { CsrfContext } from '~/lib/csrf';
 
 export { RootLayout as Layout, RootErrorBoundary as ErrorBoundary };
 

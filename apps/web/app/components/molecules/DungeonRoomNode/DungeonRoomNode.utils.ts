@@ -3,10 +3,10 @@ import {
   ROOM_H,
   ROOM_W,
   WALL_GAP_DEPTH,
-} from '../../../lib/dungeon-geometry/dungeon-geometry.constants';
-import type { Doorway } from '../../../lib/dungeon-geometry/dungeon-geometry.models';
-import { inkRect } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+} from '~/lib/dungeon-geometry/dungeon-geometry.constants';
+import type { Doorway } from '~/lib/dungeon-geometry/dungeon-geometry.models';
+import { inkRect } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 import type { DoorwayMaskRect, RoomFrameState } from './DungeonRoomNode.models';
 
 const FRAME_INSET = 2;

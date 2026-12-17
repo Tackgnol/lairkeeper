@@ -1,5 +1,5 @@
-import { inkRect } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import { inkRect } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 import type { ButtonFrameSize, InkButtonVariant } from './InkButton.models';
 
 /** Return the SSR/default Rough.js frame dimensions for a button layout mode. */

@@ -6,8 +6,8 @@ import {
   FALLOUT_KIND,
   type FalloutKind,
   type FalloutTier,
-} from '../../../lib/fallout';
-import type { StageFigure } from '../../organisms/Stage/Stage.models';
+} from '~/lib/fallout';
+import type { StageFigure } from '@organisms/Stage/Stage.models';
 import type {
   FalloutPocketedCounts,
   FalloutPresentation,

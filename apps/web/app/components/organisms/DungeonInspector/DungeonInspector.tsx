@@ -2,16 +2,16 @@ import type { DungeonFeatureKind } from '@wo/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
-import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { InkSelect } from '../../atoms/InkSelect/InkSelect';
-import { Token } from '../../atoms/Token/Token';
-import { WriteInLine } from '../../atoms/WriteInLine/WriteInLine';
-import { DefensePicker } from '../../molecules/DefensePicker/DefensePicker';
-import { Field } from '../../molecules/Field/Field';
-import { RoomDefenseRow } from '../../molecules/RoomDefenseRow/RoomDefenseRow';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { InkSelect } from '@atoms/InkSelect/InkSelect';
+import { Token } from '@atoms/Token/Token';
+import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
+import { DefensePicker } from '@molecules/DefensePicker/DefensePicker';
+import { Field } from '@molecules/Field/Field';
+import { RoomDefenseRow } from '@molecules/RoomDefenseRow/RoomDefenseRow';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { DungeonInspectorProps } from './DungeonInspector.models';
 import {
   buildDefenseTierOptions,

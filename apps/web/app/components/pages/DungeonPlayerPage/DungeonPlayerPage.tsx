@@ -1,16 +1,16 @@
 import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { useDungeonRoomSelection } from '../../../hooks/use-dungeon-room-selection';
-import type { DungeonViewProps } from '../../../lib/dungeon';
-import { useGrimoireMoment } from '../../../lib/grimoire';
-import { PipTrack } from '../../molecules/PipTrack/PipTrack';
-import { DungeonInspector } from '../../organisms/DungeonInspector/DungeonInspector';
-import { DungeonMap } from '../../organisms/DungeonMap/DungeonMap';
-import { DungeonThemeRooms } from '../../organisms/DungeonThemeRooms/DungeonThemeRooms';
-import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
-import { AppShell } from '../../templates/AppShell/AppShell';
-import { DungeonTemplate } from '../../templates/DungeonTemplate/DungeonTemplate';
+import { useDungeonRoomSelection } from '~/hooks/use-dungeon-room-selection';
+import type { DungeonViewProps } from '~/lib/dungeon';
+import { useGrimoireMoment } from '~/lib/grimoire';
+import { PipTrack } from '@molecules/PipTrack/PipTrack';
+import { DungeonInspector } from '@organisms/DungeonInspector/DungeonInspector';
+import { DungeonMap } from '@organisms/DungeonMap/DungeonMap';
+import { DungeonThemeRooms } from '@organisms/DungeonThemeRooms/DungeonThemeRooms';
+import { GrimoireInfoMark } from '@organisms/GrimoireInfoMark/GrimoireInfoMark';
+import { AppShell } from '@templates/AppShell/AppShell';
+import { DungeonTemplate } from '@templates/DungeonTemplate/DungeonTemplate';
 
 /** Read-only player and table view of the dungeon map, theme rooms, and room inspector (WO-062). */
 export function DungeonPlayerPage({

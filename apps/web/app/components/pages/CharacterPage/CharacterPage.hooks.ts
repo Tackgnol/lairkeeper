@@ -5,8 +5,8 @@ import {
   formatActionFormula,
   type CharacterSheetView,
   type SelectedAction,
-} from '../../../lib/character-sheet';
-import { useIntentSubmit } from '../../../lib/use-intent-submit';
+} from '~/lib/character-sheet';
+import { useIntentSubmit } from '~/lib/use-intent-submit';
 
 /** Manage selected action, roll drawer, dark-heart toggle, pool calculation, and roll intent submission. */
 export function useCharacterRoll(

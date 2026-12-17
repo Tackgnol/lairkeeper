@@ -1,5 +1,5 @@
 import { RadioButton, RadioField } from 'react-aria-components';
-import { Portrait } from '../../atoms/Portrait/Portrait';
+import { Portrait } from '@atoms/Portrait/Portrait';
 import type { CallingCardProps } from './CallingCard.models';
 import './CallingCard.styles.css';
 

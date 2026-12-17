@@ -1,6 +1,6 @@
 import { useReducer } from 'react';
 import { useTranslation } from 'react-i18next';
-import { resolveRaceName } from '../../../lib/races';
+import { resolveRaceName } from '~/lib/races';
 import type { BuildDraftFields, BuildPageProps, BuildStep } from './BuildPage.models';
 import {
   BUILD_STEP,

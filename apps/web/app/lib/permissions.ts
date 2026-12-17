@@ -1,5 +1,5 @@
 import { ROLE, type EventVisibility, type Role } from '@wo/contracts';
-import type { CampaignAccess } from '../context';
+import type { CampaignAccess } from '~/context';
 
 /** Enforce a required campaign role; responds 404 (never 403) so campaign details do not leak. */
 export function requireRole(

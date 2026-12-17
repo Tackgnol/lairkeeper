@@ -8,11 +8,11 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { BuildPage } from '../components/pages/BuildPage/BuildPage';
-import type { CampaignLayoutContextData } from '../lib/campaign-layout';
-import { getAppContext } from '../context';
-import { defineActions } from '../lib/define-action';
-import { createCharacterSchema } from '../lib/route-schemas';
+import { BuildPage } from '@pages/BuildPage/BuildPage';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { getAppContext } from '~/context';
+import { defineActions } from '~/lib/define-action';
+import { createCharacterSchema } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const app = getAppContext(context as Readonly<RouterContextProvider>);

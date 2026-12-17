@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { WriteInLine } from '../../atoms/WriteInLine/WriteInLine';
-import { Field } from '../../molecules/Field/Field';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
+import { Field } from '@molecules/Field/Field';
 import { useJoinCampaign } from './JoinPage.hooks';
 import type { JoinPageProps } from './JoinPage.models';
 import './JoinPage.styles.css';

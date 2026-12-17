@@ -1,5 +1,5 @@
 import { ROLE } from '@wo/contracts';
-import { useViewMode } from '../../../lib/view-mode';
+import { useViewMode } from '~/lib/view-mode';
 import type { GmOnlyProps } from './GmOnly.models';
 
 /** Renders children exclusively when effectiveMode is ROLE.Gm (absent from HTML in table/player views). */

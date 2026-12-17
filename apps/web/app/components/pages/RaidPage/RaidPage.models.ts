@@ -1,5 +1,5 @@
-import type { RaidFactionItem, RaidPlanOption } from '../../../lib/raid-board';
-import type { CampaignLayoutContextData } from '../../../lib/campaign-layout';
+import type { RaidFactionItem, RaidPlanOption } from '~/lib/raid-board';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 
 export type { RaidFactionItem };
 export type RaidPlanRef = RaidPlanOption;

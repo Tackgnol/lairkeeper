@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
-import { artUrl, artWebpUrl } from '../../../lib/art-url';
-import { TOKEN_SIZE } from '../../../lib/sizes';
+import { artUrl, artWebpUrl } from '~/lib/art-url';
+import { TOKEN_SIZE } from '~/lib/sizes';
 import type { TokenProps } from './Token.models';
 import './Token.styles.css';
 

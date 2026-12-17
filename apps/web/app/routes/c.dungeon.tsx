@@ -15,12 +15,12 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { DungeonGmPage } from '../components/pages/DungeonGmPage/DungeonGmPage';
-import { DungeonPlayerPage } from '../components/pages/DungeonPlayerPage/DungeonPlayerPage';
-import type { CampaignLayoutContextData } from '../lib/campaign-layout';
-import { getAppContext } from '../context';
-import { defineActions } from '../lib/define-action';
-import type { DungeonThemeBuildStatus } from '../lib/dungeon';
+import { DungeonGmPage } from '@pages/DungeonGmPage/DungeonGmPage';
+import { DungeonPlayerPage } from '@pages/DungeonPlayerPage/DungeonPlayerPage';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { getAppContext } from '~/context';
+import { defineActions } from '~/lib/define-action';
+import type { DungeonThemeBuildStatus } from '~/lib/dungeon';
 import {
   addDungeonFeatureSchema,
   addDungeonRoomSchema,
@@ -28,8 +28,8 @@ import {
   moveDungeonRoomSchema,
   removeRoomLinkSchema,
   setDungeonTierSchema,
-} from '../lib/route-schemas';
-import { useViewMode } from '../lib/view-mode';
+} from '~/lib/route-schemas';
+import { useViewMode } from '~/lib/view-mode';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const app = getAppContext(context as Readonly<RouterContextProvider>);

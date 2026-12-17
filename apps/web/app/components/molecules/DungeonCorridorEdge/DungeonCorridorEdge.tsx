@@ -1,6 +1,6 @@
 import { BaseEdge, EdgeLabelRenderer, useInternalNode, type EdgeProps } from '@xyflow/react';
 import { Button } from 'react-aria-components';
-import { useCorridorGeometry } from '../../../lib/dungeon-geometry/map-geometry-context';
+import { useCorridorGeometry } from '~/lib/dungeon-geometry/map-geometry-context';
 import { useCorridorPlanFallback, useCorridorPlanWithGeometry } from './DungeonCorridorEdge.hooks';
 import type { DungeonCorridorFlowEdge } from './DungeonCorridorEdge.models';
 import './DungeonCorridorEdge.styles.css';

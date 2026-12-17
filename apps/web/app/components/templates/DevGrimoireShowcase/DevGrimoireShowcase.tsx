@@ -1,11 +1,11 @@
 import { ROLE } from '@wo/contracts';
 import { useState } from 'react';
-import { GrimoireEntryView } from '../../organisms/GrimoireEntryView/GrimoireEntryView';
-import { GrimoireInfoMark } from '../../organisms/GrimoireInfoMark/GrimoireInfoMark';
-import { GrimoirePanel } from '../../organisms/GrimoirePanel/GrimoirePanel';
-import { GrimoireSearch } from '../../organisms/GrimoireSearch/GrimoireSearch';
-import { GrimoireSheet } from '../../organisms/GrimoireSheet/GrimoireSheet';
-import { GrimoireTrigger } from '../../organisms/GrimoireTrigger/GrimoireTrigger';
+import { GrimoireEntryView } from '@organisms/GrimoireEntryView/GrimoireEntryView';
+import { GrimoireInfoMark } from '@organisms/GrimoireInfoMark/GrimoireInfoMark';
+import { GrimoirePanel } from '@organisms/GrimoirePanel/GrimoirePanel';
+import { GrimoireSearch } from '@organisms/GrimoireSearch/GrimoireSearch';
+import { GrimoireSheet } from '@organisms/GrimoireSheet/GrimoireSheet';
+import { GrimoireTrigger } from '@organisms/GrimoireTrigger/GrimoireTrigger';
 import { DEV_GM_AMBUSH_ENTRY, DEV_PLAYER_TRAP_ENTRY } from './DevGrimoireShowcase.utils';
 import './DevGrimoireShowcase.styles.css';
 

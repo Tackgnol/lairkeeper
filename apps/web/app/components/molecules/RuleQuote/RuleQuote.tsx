@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useInkSeed } from '../../../lib/ink/ink';
+import { useInkSeed } from '~/lib/ink/ink';
 import type { RuleQuoteProps } from './RuleQuote.models';
 import { buildRuleQuoteDivider } from './RuleQuote.utils';
 import './RuleQuote.styles.css';

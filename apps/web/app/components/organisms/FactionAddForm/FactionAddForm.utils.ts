@@ -4,7 +4,7 @@ import {
   type FactionAlignment,
   type FactionTier,
 } from '@wo/contracts';
-import type { InkSelectOption } from '../../atoms/InkSelect/InkSelect.models';
+import type { InkSelectOption } from '@atoms/InkSelect/InkSelect.models';
 
 export const DEFAULT_FACTION_ALIGNMENT: FactionAlignment = 'neutral';
 export const DEFAULT_FACTION_TIER: FactionTier = 2;

@@ -1,4 +1,4 @@
-import { Portrait } from '../../atoms/Portrait/Portrait';
+import { Portrait } from '@atoms/Portrait/Portrait';
 import type { DutyOwnerCellProps } from './DutyOwnerCell.models';
 import './DutyOwnerCell.styles.css';
 

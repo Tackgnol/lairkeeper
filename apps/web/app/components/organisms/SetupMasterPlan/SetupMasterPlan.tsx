@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
-import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { WriteInLine } from '../../atoms/WriteInLine/WriteInLine';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { SetupMasterPlanProps } from './SetupMasterPlan.models';
 import './SetupMasterPlan.styles.css';
 

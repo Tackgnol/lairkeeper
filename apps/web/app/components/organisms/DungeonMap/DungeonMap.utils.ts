@@ -1,8 +1,8 @@
 import type { Connection, NodeChangeset } from '@xyflow/react';
-import { ROOM_H, ROOM_W } from '../../../lib/dungeon-geometry/dungeon-geometry.constants';
-import type { CorridorLink, RoomBox } from '../../../lib/dungeon-geometry/dungeon-geometry.models';
-import type { DungeonCorridorFlowEdge } from '../../molecules/DungeonCorridorEdge/DungeonCorridorEdge.models';
-import type { DungeonRoomFlowNode } from '../../molecules/DungeonRoomNode/DungeonRoomNode.models';
+import { ROOM_H, ROOM_W } from '~/lib/dungeon-geometry/dungeon-geometry.constants';
+import type { CorridorLink, RoomBox } from '~/lib/dungeon-geometry/dungeon-geometry.models';
+import type { DungeonCorridorFlowEdge } from '@molecules/DungeonCorridorEdge/DungeonCorridorEdge.models';
+import type { DungeonRoomFlowNode } from '@molecules/DungeonRoomNode/DungeonRoomNode.models';
 import type {
   MapInvaderToken,
   MapLinkItem,

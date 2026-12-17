@@ -1,5 +1,5 @@
-import { inkLine } from '../../../lib/ink/ink';
-import type { InkPath } from '../../../lib/ink/ink.models';
+import { inkLine } from '~/lib/ink/ink';
+import type { InkPath } from '~/lib/ink/ink.models';
 import type { WriteInSizeVariant } from './WriteInLine.models';
 
 /** Build the Rough.js underline for WriteInLine in a 280×8 stretched viewBox. */

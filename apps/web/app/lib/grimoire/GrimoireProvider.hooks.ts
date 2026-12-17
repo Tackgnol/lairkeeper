@@ -4,7 +4,7 @@ import {
   loadGrimoire,
 } from '@wo/grimoire';
 import { type RefObject, useEffect, useState } from 'react';
-import { trackEvent } from '../analytics';
+import { trackEvent } from '~/lib/analytics';
 import type { GrimoireOpenVia } from './grimoire.models';
 import { isTextInputTarget } from './grimoire.utils';
 

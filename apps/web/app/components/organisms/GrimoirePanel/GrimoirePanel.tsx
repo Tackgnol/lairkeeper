@@ -1,12 +1,12 @@
 import { clsx } from 'clsx';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMeasuredFrameSize } from '../../../hooks/useMeasuredFrameSize';
-import { useResetScrollOnEntry } from '../../../hooks/useResetScrollOnEntry';
-import { useInkSeed } from '../../../lib/ink/ink';
-import { Icon } from '../../atoms/Icon/Icon';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { TickBox } from '../../atoms/TickBox/TickBox';
+import { useMeasuredFrameSize } from '~/hooks/useMeasuredFrameSize';
+import { useResetScrollOnEntry } from '~/hooks/useResetScrollOnEntry';
+import { useInkSeed } from '~/lib/ink/ink';
+import { Icon } from '@atoms/Icon/Icon';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { TickBox } from '@atoms/TickBox/TickBox';
 import type { GrimoirePanelProps } from './GrimoirePanel.models';
 import { buildGrimoirePanelEdge } from './GrimoirePanel.utils';
 import './GrimoirePanel.styles.css';

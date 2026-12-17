@@ -1,8 +1,8 @@
 import { clsx } from 'clsx';
 import { useRef } from 'react';
 import { Button } from 'react-aria-components';
-import { useMeasuredFrameSize } from '../../../hooks/useMeasuredFrameSize';
-import { useInkSeed } from '../../../lib/ink/ink';
+import { useMeasuredFrameSize } from '~/hooks/useMeasuredFrameSize';
+import { useInkSeed } from '~/lib/ink/ink';
 import type { InkButtonProps } from './InkButton.models';
 import { buildButtonFrame, defaultButtonFrameSize } from './InkButton.utils';
 import './InkButton.styles.css';

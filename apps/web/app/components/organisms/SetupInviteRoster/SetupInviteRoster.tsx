@@ -1,11 +1,11 @@
 import { ROLE } from '@wo/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Icon } from '../../atoms/Icon/Icon';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { Portrait } from '../../atoms/Portrait/Portrait';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+import { Icon } from '@atoms/Icon/Icon';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { Portrait } from '@atoms/Portrait/Portrait';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { SetupInviteRosterProps } from './SetupInviteRoster.models';
 import './SetupInviteRoster.styles.css';
 

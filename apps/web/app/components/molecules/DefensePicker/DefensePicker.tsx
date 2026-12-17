@@ -1,7 +1,7 @@
 import { DUNGEON_FEATURE_KINDS, featureTokenFor } from '@wo/contracts';
 import { useTranslation } from 'react-i18next';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { Token } from '../../atoms/Token/Token';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { Token } from '@atoms/Token/Token';
 import type { DefensePickerProps } from './DefensePicker.models';
 import './DefensePicker.styles.css';
 

@@ -1,7 +1,7 @@
 import { dieFaceFile } from '@wo/contracts';
 import { clsx } from 'clsx';
-import { artUrl, artWebpUrl } from '../../../lib/art-url';
-import { DIE_SIZE, KEPT_DIE_SCALE } from '../../../lib/sizes';
+import { artUrl, artWebpUrl } from '~/lib/art-url';
+import { DIE_SIZE, KEPT_DIE_SCALE } from '~/lib/sizes';
 import type { DieProps } from './Die.models';
 import './Die.styles.css';
 

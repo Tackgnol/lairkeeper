@@ -5,10 +5,10 @@ import {
   BLOWBACK_TIERS,
   CALAMITY_QUESTION_KEYS,
   FALLOUT_KIND,
-} from '../../../lib/fallout';
-import { TickBox } from '../../atoms/TickBox/TickBox';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+} from '~/lib/fallout';
+import { TickBox } from '@atoms/TickBox/TickBox';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { FalloutReviewPanelProps } from './FalloutReviewPanel.models';
 import './FalloutReviewPanel.styles.css';
 

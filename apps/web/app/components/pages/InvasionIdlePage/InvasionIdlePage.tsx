@@ -1,12 +1,12 @@
 import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
-import { useGrimoireMoment } from '../../../lib/grimoire';
-import { CsrfInput } from '../../atoms/CsrfInput/CsrfInput';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { GmOnly } from '../../organisms/GmOnly/GmOnly';
-import { ShowTableToggle } from '../../organisms/ShowTableToggle/ShowTableToggle';
-import { AppShell } from '../../templates/AppShell/AppShell';
+import { useGrimoireMoment } from '~/lib/grimoire';
+import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { GmOnly } from '@organisms/GmOnly/GmOnly';
+import { ShowTableToggle } from '@organisms/ShowTableToggle/ShowTableToggle';
+import { AppShell } from '@templates/AppShell/AppShell';
 import type { InvasionIdlePageProps } from './InvasionIdlePage.models';
 import './InvasionIdlePage.styles.css';
 

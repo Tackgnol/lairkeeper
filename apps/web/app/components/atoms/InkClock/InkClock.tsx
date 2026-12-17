@@ -1,8 +1,8 @@
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
 import { Button } from 'react-aria-components';
-import { useInkSeed } from '../../../lib/ink/ink';
-import { CLOCK_SIZE } from '../../../lib/sizes';
+import { useInkSeed } from '~/lib/ink/ink';
+import { CLOCK_SIZE } from '~/lib/sizes';
 import type { InkClockProps } from './InkClock.models';
 import { buildInkClock } from './InkClock.utils';
 import './InkClock.styles.css';

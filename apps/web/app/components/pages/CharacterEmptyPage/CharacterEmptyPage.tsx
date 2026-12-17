@@ -1,8 +1,8 @@
 import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { useGrimoireMoment } from '../../../lib/grimoire';
-import { AppShell } from '../../templates/AppShell/AppShell';
+import { useGrimoireMoment } from '~/lib/grimoire';
+import { AppShell } from '@templates/AppShell/AppShell';
 import type { CharacterEmptyPageProps } from './CharacterEmptyPage.models';
 import './CharacterEmptyPage.styles.css';
 

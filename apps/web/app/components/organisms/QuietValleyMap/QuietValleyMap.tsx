@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
-import { artUrl, artWebpUrl } from '../../../lib/art-url';
-import { Portrait } from '../../atoms/Portrait/Portrait';
+import { artUrl, artWebpUrl } from '~/lib/art-url';
+import { Portrait } from '@atoms/Portrait/Portrait';
 import type { QuietValleyMapProps } from './QuietValleyMap.models';
 import './QuietValleyMap.styles.css';
 

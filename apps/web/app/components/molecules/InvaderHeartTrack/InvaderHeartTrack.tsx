@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { InkHeart } from '../../atoms/InkHeart/InkHeart';
+import { InkHeart } from '@atoms/InkHeart/InkHeart';
 import type { InvaderHeartTrackProps } from './InvaderHeartTrack.models';
 import { heartSlashesAt } from './InvaderHeartTrack.utils';
 import './InvaderHeartTrack.styles.css';

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { Token } from '../../atoms/Token/Token';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { Token } from '@atoms/Token/Token';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { CharacterGearAndAbilitiesProps } from './CharacterGearAndAbilities.models';
 import { buildSupplyEntries } from './CharacterGearAndAbilities.utils';
 import './CharacterGearAndAbilities.styles.css';

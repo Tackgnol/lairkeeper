@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { WriteInLine } from '../../atoms/WriteInLine/WriteInLine';
-import { Field } from '../../molecules/Field/Field';
-import { CUSTOM_RACE_KEY, RACE_KEYS } from '../../../lib/races';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
+import { Field } from '@molecules/Field/Field';
+import { CUSTOM_RACE_KEY, RACE_KEYS } from '~/lib/races';
 import type { BuildIdentityStepProps } from './BuildIdentityStep.models';
 import './BuildIdentityStep.styles.css';
 

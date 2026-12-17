@@ -1,4 +1,4 @@
-import type { RaceKey } from '../../../lib/races';
+import type { RaceKey } from '~/lib/races';
 
 export interface BuildIdentityStepProps {
   name: string;

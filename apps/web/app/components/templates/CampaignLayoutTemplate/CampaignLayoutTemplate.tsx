@@ -1,11 +1,11 @@
 import { ROLE } from '@wo/contracts';
 import { useCallback, useMemo, useState } from 'react';
-import { GrimoireProvider } from '../../../lib/grimoire';
-import { ViewModeContext } from '../../../lib/view-mode';
+import { GrimoireProvider } from '~/lib/grimoire';
+import { ViewModeContext } from '~/lib/view-mode';
 import {
   PresenceContext,
   useCampaignStream,
-} from '../../../realtime/use-campaign-stream';
+} from '~/realtime/use-campaign-stream';
 import type { CampaignLayoutTemplateProps } from './CampaignLayoutTemplate.models';
 
 /** Provides ViewModeContext, GrimoireProvider, and mounts the single campaign SSE stream per WO-042 & WO-053. */

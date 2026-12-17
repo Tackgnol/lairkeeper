@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
-import { Portrait } from '../../atoms/Portrait/Portrait';
+import { Portrait } from '@atoms/Portrait/Portrait';
 import type { RaidPlanRowProps } from './RaidPlanRow.models';
 import './RaidPlanRow.styles.css';
 

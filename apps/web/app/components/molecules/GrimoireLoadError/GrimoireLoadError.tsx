@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { InkButton } from '../../atoms/InkButton/InkButton';
+import { InkButton } from '@atoms/InkButton/InkButton';
 import type { GrimoireLoadErrorProps } from './GrimoireLoadError.models';
 import './GrimoireLoadError.styles.css';
 

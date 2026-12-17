@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ViewModeContext } from '../../../lib/view-mode';
+import { ViewModeContext } from '~/lib/view-mode';
 import { GmOnly } from './GmOnly';
 
 afterEach(() => cleanup());

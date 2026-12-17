@@ -1,4 +1,4 @@
-import type { CallingHeroProps } from '../../molecules/CallingHero/CallingHero.models';
+import type { CallingHeroProps } from '@molecules/CallingHero/CallingHero.models';
 
 export interface BuildCallingItem extends CallingHeroProps {
   key: string;

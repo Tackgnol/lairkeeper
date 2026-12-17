@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
 import { CheckboxButton, CheckboxField } from 'react-aria-components';
-import { useInkSeed } from '../../../lib/ink/ink';
+import { useInkSeed } from '~/lib/ink/ink';
 import type { TickBoxProps } from './TickBox.models';
 import { buildTickBoxFrame } from './TickBox.utils';
 import './TickBox.styles.css';

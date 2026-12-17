@@ -1,9 +1,9 @@
 import { isAdventurerTakenOut } from '@wo/rules';
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { Portrait } from '../../atoms/Portrait/Portrait';
-import { InvaderHeartTrack } from '../../molecules/InvaderHeartTrack/InvaderHeartTrack';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { Portrait } from '@atoms/Portrait/Portrait';
+import { InvaderHeartTrack } from '@molecules/InvaderHeartTrack/InvaderHeartTrack';
 import type { InvasionPartyListProps } from './InvasionPartyList.models';
 import './InvasionPartyList.styles.css';
 

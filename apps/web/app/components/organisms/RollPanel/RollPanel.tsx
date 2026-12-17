@@ -2,10 +2,10 @@ import { ROLL_MODE, type RollMode } from '@wo/contracts';
 import { clsx } from 'clsx';
 import { useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { TickBox } from '../../atoms/TickBox/TickBox';
-import { DiceFaces } from '../../molecules/DiceFaces/DiceFaces';
-import { InkTabs } from '../../molecules/InkTabs/InkTabs';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { TickBox } from '@atoms/TickBox/TickBox';
+import { DiceFaces } from '@molecules/DiceFaces/DiceFaces';
+import { InkTabs } from '@molecules/InkTabs/InkTabs';
 import type { RollPanelProps } from './RollPanel.models';
 import {
   loadSavedRollMode,

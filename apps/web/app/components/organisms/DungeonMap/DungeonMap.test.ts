@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { ROOM_H, ROOM_W } from '../../../lib/dungeon-geometry/dungeon-geometry.constants';
+import { ROOM_H, ROOM_W } from '~/lib/dungeon-geometry/dungeon-geometry.constants';
 import { resolveNonOverlappingPosition } from './DungeonMap.utils';
 
 describe('DungeonMap resolveNonOverlappingPosition', () => {

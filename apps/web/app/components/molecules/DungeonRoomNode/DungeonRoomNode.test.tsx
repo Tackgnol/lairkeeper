@@ -7,10 +7,10 @@ import {
   ROOM_H,
   ROOM_W,
   WALL_GAP_DEPTH,
-} from '../../../lib/dungeon-geometry/dungeon-geometry.constants';
-import type { Doorway, MapGeometry } from '../../../lib/dungeon-geometry/dungeon-geometry.models';
-import { MapGeometryContext } from '../../../lib/dungeon-geometry/map-geometry-context';
-import { seedFrom } from '../../../lib/ink/ink';
+} from '~/lib/dungeon-geometry/dungeon-geometry.constants';
+import type { Doorway, MapGeometry } from '~/lib/dungeon-geometry/dungeon-geometry.models';
+import { MapGeometryContext } from '~/lib/dungeon-geometry/map-geometry-context';
+import { seedFrom } from '~/lib/ink/ink';
 import { DungeonRoomNode } from './DungeonRoomNode';
 import type { DungeonRoomFlowNode } from './DungeonRoomNode.models';
 import { buildRoomFrame } from './DungeonRoomNode.utils';

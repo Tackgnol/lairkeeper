@@ -2,7 +2,7 @@ import { createCampaign, createTestDb, type TestDbHandle } from '@wo/db';
 import { RouterContextProvider } from 'react-router';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { appContextKey, campaignAccessKey, type AppLoadContext } from '../context';
+import { appContextKey, campaignAccessKey, type AppLoadContext } from '~/context';
 import { defineActions } from './define-action';
 import { canSee, requireRole } from './permissions';
 

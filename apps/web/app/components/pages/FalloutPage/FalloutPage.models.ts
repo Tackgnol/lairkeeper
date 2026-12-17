@@ -1,7 +1,7 @@
 import type { RollResult } from '@wo/contracts';
-import type { FalloutKind, FalloutSeverity, FalloutTier } from '../../../lib/fallout';
-import type { StageFigure } from '../../organisms/Stage/Stage.models';
-import type { CampaignLayoutContextData } from '../../../lib/campaign-layout';
+import type { FalloutKind, FalloutSeverity, FalloutTier } from '~/lib/fallout';
+import type { StageFigure } from '@organisms/Stage/Stage.models';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 
 export interface FalloutPresentation {
   figures: StageFigure[];

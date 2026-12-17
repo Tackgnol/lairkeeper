@@ -1,4 +1,4 @@
-import { fetchWithSafeRetry } from '../../../lib/fetch-client';
+import { fetchWithSafeRetry } from '~/lib/fetch-client';
 import type { JoinFormAction, JoinFormState, JoinRequestOutcome } from './JoinPage.models';
 
 export const INITIAL_JOIN_STATE: JoinFormState = {

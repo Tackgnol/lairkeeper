@@ -1,7 +1,7 @@
 import type {
   DungeonInspectorFeature,
   DungeonInspectorOwner,
-} from '../components/organisms/DungeonInspector/DungeonInspector.models';
+} from '@organisms/DungeonInspector/DungeonInspector.models';
 import type { CampaignLayoutContextData } from './campaign-layout';
 
 export interface DungeonRoomDetail {

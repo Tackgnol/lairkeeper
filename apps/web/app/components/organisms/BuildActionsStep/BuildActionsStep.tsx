@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { PipTrack } from '../../molecules/PipTrack/PipTrack';
-import { RuledList } from '../../molecules/RuledList/RuledList';
-import { RuledRow } from '../../molecules/RuledRow/RuledRow';
+import { PipTrack } from '@molecules/PipTrack/PipTrack';
+import { RuledList } from '@molecules/RuledList/RuledList';
+import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { BuildActionsStepProps } from './BuildActionsStep.models';
 import {
   ALL_ACTION_KEYS,

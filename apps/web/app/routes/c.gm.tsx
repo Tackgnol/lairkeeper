@@ -16,11 +16,11 @@ import {
   type LoaderFunctionArgs,
   type RouterContextProvider,
 } from 'react-router';
-import { GmScreenPage } from '../components/pages/GmScreenPage/GmScreenPage';
-import type { CampaignLayoutContextData } from '../lib/campaign-layout';
-import { getAppContext, getCampaignAccess } from '../context';
-import { defineActions } from '../lib/define-action';
-import { requireRole } from '../lib/permissions';
+import { GmScreenPage } from '@pages/GmScreenPage/GmScreenPage';
+import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
+import { getAppContext, getCampaignAccess } from '~/context';
+import { defineActions } from '~/lib/define-action';
+import { requireRole } from '~/lib/permissions';
 import {
   addGmClockSchema,
   clockIdIntentSchema,
@@ -29,7 +29,7 @@ import {
   markReminderSchema,
   saveGmNoteSchema,
   togglePocketSchema,
-} from '../lib/route-schemas';
+} from '~/lib/route-schemas';
 
 const GM_REMINDER_KEYS = [
   'roll_imps_downtime',

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { InkButton } from '../../atoms/InkButton/InkButton';
-import { SearchBox } from '../../molecules/SearchBox/SearchBox';
+import { InkButton } from '@atoms/InkButton/InkButton';
+import { SearchBox } from '@molecules/SearchBox/SearchBox';
 import type { GrimoireSearchProps } from './GrimoireSearch.models';
 import './GrimoireSearch.styles.css';
 

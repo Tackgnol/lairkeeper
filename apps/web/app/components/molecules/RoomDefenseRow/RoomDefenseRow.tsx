@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Portrait } from '../../atoms/Portrait/Portrait';
-import { Token } from '../../atoms/Token/Token';
+import { Portrait } from '@atoms/Portrait/Portrait';
+import { Token } from '@atoms/Token/Token';
 import type { RoomDefenseRowProps } from './RoomDefenseRow.models';
 import './RoomDefenseRow.styles.css';
 

@@ -1,8 +1,8 @@
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
-import { Token } from '../../atoms/Token/Token';
-import { RuledList } from '../../molecules/RuledList/RuledList';
+import { Token } from '@atoms/Token/Token';
+import { RuledList } from '@molecules/RuledList/RuledList';
 import type { SetupThemePickerProps } from './SetupThemePicker.models';
 import './SetupThemePicker.styles.css';
 
