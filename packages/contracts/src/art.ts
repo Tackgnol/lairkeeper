@@ -10,6 +10,15 @@ export const DEFAULT_PORTRAIT: ArtFile = 'pc-grizzik.png';
 export const DEFAULT_RACE_TOKEN: ArtFile = 'tok-race-goblin.png';
 export const DEFAULT_ROOM_GLYPH: ArtFile = 'tok-room-guard.png';
 
+/** The implicit room every dungeon tier increase adds. */
+export const CREATURE_LAIR = {
+  roomKey: 'creature_lair',
+  name: 'Creature Lair',
+  kind: 'Creature lair',
+  effect: 'Attracts a new dungeon-tier creature during recovery if empty.',
+  glyphFile: 'tok-room-clair.png',
+} as const satisfies { glyphFile: ArtFile; [field: string]: string };
+
 // RULES-GAP R9: Hunter uses the bugbear portrait from the CC0 art set.
 export const CALLING_PORTRAITS = {
   brute: 'pc-brute.png',

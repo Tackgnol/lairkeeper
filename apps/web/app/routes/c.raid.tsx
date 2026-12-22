@@ -50,6 +50,7 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
       planKey: plan.planKey,
       goodLootSources: plan.goodLootSources,
       setupReady: board.setupReady,
+      hasSetOut: board.openRaid?.status === 'active',
     },
     factions: view.factions,
     plans: view.plans,

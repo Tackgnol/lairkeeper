@@ -8,13 +8,16 @@ import {
   castRaidVote,
   commit,
   createCampaign,
+  clocks,
   createTestDb,
   factions,
+  getCycle,
   getRaidBoard,
   NotFoundError,
   raids,
   raidVotes,
   resolveRaid,
+  rollAllFactions,
   RuleRefusedError,
   unlockRaidVote,
   updateRaidPlan,
@@ -218,6 +221,80 @@ describe('Raid lifecycle', () => {
       expect(await targetTier()).toBe(4);
       expect((await listRaids()).at(-1)).toMatchObject({ tierRaisePending: false });
       await expect(run('pillage', true)).rejects.toMatchObject({ code: 'pillageNeedsSetup' });
+    });
+
+    it('locks the kind once the raid has set out, so a failed pillage still uses up the setup', async () => {
+      await run('setup', true);
+      await take((turn) =>
+        updateRaidPlan(turn, { kind: 'pillage', targetFactionId: targetId, status: 'active' })
+      );
+      await expect(
+        take((turn) => updateRaidPlan(turn, { kind: 'ordinary' }))
+      ).rejects.toMatchObject({ code: 'raidAlreadySetOut' });
+      const tooLow = await addFaction(campaignId, 0);
+      await expect(
+        take((turn) => updateRaidPlan(turn, { targetFactionId: tooLow }))
+      ).rejects.toMatchObject({ code: 'pillageNeedsHigherTier' });
+
+      await take((turn) =>
+        resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 0, succeeded: false })
+      );
+      expect(await setupReady()).toBe(false);
+    });
+
+    it('can still resolve a pillage that set out before the dungeon tier caught up', async () => {
+      await run('setup', true);
+      await take((turn) =>
+        updateRaidPlan(turn, { kind: 'pillage', targetFactionId: targetId, status: 'active' })
+      );
+      await handle.db.update(campaigns).set({ dungeonTier: 4 }).where(eq(campaigns.id, campaignId));
+      await take((turn) =>
+        resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 0, succeeded: true })
+      );
+      expect(await targetTier()).toBe(3);
+    });
+
+    it('shows the lowered tier on the faction clock of the Cycle screen', async () => {
+      await handle.db.insert(clocks).values({
+        id: newId(),
+        campaignScopeId: campaignId,
+        name: 'Purge',
+        subtitle: 'Wardens, tier 4',
+        factionId: targetId,
+      });
+      await run('setup', true);
+      await run('pillage', true);
+      expect((await getCycle(handle.db, campaignId, true))?.clocks).toMatchObject([
+        { name: 'Purge', subtitle: 'Wardens, tier 3' },
+      ]);
+    });
+
+    it('does not deadlock with a faction roll that is still writing its events', async () => {
+      await run('setup', true);
+      await take((turn) => updateRaidPlan(turn, { kind: 'pillage', targetFactionId: targetId }));
+      let rolled = () => {};
+      const factionsUpdated = new Promise<void>((resolve) => (rolled = resolve));
+      const rolling = take((turn) =>
+        rollAllFactions(
+          {
+            ...turn,
+            emit: async (event) => {
+              rolled();
+              await new Promise((resolve) => setTimeout(resolve, 300));
+              return turn.emit(event);
+            },
+          },
+          async () => ({ dice: [5], kept: 5, keptIndex: 0, twoSixes: false })
+        )
+      );
+      await factionsUpdated;
+      await Promise.all([
+        rolling,
+        take((turn) =>
+          resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 0, succeeded: true })
+        ),
+      ]);
+      expect(await targetTier()).toBe(3);
     });
 
     it('refuses to set out on or resolve a pillage at or below the dungeon tier', async () => {

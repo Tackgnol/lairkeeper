@@ -3,7 +3,7 @@ import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
 import { useGrimoireMoment } from '~/lib/grimoire';
-import { availableRaidKinds, selectRaidChoices } from '~/lib/raid-choices';
+import { selectRaidChoices } from '~/lib/raid-choices';
 import { useIntentSubmit } from '~/lib/use-intent-submit';
 import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
 import { InkButton } from '@atoms/InkButton/InkButton';
@@ -18,6 +18,7 @@ import { RaidPlanSidebar } from '@organisms/RaidPlanSidebar/RaidPlanSidebar';
 import { AppShell } from '@templates/AppShell/AppShell';
 import { useRaidResolution } from './RaidPage.hooks';
 import type { RaidPageProps } from './RaidPage.models';
+import { availableRaidKinds } from './RaidPage.utils';
 import './RaidPage.styles.css';
 
 /** Plan a raid screen with Quiet Valley map, faction banner, goal/plan selector, talk-it-through prompts, loot dice, and blowback preview (WO-063). */
@@ -96,7 +97,7 @@ export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: 
               <InkSelect
                 id="raid-kind"
                 value={raid.kind}
-                isDisabled={!isGm}
+                isDisabled={!isGm || raid.hasSetOut}
                 onValueChange={(kind) => submitIntent({ intent: 'set-kind', kind })}
                 options={availableRaidKinds(raid).map((kind) => ({
                   value: kind,

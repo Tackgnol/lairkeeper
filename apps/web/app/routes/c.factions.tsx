@@ -38,8 +38,8 @@ export const action = defineActions({
   'roll-all': {
     role: ROLE.Gm,
     schema: emptyIntentSchema,
-    run: async ({ app, commitCtx, campaignId, access }) => {
-      await rollAllFactions(commitCtx, campaignId, access.memberId, app.roll);
+    run: async ({ app, turn }) => {
+      await rollAllFactions(turn, app.roll);
     },
   },
   'tick-clock': {

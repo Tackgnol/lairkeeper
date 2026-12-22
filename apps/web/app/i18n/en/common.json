@@ -503,7 +503,9 @@
     "raidVoteEmpty": "Choose a target or a plan before voting.",
     "cycleAlreadyBegun": "This campaign has already begun its first cycle.",
     "pillageNeedsSetup": "Pull off a setup raid before planning a pillaging raid.",
-    "pillageNeedsHigherTier": "A pillaging raid needs a target above your dungeon tier."
+    "pillageNeedsHigherTier": "A pillaging raid needs a target above your dungeon tier.",
+    "cycleStepStale": "The cycle has already moved on. Check the current step before finishing it.",
+    "raidAlreadySetOut": "The raid has already set out, so its kind can't change."
   },
   "errorPage": {
     "notFound": "Not found",

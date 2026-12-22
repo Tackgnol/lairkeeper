@@ -503,7 +503,9 @@
     "raidVoteEmpty": "Wybierz ofiarę lub plan, zanim zagłosujesz.",
     "cycleAlreadyBegun": "Ta kampania rozpoczęła już pierwszy cykl.",
     "pillageNeedsSetup": "Zanim zaplanujecie najazd łupieżczy, przeprowadźcie udany najazd przygotowawczy.",
-    "pillageNeedsHigherTier": "Najazd łupieżczy wymaga ofiary powyżej poziomu lochów."
+    "pillageNeedsHigherTier": "Najazd łupieżczy wymaga ofiary powyżej poziomu lochów.",
+    "cycleStepStale": "Cykl już się przesunął. Sprawdź bieżący krok, zanim go zakończysz.",
+    "raidAlreadySetOut": "Najazd już wyruszył, więc nie można zmienić jego rodzaju."
   },
   "errorPage": {
     "notFound": "Nie znaleziono",

@@ -3,7 +3,7 @@ import { factionRollPool, factionRollTicks, type RollPoolFn } from '@wo/rules';
 import { and, asc, desc, eq } from 'drizzle-orm';
 import type { Database } from '#client';
 import { campaigns, clocks, factions } from '#schema';
-import type { CommitContext } from '#tx';
+import type { CampaignTurn, CommitContext } from '#tx';
 
 const factionPublicColumns = {
   id: factions.id,
@@ -93,7 +93,6 @@ export async function addFaction(
     id: newId(),
     campaignScopeId: campaignId,
     name: input.clockName,
-    subtitle: `${input.name}, tier ${input.tier}`,
     size: 6,
     filled: 0,
     factionId,
@@ -108,15 +107,12 @@ export async function addFaction(
 }
 
 /** Roll every campaign faction's tier pool, tick matching faction clocks, and emit faction.rolled events. */
-export async function rollAllFactions(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  roll: RollPoolFn
-): Promise<void> {
+export async function rollAllFactions(turn: CampaignTurn, roll: RollPoolFn): Promise<void> {
+  const { tx, campaignId } = turn;
+  await turn.lockCampaign();
   const [factionRows, clockRows] = await Promise.all([
-    commitCtx.tx.select().from(factions).where(eq(factions.campaignId, campaignId)),
-    commitCtx.tx.select().from(clocks).where(eq(clocks.campaignScopeId, campaignId)),
+    tx.select().from(factions).where(eq(factions.campaignId, campaignId)),
+    tx.select().from(clocks).where(eq(clocks.campaignScopeId, campaignId)),
   ]);
   const clockByFaction = new Map(
     clockRows.filter((c) => c.factionId !== null).map((c) => [c.factionId!, c])
@@ -132,7 +128,7 @@ export async function rollAllFactions(
   await Promise.all(
     outcomes.map(async ({ fac, result, ticks }) => {
       const ops: Promise<unknown>[] = [
-        commitCtx.tx
+        tx
           .update(factions)
           .set({
             lastRollDice: result.dice,
@@ -145,7 +141,7 @@ export async function rollAllFactions(
       if (clock && ticks > 0) {
         const nextFilled = Math.min(clock.size, clock.filled + ticks);
         ops.push(
-          commitCtx.tx.update(clocks).set({ filled: nextFilled }).where(eq(clocks.id, clock.id))
+          tx.update(clocks).set({ filled: nextFilled }).where(eq(clocks.id, clock.id))
         );
       }
       await Promise.all(ops);
@@ -154,7 +150,7 @@ export async function rollAllFactions(
 
   await Promise.all(
     outcomes.map(({ fac, result, ticks }) =>
-      commitCtx.writeEvent(campaignId, actorMemberId, {
+      turn.emit({
         type: 'faction.rolled',
         visibility: 'all',
         payload: {

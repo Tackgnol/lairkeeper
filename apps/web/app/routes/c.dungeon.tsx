@@ -77,8 +77,8 @@ export const action = defineActions({
   'set-tier': {
     role: ROLE.Gm,
     schema: setDungeonTierSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await setDungeonTier(commitCtx, campaignId, access.memberId, input.tier);
+    run: async ({ input, turn }) => {
+      await setDungeonTier(turn, input.tier);
     },
   },
   'add-room': {
@@ -91,8 +91,8 @@ export const action = defineActions({
   'add-feature': {
     role: ROLE.Gm,
     schema: addDungeonFeatureSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await addDungeonFeature(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await addDungeonFeature(turn, input);
     },
   },
   'move-room': {

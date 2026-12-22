@@ -1,4 +1,10 @@
-import { DUTY_REQUEST_STATUS, newId, type CampaignId, type MemberId } from '@wo/contracts';
+import {
+  CREATURE_LAIR,
+  DUTY_REQUEST_STATUS,
+  newId,
+  type CampaignId,
+  type MemberId,
+} from '@wo/contracts';
 import {
   adventurers,
   campaigns,
@@ -390,7 +396,7 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
   const roomDefs = [
     { key: 'entrance', roomKey: 'entrance', name: 'Entrance', kind: 'Entrance', effect: 'Where every raid departs and every invasion begins.', x: 20, y: 200, width: 168, height: 104, tilt: -0.8, tier: 1, isBuilding: false, buildFilled: 0, buildSize: 0, traits: ['Dim', 'echoing'], glyph: 'tok-room-entrance.png' },
     { key: 'guard', roomKey: 'guard_post', name: 'Guard Post', kind: 'Room, tier 2', effect: 'Minions stationed here get +1d on defense rolls.', x: 244, y: 200, width: 168, height: 104, tilt: 0.6, tier: 2, isBuilding: false, buildFilled: 0, buildSize: 0, traits: ['Noisy', 'smelly'], glyph: 'tok-room-guard.png' },
-    { key: 'clair', roomKey: 'creature_lair', name: 'Creature Lair', kind: 'Creature lair', effect: 'Attracts a new dungeon-tier creature during recovery if empty.', x: 244, y: 32, width: 168, height: 104, tilt: -0.4, tier: 2, isBuilding: false, buildFilled: 0, buildSize: 0, traits: ['Cold', 'smelly'], glyph: 'tok-room-clair.png' },
+    { key: 'clair', roomKey: CREATURE_LAIR.roomKey, name: CREATURE_LAIR.name, kind: CREATURE_LAIR.kind, effect: CREATURE_LAIR.effect, x: 244, y: 32, width: 168, height: 104, tilt: -0.4, tier: 2, isBuilding: false, buildFilled: 0, buildSize: 0, traits: ['Cold', 'smelly'], glyph: CREATURE_LAIR.glyphFile },
     { key: 'prison', roomKey: 'prison', name: 'Prison', kind: 'Room, tier 2', effect: 'Holds up to 4 captives for ransom or torture.', x: 244, y: 368, width: 168, height: 104, tilt: 0.9, tier: 2, isBuilding: false, buildFilled: 0, buildSize: 0, traits: ['Dim', 'silent'], glyph: 'tok-room-prison.png' },
     { key: 'pit', roomKey: 'fighting_pit', name: 'Fighting Pit', kind: 'Stronghold room', effect: 'Minions train here; counts as a defense during invasions.', x: 468, y: 66, width: 168, height: 104, tilt: -0.6, tier: 2, isBuilding: false, buildFilled: 0, buildSize: 0, traits: ['Noisy', 'hot'], glyph: 'tok-room-pit.png' },
     { key: 'barracks', roomKey: 'barracks', name: 'Barracks', kind: 'Stronghold room', effect: 'Houses the Warband and arms them for battle.', x: 468, y: 334, width: 168, height: 104, tilt: 0.5, tier: 2, isBuilding: false, buildFilled: 0, buildSize: 0, traits: ['Cluttered', 'smelly'], glyph: 'tok-room-barracks.png' },
@@ -594,7 +600,6 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
       id: newId(),
       campaignScopeId: campaignId,
       name: f.clockName,
-      subtitle: `${f.shortName}, tier ${f.tier}`,
       size: f.clockSize,
       filled: f.clockFilled,
       factionId: id,

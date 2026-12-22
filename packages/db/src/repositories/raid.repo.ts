@@ -158,27 +158,31 @@ async function requireSetup(turn: CampaignTurn): Promise<void> {
   }
 }
 
-/** Load the raid's target, refusing a missing one or one this kind of raid may not hit. */
-async function requireTarget(
-  turn: CampaignTurn,
-  dungeonTier: number,
-  raid: { kind: RaidKind; targetFactionId: string | null }
-) {
-  if (!raid.targetFactionId) {
+async function requireTarget(turn: CampaignTurn, targetFactionId: string | null) {
+  if (!targetFactionId) {
     throw new RuleRefusedError('raidNeedsTarget', 'targetFactionId', 'Choose a target first');
   }
-  const target = await turn.require(factions, raid.targetFactionId);
-  if (raid.kind === RAID_KIND.Pillage) {
-    await requireSetup(turn);
-    if (!canPillage(dungeonTier, target.tier, true)) {
-      throw new RuleRefusedError(
-        'pillageNeedsHigherTier',
-        'targetFactionId',
-        'A pillage needs a target above the dungeon tier'
-      );
-    }
+  return turn.require(factions, targetFactionId);
+}
+
+/** Refuse a pillage with no setup raid waiting or too low a target; other kinds always pass. */
+async function requireKindAllowed(
+  turn: CampaignTurn,
+  kind: RaidKind,
+  dungeonTier: number,
+  targetTier: number
+): Promise<void> {
+  if (kind !== RAID_KIND.Pillage) {
+    return;
   }
-  return target;
+  await requireSetup(turn);
+  if (!canPillage(dungeonTier, targetTier, true)) {
+    throw new RuleRefusedError(
+      'pillageNeedsHigherTier',
+      'targetFactionId',
+      'A pillage needs a target above the dungeon tier'
+    );
+  }
 }
 
 /** Patch planning fields or launch status on the open raid and emit raid.planned. */
@@ -194,6 +198,9 @@ export async function updateRaidPlan(
   }
 ): Promise<void> {
   const { campaign, raid } = await ensureOpenRaid(turn);
+  if (patch.kind && patch.kind !== raid.kind && raid.status === 'active') {
+    throw new RuleRefusedError('raidAlreadySetOut', 'kind', 'The raid has already set out');
+  }
   if (patch.kind === RAID_KIND.Pillage) {
     await requireSetup(turn);
   }
@@ -201,8 +208,9 @@ export async function updateRaidPlan(
     await turn.require(factions, patch.targetFactionId);
   }
   const next = { ...raid, ...patch };
-  if (patch.status === 'active') {
-    await requireTarget(turn, campaign.dungeonTier, next);
+  if (next.status === 'active' && (patch.status || patch.targetFactionId)) {
+    const target = await requireTarget(turn, next.targetFactionId);
+    await requireKindAllowed(turn, next.kind, campaign.dungeonTier, target.tier);
   }
 
   await turn.tx.update(raids).set(patch).where(eq(raids.id, raid.id));
@@ -226,7 +234,11 @@ export async function resolveRaid(
   input: { adventurersTakenOut: number; goodLootGrabbed: number; succeeded: boolean }
 ): Promise<void> {
   const { campaign, raid } = await ensureOpenRaid(turn);
-  const target = await requireTarget(turn, campaign.dungeonTier, raid);
+  const target = await requireTarget(turn, raid.targetFactionId);
+  // A raid that has set out was allowed then; the dungeon tier rising since must not strand it.
+  if (raid.status !== 'active') {
+    await requireKindAllowed(turn, raid.kind, campaign.dungeonTier, target.tier);
+  }
   const pillaged = raid.kind === RAID_KIND.Pillage && input.succeeded;
   const { total: lootDice } = computeLootDice({
     dungeonTier: campaign.dungeonTier,

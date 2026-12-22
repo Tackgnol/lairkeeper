@@ -16,6 +16,7 @@ export interface RaidPageProps {
     planKey: string;
     goodLootSources: number;
     setupReady: boolean;
+    hasSetOut: boolean;
   };
   factions: readonly RaidFactionItem[];
   plans: readonly RaidPlanRef[];

@@ -32,6 +32,13 @@ export const pocketableSeveritySchema = z.enum([FALLOUT_SEVERITY.Major, FALLOUT_
 
 const attributeKeySchema = z.enum(['brains', 'muscles', 'guts']);
 
+// Cycle actions
+/** The step the GM was looking at, so a repeated click cannot finish the next one unseen. */
+export const shownCycleStepSchema = z.object({
+  cycleNumber: z.coerce.number().int().min(1),
+  step: z.coerce.number().int().min(0).max(11),
+});
+
 // Character actions
 export const setStressSchema = z.object({ delta: z.coerce.number().int().min(-6).max(6) });
 export const toggleHeartSchema = z.object({ hearts: z.coerce.number().int().min(0).max(3) });

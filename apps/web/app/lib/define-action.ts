@@ -112,16 +112,20 @@ export function defineActions<TSchemas extends Record<string, z.ZodType>>(defini
     try {
       const { result } = await commit(
         app.db,
-        async (commitCtx) =>
-          handler.run({
+        async (commitCtx) => {
+          const turn = campaignTurn(commitCtx, campaignId, verifiedAccess);
+          // Events lock the campaign last; taking it first gives every action one lock order, so none deadlock.
+          await turn.lockCampaign();
+          return handler.run({
             input: parsed.data,
             app,
             access: verifiedAccess,
-            turn: campaignTurn(commitCtx, campaignId, verifiedAccess),
+            turn,
             commitCtx,
             campaignId,
             params: args.params,
-          }),
+          });
+        },
         (cid, msg) => app.bus.publish(cid, msg)
       );
       // A redirect must be returned, not thrown: throwing inside run() rolls the transaction back.

@@ -91,6 +91,8 @@ export const REFUSAL_CODES = [
   'pillageNeedsHigherTier',
   'tooManyActionDots',
   'cycleAlreadyBegun',
+  'cycleStepStale',
+  'raidAlreadySetOut',
 ] as const;
 export type RefusalCode = (typeof REFUSAL_CODES)[number];
 

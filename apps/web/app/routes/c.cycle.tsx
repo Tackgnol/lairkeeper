@@ -16,7 +16,7 @@ import { CyclePage } from '@pages/CyclePage/CyclePage';
 import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '~/context';
 import { defineActions } from '~/lib/define-action';
-import { emptyIntentSchema } from '~/lib/route-schemas';
+import { emptyIntentSchema, shownCycleStepSchema } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const ctx = context as Readonly<RouterContextProvider>;
@@ -74,16 +74,16 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
 export const action = defineActions({
   'advance-step': {
     role: ROLE.Gm,
-    schema: emptyIntentSchema,
-    run: async ({ turn }) => {
-      await advanceCampaignCycleStep(turn);
+    schema: shownCycleStepSchema,
+    run: async ({ input, turn }) => {
+      await advanceCampaignCycleStep(turn, input);
     },
   },
   'revert-step': {
     role: ROLE.Gm,
-    schema: emptyIntentSchema,
-    run: async ({ commitCtx, campaignId, access }) => {
-      await revertCampaignCycleStep(commitCtx, campaignId, access.memberId);
+    schema: shownCycleStepSchema,
+    run: async ({ input, turn }) => {
+      await revertCampaignCycleStep(turn, input);
     },
   },
   'roll-imps': {
