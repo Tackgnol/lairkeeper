@@ -15,7 +15,7 @@ export function RaidPlanSidebar({
   targetTier,
   loot,
   goodLootSources,
-  setupCompleted,
+  setupReady,
   showVotes,
   isGm,
   onSelectPlan,
@@ -26,7 +26,7 @@ export function RaidPlanSidebar({
 }: RaidPlanSidebarProps) {
   const { t } = useTranslation();
   const selectedPlan = plans.find((p) => p.key === selectedPlanKey) ?? plans[0] ?? null;
-  const pillageReady = canPillage(dungeonTier, targetTier, setupCompleted);
+  const pillageReady = canPillage(dungeonTier, targetTier, setupReady);
 
   return (
     <aside className="wo-raid-sidebar">

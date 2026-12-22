@@ -5,5 +5,6 @@
 - **Missing**: a row that does not exist in this campaign, including one that belongs to another campaign (HTTP 404).
 - **Open raid**: the campaign's one raid that is not resolved yet. The first planning edit or vote after a raid is resolved opens the next one.
 - **Resolved raid**: a finished raid, kept as history and never edited again.
-- **Setup raid**: a raid that makes a later pillaging raid possible. It may target a different faction.
-- **Pillaging raid**: a raid against a faction above the dungeon's tier, which can raise the dungeon's tier.
+- **Ordinary raid**: a raid that neither opens the way for a pillage nor is one.
+- **Setup raid**: a raid that, when it succeeds, makes one later pillaging raid possible. It may target a different faction.
+- **Pillaging raid**: a raid against a faction above the dungeon's tier. Any attempt uses up the setup raid. Success drops the target a tier at once, and raises the dungeon's tier when the next Count Loot step is finished.

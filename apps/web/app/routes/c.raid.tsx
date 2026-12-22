@@ -22,6 +22,7 @@ import {
   resolveRaidSchema,
   setRaidGoalSchema,
   setRaidGoodLootSchema,
+  setRaidKindSchema,
   setRaidPlanSchema,
   setRaidTargetSchema,
 } from '~/lib/route-schemas';
@@ -43,11 +44,13 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
   return {
     raid: {
       id: board.openRaid?.id ?? null,
+      kind: plan.kind,
       targetFactionId: plan.targetFactionId,
       goal: plan.goal,
       planKey: plan.planKey,
       goodLootSources: plan.goodLootSources,
-      setupCompleted: board.setupCompleted,
+      setupReady: board.setupReady,
+      hasSetOut: board.openRaid?.status === 'active',
     },
     factions: view.factions,
     plans: view.plans,
@@ -57,6 +60,13 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
 }
 
 export const action = defineActions({
+  'set-kind': {
+    role: ROLE.Gm,
+    schema: setRaidKindSchema,
+    run: async ({ input, turn }) => {
+      await updateRaidPlan(turn, { kind: input.kind });
+    },
+  },
   'set-target': {
     role: ROLE.Gm,
     schema: setRaidTargetSchema,

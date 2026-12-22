@@ -11,7 +11,7 @@ export interface RaidPlanSidebarProps {
   targetTier: number;
   loot: LootDiceBreakdown;
   goodLootSources: number;
-  setupCompleted: boolean;
+  setupReady: boolean;
   showVotes: boolean;
   isGm: boolean;
   onSelectPlan: (planKey: string) => void;

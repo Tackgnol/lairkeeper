@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Form, useSubmit } from 'react-router';
 import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
 import { InkButton } from '@atoms/InkButton/InkButton';
+import { TickBox } from '@atoms/TickBox/TickBox';
 import { WriteInLine } from '@atoms/WriteInLine/WriteInLine';
 import { Field } from '@molecules/Field/Field';
 import type { ResolveRaidFormValues } from '~/lib/route-schemas';
@@ -42,6 +43,19 @@ export function RaidResolveForm({ form, lootTotal, goodLootSources }: RaidResolv
               {...field}
             />
           </Field>
+        )}
+      />
+      <Controller
+        control={form.control}
+        name="succeeded"
+        render={({ field }) => (
+          <TickBox
+            label={t('raid.succeeded')}
+            name={field.name}
+            value="true"
+            isSelected={field.value}
+            onChange={field.onChange}
+          />
         )}
       />
       <InkButton type="submit" variant="secondary" fullWidth>

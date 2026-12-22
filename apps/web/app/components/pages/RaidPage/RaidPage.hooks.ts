@@ -17,7 +17,7 @@ export function useRaidResolution(raid: {
 }) {
   const form = useForm<ResolveRaidFormInput, unknown, ResolveRaidFormValues>({
     resolver: zodResolver(resolveRaidFormSchema),
-    defaultValues: { adventurersTakenOut: 0 },
+    defaultValues: { adventurersTakenOut: 0, succeeded: false },
   });
   const { control, reset } = form;
   const adventurersTakenOut = useWatch({ control, name: 'adventurersTakenOut' });
@@ -33,7 +33,7 @@ export function useRaidResolution(raid: {
     targetFactionTier: raid.targetTier,
     goodLootSources: raid.goodLootSources,
     adventurersTakenOut:
-      resolveRaidFormSchema.safeParse({ adventurersTakenOut }).data?.adventurersTakenOut ?? 0,
+      resolveRaidFormSchema.shape.adventurersTakenOut.safeParse(adventurersTakenOut).data ?? 0,
   });
 
   return { form, loot };

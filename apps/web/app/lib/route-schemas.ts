@@ -1,6 +1,7 @@
 import {
   dungeonFeatureKindSchema,
   factionAlignmentSchema,
+  raidKindSchema,
   rollModeSchema,
 } from '@wo/contracts';
 import { CALLING_KEYS } from '@wo/rules';
@@ -30,6 +31,13 @@ export const falloutSeveritySchema = z.enum([
 export const pocketableSeveritySchema = z.enum([FALLOUT_SEVERITY.Major, FALLOUT_SEVERITY.Minor]);
 
 const attributeKeySchema = z.enum(['brains', 'muscles', 'guts']);
+
+// Cycle actions
+/** The step the GM was looking at, so a repeated click cannot finish the next one unseen. */
+export const shownCycleStepSchema = z.object({
+  cycleNumber: z.coerce.number().int().min(1),
+  step: z.coerce.number().int().min(0).max(11),
+});
 
 // Character actions
 export const setStressSchema = z.object({ delta: z.coerce.number().int().min(-6).max(6) });
@@ -180,6 +188,7 @@ export const addAdventurerSlashSchema = z.object({
 
 // Raid actions
 export const setRaidTargetSchema = z.object({ targetFactionId: z.string().min(1) });
+export const setRaidKindSchema = z.object({ kind: raidKindSchema });
 export const setRaidGoalSchema = z.object({ goal: z.string().min(1).max(200) });
 export const setRaidPlanSchema = z.object({ planKey: z.string().min(1) });
 export const setRaidGoodLootSchema = z.object({
@@ -188,9 +197,15 @@ export const setRaidGoodLootSchema = z.object({
 export const resolveRaidSchema = z.object({
   adventurersTakenOut: z.coerce.number().int().min(0).max(12),
   goodLootGrabbed: z.coerce.number().int().min(0).max(4),
+  succeeded: z
+    .string()
+    .optional()
+    .transform((value) => value === 'true'),
 });
-/** The part of a resolution the GM types in; good loot comes from the plan. */
-export const resolveRaidFormSchema = resolveRaidSchema.pick({ adventurersTakenOut: true });
+/** The part of a resolution the GM fills in; good loot comes from the plan. */
+export const resolveRaidFormSchema = resolveRaidSchema
+  .pick({ adventurersTakenOut: true })
+  .extend({ succeeded: z.boolean() });
 export const castRaidVoteSchema = z.object({
   targetFactionId: z.string().optional(),
   planKey: z.string().optional(),

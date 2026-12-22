@@ -1,4 +1,5 @@
 import {
+  CREATURE_LAIR,
   DEFAULT_ROOM_GLYPH,
   featureTokenFor,
   newId,
@@ -19,7 +20,7 @@ import {
   refRooms,
   roomLinks,
 } from '#schema';
-import type { CommitContext } from '#tx';
+import type { CampaignTurn, CommitContext } from '#tx';
 
 /** Load all data required for the Dungeon Builder screen (WO-062). */
 export async function getDungeon(db: Database, campaignId: string) {
@@ -74,20 +75,43 @@ export async function getDungeon(db: Database, campaignId: string) {
 export type DungeonScreenData = NonNullable<Awaited<ReturnType<typeof getDungeon>>>;
 
 /** Update the campaign's dungeon tier and emit dungeon.tier_changed. */
-export async function setDungeonTier(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  tier: number
-): Promise<void> {
-  await commitCtx.tx
+export async function setDungeonTier(turn: CampaignTurn, tier: number): Promise<void> {
+  await turn.tx
     .update(campaigns)
     .set({ dungeonTier: tier })
-    .where(eq(campaigns.id, campaignId));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
-    type: 'dungeon.tier_changed',
+    .where(eq(campaigns.id, turn.campaignId));
+  await turn.emit({ type: 'dungeon.tier_changed', visibility: 'all', payload: { tier } });
+}
+
+/** Raise the dungeon tier and add a creature lair of that tier, holding a creature on GM duty. */
+export async function growDungeon(turn: CampaignTurn, tier: number): Promise<void> {
+  await setDungeonTier(turn, tier);
+
+  const existing = await turn.tx
+    .select({ y: dungeonRooms.y, height: dungeonRooms.height })
+    .from(dungeonRooms)
+    .where(eq(dungeonRooms.campaignId, turn.campaignId));
+  const roomId = newId<RoomId>();
+  await turn.tx.insert(dungeonRooms).values({
+    ...CREATURE_LAIR,
+    id: roomId,
+    campaignId: turn.campaignId,
+    x: 240,
+    // Below every other room, since nobody is placing this one by hand.
+    y: Math.max(0, ...existing.map((room) => room.y + room.height + 60)),
+    tier,
+  });
+  await turn.emit({
+    type: 'dungeon.room_built',
     visibility: 'all',
-    payload: { tier },
+    payload: { roomId, roomKey: CREATURE_LAIR.roomKey, name: CREATURE_LAIR.name },
+  });
+  await addDungeonFeature(turn, {
+    roomId,
+    kind: 'creature',
+    tier,
+    description: `Newly arrived tier ${tier} creature.`,
+    dutyMemberId: turn.actor.memberId ?? undefined,
   });
 }
 
@@ -144,9 +168,7 @@ export async function addDungeonRoom(
 
 /** Add a lock, trap, trick, or creature defense to a dungeon room. */
 export async function addDungeonFeature(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: {
     roomId: string;
     kind: DungeonFeatureKind;
@@ -155,10 +177,14 @@ export async function addDungeonFeature(
     dutyMemberId?: string;
   }
 ): Promise<FeatureId> {
+  await turn.require(dungeonRooms, input.roomId);
+  if (input.dutyMemberId) {
+    await turn.require(members, input.dutyMemberId);
+  }
   const featureId = newId<FeatureId>();
-  await commitCtx.tx.insert(dungeonFeatures).values({
+  await turn.tx.insert(dungeonFeatures).values({
     id: featureId,
-    campaignId,
+    campaignId: turn.campaignId,
     roomId: input.roomId,
     kind: input.kind,
     tier: input.tier,
@@ -166,7 +192,7 @@ export async function addDungeonFeature(
     dutyMemberId: input.dutyMemberId || null,
     tokenFile: featureTokenFor(input.kind),
   });
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'dungeon.feature_added',
     visibility: 'all',
     payload: {

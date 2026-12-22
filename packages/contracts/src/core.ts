@@ -72,14 +72,27 @@ export const dutyRequestStatusSchema = z.enum([
 ]);
 export type DutyRequestStatus = z.infer<typeof dutyRequestStatusSchema>;
 
+export const RAID_KIND = {
+  Ordinary: 'ordinary',
+  Setup: 'setup',
+  Pillage: 'pillage',
+} as const;
+export const RAID_KINDS = [RAID_KIND.Ordinary, RAID_KIND.Setup, RAID_KIND.Pillage] as const;
+export const raidKindSchema = z.enum(RAID_KINDS);
+export type RaidKind = z.infer<typeof raidKindSchema>;
+
 /** Why the game rules refused a request; each code has an `errors.*` translation. */
 export const REFUSAL_CODES = [
   'raidNeedsTarget',
   'raidVoteEmpty',
   'raidVoteLocked',
   'raidVotingOff',
+  'pillageNeedsSetup',
+  'pillageNeedsHigherTier',
   'tooManyActionDots',
   'cycleAlreadyBegun',
+  'cycleStepStale',
+  'raidAlreadySetOut',
 ] as const;
 export type RefusalCode = (typeof REFUSAL_CODES)[number];
 

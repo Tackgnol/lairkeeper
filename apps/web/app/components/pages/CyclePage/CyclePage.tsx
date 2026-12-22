@@ -77,6 +77,8 @@ export function CyclePage({
             <Form method="post">
               <CsrfInput />
               <input type="hidden" name="intent" value="revert-step" />
+              <input type="hidden" name="cycleNumber" value={layout.cycleNumber} />
+              <input type="hidden" name="step" value={layout.currentCycleStep} />
               <InkButton type="submit" variant="secondary">
                 {t('cycle.backStep')}
               </InkButton>
@@ -84,6 +86,8 @@ export function CyclePage({
             <Form method="post">
               <CsrfInput />
               <input type="hidden" name="intent" value="advance-step" />
+              <input type="hidden" name="cycleNumber" value={layout.cycleNumber} />
+              <input type="hidden" name="step" value={layout.currentCycleStep} />
               <InkButton type="submit" variant="primary">
                 {t('cycle.finishStep', { step: currentStepLabel })}
               </InkButton>

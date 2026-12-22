@@ -14,6 +14,7 @@ import {
 import {
   dungeonFeatureKindSchema,
   eventVisibilitySchema,
+  raidKindSchema,
   rollPurposeSchema,
   rollResultSchema,
 } from '#core';
@@ -111,7 +112,7 @@ export const dungeonFeatureAddedPayloadSchema = z.object({
   featureId: featureIdSchema,
   roomId: roomIdSchema,
   kind: dungeonFeatureKindSchema,
-  tier: z.number().int().min(1).max(3),
+  tier: z.number().int().min(1).max(4),
   description: z.string().min(1),
 });
 
@@ -136,6 +137,7 @@ export const dungeonTierChangedPayloadSchema = z.object({
 
 export const raidPlannedPayloadSchema = z.object({
   raidId: raidIdSchema,
+  kind: raidKindSchema,
   targetFactionId: factionIdSchema.nullable(),
   goal: z.string().min(1),
   planKey: z.string().min(1),
@@ -155,6 +157,8 @@ export const raidResolvedPayloadSchema = z.object({
   lootDice: z.number().int().min(0),
   adventurersTakenOut: z.number().int().min(0),
   goodLootGrabbed: z.number().int().min(0),
+  kind: raidKindSchema,
+  succeeded: z.boolean(),
 });
 
 export const falloutReviewedPayloadSchema = z.object({

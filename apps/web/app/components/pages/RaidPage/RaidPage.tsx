@@ -18,6 +18,7 @@ import { RaidPlanSidebar } from '@organisms/RaidPlanSidebar/RaidPlanSidebar';
 import { AppShell } from '@templates/AppShell/AppShell';
 import { useRaidResolution } from './RaidPage.hooks';
 import type { RaidPageProps } from './RaidPage.models';
+import { availableRaidKinds } from './RaidPage.utils';
 import './RaidPage.styles.css';
 
 /** Plan a raid screen with Quiet Valley map, faction banner, goal/plan selector, talk-it-through prompts, loot dice, and blowback preview (WO-063). */
@@ -92,6 +93,19 @@ export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: 
           />
 
           <div className="wo-raid__target-row">
+            <Field id="raid-kind" label={t('raid.kind')}>
+              <InkSelect
+                id="raid-kind"
+                value={raid.kind}
+                isDisabled={!isGm || raid.hasSetOut}
+                onValueChange={(kind) => submitIntent({ intent: 'set-kind', kind })}
+                options={availableRaidKinds(raid).map((kind) => ({
+                  value: kind,
+                  label: t(`raid.kinds.${kind}`),
+                }))}
+              />
+            </Field>
+
             <Field id="raid-goal" label={t('raid.goal')}>
               <InkSelect
                 id="raid-goal"
@@ -130,7 +144,7 @@ export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: 
           targetTier={selectedFaction?.tier ?? 0}
           loot={loot}
           goodLootSources={raid.goodLootSources}
-          setupCompleted={raid.setupCompleted}
+          setupReady={raid.setupReady}
           showVotes={layout.playersVoteOnRaids}
           isGm={isGm}
           onSelectPlan={(planKey) => submitIntent({ intent: 'set-plan', planKey })}

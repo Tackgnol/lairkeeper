@@ -1,4 +1,5 @@
 import {
+  campaigns,
   createCampaign,
   createTestDb,
   getSetup,
@@ -72,6 +73,13 @@ describe('WO-032 & WO-033 permissions and defineActions', () => {
           throw new RuleRefusedError('raidNeedsTarget', 'targetFactionId', 'No target');
         },
       },
+      'check-lock': {
+        role: 'gm',
+        schema: z.object({}),
+        run: async () => ({
+          unlocked: await handle.db.select().from(campaigns).for('update', { skipLocked: true }),
+        }),
+      },
       missing: {
         role: 'gm',
         schema: z.object({}),
@@ -82,8 +90,8 @@ describe('WO-032 & WO-033 permissions and defineActions', () => {
       'change-and-leave': {
         role: 'gm',
         schema: z.object({}),
-        run: async ({ commitCtx, campaignId, access }) => {
-          await setDungeonTier(commitCtx, campaignId, access.memberId, 4);
+        run: async ({ turn }) => {
+          await setDungeonTier(turn, 4);
           return redirect('/elsewhere');
         },
       },
@@ -178,6 +186,9 @@ describe('WO-032 & WO-033 permissions and defineActions', () => {
       data: { ok: false, code: 'raidNeedsTarget' },
     });
     await expect(submit('missing')).rejects.toMatchObject({ status: 404 });
+
+    // The campaign is locked before the action's own work starts.
+    expect(await submit('check-lock')).toEqual({ ok: true, data: { unlocked: [] } });
 
     // A returned redirect must not roll back the work done before it.
     expect(await submit('change-and-leave')).toMatchObject({ status: 302 });

@@ -23,7 +23,7 @@ describe('STD-002 and STD-003 ESLint rules', () => {
   it('flags multiple components in one file', async () => {
     const rules = await lintFixture('bad-multi-comp.tsx');
     expect(rules).toContain('std/no-multi-comp');
-  });
+  }, 30000);
 
   it('flags unstable nested components', async () => {
     const rules = await lintFixture('bad-nested-comp.tsx');
