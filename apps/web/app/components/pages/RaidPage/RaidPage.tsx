@@ -12,6 +12,7 @@ import { Field } from '@molecules/Field/Field';
 import { GmOnly } from '@organisms/GmOnly/GmOnly';
 import { GrimoireInfoMark } from '@organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { QuietValleyMap } from '@organisms/QuietValleyMap/QuietValleyMap';
+import { RaidResolveForm } from '@organisms/RaidResolveForm/RaidResolveForm';
 import { RaidPlanSidebar } from '@organisms/RaidPlanSidebar/RaidPlanSidebar';
 import { AppShell } from '@templates/AppShell/AppShell';
 import type { RaidPageProps } from './RaidPage.models';
@@ -22,7 +23,7 @@ import './RaidPage.styles.css';
 export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: RaidPageProps) {
   const { t } = useTranslation();
   const { submitIntent } = useIntentSubmit();
-  const { selectedFaction, selectedPlan } = resolveRaidSelection({
+  const { selectedFaction, selectedPlan, targetTier } = resolveRaidSelection({
     raidTargetId: raid?.targetFactionId,
     raidPlanKey: raid?.planKey,
     factions,
@@ -32,7 +33,7 @@ export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: 
   const goodLoot = raid?.goodLootSources ?? 1;
   const loot = computeLootDice({
     dungeonTier: layout.dungeonTier,
-    targetFactionTier: selectedFaction?.tier ?? 0,
+    targetFactionTier: targetTier,
     goodLootSources: goodLoot,
     adventurersTakenOut: 0,
   });
@@ -132,7 +133,7 @@ export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: 
           plans={plans}
           selectedPlanKey={selectedPlan?.key ?? 'stealth'}
           dungeonTier={layout.dungeonTier}
-          targetTier={selectedFaction?.tier ?? 0}
+          targetTier={targetTier}
           goodLootSources={goodLoot}
           setupCompleted={raid?.setupCompleted ?? false}
           showVotes={layout.playersVoteOnRaids}
@@ -140,6 +141,14 @@ export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: 
           onSelectPlan={(planKey) => submitIntent({ intent: 'set-plan', planKey })}
           onGoodLootChange={(next) =>
             submitIntent({ intent: 'set-good-loot', goodLootSources: String(next) })
+          }
+          resolveForm={
+            <RaidResolveForm
+              key={raid?.id}
+              dungeonTier={layout.dungeonTier}
+              targetTier={targetTier}
+              goodLootSources={goodLoot}
+            />
           }
           lootInfoMark={<GrimoireInfoMark entryKey="loot-dice" entryTitle={t('raid.lootDice')} />}
           selectedPlanInfoMark={

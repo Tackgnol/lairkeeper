@@ -30,15 +30,15 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
     ? await getCharacterForMember(app.db, campaignId, access.memberId)
     : null;
   const mine = board.votes.find((v) => v.memberId === access.memberId);
+  const raid = board.raid?.status === 'resolved' ? null : board.raid;
   const view = mapRaidBoardView(board);
 
   return {
-    raidId: board.raid?.id ?? null,
     factions: view.factions,
     plans: view.plans,
     myVote: {
-      targetFactionId: mine?.targetFactionId ?? board.raid?.targetFactionId ?? null,
-      planKey: mine?.planKey ?? board.raid?.planKey ?? 'stealth',
+      targetFactionId: mine?.targetFactionId ?? raid?.targetFactionId ?? null,
+      planKey: mine?.planKey ?? raid?.planKey ?? 'stealth',
       locked: mine?.locked ?? false,
     },
     voteCounts: view.voteSummary,
@@ -50,24 +50,15 @@ export const action = defineActions({
   'cast-vote': {
     role: ROLE.Player,
     schema: castRaidVoteSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      if (!access.memberId) {
-        return;
-      }
-      await castRaidVote(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await castRaidVote(turn, input);
     },
   },
   'lock-vote': {
     role: ROLE.Player,
     schema: lockRaidVoteSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      if (!access.memberId) {
-        return;
-      }
-      await lockRaidVote(commitCtx, campaignId, access.memberId, {
-        raidId: input.raidId,
-        locked: input.locked === 'true',
-      });
+    run: async ({ input, turn }) => {
+      await lockRaidVote(turn, input.locked === 'true');
     },
   },
 });

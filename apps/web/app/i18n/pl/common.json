@@ -178,6 +178,7 @@
     "resolveTitle": "Rozstrzygnij najazd",
     "resolveAction": "Zakończ najazd",
     "resolveWithLoot": "Zakończ najazd ({{total}}k łupu)",
+    "adventurersTakenOut": "Wyeliminowani poszukiwacze przygód",
     "voteTitle": "Planuj najazd",
     "whereStrike": "Gdzie uderzamy?",
     "howStrike": "W jaki sposób?",
@@ -189,7 +190,6 @@
     "votesLockedSuffix": " · zatwierdzone głosy: {{locked}} z {{total}}",
     "voteProgress": "Cykl {{cycle}} · zagłosowało {{locked}} z {{total}}",
     "votingDisabled": "Głosowanie nad najazdami jest wyłączone przez MG. Zaplanujcie najazd wspólnie przy stole.",
-    "noActiveRaid": "Żaden najazd nie jest jeszcze otwarty do głosowania. MG uruchamia go z ekranu Najazdów.",
     "targetVoteLoot": "Głosy: {{votes}} z {{total}} · {{loot}}k łupu przy wygranej",
     "planDetailsHint": "{{desc}} Szczegóły ustalcie przy stole."
   },
@@ -485,5 +485,11 @@
       "hideout": "Hideout",
       "temple": "Temple"
     }
+  },
+  "errors": {
+    "invalidInput": "Zmiana nie została zapisana. Sprawdź wpisane dane i spróbuj ponownie.",
+    "unknownIntent": "Ta akcja jest niedostępna. Odśwież stronę i spróbuj ponownie.",
+    "raidNeedsTarget": "Wybierz ofiarę przed rozstrzygnięciem najazdu.",
+    "raidVoteLocked": "Odblokuj swój głos, zanim go zmienisz."
   }
 }

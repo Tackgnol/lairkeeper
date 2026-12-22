@@ -14,6 +14,7 @@ export interface RaidPlanSidebarProps {
   isGm: boolean;
   onSelectPlan: (planKey: string) => void;
   onGoodLootChange: (nextCount: number) => void;
+  resolveForm?: ReactNode;
   lootInfoMark?: ReactNode;
   selectedPlanInfoMark?: ReactNode;
 }

@@ -43,7 +43,7 @@ export const action = defineActions({
         vileFriend: input.vileFriend,
         actionRatings,
       });
-      throw redirect(`/c/${campaignId}/me`);
+      return redirect(`/c/${campaignId}/me`);
     },
   },
 });

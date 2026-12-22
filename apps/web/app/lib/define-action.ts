@@ -1,6 +1,13 @@
 import type { ROLE } from '@wo/contracts';
-import { commit, type CommitContext } from '@wo/db';
-import type { ActionFunctionArgs, RouterContextProvider } from 'react-router';
+import {
+  campaignTurn,
+  commit,
+  NotFoundError,
+  RuleRefusedError,
+  type CampaignTurn,
+  type CommitContext,
+} from '@wo/db';
+import { data, type ActionFunctionArgs, type RouterContextProvider } from 'react-router';
 import { z } from 'zod';
 import {
   getAppContext,
@@ -14,6 +21,8 @@ export type ActionErrorResult = {
   ok: false;
   field: string;
   message: string;
+  /** Suffix of the `errors.*` translation shown to the user. */
+  code: string;
 };
 
 export type ActionSuccessResult<T = unknown> = {
@@ -30,6 +39,8 @@ export interface ActionDefinition<TSchema extends z.ZodType, TResult = unknown> 
     input: z.infer<TSchema>;
     app: AppLoadContext;
     access: CampaignAccess;
+    turn: CampaignTurn;
+    /** Being replaced by `turn`; removed once every mutation takes a CampaignTurn. */
     commitCtx: CommitContext;
     campaignId: string;
     params: Record<string, string | undefined>;
@@ -55,11 +66,15 @@ export function formDataToObject(formData: FormData): Record<string, unknown> {
   return out;
 }
 
+function failure(status: 400 | 422, error: Omit<ActionErrorResult, 'ok'>) {
+  return data<ActionErrorResult>({ ok: false, ...error }, { status });
+}
+
 /** Build a route action dispatched by `intent` with role enforcement, Zod validation, and commit(). */
 export function defineActions<TSchemas extends Record<string, z.ZodType>>(definitions: {
   [K in keyof TSchemas]: ActionDefinition<TSchemas[K], unknown>;
 }) {
-  return async function routeAction(args: ActionFunctionArgs): Promise<ActionResult<unknown>> {
+  return async function routeAction(args: ActionFunctionArgs) {
     const context = args.context as Readonly<RouterContextProvider>;
     const app = getAppContext(context);
     const campaignId = args.params.campaignId;
@@ -82,7 +97,11 @@ export function defineActions<TSchemas extends Record<string, z.ZodType>>(defini
       definitions as Record<string, ActionDefinition<z.ZodType, unknown> | undefined>
     )[intent];
     if (!handler) {
-      return { ok: false, field: 'intent', message: 'Unknown action intent' };
+      return failure(400, {
+        field: 'intent',
+        message: 'Unknown action intent',
+        code: 'unknownIntent',
+      });
     }
 
     const verifiedAccess = requireRole(access, handler.role);
@@ -90,30 +109,47 @@ export function defineActions<TSchemas extends Record<string, z.ZodType>>(defini
     if (!parsed.success) {
       const firstIssue = parsed.error.issues[0];
       const field = firstIssue?.path[0] ? String(firstIssue.path[0]) : 'form';
-      return {
-        ok: false,
+      return failure(422, {
         field,
         message: firstIssue?.message ?? 'Invalid input',
-      };
+        code: 'invalidInput',
+      });
     }
 
-    const { result } = await commit(
-      app.db,
-      async (commitCtx) =>
-        handler.run({
-          input: parsed.data,
-          app,
-          access: verifiedAccess,
-          commitCtx,
-          campaignId,
-          params: args.params,
-        }),
-      (cid, msg) => app.bus.publish(cid, msg)
-    );
-
-    if (result === undefined) {
-      return { ok: true };
+    try {
+      const { result } = await commit(
+        app.db,
+        async (commitCtx) =>
+          handler.run({
+            input: parsed.data,
+            app,
+            access: verifiedAccess,
+            turn: campaignTurn(commitCtx, campaignId, verifiedAccess),
+            commitCtx,
+            campaignId,
+            params: args.params,
+          }),
+        (cid, msg) => app.bus.publish(cid, msg)
+      );
+      // A redirect must be returned, not thrown: throwing inside run() rolls the transaction back.
+      if (result instanceof Response) {
+        return result;
+      }
+      const success: ActionSuccessResult =
+        result === undefined ? { ok: true } : { ok: true, data: result };
+      return success;
+    } catch (error) {
+      if (error instanceof NotFoundError) {
+        throw new Response('Not found', { status: 404 });
+      }
+      if (error instanceof RuleRefusedError) {
+        return failure(422, {
+          field: error.field,
+          message: error.message,
+          code: error.code,
+        });
+      }
+      throw error;
     }
-    return { ok: true, data: result };
   };
 }

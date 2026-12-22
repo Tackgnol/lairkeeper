@@ -5,6 +5,7 @@ import { GrimoirePanel } from '@organisms/GrimoirePanel/GrimoirePanel';
 import { GrimoireSearch } from '@organisms/GrimoireSearch/GrimoireSearch';
 import { GrimoireSheet } from '@organisms/GrimoireSheet/GrimoireSheet';
 import { GrimoireTrigger } from '@organisms/GrimoireTrigger/GrimoireTrigger';
+import { IntentErrorNotice } from '@organisms/IntentErrorNotice/IntentErrorNotice';
 import { PlayerTabs } from '@organisms/PlayerTabs/PlayerTabs';
 import { Rail } from '@organisms/Rail/Rail';
 import { useAppShellNav, useGrimoireView } from './AppShell.hooks';
@@ -56,7 +57,10 @@ export function AppShell({
           </div>
         )}
 
-        <main className="wo-app-shell__measure wo-app-shell__main">{children}</main>
+        <main className="wo-app-shell__measure wo-app-shell__main">
+          <IntentErrorNotice />
+          {children}
+        </main>
 
         {footer ? (
           <div className="wo-app-shell__footer">

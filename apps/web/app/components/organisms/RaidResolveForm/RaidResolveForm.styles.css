@@ -1,0 +1,5 @@
+.wo-raid-resolve {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

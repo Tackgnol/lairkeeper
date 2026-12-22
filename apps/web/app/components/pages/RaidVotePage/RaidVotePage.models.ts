@@ -3,7 +3,6 @@ import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 
 export interface RaidVotePageProps {
   layout: CampaignLayoutContextData;
-  raidId: string | null;
   factions: readonly RaidFactionItem[];
   plans: readonly RaidPlanOption[];
   myVote: { targetFactionId: string | null; planKey: string | null; locked: boolean };

@@ -174,14 +174,10 @@ export const resolveRaidSchema = z.object({
   goodLootGrabbed: z.coerce.number().int().min(0).max(4),
 });
 export const castRaidVoteSchema = z.object({
-  raidId: z.string().min(1),
   targetFactionId: z.string().optional(),
   planKey: z.string().optional(),
 });
-export const lockRaidVoteSchema = z.object({
-  raidId: z.string().min(1),
-  locked: z.string(),
-});
+export const lockRaidVoteSchema = z.object({ locked: z.string() });
 
 // Setup actions
 export const setCampaignNameSchema = z.object({ name: z.string().trim().min(1).max(80) });

@@ -56,47 +56,43 @@ export const action = defineActions({
   'set-target': {
     role: ROLE.Gm,
     schema: setRaidTargetSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await updateRaidPlan(commitCtx, campaignId, access.memberId, {
-        targetFactionId: input.targetFactionId,
-      });
+    run: async ({ input, turn }) => {
+      await updateRaidPlan(turn, { targetFactionId: input.targetFactionId });
     },
   },
   'set-goal': {
     role: ROLE.Gm,
     schema: setRaidGoalSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await updateRaidPlan(commitCtx, campaignId, access.memberId, { goal: input.goal });
+    run: async ({ input, turn }) => {
+      await updateRaidPlan(turn, { goal: input.goal });
     },
   },
   'set-plan': {
     role: ROLE.Gm,
     schema: setRaidPlanSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await updateRaidPlan(commitCtx, campaignId, access.memberId, { planKey: input.planKey });
+    run: async ({ input, turn }) => {
+      await updateRaidPlan(turn, { planKey: input.planKey });
     },
   },
   'set-good-loot': {
     role: ROLE.Gm,
     schema: setRaidGoodLootSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await updateRaidPlan(commitCtx, campaignId, access.memberId, {
-        goodLootSources: input.goodLootSources,
-      });
+    run: async ({ input, turn }) => {
+      await updateRaidPlan(turn, { goodLootSources: input.goodLootSources });
     },
   },
   'set-out': {
     role: ROLE.Gm,
     schema: emptyIntentSchema,
-    run: async ({ commitCtx, campaignId, access }) => {
-      await updateRaidPlan(commitCtx, campaignId, access.memberId, { status: 'active' });
+    run: async ({ turn }) => {
+      await updateRaidPlan(turn, { status: 'active' });
     },
   },
   'resolve-raid': {
     role: ROLE.Gm,
     schema: resolveRaidSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await resolveRaid(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await resolveRaid(turn, input);
     },
   },
 });

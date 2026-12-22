@@ -1,8 +1,5 @@
 import { canPillage, computeLootDice } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
-import { Form } from 'react-router';
-import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
-import { InkButton } from '@atoms/InkButton/InkButton';
 import { BlowbackReviewTable } from '@molecules/BlowbackReviewTable/BlowbackReviewTable';
 import { LootDiceCard } from '@molecules/LootDiceCard/LootDiceCard';
 import { RaidPlanRow } from '@molecules/RaidPlanRow/RaidPlanRow';
@@ -22,6 +19,7 @@ export function RaidPlanSidebar({
   isGm,
   onSelectPlan,
   onGoodLootChange,
+  resolveForm,
   lootInfoMark,
   selectedPlanInfoMark,
 }: RaidPlanSidebarProps) {
@@ -87,17 +85,7 @@ export function RaidPlanSidebar({
         />
       ) : null}
 
-      {isGm ? (
-        <Form method="post">
-          <CsrfInput />
-          <input type="hidden" name="intent" value="resolve-raid" />
-          <input type="hidden" name="adventurersTakenOut" value="0" />
-          <input type="hidden" name="goodLootGrabbed" value={String(goodLootSources)} />
-          <InkButton type="submit" variant="secondary" fullWidth>
-            {t('raid.resolveWithLoot', { total: loot.total })}
-          </InkButton>
-        </Form>
-      ) : null}
+      {isGm ? resolveForm : null}
     </aside>
   );
 }

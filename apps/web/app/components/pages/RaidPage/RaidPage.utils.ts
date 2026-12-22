@@ -8,8 +8,8 @@ export function resolveRaidSelection(params: {
   plans: readonly RaidPlanRef[];
 }) {
   const selectedFaction =
-    params.factions.find((f) => f.id === params.raidTargetId) ?? params.factions[0] ?? null;
+    params.factions.find((f) => f.id === params.raidTargetId) ?? null;
   const selectedPlan =
     params.plans.find((p) => p.key === params.raidPlanKey) ?? params.plans[0] ?? null;
-  return { selectedFaction, selectedPlan };
+  return { selectedFaction, selectedPlan, targetTier: selectedFaction?.tier ?? 0 };
 }

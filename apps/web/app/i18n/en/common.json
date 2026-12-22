@@ -178,6 +178,7 @@
     "resolveTitle": "Resolve raid",
     "resolveAction": "Resolve raid",
     "resolveWithLoot": "Resolve raid ({{total}}d loot)",
+    "adventurersTakenOut": "Adventurers taken out",
     "voteTitle": "Plan a raid",
     "whereStrike": "Where do we strike?",
     "howStrike": "How?",
@@ -189,7 +190,6 @@
     "votesLockedSuffix": " · {{locked}} of {{total}} votes locked",
     "voteProgress": "Cycle {{cycle}} · {{locked}} of {{total}} have voted",
     "votingDisabled": "Raid voting is currently turned off by the GM. Plan the raid together at the table.",
-    "noActiveRaid": "No raid is open for voting yet. The GM starts the raid from the Raids screen.",
     "targetVoteLoot": "{{votes}} of {{total}} votes · {{loot}}d loot if it wins",
     "planDetailsHint": "{{desc}} Settle the details at the table."
   },
@@ -485,5 +485,11 @@
       "hideout": "Hideout",
       "temple": "Temple"
     }
+  },
+  "errors": {
+    "invalidInput": "That change wasn't saved. Check what you entered and try again.",
+    "unknownIntent": "That action isn't available. Reload the page and try again.",
+    "raidNeedsTarget": "Choose a target before resolving the raid.",
+    "raidVoteLocked": "Unlock your vote before changing it."
   }
 }
