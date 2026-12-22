@@ -7,6 +7,7 @@ import './DutyActionsCell.styles.css';
 export function DutyActionsCell({
   pool,
   canAskPlayer,
+  isAwaitingRoll,
   onRequestDuty,
   onGmRollDuty,
 }: DutyActionsCellProps) {
@@ -14,7 +15,8 @@ export function DutyActionsCell({
 
   return (
     <div className="wo-duty-actions">
-      {canAskPlayer ? (
+      {isAwaitingRoll ? <span className="wo-subtitle">{t('invasion.awaitingRoll')}</span> : null}
+      {canAskPlayer && !isAwaitingRoll ? (
         <InkButton variant="secondary" onPress={onRequestDuty}>
           {t('invasion.askToRoll')}
         </InkButton>

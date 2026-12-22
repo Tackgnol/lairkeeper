@@ -168,17 +168,9 @@ export const moveInvasionSchema = z.object({
   invasionId: z.string().min(1),
   toRoomId: z.string().min(1),
 });
-export const requestInvasionDutySchema = z.object({
+export const invasionDutySchema = z.object({
   invasionId: z.string().min(1),
   featureId: z.string().min(1),
-  roomId: z.string().min(1),
-  memberId: z.string().min(1),
-  pool: z.coerce.number().int().min(0).max(6),
-});
-export const gmRollInvasionDutySchema = z.object({
-  invasionId: z.string().min(1),
-  featureId: z.string().min(1),
-  pool: z.coerce.number().int().min(0).max(6),
 });
 export const addAdventurerSlashSchema = z.object({
   invasionId: z.string().min(1),

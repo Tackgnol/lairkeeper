@@ -298,7 +298,8 @@
       "tier": "Tier",
       "rolledBy": "Rolled by",
       "roll": "Roll"
-    }
+    },
+    "awaitingRoll": "Waiting for the roll"
   },
   "factions": {
     "title": "The Quiet Valley",
@@ -505,7 +506,12 @@
     "pillageNeedsSetup": "Pull off a setup raid before planning a pillaging raid.",
     "pillageNeedsHigherTier": "A pillaging raid needs a target above your dungeon tier.",
     "cycleStepStale": "The cycle has already moved on. Check the current step before finishing it.",
-    "raidAlreadySetOut": "The raid has already set out, so its kind can't change."
+    "raidAlreadySetOut": "The raid has already set out, so its kind can't change.",
+    "invasionUnderway": "An invasion is already underway. End it before starting another.",
+    "invasionOver": "This invasion is over.",
+    "dungeonHasNoRooms": "Draw a room before starting an invasion.",
+    "roomNotConnected": "The party can only move into a connected room.",
+    "defenseHasNoOwner": "Nobody has this defense as their duty. Roll it yourself."
   },
   "errorPage": {
     "notFound": "Not found",

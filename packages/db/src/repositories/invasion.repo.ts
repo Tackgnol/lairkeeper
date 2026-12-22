@@ -1,22 +1,29 @@
 import {
   DUTY_REQUEST_STATUS,
   newId,
+  ROLE,
+  ROLL_MODE,
   type AdventurerId,
+  type DungeonFeatureKind,
   type DutyRequestId,
   type FeatureId,
   type InvasionId,
   type MemberId,
+  type RollMode,
   type RollResult,
   type RoomId,
 } from '@wo/contracts';
 import {
   adventurerMaxSlashes,
+  buildRoomGraph,
+  dutyPool,
   healOnLeaveTier3Room,
   invasionSlashesForRoll,
   isAdventurerTakenOut,
+  neighbours,
   type RollPoolFn,
 } from '@wo/rules';
-import { and, asc, desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import type { Database } from '#client';
 import {
   adventurers,
@@ -30,7 +37,7 @@ import {
   minionPacks,
   roomLinks,
 } from '#schema';
-import type { CommitContext } from '#tx';
+import { NotFoundError, RuleRefusedError, type CampaignTurn, type TurnActor } from '#tx';
 
 const adventurerPublicColumns = {
   id: adventurers.id,
@@ -49,6 +56,22 @@ const adventurerGmColumns = {
   traitsNote: adventurers.traitsNote,
   gmNotes: adventurers.gmNotes,
 } as const;
+
+type InvasionRow = typeof invasions.$inferSelect;
+type FeatureRow = typeof dungeonFeatures.$inferSelect;
+type DutyViewer = Pick<TurnActor, 'role' | 'memberId'>;
+
+/** The GM may answer any duty request; a player only their own. */
+function mayAnswerDuty(viewer: DutyViewer, request: { memberId: string }): boolean {
+  return viewer.role === ROLE.Gm || viewer.memberId === request.memberId;
+}
+
+/** Count how often defenses of one kind have been sprung this invasion. */
+function timesKindUsed(features: readonly FeatureRow[], kind: DungeonFeatureKind): number {
+  return features
+    .filter((feature) => feature.kind === kind)
+    .reduce((sum, feature) => sum + feature.timesUsedThisInvasion, 0);
+}
 
 /** Load active invasion, dungeon map, adventurers, packs, and duty requests (WO-065 / WO-073). */
 export async function getInvasion(db: Database, campaignId: string, includeGmOnly: boolean) {
@@ -107,13 +130,25 @@ export async function getInvasion(db: Database, campaignId: string, includeGmOnl
     : [[], []];
 
   const charByMember = new Map(charRows.map((c) => [c.memberId, c]));
+  const waitingByFeature = new Map(
+    requestRows
+      .filter((request) => request.status === DUTY_REQUEST_STATUS.Pending)
+      .map((request) => [request.featureId, request])
+  );
 
   return {
     campaign: campaignRow,
     invasion: activeInvasion,
     rooms: roomRows,
     links: linkRows,
-    features: featureRows,
+    features: featureRows.map((feature) => {
+      const waiting = waitingByFeature.get(feature.id);
+      return {
+        ...feature,
+        pool: waiting?.pool ?? dutyPool(feature.tier, timesKindUsed(featureRows, feature.kind)),
+        isAwaitingRoll: waiting !== undefined,
+      };
+    }),
     packs: packRows,
     adventurers: adventurerRows,
     dutyRequests: requestRows,
@@ -127,39 +162,42 @@ export async function getInvasion(db: Database, campaignId: string, includeGmOnl
 
 export type InvasionScreenData = NonNullable<Awaited<ReturnType<typeof getInvasion>>>;
 
-/** Look up a pending duty request for a specific member (used for WO-073 / WO-075 phone prompt). */
+/** Look up a member's pending duty request in the running invasion (used for WO-073 / WO-075 phone prompt). */
 export async function getPendingDutyForMember(
   db: Database,
   campaignId: string,
   memberId: string
 ) {
   const rows = await db
-    .select()
+    .select({ request: dutyRequests })
     .from(dutyRequests)
+    .innerJoin(invasions, eq(invasions.id, dutyRequests.invasionId))
     .where(
       and(
+        eq(invasions.active, true),
         eq(dutyRequests.campaignId, campaignId),
         eq(dutyRequests.memberId, memberId),
         eq(dutyRequests.status, DUTY_REQUEST_STATUS.Pending)
       )
     )
     .orderBy(desc(dutyRequests.createdAt));
-  return rows[0] ?? null;
+  return rows[0]?.request ?? null;
 }
 
 export type PendingDutyRequest = NonNullable<Awaited<ReturnType<typeof getPendingDutyForMember>>>;
 
-/** Load a single duty request with its room, defense feature, and active invaders (WO-073). */
+/** Load a duty request the viewer may answer, with its room, defense and active invaders (WO-073). */
 export async function getDutyRequestDetail(
   db: Database,
   campaignId: string,
-  requestId: string
+  requestId: string,
+  viewer: DutyViewer
 ) {
   const [req] = await db
     .select()
     .from(dutyRequests)
     .where(and(eq(dutyRequests.id, requestId), eq(dutyRequests.campaignId, campaignId)));
-  if (!req) {
+  if (!req || !mayAnswerDuty(viewer, req)) {
     return null;
   }
 
@@ -171,7 +209,6 @@ export async function getDutyRequestDetail(
         tier: dungeonFeatures.tier,
         description: dungeonFeatures.description,
         tokenFile: dungeonFeatures.tokenFile,
-        timesUsedThisInvasion: dungeonFeatures.timesUsedThisInvasion,
       })
       .from(dungeonFeatures)
       .where(eq(dungeonFeatures.id, req.featureId)),
@@ -199,7 +236,7 @@ export async function getDutyRequestDetail(
       featureTier: feat?.tier ?? req.pool,
       featureDescription: feat?.description ?? 'Dungeon defense',
       featureTokenFile: feat?.tokenFile ?? 'tok-trap-2.png',
-      timesUsedBefore: feat?.timesUsedThisInvasion ?? 0,
+      usedBefore: feat ? req.pool < feat.tier : false,
     },
     invaders: party
       .filter((a) => !isAdventurerTakenOut(a.tier, a.slashes))
@@ -209,22 +246,55 @@ export async function getDutyRequestDetail(
 
 export type DutyRequestDetail = NonNullable<Awaited<ReturnType<typeof getDutyRequestDetail>>>;
 
-/** Start a fresh hunting-party invasion at the dungeon entrance. */
-export async function startInvasion(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null
-): Promise<InvasionId | null> {
-  const rooms = await commitCtx.tx
-    .select()
-    .from(dungeonRooms)
-    .where(eq(dungeonRooms.campaignId, campaignId));
+/** Lock the campaign and load one of its invasions, refusing one that has ended. */
+async function requireRunning(turn: CampaignTurn, invasionId: string): Promise<InvasionRow> {
+  await turn.lockCampaign();
+  const invasion = await turn.require(invasions, invasionId);
+  if (!invasion.active) {
+    throw new RuleRefusedError('invasionOver', 'invasionId', 'The invasion has ended');
+  }
+  return invasion;
+}
+
+/** Put a line at the top of the invasion log, changing other invasion fields along with it. */
+async function writeLog(
+  turn: CampaignTurn,
+  invasion: InvasionRow,
+  text: string,
+  result?: RollResult | null,
+  changes: Partial<typeof invasions.$inferInsert> = {}
+): Promise<void> {
+  const entry = { id: newId(), text, ...(result && { dice: result.dice, kept: result.kept }) };
+  await turn.tx
+    .update(invasions)
+    .set({ ...changes, log: [entry, ...invasion.log] })
+    .where(eq(invasions.id, invasion.id));
+}
+
+/** Start a fresh hunting-party invasion at the dungeon entrance, with every defense unused. */
+export async function startInvasion(turn: CampaignTurn): Promise<InvasionId> {
+  const { tx, campaignId } = turn;
+  await turn.lockCampaign();
+  const [running] = await tx
+    .select({ id: invasions.id })
+    .from(invasions)
+    .where(and(eq(invasions.campaignId, campaignId), eq(invasions.active, true)))
+    .limit(1);
+  if (running) {
+    throw new RuleRefusedError('invasionUnderway', 'form', 'An invasion is already underway');
+  }
+  const rooms = await tx.select().from(dungeonRooms).where(eq(dungeonRooms.campaignId, campaignId));
   const entry = rooms.find((r) => r.roomKey === 'entrance') ?? rooms[0];
   if (!entry) {
-    return null;
+    throw new RuleRefusedError('dungeonHasNoRooms', 'form', 'The dungeon has no rooms to invade');
   }
+
+  await tx
+    .update(dungeonFeatures)
+    .set({ timesUsedThisInvasion: 0 })
+    .where(eq(dungeonFeatures.campaignId, campaignId));
   const invasionId = newId<InvasionId>();
-  await commitCtx.tx.insert(invasions).values({
+  await tx.insert(invasions).values({
     id: invasionId,
     campaignId,
     name: 'Adventuring party',
@@ -234,7 +304,7 @@ export async function startInvasion(
     visitedRoomIds: [entry.id],
     log: [{ id: newId(), text: `Party enters ${entry.name}` }],
   });
-  await commitCtx.tx.insert(adventurers).values([
+  await tx.insert(adventurers).values([
     {
       id: newId(),
       invasionId,
@@ -258,7 +328,7 @@ export async function startInvasion(
       positionOrder: 1,
     },
   ]);
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'invasion.started',
     visibility: 'all',
     payload: { invasionId, name: 'Adventuring party', entryRoomId: entry.id as RoomId },
@@ -266,28 +336,16 @@ export async function startInvasion(
   return invasionId;
 }
 
-/** Roll 2d pathing for an active invasion and prepend the dice entry to the invasion log. */
+/** Roll 2d pathing for a running invasion and log it. */
 export async function rollInvasionPathing(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   invasionId: string,
   roll: RollPoolFn
 ): Promise<void> {
-  const [inv] = await commitCtx.tx
-    .select()
-    .from(invasions)
-    .where(and(eq(invasions.id, invasionId), eq(invasions.campaignId, campaignId)));
-  if (!inv) {
-    return;
-  }
+  const invasion = await requireRunning(turn, invasionId);
   const result = await roll(2);
-  const nextLog = [
-    { id: newId(), text: 'Pathing roll (2d)', dice: result.dice, kept: result.kept },
-    ...inv.log,
-  ];
-  await commitCtx.tx.update(invasions).set({ log: nextLog }).where(eq(invasions.id, inv.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await writeLog(turn, invasion, 'Pathing roll (2d)', result);
+  await turn.emit({
     type: 'roll.made',
     visibility: 'all',
     payload: {
@@ -301,103 +359,119 @@ export async function rollInvasionPathing(
   });
 }
 
-/** Move the invading party to a destination room (applying tier-3 room healing when leaving). */
+/** Move the invading party into a connected room, healing those still standing on leaving a tier 3 room. */
 export async function moveInvasion(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { invasionId: string; toRoomId: string }
 ): Promise<void> {
-  const [[inv], [destRoom]] = await Promise.all([
-    commitCtx.tx
-      .select()
-      .from(invasions)
-      .where(and(eq(invasions.id, input.invasionId), eq(invasions.campaignId, campaignId))),
-    commitCtx.tx
-      .select()
-      .from(dungeonRooms)
-      .where(and(eq(dungeonRooms.id, input.toRoomId), eq(dungeonRooms.campaignId, campaignId))),
-  ]);
-  if (!inv || !destRoom) {
-    return;
-  }
+  const { tx, campaignId } = turn;
+  const invasion = await requireRunning(turn, input.invasionId);
+  const destination = await turn.require(dungeonRooms, input.toRoomId);
 
-  if (inv.currentRoomId) {
-    const [[fromRoom], party] = await Promise.all([
-      commitCtx.tx.select().from(dungeonRooms).where(eq(dungeonRooms.id, inv.currentRoomId)),
-      commitCtx.tx.select().from(adventurers).where(eq(adventurers.invasionId, inv.id)),
+  if (invasion.currentRoomId) {
+    const [from, links, party] = await Promise.all([
+      turn.require(dungeonRooms, invasion.currentRoomId),
+      tx.select().from(roomLinks).where(eq(roomLinks.campaignId, campaignId)),
+      tx.select().from(adventurers).where(eq(adventurers.invasionId, invasion.id)),
     ]);
-    if (fromRoom && fromRoom.tier >= 3) {
-      const healUpdates = party
-        .map((adv) => ({
-          id: adv.id,
-          healed: healOnLeaveTier3Room(adv.slashes, fromRoom.tier),
-          prev: adv.slashes,
-        }))
-        .filter((entry) => entry.healed !== entry.prev);
-      await Promise.all(
-        healUpdates.map((entry) =>
-          commitCtx.tx
-            .update(adventurers)
-            .set({ slashes: entry.healed })
-            .where(eq(adventurers.id, entry.id))
-        )
+    if (!neighbours(buildRoomGraph(links), from.id).includes(destination.id)) {
+      throw new RuleRefusedError(
+        'roomNotConnected',
+        'toRoomId',
+        'The party can only move into a connected room'
       );
     }
+    await Promise.all(
+      party
+        .filter((adv) => !isAdventurerTakenOut(adv.tier, adv.slashes))
+        .map((adv) => ({ ...adv, healed: healOnLeaveTier3Room(adv.slashes, from.tier) }))
+        .filter((adv) => adv.healed !== adv.slashes)
+        .map((adv) =>
+          tx.update(adventurers).set({ slashes: adv.healed }).where(eq(adventurers.id, adv.id))
+        )
+    );
   }
 
-  const visited = [...inv.visitedRoomIds, destRoom.id];
-  const nextLog = [{ id: newId(), text: `Party moves into ${destRoom.name}` }, ...inv.log];
-  await commitCtx.tx
-    .update(invasions)
-    .set({ currentRoomId: destRoom.id, visitedRoomIds: visited, log: nextLog })
-    .where(eq(invasions.id, inv.id));
-
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await writeLog(turn, invasion, `Party moves into ${destination.name}`, null, {
+    currentRoomId: destination.id,
+    visitedRoomIds: [...invasion.visitedRoomIds, destination.id],
+  });
+  await turn.emit({
     type: 'invasion.moved',
     visibility: 'all',
     payload: {
-      invasionId: inv.id as InvasionId,
-      toRoomId: destRoom.id as RoomId,
+      invasionId: invasion.id as InvasionId,
+      toRoomId: destination.id as RoomId,
       pathingResult: null,
     },
   });
 }
 
-/** Create a pending player duty-roll prompt and emit invasion.duty_requested. */
+async function findWaitingRequest(turn: CampaignTurn, invasionId: string, featureId: string) {
+  const [request] = await turn.tx
+    .select()
+    .from(dutyRequests)
+    .where(
+      and(
+        eq(dutyRequests.invasionId, invasionId),
+        eq(dutyRequests.featureId, featureId),
+        eq(dutyRequests.status, DUTY_REQUEST_STATUS.Pending)
+      )
+    )
+    .limit(1);
+  return request ?? null;
+}
+
+/** Mark a defense used and return its pool, a die smaller once its kind was used this invasion. */
+async function springDefense(turn: CampaignTurn, feature: FeatureRow): Promise<number> {
+  const features = await turn.tx
+    .select()
+    .from(dungeonFeatures)
+    .where(eq(dungeonFeatures.campaignId, turn.campaignId));
+  await turn.tx
+    .update(dungeonFeatures)
+    .set({ timesUsedThisInvasion: sql`${dungeonFeatures.timesUsedThisInvasion} + 1` })
+    .where(eq(dungeonFeatures.id, feature.id));
+  return dutyPool(feature.tier, timesKindUsed(features, feature.kind));
+}
+
+/** Spring a defense and ask its owner to roll; asking again returns the request already waiting. */
 export async function requestInvasionDuty(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  input: {
-    invasionId: string;
-    featureId: string;
-    roomId: string;
-    memberId: string;
-    pool: number;
-  }
+  turn: CampaignTurn,
+  input: { invasionId: string; featureId: string }
 ): Promise<DutyRequestId> {
+  const invasion = await requireRunning(turn, input.invasionId);
+  const feature = await turn.require(dungeonFeatures, input.featureId);
+  if (!feature.dutyMemberId) {
+    throw new RuleRefusedError('defenseHasNoOwner', 'featureId', 'Nobody has this defense as a duty');
+  }
+  const waiting = await findWaitingRequest(turn, invasion.id, feature.id);
+  if (waiting) {
+    return waiting.id as DutyRequestId;
+  }
+
+  const pool = await springDefense(turn, feature);
   const requestId = newId<DutyRequestId>();
-  await commitCtx.tx.insert(dutyRequests).values({
+  await turn.tx.insert(dutyRequests).values({
     id: requestId,
-    campaignId,
-    invasionId: input.invasionId,
-    featureId: input.featureId,
-    roomId: input.roomId,
-    memberId: input.memberId,
-    pool: input.pool,
+    campaignId: turn.campaignId,
+    invasionId: invasion.id,
+    featureId: feature.id,
+    roomId: feature.roomId,
+    memberId: feature.dutyMemberId,
+    pool,
     status: DUTY_REQUEST_STATUS.Pending,
   });
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'invasion.duty_requested',
     visibility: 'all',
     payload: {
-      invasionId: input.invasionId as InvasionId,
+      invasionId: invasion.id as InvasionId,
       requestId,
-      featureId: input.featureId as FeatureId,
-      roomId: input.roomId as RoomId,
-      memberId: input.memberId as MemberId,
-      pool: input.pool,
+      featureId: feature.id as FeatureId,
+      roomId: feature.roomId as RoomId,
+      memberId: feature.dutyMemberId as MemberId,
+      pool,
     },
   });
   return requestId;
@@ -405,7 +479,7 @@ export async function requestInvasionDuty(
 
 /** Apply front-adventurer slashes for a duty roll and return the log suffix. */
 async function applyDutySlashes(
-  commitCtx: CommitContext,
+  turn: CampaignTurn,
   invasionId: string,
   result: RollResult
 ): Promise<string> {
@@ -413,7 +487,7 @@ async function applyDutySlashes(
   if (slashes <= 0) {
     return '';
   }
-  const party = await commitCtx.tx
+  const party = await turn.tx
     .select()
     .from(adventurers)
     .where(eq(adventurers.invasionId, invasionId))
@@ -423,150 +497,128 @@ async function applyDutySlashes(
     return '';
   }
   const nextSlashes = Math.min(adventurerMaxSlashes(front.tier), front.slashes + slashes);
-  await commitCtx.tx
+  await turn.tx
     .update(adventurers)
     .set({ slashes: nextSlashes })
     .where(eq(adventurers.id, front.id));
   return ` · +${slashes} slash${slashes === 1 ? '' : 'es'} on ${front.name}`;
 }
 
-/** Roll a room defense directly as GM, mark feature used, slash front adventurer, and log. */
-export async function gmRollInvasionDuty(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  input: { invasionId: string; featureId: string; pool: number },
+/** Close a waiting request if there is one, apply the dice, log them and emit invasion.duty_rolled. */
+async function settleDuty(
+  turn: CampaignTurn,
+  duty: {
+    invasion: InvasionRow;
+    feature: FeatureRow;
+    requestId: string | null;
+    memberId: string | null;
+    label: string;
+    pool: number;
+    mode: RollMode;
+  },
   roll: RollPoolFn
 ): Promise<void> {
-  const [[inv], [feat]] = await Promise.all([
-    commitCtx.tx
-      .select()
-      .from(invasions)
-      .where(and(eq(invasions.id, input.invasionId), eq(invasions.campaignId, campaignId))),
-    commitCtx.tx
-      .select()
-      .from(dungeonFeatures)
-      .where(and(eq(dungeonFeatures.id, input.featureId), eq(dungeonFeatures.campaignId, campaignId))),
-  ]);
-  if (!inv || !feat) {
-    return;
+  const { invasion, feature, pool, mode } = duty;
+  const result = mode === ROLL_MODE.App ? await roll(pool) : null;
+  if (duty.requestId) {
+    await turn.tx
+      .update(dutyRequests)
+      .set({ status: DUTY_REQUEST_STATUS.Rolled, mode, result })
+      .where(eq(dutyRequests.id, duty.requestId));
   }
-
-  const result = await roll(input.pool);
-  await commitCtx.tx
-    .update(dungeonFeatures)
-    .set({ timesUsedThisInvasion: feat.timesUsedThisInvasion + 1 })
-    .where(eq(dungeonFeatures.id, feat.id));
-
-  const targetLabel = await applyDutySlashes(commitCtx, inv.id, result);
-  const nextLog = [
-    {
-      id: newId(),
-      text: `${feat.description} (${input.pool}d)${targetLabel}`,
-      dice: result.dice,
-      kept: result.kept,
-    },
-    ...inv.log,
-  ];
-  await commitCtx.tx.update(invasions).set({ log: nextLog }).where(eq(invasions.id, inv.id));
-
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  if (result) {
+    const note = await applyDutySlashes(turn, invasion.id, result);
+    await writeLog(turn, invasion, `${duty.label} (${pool}d)${note}`, result);
+  }
+  await turn.emit({
     type: 'invasion.duty_rolled',
     visibility: 'all',
     payload: {
-      invasionId: inv.id as InvasionId,
-      featureId: feat.id as FeatureId,
-      memberId: null,
-      pool: input.pool,
-      mode: 'app',
+      invasionId: invasion.id as InvasionId,
+      featureId: feature.id as FeatureId,
+      memberId: duty.memberId as MemberId | null,
+      pool,
+      mode,
       result,
     },
   });
 }
 
-/** Complete a player's pending duty-roll request in app or table mode and emit invasion.duty_rolled. */
-export async function playerRollInvasionDuty(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: { memberId: string | null; displayName: string },
-  input: { requestId: string; mode: 'app' | 'table' },
+/** Roll a defense directly as GM, answering the owner's waiting request if there is one. */
+export async function gmRollInvasionDuty(
+  turn: CampaignTurn,
+  input: { invasionId: string; featureId: string },
   roll: RollPoolFn
 ): Promise<void> {
-  const [req] = await commitCtx.tx
-    .select()
-    .from(dutyRequests)
-    .where(and(eq(dutyRequests.id, input.requestId), eq(dutyRequests.campaignId, campaignId)));
-  if (!req || req.status === DUTY_REQUEST_STATUS.Rolled) {
+  const invasion = await requireRunning(turn, input.invasionId);
+  const feature = await turn.require(dungeonFeatures, input.featureId);
+  const waiting = await findWaitingRequest(turn, invasion.id, feature.id);
+  await settleDuty(
+    turn,
+    {
+      invasion,
+      feature,
+      requestId: waiting?.id ?? null,
+      memberId: null,
+      label: feature.description,
+      pool: waiting?.pool ?? (await springDefense(turn, feature)),
+      mode: ROLL_MODE.App,
+    },
+    roll
+  );
+}
+
+/** Answer a waiting duty request, in the app or at the table; only its owner or the GM may. */
+export async function playerRollInvasionDuty(
+  turn: CampaignTurn,
+  input: { requestId: string; mode: RollMode },
+  roll: RollPoolFn
+): Promise<void> {
+  await turn.lockCampaign();
+  const request = await turn.require(dutyRequests, input.requestId);
+  if (!mayAnswerDuty(turn.actor, request)) {
+    throw new NotFoundError('duty request belongs to another member');
+  }
+  if (request.status === DUTY_REQUEST_STATUS.Rolled) {
     return;
   }
-
-  const [[feat], [inv]] = await Promise.all([
-    commitCtx.tx.select().from(dungeonFeatures).where(eq(dungeonFeatures.id, req.featureId)),
-    commitCtx.tx.select().from(invasions).where(eq(invasions.id, req.invasionId)),
-  ]);
-
-  const result = input.mode === 'app' ? await roll(req.pool) : null;
-  await commitCtx.tx
-    .update(dutyRequests)
-    .set({ status: DUTY_REQUEST_STATUS.Rolled, mode: input.mode, result })
-    .where(eq(dutyRequests.id, req.id));
-
-  if (feat) {
-    await commitCtx.tx
-      .update(dungeonFeatures)
-      .set({ timesUsedThisInvasion: feat.timesUsedThisInvasion + 1 })
-      .where(eq(dungeonFeatures.id, feat.id));
-  }
-
-  if (result && inv) {
-    const note = await applyDutySlashes(commitCtx, inv.id, result);
-    const nextLog = [
-      {
-        id: newId(),
-        text: `${actor.displayName} rolled ${feat?.description ?? 'defense'} (${req.pool}d)${note}`,
-        dice: result.dice,
-        kept: result.kept,
-      },
-      ...inv.log,
-    ];
-    await commitCtx.tx.update(invasions).set({ log: nextLog }).where(eq(invasions.id, inv.id));
-  }
-
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
-    type: 'invasion.duty_rolled',
-    visibility: 'all',
-    payload: {
-      invasionId: req.invasionId as InvasionId,
-      featureId: req.featureId as FeatureId,
-      memberId: (actor.memberId as MemberId | null) ?? null,
-      pool: req.pool,
+  const invasion = await requireRunning(turn, request.invasionId);
+  const feature = await turn.require(dungeonFeatures, request.featureId);
+  await settleDuty(
+    turn,
+    {
+      invasion,
+      feature,
+      requestId: request.id,
+      memberId: turn.actor.memberId,
+      label: `${turn.actor.displayName} rolled ${feature.description}`,
+      pool: request.pool,
       mode: input.mode,
-      result,
     },
-  });
+    roll
+  );
 }
 
 /** Add or remove slashes on an invading adventurer and emit invasion.slash_added. */
 export async function addAdventurerSlash(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { invasionId: string; adventurerId: string; delta: number }
 ): Promise<void> {
-  const [adv] = await commitCtx.tx
+  const invasion = await requireRunning(turn, input.invasionId);
+  const [adv] = await turn.tx
     .select()
     .from(adventurers)
-    .where(and(eq(adventurers.id, input.adventurerId), eq(adventurers.invasionId, input.invasionId)));
+    .where(and(eq(adventurers.id, input.adventurerId), eq(adventurers.invasionId, invasion.id)));
   if (!adv) {
-    return;
+    throw new NotFoundError('adventurer not found in invasion');
   }
   const next = Math.max(0, Math.min(adventurerMaxSlashes(adv.tier), adv.slashes + input.delta));
-  await commitCtx.tx.update(adventurers).set({ slashes: next }).where(eq(adventurers.id, adv.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.tx.update(adventurers).set({ slashes: next }).where(eq(adventurers.id, adv.id));
+  await turn.emit({
     type: 'invasion.slash_added',
     visibility: 'all',
     payload: {
-      invasionId: input.invasionId as InvasionId,
+      invasionId: invasion.id as InvasionId,
       adventurerId: adv.id as AdventurerId,
       slashes: next,
       takenOut: isAdventurerTakenOut(adv.tier, next),
@@ -574,31 +626,16 @@ export async function addAdventurerSlash(
   });
 }
 
-/** Roll 2d sanctum engagement for an invasion and emit roll.made. */
+/** Roll 2d sanctum engagement for a running invasion and emit roll.made. */
 export async function rollInvasionEngagement(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   invasionId: string,
   roll: RollPoolFn
 ): Promise<void> {
-  const [inv] = await commitCtx.tx
-    .select()
-    .from(invasions)
-    .where(and(eq(invasions.id, invasionId), eq(invasions.campaignId, campaignId)));
-  if (!inv) {
-    return;
-  }
+  const invasion = await requireRunning(turn, invasionId);
   const result = await roll(2);
-  const nextLog = [
-    { id: newId(), text: 'Sanctum engagement (2d)', dice: result.dice, kept: result.kept },
-    ...inv.log,
-  ];
-  await commitCtx.tx
-    .update(invasions)
-    .set({ engagementRoll: result, log: nextLog })
-    .where(eq(invasions.id, inv.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await writeLog(turn, invasion, 'Sanctum engagement (2d)', result, { engagementRoll: result });
+  await turn.emit({
     type: 'roll.made',
     visibility: 'all',
     payload: {
@@ -612,20 +649,17 @@ export async function rollInvasionEngagement(
   });
 }
 
-/** Mark an invasion inactive and emit invasion.ended. */
-export async function endInvasion(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  invasionId: string
-): Promise<void> {
-  await commitCtx.tx
-    .update(invasions)
-    .set({ active: false })
-    .where(and(eq(invasions.id, invasionId), eq(invasions.campaignId, campaignId)));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+/** End an invasion and emit invasion.ended; ending one that is already over changes nothing. */
+export async function endInvasion(turn: CampaignTurn, invasionId: string): Promise<void> {
+  await turn.lockCampaign();
+  const invasion = await turn.require(invasions, invasionId);
+  if (!invasion.active) {
+    return;
+  }
+  await turn.tx.update(invasions).set({ active: false }).where(eq(invasions.id, invasion.id));
+  await turn.emit({
     type: 'invasion.ended',
     visibility: 'all',
-    payload: { invasionId: invasionId as InvasionId, engagementResult: null },
+    payload: { invasionId: invasion.id as InvasionId, engagementResult: null },
   });
 }

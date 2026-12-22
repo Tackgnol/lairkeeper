@@ -93,6 +93,11 @@ export const REFUSAL_CODES = [
   'cycleAlreadyBegun',
   'cycleStepStale',
   'raidAlreadySetOut',
+  'invasionUnderway',
+  'invasionOver',
+  'dungeonHasNoRooms',
+  'roomNotConnected',
+  'defenseHasNoOwner',
 ] as const;
 export type RefusalCode = (typeof REFUSAL_CODES)[number];
 

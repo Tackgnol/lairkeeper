@@ -298,7 +298,8 @@
       "tier": "Poziom",
       "rolledBy": "Rzuca",
       "roll": "Rzut"
-    }
+    },
+    "awaitingRoll": "Czeka na rzut"
   },
   "factions": {
     "title": "Cicha Dolina",
@@ -505,7 +506,12 @@
     "pillageNeedsSetup": "Zanim zaplanujecie najazd łupieżczy, przeprowadźcie udany najazd przygotowawczy.",
     "pillageNeedsHigherTier": "Najazd łupieżczy wymaga ofiary powyżej poziomu lochów.",
     "cycleStepStale": "Cykl już się przesunął. Sprawdź bieżący krok, zanim go zakończysz.",
-    "raidAlreadySetOut": "Najazd już wyruszył, więc nie można zmienić jego rodzaju."
+    "raidAlreadySetOut": "Najazd już wyruszył, więc nie można zmienić jego rodzaju.",
+    "invasionUnderway": "Inwazja już trwa. Zakończ ją, zanim rozpoczniesz kolejną.",
+    "invasionOver": "Ta inwazja już się skończyła.",
+    "dungeonHasNoRooms": "Narysuj komnatę, zanim rozpoczniesz inwazję.",
+    "roomNotConnected": "Drużyna może przejść tylko do połączonej komnaty.",
+    "defenseHasNoOwner": "Nikt nie odpowiada za to zabezpieczenie. Rzuć za nie samodzielnie."
   },
   "errorPage": {
     "notFound": "Nie znaleziono",

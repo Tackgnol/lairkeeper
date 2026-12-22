@@ -8,18 +8,24 @@ import {
 } from 'react-router';
 import { DutyPage } from '@pages/DutyPage/DutyPage';
 import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
-import { getAppContext } from '~/context';
+import { getAppContext, getCampaignAccess } from '~/context';
 import { defineActions } from '~/lib/define-action';
 import { rollDutySchema } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
-  const app = getAppContext(context as Readonly<RouterContextProvider>);
+  const ctx = context as Readonly<RouterContextProvider>;
+  const app = getAppContext(ctx);
   const { campaignId, requestId } = params;
   if (!campaignId || !requestId) {
     throw new Response('Not found', { status: 404 });
   }
 
-  const detail = await getDutyRequestDetail(app.db, campaignId, requestId);
+  const detail = await getDutyRequestDetail(
+    app.db,
+    campaignId,
+    requestId,
+    getCampaignAccess(ctx)
+  );
   if (!detail) {
     throw new Response('Not found', { status: 404 });
   }
@@ -30,16 +36,10 @@ export const action = defineActions({
   'roll-duty': {
     role: ROLE.Player,
     schema: rollDutySchema,
-    run: async ({ input, app, commitCtx, campaignId, access, params }) => {
-      const requestId = params.requestId;
-      if (!requestId) {
-        return;
-      }
+    run: async ({ input, app, turn, params }) => {
       await playerRollInvasionDuty(
-        commitCtx,
-        campaignId,
-        { memberId: access.memberId, displayName: access.displayName },
-        { requestId, mode: input.mode },
+        turn,
+        { requestId: params.requestId ?? '', mode: input.mode },
         app.roll
       );
     },

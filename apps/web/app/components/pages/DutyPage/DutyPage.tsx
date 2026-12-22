@@ -88,7 +88,7 @@ export function DutyPage({ layout, request, invaders }: DutyPageProps) {
             />
           }
           formulaNote={
-            request.timesUsedBefore > 0
+            request.usedBefore
               ? t('invasion.dutyUsedBeforeFormula', { tier: request.featureTier })
               : t('invasion.dutyFreshFormula', { tier: request.featureTier })
           }

@@ -8,3 +8,7 @@
 - **Ordinary raid**: a raid that neither opens the way for a pillage nor is one.
 - **Setup raid**: a raid that, when it succeeds, makes one later pillaging raid possible. It may target a different faction.
 - **Pillaging raid**: a raid against a faction above the dungeon's tier. Any attempt uses up the setup raid. Success drops the target a tier at once, and raises the dungeon's tier when the next Count Loot step is finished.
+- **Invasion**: adventurers moving through the dungeon room by room. A campaign has at most one running; an ended one is kept as history.
+- **Defense**: a lock, trap, trick or creature in a room. It is **sprung** when its roll is asked for or made, and counts as used from then until the next invasion starts.
+- **Repeated defense**: a defense whose kind was already sprung in this invasion, in any room. It rolls one die fewer.
+- **Duty**: the member who rolls for a defense. A **duty request** asks them to roll and fixes the dice at that moment; only they or the GM can answer it.
