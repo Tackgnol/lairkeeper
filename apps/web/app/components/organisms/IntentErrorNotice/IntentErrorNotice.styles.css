@@ -1,0 +1,11 @@
+.wo-intent-error {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  margin: 0;
+  padding-block: 12px;
+  background-color: var(--wo-parchment);
+  border-bottom: var(--wo-rule-heavy);
+  color: var(--wo-blood);
+  font-weight: 700;
+}

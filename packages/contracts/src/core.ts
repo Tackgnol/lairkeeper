@@ -72,6 +72,17 @@ export const dutyRequestStatusSchema = z.enum([
 ]);
 export type DutyRequestStatus = z.infer<typeof dutyRequestStatusSchema>;
 
+/** Why the game rules refused a request; each code has an `errors.*` translation. */
+export const REFUSAL_CODES = [
+  'raidNeedsTarget',
+  'raidVoteEmpty',
+  'raidVoteLocked',
+  'raidVotingOff',
+  'tooManyActionDots',
+  'cycleAlreadyBegun',
+] as const;
+export type RefusalCode = (typeof REFUSAL_CODES)[number];
+
 export const realtimeMessageSchema = z.object({
   seq: z.number().int().nonnegative(),
   type: z.string().min(1),

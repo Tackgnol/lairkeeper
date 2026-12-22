@@ -1,6 +1,7 @@
 import { and, asc, eq } from 'drizzle-orm';
 import type { Database } from '#client';
 import {
+  campaignEvents,
   campaigns,
   characters,
   masterPlanSteps,
@@ -8,7 +9,7 @@ import {
   refDungeonThemes,
   refRooms,
 } from '#schema';
-import type { CommitContext } from '#tx';
+import { RuleRefusedError, type CampaignTurn, type CommitContext } from '#tx';
 import { generateJoinCode } from '#repositories/membership.repo';
 
 /** Load all data required for the Campaign Setup screen (WO-060). */
@@ -140,20 +141,26 @@ export async function rotateCampaignJoinCode(
 }
 
 /** Start Cycle 1 step 0 and initialize every party member's starting dark hearts and gold. */
-export async function beginCampaignCycle(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null
-): Promise<void> {
-  await commitCtx.tx
-    .update(campaigns)
-    .set({ cycleNumber: 1, currentCycleStep: 0 })
-    .where(eq(campaigns.id, campaignId));
-  await commitCtx.tx
+export async function beginCampaignCycle(turn: CampaignTurn): Promise<void> {
+  const campaign = await turn.lockCampaign();
+  const [begun] = await turn.tx
+    .select({ id: campaignEvents.id })
+    .from(campaignEvents)
+    .where(
+      and(
+        eq(campaignEvents.campaignId, turn.campaignId),
+        eq(campaignEvents.type, 'cycle.step_advanced')
+      )
+    )
+    .limit(1);
+  if (begun || campaign.cycleNumber !== 1 || campaign.currentCycleStep !== 0) {
+    throw new RuleRefusedError('cycleAlreadyBegun', 'form', 'The first cycle has already begun');
+  }
+  await turn.tx
     .update(characters)
     .set({ hearts: 2, gold: 1 })
-    .where(eq(characters.campaignId, campaignId));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+    .where(eq(characters.campaignId, turn.campaignId));
+  await turn.emit({
     type: 'cycle.step_advanced',
     visibility: 'all',
     payload: { cycleNumber: 1, step: 0 },

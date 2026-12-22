@@ -1,27 +1,22 @@
 import { computeLootDice } from '@wo/rules';
+import { selectRaidChoices } from '~/lib/raid-choices';
 import type { RaidVotePageProps } from './RaidVotePage.models';
 
-/** Resolve selected faction, selected plan, loot preview, and vote availability for RaidVotePage. */
+/** Resolve selected faction, selected plan, and loot preview for RaidVotePage. */
 export function resolveRaidVoteView(
-  props: Pick<RaidVotePageProps, 'layout' | 'raidId' | 'factions' | 'plans' | 'myVote'>,
-  labels: { votingDisabled: string; noActiveRaid: string }
+  props: Pick<RaidVotePageProps, 'layout' | 'factions' | 'plans' | 'myVote'>
 ) {
-  const selectedFaction =
-    props.factions.find((f) => f.id === props.myVote.targetFactionId) ?? props.factions[0] ?? null;
-  const selectedPlan =
-    props.plans.find((p) => p.key === props.myVote.planKey) ?? props.plans[0] ?? null;
+  const { selectedFaction, selectedPlan } = selectRaidChoices({
+    ...props.myVote,
+    factions: props.factions,
+    plans: props.plans,
+  });
   const loot = computeLootDice({
     dungeonTier: props.layout.dungeonTier,
-    targetFactionTier: selectedFaction?.tier ?? 0,
+    targetFactionTier: selectedFaction?.tier ?? null,
     goodLootSources: 1,
     adventurersTakenOut: 0,
   });
-  const canVote = props.layout.playersVoteOnRaids && props.raidId !== null;
-  const blockedMessage = !props.layout.playersVoteOnRaids
-    ? labels.votingDisabled
-    : !props.raidId
-      ? labels.noActiveRaid
-      : null;
 
-  return { selectedFaction, selectedPlan, loot, canVote, blockedMessage };
+  return { selectedFaction, selectedPlan, loot };
 }

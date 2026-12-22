@@ -1,6 +1,6 @@
 import { newId, ROLE, type FactionId, type MemberId, type RaidId } from '@wo/contracts';
 import { computeLootDice } from '@wo/rules';
-import { and, asc, desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import type { Database, DbTransaction } from '#client';
 import {
   campaigns,
@@ -13,7 +13,7 @@ import {
   refRaidGoals,
   refRaidPlans,
 } from '#schema';
-import type { CommitContext } from '#tx';
+import { NotFoundError, RuleRefusedError, type CampaignTurn } from '#tx';
 
 const raidFactionColumns = {
   id: factions.id,
@@ -28,29 +28,39 @@ const raidFactionColumns = {
   mapY: factions.mapY,
 } as const;
 
-async function ensureActiveRaid(tx: DbTransaction, campaignId: string, cycleNumber = 1) {
-  const rows = await tx
+/** Find the unresolved raid, if any, and whether a setup raid is already behind the campaign. */
+async function findOpenRaid(db: Database | DbTransaction, campaignId: string) {
+  const [latest] = await db
     .select()
     .from(raids)
     .where(eq(raids.campaignId, campaignId))
-    .orderBy(desc(raids.createdAt));
-  if (rows[0]) {
-    return rows[0];
+    .orderBy(desc(raids.createdAt))
+    .limit(1);
+  return {
+    openRaid: latest && latest.status !== 'resolved' ? latest : null,
+    setupCompleted: latest?.setupCompleted ?? false,
+  };
+}
+
+/** Return the unresolved raid, opening a fresh one for the current cycle when the last was resolved. */
+async function ensureOpenRaid(turn: CampaignTurn) {
+  const campaign = await turn.lockCampaign();
+  const { openRaid, setupCompleted } = await findOpenRaid(turn.tx, turn.campaignId);
+  if (openRaid) {
+    return { campaign, raid: openRaid };
   }
-  const id = newId<RaidId>();
-  const [inserted] = await tx
+  const [raid] = await turn.tx
     .insert(raids)
     .values({
-      id,
-      campaignId,
-      cycleNumber,
-      goal: 'Acquire materials for a room',
-      planKey: 'stealth',
-      goodLootSources: 1,
-      status: 'planning',
+      id: newId<RaidId>(),
+      campaignId: turn.campaignId,
+      cycleNumber: campaign.cycleNumber,
+      setupCompleted,
+      // The column default is the transaction start, which can predate a raid committed while waiting for the lock.
+      createdAt: sql`clock_timestamp()`,
     })
     .returning();
-  return inserted!;
+  return { campaign, raid: raid! };
 }
 
 /** Load all data required for Plan a Raid (WO-063) and Raid Vote (WO-072), excluding GM-only faction notes. */
@@ -60,7 +70,7 @@ export async function getRaidBoard(db: Database, campaignId: string) {
     return null;
   }
 
-  const [factionRows, clockRows, raidRows, planRows, goalRows, memberRows, charRows] =
+  const [factionRows, clockRows, { openRaid, setupCompleted }, planRows, goalRows, memberRows, charRows] =
     await Promise.all([
       db
         .select(raidFactionColumns)
@@ -71,11 +81,7 @@ export async function getRaidBoard(db: Database, campaignId: string) {
         .select()
         .from(clocks)
         .where(and(eq(clocks.campaignScopeId, campaignId), eq(clocks.gmOnly, false))),
-      db
-        .select()
-        .from(raids)
-        .where(eq(raids.campaignId, campaignId))
-        .orderBy(desc(raids.createdAt)),
+      findOpenRaid(db, campaignId),
       db.select().from(refRaidPlans).orderBy(asc(refRaidPlans.key)),
       db.select().from(refRaidGoals).orderBy(asc(refRaidGoals.key)),
       db
@@ -92,9 +98,8 @@ export async function getRaidBoard(db: Database, campaignId: string) {
         .where(eq(characters.campaignId, campaignId)),
     ]);
 
-  const currentRaid = raidRows[0] ?? null;
-  const voteRows = currentRaid
-    ? await db.select().from(raidVotes).where(eq(raidVotes.raidId, currentRaid.id))
+  const voteRows = openRaid
+    ? await db.select().from(raidVotes).where(eq(raidVotes.raidId, openRaid.id))
     : [];
 
   const clockByFaction = new Map(
@@ -104,7 +109,8 @@ export async function getRaidBoard(db: Database, campaignId: string) {
 
   return {
     campaign: campaignRow,
-    raid: currentRaid,
+    openRaid,
+    setupCompleted,
     factions: factionRows.map((f) => ({
       ...f,
       clock: clockByFaction.get(f.id) ?? null,
@@ -122,11 +128,16 @@ export async function getRaidBoard(db: Database, campaignId: string) {
 
 export type RaidBoardData = NonNullable<Awaited<ReturnType<typeof getRaidBoard>>>;
 
-/** Patch planning fields or launch status on the campaign's active raid and emit raid.planned. */
+function requireTarget(targetFactionId: string | null): string {
+  if (!targetFactionId) {
+    throw new RuleRefusedError('raidNeedsTarget', 'targetFactionId', 'Choose a target first');
+  }
+  return targetFactionId;
+}
+
+/** Patch planning fields or launch status on the open raid and emit raid.planned. */
 export async function updateRaidPlan(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   patch: {
     targetFactionId?: string;
     goal?: string;
@@ -135,136 +146,135 @@ export async function updateRaidPlan(
     status?: 'planning' | 'active';
   }
 ): Promise<void> {
-  const raid = await ensureActiveRaid(commitCtx.tx, campaignId);
-  const nextTarget = patch.targetFactionId ?? raid.targetFactionId;
-  const nextGoal = patch.goal ?? raid.goal;
-  const nextPlan = patch.planKey ?? raid.planKey;
-  const nextGoodLoot = patch.goodLootSources ?? raid.goodLootSources;
+  const { raid } = await ensureOpenRaid(turn);
+  if (patch.targetFactionId) {
+    await turn.require(factions, patch.targetFactionId);
+  }
+  const next = { ...raid, ...patch };
+  if (patch.status === 'active') {
+    requireTarget(next.targetFactionId);
+  }
 
-  await commitCtx.tx.update(raids).set(patch).where(eq(raids.id, raid.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.tx.update(raids).set(patch).where(eq(raids.id, raid.id));
+  await turn.emit({
     type: 'raid.planned',
     visibility: 'all',
     payload: {
       raidId: raid.id as RaidId,
-      targetFactionId: (nextTarget as FactionId | null) ?? null,
-      goal: nextGoal,
-      planKey: nextPlan,
-      goodLootSources: nextGoodLoot,
+      targetFactionId: next.targetFactionId as FactionId | null,
+      goal: next.goal,
+      planKey: next.planKey,
+      goodLootSources: next.goodLootSources,
     },
   });
 }
 
-/** Resolve the active raid, compute loot dice, and emit raid.resolved. */
+/** Resolve the open raid, computing loot dice from the real dungeon and target tiers. */
 export async function resolveRaid(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { adventurersTakenOut: number; goodLootGrabbed: number }
 ): Promise<void> {
-  const raid = await ensureActiveRaid(commitCtx.tx, campaignId);
-  const breakdown = computeLootDice({
-    dungeonTier: 2,
-    targetFactionTier: 3,
+  const { campaign, raid } = await ensureOpenRaid(turn);
+  const target = await turn.require(factions, requireTarget(raid.targetFactionId));
+  const { total: lootDice } = computeLootDice({
+    dungeonTier: campaign.dungeonTier,
+    targetFactionTier: target.tier,
     goodLootSources: input.goodLootGrabbed,
     adventurersTakenOut: input.adventurersTakenOut,
   });
-  await commitCtx.tx
+  await turn.tx
     .update(raids)
     .set({
       status: 'resolved',
-      lootDice: breakdown.total,
+      lootDice,
       adventurersTakenOut: input.adventurersTakenOut,
       setupCompleted: true,
     })
     .where(eq(raids.id, raid.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'raid.resolved',
     visibility: 'all',
     payload: {
       raidId: raid.id as RaidId,
-      lootDice: breakdown.total,
+      lootDice,
       adventurersTakenOut: input.adventurersTakenOut,
       goodLootGrabbed: input.goodLootGrabbed,
     },
   });
 }
 
-/** Upsert a player's raid target/plan vote and emit raid.vote_cast. */
-export async function castRaidVote(
-  commitCtx: CommitContext,
-  campaignId: string,
-  memberId: string,
-  input: { raidId: string; targetFactionId?: string; planKey?: string }
-): Promise<void> {
-  const existing = await commitCtx.tx
-    .select()
-    .from(raidVotes)
-    .where(and(eq(raidVotes.raidId, input.raidId), eq(raidVotes.memberId, memberId)));
-  if (existing[0]) {
-    await commitCtx.tx
-      .update(raidVotes)
-      .set({
-        targetFactionId: input.targetFactionId || null,
-        planKey: input.planKey || null,
-      })
-      .where(eq(raidVotes.id, existing[0].id));
-  } else {
-    await commitCtx.tx.insert(raidVotes).values({
-      id: newId(),
-      raidId: input.raidId,
-      memberId,
-      targetFactionId: input.targetFactionId || null,
-      planKey: input.planKey || null,
-      locked: false,
-    });
+/** Return the acting member's id, refusing anyone who cannot vote right now. */
+async function requireVoter(turn: CampaignTurn): Promise<string> {
+  if (!turn.actor.memberId) {
+    throw new NotFoundError('Only campaign members can vote');
   }
-  await commitCtx.writeEvent(campaignId, memberId, {
+  const campaign = await turn.lockCampaign();
+  if (!campaign.playersVoteOnRaids) {
+    throw new RuleRefusedError('raidVotingOff', 'form', 'Raid voting is turned off');
+  }
+  return turn.actor.memberId;
+}
+
+async function emitVote(turn: CampaignTurn, vote: typeof raidVotes.$inferSelect): Promise<void> {
+  await turn.emit({
     type: 'raid.vote_cast',
     visibility: 'all',
     payload: {
-      raidId: input.raidId as RaidId,
-      memberId: memberId as MemberId,
-      targetFactionId: (input.targetFactionId as FactionId) || null,
-      planKey: input.planKey || null,
-      locked: false,
+      raidId: vote.raidId as RaidId,
+      memberId: vote.memberId as MemberId,
+      targetFactionId: vote.targetFactionId as FactionId | null,
+      planKey: vote.planKey,
+      locked: vote.locked,
     },
   });
 }
 
-/** Lock or unlock a player's raid vote and emit raid.vote_cast. */
-export async function lockRaidVote(
-  commitCtx: CommitContext,
-  campaignId: string,
-  memberId: string,
-  input: { raidId: string; locked: boolean }
+/** Save the acting member's vote, optionally locking it; refused while that vote is already locked. */
+export async function castRaidVote(
+  turn: CampaignTurn,
+  input: { targetFactionId?: string; planKey?: string; locked?: boolean }
 ): Promise<void> {
-  const existing = await commitCtx.tx
+  const memberId = await requireVoter(turn);
+  if (!input.targetFactionId && !input.planKey) {
+    throw new RuleRefusedError('raidVoteEmpty', 'planKey', 'Choose a target or a plan first');
+  }
+  if (input.targetFactionId) {
+    await turn.require(factions, input.targetFactionId);
+  }
+  const { raid } = await ensureOpenRaid(turn);
+  const [existing] = await turn.tx
     .select()
     .from(raidVotes)
-    .where(and(eq(raidVotes.raidId, input.raidId), eq(raidVotes.memberId, memberId)));
-  if (existing[0]) {
-    await commitCtx.tx
-      .update(raidVotes)
-      .set({ locked: input.locked })
-      .where(eq(raidVotes.id, existing[0].id));
-  } else {
-    await commitCtx.tx.insert(raidVotes).values({
-      id: newId(),
-      raidId: input.raidId,
-      memberId,
-      locked: input.locked,
-    });
+    .where(and(eq(raidVotes.raidId, raid.id), eq(raidVotes.memberId, memberId)));
+  if (existing?.locked) {
+    throw new RuleRefusedError('raidVoteLocked', 'planKey', 'Unlock your vote before changing it');
   }
-  await commitCtx.writeEvent(campaignId, memberId, {
-    type: 'raid.vote_cast',
-    visibility: 'all',
-    payload: {
-      raidId: input.raidId as RaidId,
-      memberId: memberId as MemberId,
-      targetFactionId: (existing[0]?.targetFactionId as FactionId | null) ?? null,
-      planKey: existing[0]?.planKey ?? null,
-      locked: input.locked,
-    },
-  });
+  const choice = {
+    targetFactionId: input.targetFactionId || null,
+    planKey: input.planKey || null,
+    locked: input.locked ?? false,
+  };
+  const [vote] = await turn.tx
+    .insert(raidVotes)
+    .values({ id: newId(), raidId: raid.id, memberId, ...choice })
+    .onConflictDoUpdate({ target: [raidVotes.raidId, raidVotes.memberId], set: choice })
+    .returning();
+  await emitVote(turn, vote!);
+}
+
+/** Unlock the acting member's vote on the open raid; does nothing when there is no vote to unlock. */
+export async function unlockRaidVote(turn: CampaignTurn): Promise<void> {
+  const memberId = await requireVoter(turn);
+  const { openRaid } = await findOpenRaid(turn.tx, turn.campaignId);
+  if (!openRaid) {
+    return;
+  }
+  const [vote] = await turn.tx
+    .update(raidVotes)
+    .set({ locked: false })
+    .where(and(eq(raidVotes.raidId, openRaid.id), eq(raidVotes.memberId, memberId)))
+    .returning();
+  if (vote) {
+    await emitVote(turn, vote);
+  }
 }

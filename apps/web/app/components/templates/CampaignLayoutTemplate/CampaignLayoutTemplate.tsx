@@ -1,6 +1,7 @@
 import { ROLE } from '@wo/contracts';
 import { useCallback, useMemo, useState } from 'react';
 import { GrimoireProvider } from '~/lib/grimoire';
+import { IntentErrorProvider } from '~/lib/IntentErrorProvider';
 import { ViewModeContext } from '~/lib/view-mode';
 import {
   PresenceContext,
@@ -31,7 +32,7 @@ export function CampaignLayoutTemplate({ data, children }: CampaignLayoutTemplat
     <PresenceContext.Provider value={stream}>
       <ViewModeContext.Provider value={viewModeValue}>
         <GrimoireProvider initialPinned={Boolean(data.grimoirePinned)}>
-          {children}
+          <IntentErrorProvider>{children}</IntentErrorProvider>
         </GrimoireProvider>
       </ViewModeContext.Provider>
     </PresenceContext.Provider>

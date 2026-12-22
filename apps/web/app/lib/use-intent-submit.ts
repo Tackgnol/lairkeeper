@@ -1,6 +1,7 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useFetcher } from 'react-router';
 import { useCsrfToken } from './csrf';
+import { asActionError, useIntentError } from './intent-error';
 
 export interface IntentSubmitResult<T> {
   readonly data: T | undefined;
@@ -8,10 +9,16 @@ export interface IntentSubmitResult<T> {
   readonly submitIntent: (fields: Record<string, string>) => void;
 }
 
-/** Wraps React Router useFetcher with automatic CSRF token injection for intent-based POST actions. */
+/** Submit intent-based POST actions with the CSRF token, reporting refusals to the campaign shell. */
 export function useIntentSubmit<T = unknown>(): IntentSubmitResult<T> {
   const csrfToken = useCsrfToken();
   const fetcher = useFetcher<T>();
+  const { report } = useIntentError();
+
+  useEffect(() => {
+    report(fetcher.state === 'idle' ? asActionError(fetcher.data) : null);
+    return () => report(null);
+  }, [fetcher.state, fetcher.data, report]);
 
   const submitIntent = useCallback(
     (fields: Record<string, string>) => {

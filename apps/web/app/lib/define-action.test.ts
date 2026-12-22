@@ -1,5 +1,13 @@
-import { createCampaign, createTestDb, type TestDbHandle } from '@wo/db';
-import { RouterContextProvider } from 'react-router';
+import {
+  createCampaign,
+  createTestDb,
+  getSetup,
+  NotFoundError,
+  RuleRefusedError,
+  setDungeonTier,
+  type TestDbHandle,
+} from '@wo/db';
+import { redirect, RouterContextProvider } from 'react-router';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { appContextKey, campaignAccessKey, type AppLoadContext } from '~/context';
@@ -57,6 +65,28 @@ describe('WO-032 & WO-033 permissions and defineActions', () => {
           return { tier: input.tier };
         },
       },
+      refuse: {
+        role: 'gm',
+        schema: z.object({}),
+        run: async () => {
+          throw new RuleRefusedError('raidNeedsTarget', 'targetFactionId', 'No target');
+        },
+      },
+      missing: {
+        role: 'gm',
+        schema: z.object({}),
+        run: async () => {
+          throw new NotFoundError('gone');
+        },
+      },
+      'change-and-leave': {
+        role: 'gm',
+        schema: z.object({}),
+        run: async ({ commitCtx, campaignId, access }) => {
+          await setDungeonTier(commitCtx, campaignId, access.memberId, 4);
+          return redirect('/elsewhere');
+        },
+      },
     });
 
     const makeContext = (role: 'gm' | 'player' | 'table') => {
@@ -100,7 +130,7 @@ describe('WO-032 & WO-033 permissions and defineActions', () => {
       })
     ).rejects.toBeInstanceOf(Response);
 
-    // Bad field returns structured { ok: false, field, message }
+    // Bad field returns 422 with a structured error
     const badForm = new FormData();
     badForm.set('intent', 'set-tier');
     badForm.set('tier', '99');
@@ -111,10 +141,10 @@ describe('WO-032 & WO-033 permissions and defineActions', () => {
       url: new URL('http://localhost/c/x'),
       pattern: '/c/:campaignId',
     });
-    expect(badRes.ok).toBe(false);
-    if (!badRes.ok) {
-      expect(badRes.field).toBe('tier');
-    }
+    expect(badRes).toMatchObject({
+      init: { status: 422 },
+      data: { ok: false, field: 'tier', code: 'invalidInput' },
+    });
 
     // Valid GM submission commits and publishes
     const okForm = new FormData();
@@ -129,5 +159,29 @@ describe('WO-032 & WO-033 permissions and defineActions', () => {
     });
     expect(okRes).toEqual({ ok: true, data: { tier: 3 } });
     expect(published.length).toBe(1);
+
+    const submit = (intent: string) => {
+      const form = new FormData();
+      form.set('intent', intent);
+      return action({
+        request: new Request('http://localhost/c/x', { method: 'POST', body: form }),
+        params: { campaignId: created.campaignId },
+        context: makeContext('gm'),
+        url: new URL('http://localhost/c/x'),
+        pattern: '/c/:campaignId',
+      });
+    };
+
+    expect(await submit('nonsense')).toMatchObject({ init: { status: 400 }, data: { ok: false } });
+    expect(await submit('refuse')).toMatchObject({
+      init: { status: 422 },
+      data: { ok: false, code: 'raidNeedsTarget' },
+    });
+    await expect(submit('missing')).rejects.toMatchObject({ status: 404 });
+
+    // A returned redirect must not roll back the work done before it.
+    expect(await submit('change-and-leave')).toMatchObject({ status: 302 });
+    const setup = await getSetup(handle.db, created.campaignId);
+    expect(setup?.campaign.dungeonTier).toBe(4);
   });
 });

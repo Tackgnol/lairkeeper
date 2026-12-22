@@ -167,7 +167,7 @@
     "plan": "Plan",
     "talkItThrough": "Talk it through",
     "lootDice": "Loot dice",
-    "lootBreakdown": "+{{atOrAbove}}d target at/above tier · +{{above}}d tiers above yours",
+    "lootBreakdown": "+{{atOrAbove}}d target at/above tier · +{{above}}d tiers above yours · +{{adventurers}}d adventurers taken out",
     "goodLootSources": "Good loot sources you aim to grab",
     "decreaseGoodLoot": "Decrease good loot sources",
     "increaseGoodLoot": "Increase good loot sources",
@@ -178,6 +178,7 @@
     "resolveTitle": "Resolve raid",
     "resolveAction": "Resolve raid",
     "resolveWithLoot": "Resolve raid ({{total}}d loot)",
+    "adventurersTakenOut": "Adventurers taken out",
     "voteTitle": "Plan a raid",
     "whereStrike": "Where do we strike?",
     "howStrike": "How?",
@@ -189,7 +190,6 @@
     "votesLockedSuffix": " · {{locked}} of {{total}} votes locked",
     "voteProgress": "Cycle {{cycle}} · {{locked}} of {{total}} have voted",
     "votingDisabled": "Raid voting is currently turned off by the GM. Plan the raid together at the table.",
-    "noActiveRaid": "No raid is open for voting yet. The GM starts the raid from the Raids screen.",
     "targetVoteLoot": "{{votes}} of {{total}} votes · {{loot}}d loot if it wins",
     "planDetailsHint": "{{desc}} Settle the details at the table."
   },
@@ -485,5 +485,22 @@
       "hideout": "Hideout",
       "temple": "Temple"
     }
+  },
+  "errors": {
+    "invalidInput": "That change wasn't saved. Check what you entered and try again.",
+    "unknownIntent": "That action isn't available. Reload the page and try again.",
+    "raidNeedsTarget": "Choose a target first.",
+    "raidVoteLocked": "Unlock your vote before changing it.",
+    "raidVotingOff": "Raid voting is turned off by the GM.",
+    "tooManyActionDots": "You spent more action dots than this campaign allows.",
+    "raidVoteEmpty": "Choose a target or a plan before voting.",
+    "cycleAlreadyBegun": "This campaign has already begun its first cycle."
+  },
+  "errorPage": {
+    "notFound": "Not found",
+    "notFoundDetail": "This page or item doesn't exist, or you don't have access to it.",
+    "unexpected": "Something went wrong in the dungeon",
+    "unexpectedDetail": "Unexpected error",
+    "home": "Return to Lairkeeper"
   }
 }

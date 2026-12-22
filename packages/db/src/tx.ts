@@ -4,8 +4,11 @@ import {
   type CampaignEvent,
   type EventId,
   type RealtimeMessage,
+  type RefusalCode,
+  type Role,
 } from '@wo/contracts';
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, getTableName, sql } from 'drizzle-orm';
+import type { PgColumn, PgTable } from 'drizzle-orm/pg-core';
 import type { Database, DbTransaction } from '#client';
 import { campaignEvents, campaigns } from '#schema';
 
@@ -35,6 +38,79 @@ export interface CommitContext {
     actorMemberId: string | null,
     event: CampaignEvent
   ) => Promise<CommittedEventRecord>;
+}
+
+/** A row the turn needs is missing or belongs to another campaign; surfaces as a 404. */
+export class NotFoundError extends Error {
+  override readonly name = 'NotFoundError';
+}
+
+/** A well-formed request the game rules refuse; `code` is the translation key suffix the client shows. */
+export class RuleRefusedError extends Error {
+  override readonly name = 'RuleRefusedError';
+
+  constructor(
+    readonly code: RefusalCode,
+    readonly field: string,
+    message: string
+  ) {
+    super(message);
+  }
+}
+
+export interface TurnActor {
+  memberId: string | null;
+  role: Role;
+  displayName: string;
+}
+
+type CampaignOwnedTable = PgTable & { id: PgColumn; campaignId: PgColumn };
+
+/** One actor's mutation inside one campaign: every lookup and event is already scoped to it. */
+export interface CampaignTurn {
+  tx: DbTransaction;
+  campaignId: string;
+  actor: TurnActor;
+  /** Load a row of this campaign by id, or throw NotFoundError. */
+  require: <T extends CampaignOwnedTable>(table: T, id: string) => Promise<T['$inferSelect']>;
+  /** Load the campaign row and hold its lock, serialising turns that depend on campaign state. */
+  lockCampaign: () => Promise<typeof campaigns.$inferSelect>;
+  emit: (event: CampaignEvent) => Promise<CommittedEventRecord>;
+}
+
+/** Bind a commit() context to one campaign and actor. */
+export function campaignTurn(
+  { tx, writeEvent: write }: CommitContext,
+  campaignId: string,
+  actor: TurnActor
+): CampaignTurn {
+  return {
+    tx,
+    campaignId,
+    actor,
+    require: async (table, id) => {
+      const [row] = await tx
+        .select()
+        .from(table as PgTable)
+        .where(and(eq(table.id, id), eq(table.campaignId, campaignId)));
+      if (!row) {
+        throw new NotFoundError(`${getTableName(table)} row not found in campaign`);
+      }
+      return row;
+    },
+    lockCampaign: async () => {
+      const [row] = await tx
+        .select()
+        .from(campaigns)
+        .where(eq(campaigns.id, campaignId))
+        .for('update');
+      if (!row) {
+        throw new NotFoundError('campaign not found');
+      }
+      return row;
+    },
+    emit: (event) => write(campaignId, actor.memberId, event),
+  };
 }
 
 /** Lock the campaign row FOR UPDATE, increment seq gap-free, and insert one campaign_event row. */

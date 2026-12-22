@@ -1,13 +1,10 @@
 import { useTranslation } from 'react-i18next';
+import { ALL_ACTION_KEYS, MAX_STARTING_ACTION_RATING } from '~/lib/attributes';
 import { PipTrack } from '@molecules/PipTrack/PipTrack';
 import { RuledList } from '@molecules/RuledList/RuledList';
 import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { BuildActionsStepProps } from './BuildActionsStep.models';
-import {
-  ALL_ACTION_KEYS,
-  countSpentDots,
-  MAX_STARTING_ACTION_RATING,
-} from './BuildActionsStep.utils';
+import { countSpentDots } from './BuildActionsStep.utils';
 import './BuildActionsStep.styles.css';
 
 /** Step 3 organism of Build a Wicked One: starting action dot allocation across all 9 actions. */

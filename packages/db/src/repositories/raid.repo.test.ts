@@ -1,0 +1,195 @@
+import { newId } from '@wo/contracts';
+import { asc, eq } from 'drizzle-orm';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import {
+  campaignEvents,
+  campaigns,
+  campaignTurn,
+  castRaidVote,
+  commit,
+  createCampaign,
+  createTestDb,
+  factions,
+  getRaidBoard,
+  NotFoundError,
+  raids,
+  raidVotes,
+  resolveRaid,
+  RuleRefusedError,
+  unlockRaidVote,
+  updateRaidPlan,
+  type CampaignTurn,
+  type TestDbHandle,
+} from '#index';
+
+describe('Raid lifecycle', () => {
+  let handle: TestDbHandle;
+  let campaignId: string;
+  let memberId: string;
+  let targetId: string;
+
+  const addCampaign = () =>
+    createCampaign(handle.db, { authUserId: newId(), displayName: 'GM', name: 'Raid Lair' }, null);
+
+  const addFaction = async (owner: string, tier: number) => {
+    const id = newId();
+    await handle.db
+      .insert(factions)
+      .values({ id, campaignId: owner, key: id, name: 'Wardens', shortName: 'Wardens', tier });
+    return id;
+  };
+
+  const take = async <T>(fn: (turn: CampaignTurn) => Promise<T>) => {
+    const { result } = await commit(
+      handle.db,
+      (ctx) => fn(campaignTurn(ctx, campaignId, { memberId, role: 'gm', displayName: 'GM' })),
+      null
+    );
+    return result;
+  };
+
+  const listRaids = () =>
+    handle.db
+      .select()
+      .from(raids)
+      .where(eq(raids.campaignId, campaignId))
+      .orderBy(asc(raids.createdAt));
+
+  beforeAll(async () => {
+    handle = await createTestDb();
+  }, 30000);
+
+  afterAll(async () => {
+    await handle?.cleanup();
+  }, 30000);
+
+  beforeEach(async () => {
+    ({ campaignId, memberId } = await addCampaign());
+    await handle.db
+      .update(campaigns)
+      .set({ playersVoteOnRaids: true })
+      .where(eq(campaigns.id, campaignId));
+    targetId = await addFaction(campaignId, 4);
+  });
+
+  it('refuses votes while the GM has voting off, without opening a raid', async () => {
+    await handle.db
+      .update(campaigns)
+      .set({ playersVoteOnRaids: false })
+      .where(eq(campaigns.id, campaignId));
+    for (const vote of [
+      (turn: CampaignTurn) => castRaidVote(turn, { planKey: 'stealth' }),
+      (turn: CampaignTurn) => castRaidVote(turn, { planKey: 'stealth', locked: true }),
+      unlockRaidVote,
+    ]) {
+      await expect(take(vote)).rejects.toMatchObject({ code: 'raidVotingOff' });
+    }
+    expect(await listRaids()).toEqual([]);
+  });
+
+  it('computes loot from the real dungeon and target tiers', async () => {
+    await handle.db.update(campaigns).set({ dungeonTier: 1 }).where(eq(campaigns.id, campaignId));
+    await take((turn) => updateRaidPlan(turn, { targetFactionId: targetId }));
+    await take((turn) => resolveRaid(turn, { adventurersTakenOut: 2, goodLootGrabbed: 1 }));
+
+    // +1 at or above tier, +3 tiers above, +1 good loot, +2 adventurers.
+    expect(await listRaids()).toMatchObject([{ status: 'resolved', lootDice: 7 }]);
+  });
+
+  it('refuses to resolve without a target and leaves nothing behind', async () => {
+    await expect(
+      take((turn) => resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 1 }))
+    ).rejects.toMatchObject({ name: 'RuleRefusedError', code: 'raidNeedsTarget' });
+    expect(await listRaids()).toEqual([]);
+  });
+
+  it('keeps a resolved raid as history and opens the next in the current cycle', async () => {
+    await take((turn) => updateRaidPlan(turn, { targetFactionId: targetId }));
+    await take((turn) => castRaidVote(turn, { planKey: 'stealth' }));
+    await take((turn) => resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 0 }));
+    expect(await getRaidBoard(handle.db, campaignId)).toMatchObject({
+      openRaid: null,
+      setupCompleted: true,
+      votes: [],
+    });
+
+    await handle.db.update(campaigns).set({ cycleNumber: 5 }).where(eq(campaigns.id, campaignId));
+    await take((turn) => updateRaidPlan(turn, { planKey: 'assault' }));
+
+    expect(await listRaids()).toMatchObject([
+      { status: 'resolved', cycleNumber: 1, planKey: 'stealth', targetFactionId: targetId },
+      { status: 'planning', cycleNumber: 5, planKey: 'assault', targetFactionId: null, setupCompleted: true },
+    ]);
+  });
+
+  it('opens a single raid when votes and edits arrive together', async () => {
+    await Promise.all([
+      take((turn) => updateRaidPlan(turn, { goodLootSources: 2 })),
+      take((turn) => castRaidVote(turn, { planKey: 'assault' })),
+      take((turn) => updateRaidPlan(turn, { goal: 'Steal' })),
+    ]);
+    expect(await listRaids()).toMatchObject([{ goodLootSources: 2, goal: 'Steal' }]);
+  });
+
+  it('refuses to change a locked vote until it is unlocked', async () => {
+    await take((turn) =>
+      castRaidVote(turn, { targetFactionId: targetId, planKey: 'stealth', locked: true })
+    );
+    for (const locked of [false, true]) {
+      await expect(
+        take((turn) => castRaidVote(turn, { planKey: 'assault', locked }))
+      ).rejects.toBeInstanceOf(RuleRefusedError);
+    }
+
+    await take(unlockRaidVote);
+    await take((turn) => castRaidVote(turn, { targetFactionId: targetId, planKey: 'assault' }));
+    const votes = await handle.db.select().from(raidVotes).where(eq(raidVotes.memberId, memberId));
+    expect(votes).toMatchObject([{ planKey: 'assault', targetFactionId: targetId, locked: false }]);
+  });
+
+  it('saves the choices when locking is the first interaction, and refuses an empty vote', async () => {
+    await expect(take((turn) => castRaidVote(turn, { locked: true }))).rejects.toMatchObject({
+      code: 'raidVoteEmpty',
+    });
+    expect(await listRaids()).toEqual([]);
+
+    await take((turn) =>
+      castRaidVote(turn, { targetFactionId: targetId, planKey: 'stealth', locked: true })
+    );
+    expect((await getRaidBoard(handle.db, campaignId))?.votes).toMatchObject([
+      { targetFactionId: targetId, planKey: 'stealth', locked: true },
+    ]);
+  });
+
+  it('records loot totals above 12 in both the raid and its event', async () => {
+    await handle.db.update(campaigns).set({ dungeonTier: 1 }).where(eq(campaigns.id, campaignId));
+    await take((turn) => updateRaidPlan(turn, { targetFactionId: targetId }));
+    await take((turn) => resolveRaid(turn, { adventurersTakenOut: 5, goodLootGrabbed: 4 }));
+
+    expect(await listRaids()).toMatchObject([{ status: 'resolved', lootDice: 13 }]);
+    const events = await handle.db
+      .select()
+      .from(campaignEvents)
+      .where(eq(campaignEvents.campaignId, campaignId));
+    expect(events.find((e) => e.type === 'raid.resolved')?.payload).toMatchObject({ lootDice: 13 });
+  });
+
+  it('refuses to set out without a target', async () => {
+    await expect(take((turn) => updateRaidPlan(turn, { status: 'active' }))).rejects.toMatchObject({
+      code: 'raidNeedsTarget',
+    });
+    expect(await listRaids()).toEqual([]);
+  });
+
+  it('treats a faction of another campaign as missing', async () => {
+    const other = await addCampaign();
+    const foreign = await addFaction(other.campaignId, 2);
+    await expect(
+      take((turn) => updateRaidPlan(turn, { targetFactionId: foreign }))
+    ).rejects.toBeInstanceOf(NotFoundError);
+    await expect(
+      take((turn) => castRaidVote(turn, { targetFactionId: foreign }))
+    ).rejects.toBeInstanceOf(NotFoundError);
+    expect(await listRaids()).toEqual([]);
+  });
+});

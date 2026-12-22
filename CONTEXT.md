@@ -1,0 +1,9 @@
+# Lairkeeper domain language
+
+- **Campaign turn**: one actor's change inside one campaign. It is a single transaction with its lookups and events already scoped to that campaign. In code: `CampaignTurn`.
+- **Refusal**: a well-formed request that the game rules do not allow right now, such as resolving a raid with no target. The user sees why (HTTP 422).
+- **Missing**: a row that does not exist in this campaign, including one that belongs to another campaign (HTTP 404).
+- **Open raid**: the campaign's one raid that is not resolved yet. The first planning edit or vote after a raid is resolved opens the next one.
+- **Resolved raid**: a finished raid, kept as history and never edited again.
+- **Setup raid**: a raid that makes a later pillaging raid possible. It may target a different faction.
+- **Pillaging raid**: a raid against a faction above the dungeon's tier, which can raise the dungeon's tier.

@@ -16,7 +16,6 @@ import './RaidVotePage.styles.css';
 /** Player raid vote screen with Quiet Valley pins, 2-col plan grid, loot preview, and lock CTA (WO-072). */
 export function RaidVotePage({
   layout,
-  raidId,
   factions,
   plans,
   myVote,
@@ -24,12 +23,14 @@ export function RaidVotePage({
   myPortraitFile,
 }: RaidVotePageProps) {
   const { t } = useTranslation();
-  const { submitIntent: postIntent } = useIntentSubmit();
-
-  const { selectedFaction, selectedPlan, loot, canVote, blockedMessage } = resolveRaidVoteView(
-    { layout, raidId, factions, plans, myVote },
-    { votingDisabled: t('raid.votingDisabled'), noActiveRaid: t('raid.noActiveRaid') }
-  );
+  const { submitIntent, state } = useIntentSubmit();
+  const canVote = layout.playersVoteOnRaids;
+  const { selectedFaction, selectedPlan, loot } = resolveRaidVoteView({
+    layout,
+    factions,
+    plans,
+    myVote,
+  });
 
   useGrimoireMoment({
     screen: 'raid-vote',
@@ -37,13 +38,6 @@ export function RaidVotePage({
     state: selectedPlan ? { plan: selectedPlan.key } : undefined,
     values: { lootDice: loot.total, tier: layout.dungeonTier },
   });
-
-  const submitVoteIntent = (fields: Record<string, string>) => {
-    if (!raidId) {
-      throw new Error('Cannot submit a raid vote when no raid is active');
-    }
-    postIntent({ raidId, ...fields });
-  };
 
   return (
     <AppShell
@@ -70,20 +64,29 @@ export function RaidVotePage({
           <InkButton
             variant={myVote.locked ? 'done' : 'primary'}
             fullWidth
-            onPress={() =>
-              submitVoteIntent({
-                intent: 'lock-vote',
-                locked: String(!myVote.locked),
-              })
-            }
+            onPress={() => {
+              // Locking saves what is on screen, so wait until the last vote has come back.
+              if (state !== 'idle') {
+                return;
+              }
+              submitIntent(
+                myVote.locked
+                  ? { intent: 'unlock-vote' }
+                  : {
+                      intent: 'lock-vote',
+                      targetFactionId: selectedFaction?.id ?? '',
+                      planKey: selectedPlan?.key ?? '',
+                    }
+              );
+            }}
           >
             {myVote.locked ? t('raid.voteLocked') : t('raid.lockVote')}
           </InkButton>
         ) : undefined
       }
     >
-      {blockedMessage ? (
-        <p>{blockedMessage}</p>
+      {!canVote ? (
+        <p>{t('raid.votingDisabled')}</p>
       ) : (
         <>
           <section>
@@ -95,7 +98,7 @@ export function RaidVotePage({
               compact
               onSelectFaction={(factionId) => {
                 if (!myVote.locked) {
-                  submitVoteIntent({
+                  submitIntent({
                     intent: 'cast-vote',
                     targetFactionId: factionId,
                     planKey: selectedPlan?.key ?? 'stealth',
@@ -134,7 +137,7 @@ export function RaidVotePage({
               ) : undefined
             }
             onSelectPlan={(planKey) =>
-              submitVoteIntent({
+              submitIntent({
                 intent: 'cast-vote',
                 targetFactionId: selectedFaction?.id ?? '',
                 planKey,

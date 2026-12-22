@@ -36,7 +36,7 @@ import {
   refDowntimeActivities,
   refRulesDocuments,
 } from '#schema';
-import type { CommitContext } from '#tx';
+import { NotFoundError, RuleRefusedError, type CommitContext } from '#tx';
 
 export interface CharacterActor {
   role: string;
@@ -286,6 +286,22 @@ export async function createCharacter(
 ): Promise<CharacterId> {
   const characterId = newId<CharacterId>();
   const callingState = defaultCallingState(input.callingKey);
+
+  const [campaign] = await commitCtx.tx
+    .select({ startingActionDots: campaigns.startingActionDots })
+    .from(campaigns)
+    .where(eq(campaigns.id, campaignId));
+  if (!campaign) {
+    throw new NotFoundError('campaign not found');
+  }
+  const spentDots = Object.values(input.actionRatings).reduce((sum, dots) => sum + dots, 0);
+  if (spentDots > campaign.startingActionDots) {
+    throw new RuleRefusedError(
+      'tooManyActionDots',
+      'ratingsJson',
+      'More action dots spent than the campaign allows'
+    );
+  }
 
   const [[callingRow], coreAbilities] = await Promise.all([
     commitCtx.tx.select().from(refCallings).where(eq(refCallings.key, input.callingKey)),

@@ -11,6 +11,7 @@ export function LootDiceCard({
   total,
   atOrAboveTierBonus,
   aboveTierBonus,
+  adventurersBonus,
   goodLootSources,
   dungeonTier,
   targetTier,
@@ -37,7 +38,11 @@ export function LootDiceCard({
         <span className="wo-loot-card__total">{total}d</span>
       </div>
       <div className="wo-subtitle">
-        {t('raid.lootBreakdown', { atOrAbove: atOrAboveTierBonus, above: aboveTierBonus })}
+        {t('raid.lootBreakdown', {
+          atOrAbove: atOrAboveTierBonus,
+          above: aboveTierBonus,
+          adventurers: adventurersBonus,
+        })}
       </div>
       <div className="wo-loot-card__row">
         <span>{t('raid.goodLootSources')}</span>

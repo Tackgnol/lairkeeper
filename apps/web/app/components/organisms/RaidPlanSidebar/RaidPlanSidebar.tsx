@@ -1,8 +1,5 @@
-import { canPillage, computeLootDice } from '@wo/rules';
+import { canPillage } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
-import { Form } from 'react-router';
-import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
-import { InkButton } from '@atoms/InkButton/InkButton';
 import { BlowbackReviewTable } from '@molecules/BlowbackReviewTable/BlowbackReviewTable';
 import { LootDiceCard } from '@molecules/LootDiceCard/LootDiceCard';
 import { RaidPlanRow } from '@molecules/RaidPlanRow/RaidPlanRow';
@@ -16,23 +13,19 @@ export function RaidPlanSidebar({
   selectedPlanKey,
   dungeonTier,
   targetTier,
+  loot,
   goodLootSources,
   setupCompleted,
   showVotes,
   isGm,
   onSelectPlan,
   onGoodLootChange,
+  resolveForm,
   lootInfoMark,
   selectedPlanInfoMark,
 }: RaidPlanSidebarProps) {
   const { t } = useTranslation();
   const selectedPlan = plans.find((p) => p.key === selectedPlanKey) ?? plans[0] ?? null;
-  const loot = computeLootDice({
-    dungeonTier,
-    targetFactionTier: targetTier,
-    goodLootSources,
-    adventurersTakenOut: 0,
-  });
   const pillageReady = canPillage(dungeonTier, targetTier, setupCompleted);
 
   return (
@@ -71,6 +64,7 @@ export function RaidPlanSidebar({
         total={loot.total}
         atOrAboveTierBonus={loot.atOrAboveTierBonus}
         aboveTierBonus={loot.aboveTierBonus}
+        adventurersBonus={loot.adventurersBonus}
         goodLootSources={goodLootSources}
         dungeonTier={dungeonTier}
         targetTier={targetTier}
@@ -87,17 +81,7 @@ export function RaidPlanSidebar({
         />
       ) : null}
 
-      {isGm ? (
-        <Form method="post">
-          <CsrfInput />
-          <input type="hidden" name="intent" value="resolve-raid" />
-          <input type="hidden" name="adventurersTakenOut" value="0" />
-          <input type="hidden" name="goodLootGrabbed" value={String(goodLootSources)} />
-          <InkButton type="submit" variant="secondary" fullWidth>
-            {t('raid.resolveWithLoot', { total: loot.total })}
-          </InkButton>
-        </Form>
-      ) : null}
+      {isGm ? resolveForm : null}
     </aside>
   );
 }
