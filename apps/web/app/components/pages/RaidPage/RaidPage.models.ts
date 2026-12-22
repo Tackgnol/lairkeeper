@@ -7,14 +7,14 @@ export type RaidPlanRef = RaidPlanOption;
 export interface RaidPageProps {
   layout: CampaignLayoutContextData;
   raid: {
-    id: string;
+    /** Null until the first planning edit opens a raid. */
+    id: string | null;
     targetFactionId: string | null;
     goal: string;
     planKey: string;
     goodLootSources: number;
-    status: 'planning' | 'active' | 'resolved';
     setupCompleted: boolean;
-  } | null;
+  };
   factions: readonly RaidFactionItem[];
   plans: readonly RaidPlanRef[];
   goals: readonly string[];

@@ -6,6 +6,7 @@ import {
 import { CALLING_KEYS } from '@wo/rules';
 import { z } from 'zod';
 import { DUNGEON_THEME_KEYS } from '@pages/CampaignsPage/CampaignsPage.schemas';
+import { ALL_ACTION_KEYS, MAX_STARTING_ACTION_RATING } from './attributes';
 import { FALLOUT_KIND, FALLOUT_SEVERITY } from './fallout';
 
 /** Shared Zod schemas for React Router route action intents, reusing @wo/contracts & @wo/rules enums. */
@@ -50,6 +51,10 @@ export const rollActionSchema = z.object({
 });
 
 // Build wizard actions
+const startingRatingsSchema = z.record(
+  z.string().refine((key) => ALL_ACTION_KEYS.includes(key)),
+  z.number().int().min(0).max(MAX_STARTING_ACTION_RATING)
+);
 export const createCharacterSchema = z.object({
   callingKey: z.enum(CALLING_KEYS),
   name: z.string().trim().min(1).max(60),
@@ -58,7 +63,18 @@ export const createCharacterSchema = z.object({
   impulse: z.string().max(60).default(''),
   revelry: z.string().max(60).default(''),
   vileFriend: z.string().max(80).default(''),
-  ratingsJson: z.string().default('{}'),
+  ratingsJson: z
+    .string()
+    .default('{}')
+    .transform((raw, ctx): unknown => {
+      try {
+        return JSON.parse(raw);
+      } catch {
+        ctx.addIssue({ code: 'custom', message: 'Invalid JSON' });
+        return z.NEVER;
+      }
+    })
+    .pipe(startingRatingsSchema),
 });
 
 // Downtime actions
@@ -173,11 +189,12 @@ export const resolveRaidSchema = z.object({
   adventurersTakenOut: z.coerce.number().int().min(0).max(12),
   goodLootGrabbed: z.coerce.number().int().min(0).max(4),
 });
+/** The part of a resolution the GM types in; good loot comes from the plan. */
+export const resolveRaidFormSchema = resolveRaidSchema.pick({ adventurersTakenOut: true });
 export const castRaidVoteSchema = z.object({
   targetFactionId: z.string().optional(),
   planKey: z.string().optional(),
 });
-export const lockRaidVoteSchema = z.object({ locked: z.string() });
 
 // Setup actions
 export const setCampaignNameSchema = z.object({ name: z.string().trim().min(1).max(80) });
@@ -196,3 +213,5 @@ export type AddFactionInput = z.infer<typeof addFactionSchema>;
 export type AddDungeonRoomInput = z.infer<typeof addDungeonRoomSchema>;
 export type AddDungeonFeatureInput = z.infer<typeof addDungeonFeatureSchema>;
 export type ResolveRaidInput = z.infer<typeof resolveRaidSchema>;
+export type ResolveRaidFormInput = z.input<typeof resolveRaidFormSchema>;
+export type ResolveRaidFormValues = z.output<typeof resolveRaidFormSchema>;

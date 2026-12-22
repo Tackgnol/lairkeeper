@@ -1,4 +1,4 @@
-import { canPillage, computeLootDice } from '@wo/rules';
+import { canPillage } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { BlowbackReviewTable } from '@molecules/BlowbackReviewTable/BlowbackReviewTable';
 import { LootDiceCard } from '@molecules/LootDiceCard/LootDiceCard';
@@ -13,6 +13,7 @@ export function RaidPlanSidebar({
   selectedPlanKey,
   dungeonTier,
   targetTier,
+  loot,
   goodLootSources,
   setupCompleted,
   showVotes,
@@ -25,12 +26,6 @@ export function RaidPlanSidebar({
 }: RaidPlanSidebarProps) {
   const { t } = useTranslation();
   const selectedPlan = plans.find((p) => p.key === selectedPlanKey) ?? plans[0] ?? null;
-  const loot = computeLootDice({
-    dungeonTier,
-    targetFactionTier: targetTier,
-    goodLootSources,
-    adventurersTakenOut: 0,
-  });
   const pillageReady = canPillage(dungeonTier, targetTier, setupCompleted);
 
   return (
@@ -69,6 +64,7 @@ export function RaidPlanSidebar({
         total={loot.total}
         atOrAboveTierBonus={loot.atOrAboveTierBonus}
         aboveTierBonus={loot.aboveTierBonus}
+        adventurersBonus={loot.adventurersBonus}
         goodLootSources={goodLootSources}
         dungeonTier={dungeonTier}
         targetTier={targetTier}

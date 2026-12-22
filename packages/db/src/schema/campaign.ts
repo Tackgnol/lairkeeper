@@ -283,6 +283,14 @@ export const clocks = pgTable(
   ]
 );
 
+/** What a freshly opened raid holds before anyone edits it. */
+export const RAID_DEFAULTS = {
+  targetFactionId: null,
+  goal: 'Acquire materials for a room',
+  planKey: 'stealth',
+  goodLootSources: 1,
+} as const;
+
 export const raids = pgTable(
   'raids',
   {
@@ -294,9 +302,9 @@ export const raids = pgTable(
     targetFactionId: text('target_faction_id').references(() => factions.id, {
       onDelete: 'set null',
     }),
-    goal: text('goal').notNull().default('Acquire materials for a room'),
-    planKey: text('plan_key').notNull().default('stealth'),
-    goodLootSources: integer('good_loot_sources').notNull().default(1),
+    goal: text('goal').notNull().default(RAID_DEFAULTS.goal),
+    planKey: text('plan_key').notNull().default(RAID_DEFAULTS.planKey),
+    goodLootSources: integer('good_loot_sources').notNull().default(RAID_DEFAULTS.goodLootSources),
     status: text('status').$type<'planning' | 'active' | 'resolved'>().notNull().default('planning'),
     lootDice: integer('loot_dice').notNull().default(0),
     adventurersTakenOut: integer('adventurers_taken_out').notNull().default(0),

@@ -32,7 +32,6 @@ export const action = defineActions({
     role: ROLE.Player,
     schema: createCharacterSchema,
     run: async ({ input, commitCtx, campaignId, access }) => {
-      const actionRatings = JSON.parse(input.ratingsJson) as Record<string, number>;
       await createCharacter(commitCtx, campaignId, access.memberId!, {
         callingKey: input.callingKey as CallingKey,
         name: input.name,
@@ -41,7 +40,7 @@ export const action = defineActions({
         impulse: input.impulse,
         revelry: input.revelry,
         vileFriend: input.vileFriend,
-        actionRatings,
+        actionRatings: input.ratingsJson,
       });
       return redirect(`/c/${campaignId}/me`);
     },

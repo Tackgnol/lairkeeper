@@ -1,6 +1,7 @@
 export interface LootDiceInput {
   dungeonTier: number;
-  targetFactionTier: number;
+  /** Null while no target is chosen, which earns no tier dice. */
+  targetFactionTier: number | null;
   goodLootSources: number;
   adventurersTakenOut: number;
 }

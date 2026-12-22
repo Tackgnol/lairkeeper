@@ -15,15 +15,8 @@ import {
   type AppLoadContext,
   type CampaignAccess,
 } from '~/context';
+import type { ActionErrorResult } from './intent-error';
 import { requireRole } from './permissions';
-
-export type ActionErrorResult = {
-  ok: false;
-  field: string;
-  message: string;
-  /** Suffix of the `errors.*` translation shown to the user. */
-  code: string;
-};
 
 export type ActionSuccessResult<T = unknown> = {
   ok: true;

@@ -1,3 +1,4 @@
+import type { LootDiceBreakdown } from '@wo/rules';
 import type { ReactNode } from 'react';
 import type { RaidPlanOption } from '~/lib/raid-board';
 
@@ -8,6 +9,7 @@ export interface RaidPlanSidebarProps {
   selectedPlanKey: string;
   dungeonTier: number;
   targetTier: number;
+  loot: LootDiceBreakdown;
   goodLootSources: number;
   setupCompleted: boolean;
   showVotes: boolean;

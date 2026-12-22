@@ -32,6 +32,7 @@ export function SetupPage({
   const players = roster.filter((r) => r.role === ROLE.Player);
   const readyCount = players.filter((r) => r.character !== null).length;
   const isGm = layout.role === ROLE.Gm;
+  const canBegin = isGm && layout.cycleNumber === 1 && layout.currentCycleStep === 0;
 
   useGrimoireMoment({
     screen: 'setup',
@@ -51,7 +52,7 @@ export function SetupPage({
           <h1>{t('setup.title')}</h1>
           <p className="wo-subtitle">{t('setup.subtitle')}</p>
         </div>
-        {isGm ? (
+        {canBegin ? (
           <Form method="post">
             <CsrfInput />
             <input type="hidden" name="intent" value="begin-cycle" />

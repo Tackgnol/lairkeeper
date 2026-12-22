@@ -9,6 +9,17 @@ import {
 } from '#raid';
 
 describe('WO-024 raids, fallout, and factions rules', () => {
+  it('awards no tier dice without a target, even at dungeon tier 0', () => {
+    expect(
+      computeLootDice({
+        dungeonTier: 0,
+        targetFactionTier: null,
+        goodLootSources: 1,
+        adventurersTakenOut: 0,
+      }).total
+    ).toBe(1);
+  });
+
   it('matches the Plan a raid artboard loot calculation for all six Quiet Valley factions', () => {
     // Dungeon tier 2, 1 good loot source, 0 adventurers taken out
     const demoFactions = [

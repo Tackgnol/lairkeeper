@@ -1,22 +1,31 @@
 // @vitest-environment jsdom
-import '~/i18n/config';
+import i18n from '~/i18n/config';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { useMemo, useState } from 'react';
-import { createRoutesStub, data } from 'react-router';
+import { createRoutesStub, data, Form } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { ActionErrorResult } from '~/lib/define-action';
-import { IntentErrorContext } from '~/lib/intent-error';
-import { IntentErrorNoticeFixture } from './IntentErrorNotice.fixture';
+import { ACTION_ERROR_CODES } from '~/lib/intent-error';
+import { IntentErrorProvider } from '~/lib/IntentErrorProvider';
+import { useIntentSubmit } from '~/lib/use-intent-submit';
+import { IntentErrorNotice } from './IntentErrorNotice';
 
 afterEach(cleanup);
 
 function Screen() {
-  const [error, setError] = useState<ActionErrorResult | null>(null);
-  const value = useMemo(() => ({ error, report: setError }), [error]);
+  const { submitIntent } = useIntentSubmit();
   return (
-    <IntentErrorContext.Provider value={value}>
-      <IntentErrorNoticeFixture />
-    </IntentErrorContext.Provider>
+    <>
+      <IntentErrorNotice />
+      <button onClick={() => submitIntent({ intent: 'refuse' })}>refuse</button>
+      <button onClick={() => submitIntent({ intent: 'accept' })}>accept</button>
+      <Form method="post">
+        <button type="submit" name="intent" value="refuse">
+          refuse form
+        </button>
+        <button type="submit" name="intent" value="accept">
+          accept form
+        </button>
+      </Form>
+    </>
   );
 }
 
@@ -35,18 +44,26 @@ const Stub = createRoutesStub([
 ]);
 
 describe('IntentErrorNotice', () => {
-  it('shows a refused fetcher action and clears it after a successful one', async () => {
-    render(<Stub />);
-    fireEvent.click(await screen.findByText('refuse'));
+  it.each([
+    ['refuse', 'accept'],
+    ['refuse form', 'accept'],
+    ['refuse', 'accept form'],
+    ['refuse form', 'accept form'],
+  ])('shows the refusal from "%s" and clears it after "%s"', async (refuse, accept) => {
+    render(
+      <IntentErrorProvider>
+        <Stub />
+      </IntentErrorProvider>
+    );
+    fireEvent.click(await screen.findByText(refuse));
     expect((await screen.findByRole('alert')).textContent).toMatch(/Unlock your vote/);
 
-    fireEvent.click(screen.getByText('accept'));
+    fireEvent.click(screen.getByText(accept));
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
   });
 
-  it('shows a refused plain form', async () => {
-    render(<Stub />);
-    fireEvent.click(await screen.findByText('refuse form'));
-    expect((await screen.findByRole('alert')).textContent).toMatch(/Unlock your vote/);
+  it.each(['en', 'pl'])('has a %s translation for every error code', (lng) => {
+    const errors = i18n.getResourceBundle(lng, 'common').errors as Record<string, string>;
+    expect(Object.keys(errors).sort()).toEqual([...ACTION_ERROR_CODES].sort());
   });
 });

@@ -117,9 +117,9 @@ export const action = defineActions({
   'begin-cycle': {
     role: ROLE.Gm,
     schema: emptyIntentSchema,
-    run: async ({ commitCtx, campaignId, access }) => {
-      await beginCampaignCycle(commitCtx, campaignId, access.memberId);
-      throw redirect(`/c/${campaignId}/cycle`);
+    run: async ({ turn, campaignId }) => {
+      await beginCampaignCycle(turn);
+      return redirect(`/c/${campaignId}/cycle`);
     },
   },
 });

@@ -1,5 +1,5 @@
 import { ROLE } from '@wo/contracts';
-import { castRaidVote, getCharacterForMember, getRaidBoard, lockRaidVote } from '@wo/db';
+import { castRaidVote, getCharacterForMember, getRaidBoard, RAID_DEFAULTS, unlockRaidVote } from '@wo/db';
 import {
   useLoaderData,
   useOutletContext,
@@ -11,7 +11,7 @@ import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '~/context';
 import { defineActions } from '~/lib/define-action';
 import { mapRaidBoardView } from '~/lib/raid-board';
-import { castRaidVoteSchema, lockRaidVoteSchema } from '~/lib/route-schemas';
+import { castRaidVoteSchema, emptyIntentSchema } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const ctx = context as Readonly<RouterContextProvider>;
@@ -30,15 +30,15 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
     ? await getCharacterForMember(app.db, campaignId, access.memberId)
     : null;
   const mine = board.votes.find((v) => v.memberId === access.memberId);
-  const raid = board.raid?.status === 'resolved' ? null : board.raid;
+  const choice = mine ?? board.openRaid ?? RAID_DEFAULTS;
   const view = mapRaidBoardView(board);
 
   return {
     factions: view.factions,
     plans: view.plans,
     myVote: {
-      targetFactionId: mine?.targetFactionId ?? raid?.targetFactionId ?? null,
-      planKey: mine?.planKey ?? raid?.planKey ?? 'stealth',
+      targetFactionId: choice.targetFactionId,
+      planKey: choice.planKey,
       locked: mine?.locked ?? false,
     },
     voteCounts: view.voteSummary,
@@ -56,9 +56,16 @@ export const action = defineActions({
   },
   'lock-vote': {
     role: ROLE.Player,
-    schema: lockRaidVoteSchema,
+    schema: castRaidVoteSchema,
     run: async ({ input, turn }) => {
-      await lockRaidVote(turn, input.locked === 'true');
+      await castRaidVote(turn, { ...input, locked: true });
+    },
+  },
+  'unlock-vote': {
+    role: ROLE.Player,
+    schema: emptyIntentSchema,
+    run: async ({ turn }) => {
+      await unlockRaidVote(turn);
     },
   },
 });

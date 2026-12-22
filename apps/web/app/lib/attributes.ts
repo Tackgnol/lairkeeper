@@ -14,3 +14,9 @@ export const ATTRIBUTE_GROUPS: readonly AttributeGroup[] = [
   { key: 'muscles', label: 'Muscles', actions: ['finesse', 'skulk', 'smash'] },
   { key: 'guts', label: 'Guts', actions: ['banter', 'invoke', 'threaten'] },
 ];
+
+export const ALL_ACTION_KEYS: readonly string[] = ATTRIBUTE_GROUPS.flatMap(
+  (group) => group.actions
+);
+
+export const MAX_STARTING_ACTION_RATING = 2;

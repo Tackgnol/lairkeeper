@@ -1,17 +1,19 @@
 import { computeLootDice } from '@wo/rules';
+import { selectRaidChoices } from '~/lib/raid-choices';
 import type { RaidVotePageProps } from './RaidVotePage.models';
 
 /** Resolve selected faction, selected plan, and loot preview for RaidVotePage. */
 export function resolveRaidVoteView(
   props: Pick<RaidVotePageProps, 'layout' | 'factions' | 'plans' | 'myVote'>
 ) {
-  const selectedFaction =
-    props.factions.find((f) => f.id === props.myVote.targetFactionId) ?? null;
-  const selectedPlan =
-    props.plans.find((p) => p.key === props.myVote.planKey) ?? props.plans[0] ?? null;
+  const { selectedFaction, selectedPlan } = selectRaidChoices({
+    ...props.myVote,
+    factions: props.factions,
+    plans: props.plans,
+  });
   const loot = computeLootDice({
     dungeonTier: props.layout.dungeonTier,
-    targetFactionTier: selectedFaction?.tier ?? 0,
+    targetFactionTier: selectedFaction?.tier ?? null,
     goodLootSources: 1,
     adventurersTakenOut: 0,
   });

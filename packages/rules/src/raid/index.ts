@@ -6,8 +6,9 @@ export * from '#raid/raid.models';
 
 /** Compute loot dice for a raid against a target faction. */
 export function computeLootDice(input: LootDiceInput): LootDiceBreakdown {
-  const atOrAboveTierBonus = input.targetFactionTier >= input.dungeonTier ? 1 : 0;
-  const aboveTierBonus = Math.max(0, input.targetFactionTier - input.dungeonTier);
+  const tiersAbove = input.targetFactionTier === null ? -1 : input.targetFactionTier - input.dungeonTier;
+  const atOrAboveTierBonus = tiersAbove >= 0 ? 1 : 0;
+  const aboveTierBonus = Math.max(0, tiersAbove);
   const goodLootBonus = Math.max(0, input.goodLootSources);
   const adventurersBonus = Math.max(0, input.adventurersTakenOut);
 

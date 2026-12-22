@@ -1,5 +1,11 @@
 import { ROLE } from '@wo/contracts';
-import { getRaidBoard, refRaidGoalDataSchema, resolveRaid, updateRaidPlan } from '@wo/db';
+import {
+  getRaidBoard,
+  RAID_DEFAULTS,
+  refRaidGoalDataSchema,
+  resolveRaid,
+  updateRaidPlan,
+} from '@wo/db';
 import {
   useLoaderData,
   useOutletContext,
@@ -32,19 +38,17 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
   }
 
   const view = mapRaidBoardView(board);
+  const plan = board.openRaid ?? RAID_DEFAULTS;
 
   return {
-    raid: board.raid
-      ? {
-          id: board.raid.id,
-          targetFactionId: board.raid.targetFactionId,
-          goal: board.raid.goal,
-          planKey: board.raid.planKey,
-          goodLootSources: board.raid.goodLootSources,
-          status: board.raid.status,
-          setupCompleted: board.raid.setupCompleted,
-        }
-      : null,
+    raid: {
+      id: board.openRaid?.id ?? null,
+      targetFactionId: plan.targetFactionId,
+      goal: plan.goal,
+      planKey: plan.planKey,
+      goodLootSources: plan.goodLootSources,
+      setupCompleted: board.setupCompleted,
+    },
     factions: view.factions,
     plans: view.plans,
     goals: board.goals.map((g) => refRaidGoalDataSchema.parse(g.data).label),

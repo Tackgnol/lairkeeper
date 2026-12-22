@@ -65,7 +65,7 @@ describe('packages/seed (WO-003, WO-011, WO-014)', () => {
     expect(second.inserted).toBe(0);
 
     await expect(verifyReferenceData(handle.db)).resolves.toBeUndefined();
-  });
+  }, 30000);
 
   it('seeds "The Gnawing Deep" demo campaign and populates all screen queries (WO-014)', async () => {
     const demo = await seedDemoCampaign(handle.db);

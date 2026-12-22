@@ -167,7 +167,7 @@
     "plan": "Plan",
     "talkItThrough": "Omówcie przy stole",
     "lootDice": "Kości łupu",
-    "lootBreakdown": "+{{atOrAbove}}k za cel na/powyżej poziomu · +{{above}}k za poziomy powyżej was",
+    "lootBreakdown": "+{{atOrAbove}}k za cel na/powyżej poziomu · +{{above}}k za poziomy powyżej was · +{{adventurers}}k za wyeliminowanych poszukiwaczy",
     "goodLootSources": "Dobre źródła łupu do zgarnięcia",
     "decreaseGoodLoot": "Zmniejsz liczbę źródeł łupu",
     "increaseGoodLoot": "Zwiększ liczbę źródeł łupu",
@@ -489,7 +489,18 @@
   "errors": {
     "invalidInput": "Zmiana nie została zapisana. Sprawdź wpisane dane i spróbuj ponownie.",
     "unknownIntent": "Ta akcja jest niedostępna. Odśwież stronę i spróbuj ponownie.",
-    "raidNeedsTarget": "Wybierz ofiarę przed rozstrzygnięciem najazdu.",
-    "raidVoteLocked": "Odblokuj swój głos, zanim go zmienisz."
+    "raidNeedsTarget": "Najpierw wybierz ofiarę.",
+    "raidVoteLocked": "Odblokuj swój głos, zanim go zmienisz.",
+    "raidVotingOff": "MG wyłączył głosowanie nad najazdami.",
+    "tooManyActionDots": "Wydano więcej kropek akcji, niż pozwala ta kampania.",
+    "raidVoteEmpty": "Wybierz ofiarę lub plan, zanim zagłosujesz.",
+    "cycleAlreadyBegun": "Ta kampania rozpoczęła już pierwszy cykl."
+  },
+  "errorPage": {
+    "notFound": "Nie znaleziono",
+    "notFoundDetail": "Ta strona lub element nie istnieje albo nie masz do niego dostępu.",
+    "unexpected": "Coś poszło nie tak w lochach",
+    "unexpectedDetail": "Nieoczekiwany błąd",
+    "home": "Wróć do Lairkeepera"
   }
 }

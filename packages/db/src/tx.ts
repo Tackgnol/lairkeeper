@@ -4,6 +4,7 @@ import {
   type CampaignEvent,
   type EventId,
   type RealtimeMessage,
+  type RefusalCode,
   type Role,
 } from '@wo/contracts';
 import { and, eq, getTableName, sql } from 'drizzle-orm';
@@ -49,7 +50,7 @@ export class RuleRefusedError extends Error {
   override readonly name = 'RuleRefusedError';
 
   constructor(
-    readonly code: string,
+    readonly code: RefusalCode,
     readonly field: string,
     message: string
   ) {

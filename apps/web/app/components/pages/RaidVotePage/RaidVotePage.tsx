@@ -23,7 +23,7 @@ export function RaidVotePage({
   myPortraitFile,
 }: RaidVotePageProps) {
   const { t } = useTranslation();
-  const { submitIntent } = useIntentSubmit();
+  const { submitIntent, state } = useIntentSubmit();
   const canVote = layout.playersVoteOnRaids;
   const { selectedFaction, selectedPlan, loot } = resolveRaidVoteView({
     layout,
@@ -64,12 +64,21 @@ export function RaidVotePage({
           <InkButton
             variant={myVote.locked ? 'done' : 'primary'}
             fullWidth
-            onPress={() =>
-              submitIntent({
-                intent: 'lock-vote',
-                locked: String(!myVote.locked),
-              })
-            }
+            onPress={() => {
+              // Locking saves what is on screen, so wait until the last vote has come back.
+              if (state !== 'idle') {
+                return;
+              }
+              submitIntent(
+                myVote.locked
+                  ? { intent: 'unlock-vote' }
+                  : {
+                      intent: 'lock-vote',
+                      targetFactionId: selectedFaction?.id ?? '',
+                      planKey: selectedPlan?.key ?? '',
+                    }
+              );
+            }}
           >
             {myVote.locked ? t('raid.voteLocked') : t('raid.lockVote')}
           </InkButton>

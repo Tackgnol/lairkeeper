@@ -152,7 +152,7 @@ export const raidVoteCastPayloadSchema = z.object({
 
 export const raidResolvedPayloadSchema = z.object({
   raidId: raidIdSchema,
-  lootDice: z.number().int().min(0).max(12),
+  lootDice: z.number().int().min(0),
   adventurersTakenOut: z.number().int().min(0),
   goodLootGrabbed: z.number().int().min(0),
 });
