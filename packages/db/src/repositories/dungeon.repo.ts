@@ -19,7 +19,7 @@ import {
   refRooms,
   roomLinks,
 } from '#schema';
-import type { CommitContext } from '#tx';
+import type { CampaignTurn, CommitContext } from '#tx';
 
 /** Load all data required for the Dungeon Builder screen (WO-062). */
 export async function getDungeon(db: Database, campaignId: string) {
@@ -91,6 +91,57 @@ export async function setDungeonTier(
   });
 }
 
+/** Raise the dungeon tier and add a creature lair of that tier, holding a creature on GM duty. */
+export async function growDungeon(turn: CampaignTurn, tier: number): Promise<void> {
+  await turn.tx
+    .update(campaigns)
+    .set({ dungeonTier: tier })
+    .where(eq(campaigns.id, turn.campaignId));
+  await turn.emit({ type: 'dungeon.tier_changed', visibility: 'all', payload: { tier } });
+
+  const existing = await turn.tx
+    .select({ y: dungeonRooms.y, height: dungeonRooms.height })
+    .from(dungeonRooms)
+    .where(eq(dungeonRooms.campaignId, turn.campaignId));
+  const roomId = newId<RoomId>();
+  await turn.tx.insert(dungeonRooms).values({
+    id: roomId,
+    campaignId: turn.campaignId,
+    roomKey: 'creature_lair',
+    name: 'Creature Lair',
+    kind: 'Creature lair',
+    effect: 'Attracts a new dungeon-tier creature during recovery if empty.',
+    x: 240,
+    // Below every other room, since nobody is placing this one by hand.
+    y: Math.max(0, ...existing.map((room) => room.y + room.height + 60)),
+    tier,
+    glyphFile: 'tok-room-clair.png',
+  });
+  await turn.emit({
+    type: 'dungeon.room_built',
+    visibility: 'all',
+    payload: { roomId, roomKey: 'creature_lair', name: 'Creature Lair' },
+  });
+
+  const featureId = newId<FeatureId>();
+  const description = `Newly arrived tier ${tier} creature.`;
+  await turn.tx.insert(dungeonFeatures).values({
+    id: featureId,
+    campaignId: turn.campaignId,
+    roomId,
+    kind: 'creature',
+    tier,
+    description,
+    dutyMemberId: turn.actor.memberId,
+    tokenFile: featureTokenFor('creature'),
+  });
+  await turn.emit({
+    type: 'dungeon.feature_added',
+    visibility: 'all',
+    payload: { featureId, roomId, kind: 'creature', tier, description },
+  });
+}
+
 /** Carve a new dungeon room, optionally link it to an existing room, and emit dungeon.room_built. */
 export async function addDungeonRoom(
   commitCtx: CommitContext,
@@ -103,8 +154,8 @@ export async function addDungeonRoom(
     .from(dungeonRooms)
     .where(eq(dungeonRooms.campaignId, campaignId));
   const roomId = newId<RoomId>();
-  const roomKey = input.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
   const offset = existing.length % 4;
+  const roomKey = input.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
   const requirement = projectRequirement(input.tier);
   await commitCtx.tx.insert(dungeonRooms).values({
     id: roomId,

@@ -3,7 +3,7 @@ import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { Form } from 'react-router';
 import { useGrimoireMoment } from '~/lib/grimoire';
-import { selectRaidChoices } from '~/lib/raid-choices';
+import { availableRaidKinds, selectRaidChoices } from '~/lib/raid-choices';
 import { useIntentSubmit } from '~/lib/use-intent-submit';
 import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
 import { InkButton } from '@atoms/InkButton/InkButton';
@@ -92,6 +92,19 @@ export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: 
           />
 
           <div className="wo-raid__target-row">
+            <Field id="raid-kind" label={t('raid.kind')}>
+              <InkSelect
+                id="raid-kind"
+                value={raid.kind}
+                isDisabled={!isGm}
+                onValueChange={(kind) => submitIntent({ intent: 'set-kind', kind })}
+                options={availableRaidKinds(raid).map((kind) => ({
+                  value: kind,
+                  label: t(`raid.kinds.${kind}`),
+                }))}
+              />
+            </Field>
+
             <Field id="raid-goal" label={t('raid.goal')}>
               <InkSelect
                 id="raid-goal"
@@ -130,7 +143,7 @@ export function RaidPage({ layout, raid, factions, plans, goals, voteSummary }: 
           targetTier={selectedFaction?.tier ?? 0}
           loot={loot}
           goodLootSources={raid.goodLootSources}
-          setupCompleted={raid.setupCompleted}
+          setupReady={raid.setupReady}
           showVotes={layout.playersVoteOnRaids}
           isGm={isGm}
           onSelectPlan={(planKey) => submitIntent({ intent: 'set-plan', planKey })}

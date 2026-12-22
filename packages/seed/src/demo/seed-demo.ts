@@ -689,7 +689,6 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
     goodLootSources: 1,
     status: 'planning',
     lootDice: 3,
-    setupCompleted: false,
   });
 
   await db.insert(raidVotes).values([

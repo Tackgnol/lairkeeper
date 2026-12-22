@@ -1,5 +1,5 @@
 import type { RollResult } from '@wo/contracts';
-import { advanceStep, recovery, revertStep, type RollPoolFn } from '@wo/rules';
+import { advanceStep, cycleStepKeyAt, recovery, revertStep, type RollPoolFn } from '@wo/rules';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import type { Database } from '#client';
 import {
@@ -13,7 +13,9 @@ import {
   pocketedFallouts,
   refDowntimeActivities,
 } from '#schema';
-import type { CommitContext } from '#tx';
+import type { CampaignTurn, CommitContext } from '#tx';
+import { growDungeon } from '#repositories/dungeon.repo';
+import { claimPillageTier } from '#repositories/raid.repo';
 
 /** Load all data required for the Cycle of Play screen (WO-061). */
 export async function getCycle(db: Database, campaignId: string, includeGmOnly: boolean) {
@@ -56,30 +58,21 @@ export async function getCycle(db: Database, campaignId: string, includeGmOnly: 
 
 export type CycleScreenData = NonNullable<Awaited<ReturnType<typeof getCycle>>>;
 
-/** Advance the campaign cycle by one step, applying full recovery when wrapping to step 0. */
-export async function advanceCampaignCycleStep(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null
-): Promise<void> {
-  const [camp] = await commitCtx.tx
-    .select()
-    .from(campaigns)
-    .where(eq(campaigns.id, campaignId));
-  if (!camp) {
-    return;
-  }
+/** Advance the cycle one step: recover on reaching step 0, and grow the dungeon once a pillage's loot is counted. */
+export async function advanceCampaignCycleStep(turn: CampaignTurn): Promise<void> {
+  const { tx, campaignId } = turn;
+  const camp = await turn.lockCampaign();
   const next = advanceStep({
     cycleNumber: camp.cycleNumber,
     step: camp.currentCycleStep,
   });
 
-  let summary: string[] | undefined;
+  let recovered: string[] | undefined;
   if (next.step === 0) {
     const [chars, rooms, features] = await Promise.all([
-      commitCtx.tx.select().from(characters).where(eq(characters.campaignId, campaignId)),
-      commitCtx.tx.select().from(dungeonRooms).where(eq(dungeonRooms.campaignId, campaignId)),
-      commitCtx.tx
+      tx.select().from(characters).where(eq(characters.campaignId, campaignId)),
+      tx.select().from(dungeonRooms).where(eq(dungeonRooms.campaignId, campaignId)),
+      tx
         .select()
         .from(dungeonFeatures)
         .where(eq(dungeonFeatures.campaignId, campaignId)),
@@ -106,40 +99,51 @@ export async function advanceCampaignCycleStep(
       })),
     });
 
-    await commitCtx.tx
+    await tx
       .update(characters)
       .set({ stress: 0, feral: false, shockedAttribute: null, bloodied: false })
       .where(eq(characters.campaignId, campaignId));
-    await commitCtx.tx
+    await tx
       .update(dungeonRooms)
       .set({ expendedOncePerCycle: false })
       .where(eq(dungeonRooms.campaignId, campaignId));
     if (chars.length > 0) {
-      await commitCtx.tx
+      await tx
         .update(characterAbilities)
         .set({ expended: false })
         .where(inArray(characterAbilities.characterId, chars.map((ch) => ch.id)));
     }
 
-    summary = [
+    recovered = [
       `Stress, shock and bloodied cleared on ${changes.clearedCharacterIds.length} wicked ones.`,
       `${changes.refreshedSupplySlots} supply slots refreshed.`,
     ];
   }
 
-  await commitCtx.tx
+  const grown: string[] = [];
+  if (cycleStepKeyAt(camp.currentCycleStep) === 'lurking.count_loot') {
+    const tier = await claimPillageTier(turn, camp.dungeonTier);
+    if (tier > camp.dungeonTier) {
+      await growDungeon(turn, tier);
+      grown.push(
+        `The dungeon grew to tier ${tier} and gained a creature lair. GM: make a discovery roll (usually 2d) for it.`
+      );
+    }
+  }
+
+  await tx
     .update(campaigns)
     .set({
       cycleNumber: next.cycleNumber,
       currentCycleStep: next.step,
-      ...(summary ? { lastRecoverySummary: summary } : {}),
+      lastRecoverySummary: [...(recovered ?? camp.lastRecoverySummary), ...grown],
     })
     .where(eq(campaigns.id, campaignId));
 
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'cycle.step_advanced',
     visibility: 'all',
-    payload: { cycleNumber: next.cycleNumber, step: next.step, recoverySummary: summary },
+    payload: { cycleNumber: next.cycleNumber, step: next.step, recoverySummary: recovered },
   });
 }
 

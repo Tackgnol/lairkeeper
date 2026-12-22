@@ -1,4 +1,9 @@
-import type { DungeonFeatureKind, DutyRequestStatus, FactionAlignment } from '@wo/contracts';
+import type {
+  DungeonFeatureKind,
+  DutyRequestStatus,
+  FactionAlignment,
+  RaidKind,
+} from '@wo/contracts';
 import type { CallingState } from '@wo/rules';
 import { sql } from 'drizzle-orm';
 import {
@@ -285,6 +290,7 @@ export const clocks = pgTable(
 
 /** What a freshly opened raid holds before anyone edits it. */
 export const RAID_DEFAULTS = {
+  kind: 'ordinary',
   targetFactionId: null,
   goal: 'Acquire materials for a room',
   planKey: 'stealth',
@@ -299,6 +305,7 @@ export const raids = pgTable(
       .notNull()
       .references(() => campaigns.id, { onDelete: 'cascade' }),
     cycleNumber: integer('cycle_number').notNull(),
+    kind: text('kind').$type<RaidKind>().notNull().default(RAID_DEFAULTS.kind),
     targetFactionId: text('target_faction_id').references(() => factions.id, {
       onDelete: 'set null',
     }),
@@ -308,7 +315,9 @@ export const raids = pgTable(
     status: text('status').$type<'planning' | 'active' | 'resolved'>().notNull().default('planning'),
     lootDice: integer('loot_dice').notNull().default(0),
     adventurersTakenOut: integer('adventurers_taken_out').notNull().default(0),
-    setupCompleted: boolean('setup_completed').notNull().default(false),
+    succeeded: boolean('succeeded').notNull().default(false),
+    /** A successful pillage raises the dungeon tier later, once loot is counted. */
+    tierRaisePending: boolean('tier_raise_pending').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

@@ -75,8 +75,8 @@ export const action = defineActions({
   'advance-step': {
     role: ROLE.Gm,
     schema: emptyIntentSchema,
-    run: async ({ commitCtx, campaignId, access }) => {
-      await advanceCampaignCycleStep(commitCtx, campaignId, access.memberId);
+    run: async ({ turn }) => {
+      await advanceCampaignCycleStep(turn);
     },
   },
   'revert-step': {

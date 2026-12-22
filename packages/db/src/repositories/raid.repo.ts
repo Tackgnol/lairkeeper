@@ -1,6 +1,14 @@
-import { newId, ROLE, type FactionId, type MemberId, type RaidId } from '@wo/contracts';
-import { computeLootDice } from '@wo/rules';
-import { and, asc, desc, eq, sql } from 'drizzle-orm';
+import {
+  newId,
+  RAID_KIND,
+  ROLE,
+  type FactionId,
+  type MemberId,
+  type RaidId,
+  type RaidKind,
+} from '@wo/contracts';
+import { canPillage, computeLootDice, dungeonTierAfterPillage, MAX_DUNGEON_TIER } from '@wo/rules';
+import { and, asc, desc, eq, ne, or, sql } from 'drizzle-orm';
 import type { Database, DbTransaction } from '#client';
 import {
   campaigns,
@@ -28,24 +36,40 @@ const raidFactionColumns = {
   mapY: factions.mapY,
 } as const;
 
-/** Find the unresolved raid, if any, and whether a setup raid is already behind the campaign. */
 async function findOpenRaid(db: Database | DbTransaction, campaignId: string) {
-  const [latest] = await db
+  const [open] = await db
     .select()
     .from(raids)
-    .where(eq(raids.campaignId, campaignId))
+    .where(and(eq(raids.campaignId, campaignId), ne(raids.status, 'resolved')))
     .orderBy(desc(raids.createdAt))
     .limit(1);
-  return {
-    openRaid: latest && latest.status !== 'resolved' ? latest : null,
-    setupCompleted: latest?.setupCompleted ?? false,
-  };
+  return open ?? null;
+}
+
+/** Return whether a successful setup raid is waiting for its pillage; any pillage attempt uses it up. */
+async function isSetupReady(db: Database | DbTransaction, campaignId: string): Promise<boolean> {
+  const [latest] = await db
+    .select({ kind: raids.kind })
+    .from(raids)
+    .where(
+      and(
+        eq(raids.campaignId, campaignId),
+        eq(raids.status, 'resolved'),
+        or(
+          eq(raids.kind, RAID_KIND.Pillage),
+          and(eq(raids.kind, RAID_KIND.Setup), eq(raids.succeeded, true))
+        )
+      )
+    )
+    .orderBy(desc(raids.createdAt))
+    .limit(1);
+  return latest?.kind === RAID_KIND.Setup;
 }
 
 /** Return the unresolved raid, opening a fresh one for the current cycle when the last was resolved. */
 async function ensureOpenRaid(turn: CampaignTurn) {
   const campaign = await turn.lockCampaign();
-  const { openRaid, setupCompleted } = await findOpenRaid(turn.tx, turn.campaignId);
+  const openRaid = await findOpenRaid(turn.tx, turn.campaignId);
   if (openRaid) {
     return { campaign, raid: openRaid };
   }
@@ -55,7 +79,6 @@ async function ensureOpenRaid(turn: CampaignTurn) {
       id: newId<RaidId>(),
       campaignId: turn.campaignId,
       cycleNumber: campaign.cycleNumber,
-      setupCompleted,
       // The column default is the transaction start, which can predate a raid committed while waiting for the lock.
       createdAt: sql`clock_timestamp()`,
     })
@@ -70,7 +93,7 @@ export async function getRaidBoard(db: Database, campaignId: string) {
     return null;
   }
 
-  const [factionRows, clockRows, { openRaid, setupCompleted }, planRows, goalRows, memberRows, charRows] =
+  const [factionRows, clockRows, openRaid, setupReady, planRows, goalRows, memberRows, charRows] =
     await Promise.all([
       db
         .select(raidFactionColumns)
@@ -82,6 +105,7 @@ export async function getRaidBoard(db: Database, campaignId: string) {
         .from(clocks)
         .where(and(eq(clocks.campaignScopeId, campaignId), eq(clocks.gmOnly, false))),
       findOpenRaid(db, campaignId),
+      isSetupReady(db, campaignId),
       db.select().from(refRaidPlans).orderBy(asc(refRaidPlans.key)),
       db.select().from(refRaidGoals).orderBy(asc(refRaidGoals.key)),
       db
@@ -110,7 +134,7 @@ export async function getRaidBoard(db: Database, campaignId: string) {
   return {
     campaign: campaignRow,
     openRaid,
-    setupCompleted,
+    setupReady,
     factions: factionRows.map((f) => ({
       ...f,
       clock: clockByFaction.get(f.id) ?? null,
@@ -128,17 +152,40 @@ export async function getRaidBoard(db: Database, campaignId: string) {
 
 export type RaidBoardData = NonNullable<Awaited<ReturnType<typeof getRaidBoard>>>;
 
-function requireTarget(targetFactionId: string | null): string {
-  if (!targetFactionId) {
+async function requireSetup(turn: CampaignTurn): Promise<void> {
+  if (!(await isSetupReady(turn.tx, turn.campaignId))) {
+    throw new RuleRefusedError('pillageNeedsSetup', 'kind', 'A pillage needs a setup raid first');
+  }
+}
+
+/** Load the raid's target, refusing a missing one or one this kind of raid may not hit. */
+async function requireTarget(
+  turn: CampaignTurn,
+  dungeonTier: number,
+  raid: { kind: RaidKind; targetFactionId: string | null }
+) {
+  if (!raid.targetFactionId) {
     throw new RuleRefusedError('raidNeedsTarget', 'targetFactionId', 'Choose a target first');
   }
-  return targetFactionId;
+  const target = await turn.require(factions, raid.targetFactionId);
+  if (raid.kind === RAID_KIND.Pillage) {
+    await requireSetup(turn);
+    if (!canPillage(dungeonTier, target.tier, true)) {
+      throw new RuleRefusedError(
+        'pillageNeedsHigherTier',
+        'targetFactionId',
+        'A pillage needs a target above the dungeon tier'
+      );
+    }
+  }
+  return target;
 }
 
 /** Patch planning fields or launch status on the open raid and emit raid.planned. */
 export async function updateRaidPlan(
   turn: CampaignTurn,
   patch: {
+    kind?: RaidKind;
     targetFactionId?: string;
     goal?: string;
     planKey?: string;
@@ -146,13 +193,16 @@ export async function updateRaidPlan(
     status?: 'planning' | 'active';
   }
 ): Promise<void> {
-  const { raid } = await ensureOpenRaid(turn);
+  const { campaign, raid } = await ensureOpenRaid(turn);
+  if (patch.kind === RAID_KIND.Pillage) {
+    await requireSetup(turn);
+  }
   if (patch.targetFactionId) {
     await turn.require(factions, patch.targetFactionId);
   }
   const next = { ...raid, ...patch };
   if (patch.status === 'active') {
-    requireTarget(next.targetFactionId);
+    await requireTarget(turn, campaign.dungeonTier, next);
   }
 
   await turn.tx.update(raids).set(patch).where(eq(raids.id, raid.id));
@@ -161,6 +211,7 @@ export async function updateRaidPlan(
     visibility: 'all',
     payload: {
       raidId: raid.id as RaidId,
+      kind: next.kind,
       targetFactionId: next.targetFactionId as FactionId | null,
       goal: next.goal,
       planKey: next.planKey,
@@ -169,13 +220,14 @@ export async function updateRaidPlan(
   });
 }
 
-/** Resolve the open raid, computing loot dice from the real dungeon and target tiers. */
+/** Resolve the open raid with its real loot dice; a successful pillage drops the target a tier. */
 export async function resolveRaid(
   turn: CampaignTurn,
-  input: { adventurersTakenOut: number; goodLootGrabbed: number }
+  input: { adventurersTakenOut: number; goodLootGrabbed: number; succeeded: boolean }
 ): Promise<void> {
   const { campaign, raid } = await ensureOpenRaid(turn);
-  const target = await turn.require(factions, requireTarget(raid.targetFactionId));
+  const target = await requireTarget(turn, campaign.dungeonTier, raid);
+  const pillaged = raid.kind === RAID_KIND.Pillage && input.succeeded;
   const { total: lootDice } = computeLootDice({
     dungeonTier: campaign.dungeonTier,
     targetFactionTier: target.tier,
@@ -188,7 +240,11 @@ export async function resolveRaid(
       status: 'resolved',
       lootDice,
       adventurersTakenOut: input.adventurersTakenOut,
-      setupCompleted: true,
+      succeeded: input.succeeded,
+      tierRaisePending:
+        pillaged &&
+        dungeonTierAfterPillage(campaign.dungeonTier, target.tier, true, true) >
+          campaign.dungeonTier,
     })
     .where(eq(raids.id, raid.id));
   await turn.emit({
@@ -199,8 +255,29 @@ export async function resolveRaid(
       lootDice,
       adventurersTakenOut: input.adventurersTakenOut,
       goodLootGrabbed: input.goodLootGrabbed,
+      kind: raid.kind,
+      succeeded: input.succeeded,
     },
   });
+  if (pillaged) {
+    const tier = target.tier - 1;
+    await turn.tx.update(factions).set({ tier }).where(eq(factions.id, target.id));
+    await turn.emit({
+      type: 'faction.tier_changed',
+      visibility: 'all',
+      payload: { factionId: target.id as FactionId, tier },
+    });
+  }
+}
+
+/** Return the dungeon tier after every waiting pillage is counted, and mark them counted. */
+export async function claimPillageTier(turn: CampaignTurn, dungeonTier: number): Promise<number> {
+  const claimed = await turn.tx
+    .update(raids)
+    .set({ tierRaisePending: false })
+    .where(and(eq(raids.campaignId, turn.campaignId), eq(raids.tierRaisePending, true)))
+    .returning({ id: raids.id });
+  return Math.min(MAX_DUNGEON_TIER, dungeonTier + claimed.length);
 }
 
 /** Return the acting member's id, refusing anyone who cannot vote right now. */
@@ -265,7 +342,7 @@ export async function castRaidVote(
 /** Unlock the acting member's vote on the open raid; does nothing when there is no vote to unlock. */
 export async function unlockRaidVote(turn: CampaignTurn): Promise<void> {
   const memberId = await requireVoter(turn);
-  const { openRaid } = await findOpenRaid(turn.tx, turn.campaignId);
+  const openRaid = await findOpenRaid(turn.tx, turn.campaignId);
   if (!openRaid) {
     return;
   }

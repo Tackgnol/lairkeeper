@@ -191,7 +191,14 @@
     "voteProgress": "Cycle {{cycle}} · {{locked}} of {{total}} have voted",
     "votingDisabled": "Raid voting is currently turned off by the GM. Plan the raid together at the table.",
     "targetVoteLoot": "{{votes}} of {{total}} votes · {{loot}}d loot if it wins",
-    "planDetailsHint": "{{desc}} Settle the details at the table."
+    "planDetailsHint": "{{desc}} Settle the details at the table.",
+    "kind": "Kind of raid",
+    "kinds": {
+      "ordinary": "Ordinary raid",
+      "setup": "Setup raid",
+      "pillage": "Pillaging raid"
+    },
+    "succeeded": "The raid succeeded"
   },
   "fallout": {
     "calamityTab": "Calamity",
@@ -494,7 +501,9 @@
     "raidVotingOff": "Raid voting is turned off by the GM.",
     "tooManyActionDots": "You spent more action dots than this campaign allows.",
     "raidVoteEmpty": "Choose a target or a plan before voting.",
-    "cycleAlreadyBegun": "This campaign has already begun its first cycle."
+    "cycleAlreadyBegun": "This campaign has already begun its first cycle.",
+    "pillageNeedsSetup": "Pull off a setup raid before planning a pillaging raid.",
+    "pillageNeedsHigherTier": "A pillaging raid needs a target above your dungeon tier."
   },
   "errorPage": {
     "notFound": "Not found",

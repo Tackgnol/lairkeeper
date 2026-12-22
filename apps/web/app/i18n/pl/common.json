@@ -191,7 +191,14 @@
     "voteProgress": "Cykl {{cycle}} · zagłosowało {{locked}} z {{total}}",
     "votingDisabled": "Głosowanie nad najazdami jest wyłączone przez MG. Zaplanujcie najazd wspólnie przy stole.",
     "targetVoteLoot": "Głosy: {{votes}} z {{total}} · {{loot}}k łupu przy wygranej",
-    "planDetailsHint": "{{desc}} Szczegóły ustalcie przy stole."
+    "planDetailsHint": "{{desc}} Szczegóły ustalcie przy stole.",
+    "kind": "Rodzaj najazdu",
+    "kinds": {
+      "ordinary": "Zwykły najazd",
+      "setup": "Najazd przygotowawczy",
+      "pillage": "Najazd łupieżczy"
+    },
+    "succeeded": "Najazd się powiódł"
   },
   "fallout": {
     "calamityTab": "Kataklizm",
@@ -494,7 +501,9 @@
     "raidVotingOff": "MG wyłączył głosowanie nad najazdami.",
     "tooManyActionDots": "Wydano więcej kropek akcji, niż pozwala ta kampania.",
     "raidVoteEmpty": "Wybierz ofiarę lub plan, zanim zagłosujesz.",
-    "cycleAlreadyBegun": "Ta kampania rozpoczęła już pierwszy cykl."
+    "cycleAlreadyBegun": "Ta kampania rozpoczęła już pierwszy cykl.",
+    "pillageNeedsSetup": "Zanim zaplanujecie najazd łupieżczy, przeprowadźcie udany najazd przygotowawczy.",
+    "pillageNeedsHigherTier": "Najazd łupieżczy wymaga ofiary powyżej poziomu lochów."
   },
   "errorPage": {
     "notFound": "Nie znaleziono",

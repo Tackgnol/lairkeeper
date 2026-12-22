@@ -1,0 +1,1 @@
+ALTER TABLE "raids" DROP COLUMN "setup_completed";

@@ -1,4 +1,4 @@
-import { newId } from '@wo/contracts';
+import { newId, type RaidKind } from '@wo/contracts';
 import { asc, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
@@ -90,7 +90,7 @@ describe('Raid lifecycle', () => {
   it('computes loot from the real dungeon and target tiers', async () => {
     await handle.db.update(campaigns).set({ dungeonTier: 1 }).where(eq(campaigns.id, campaignId));
     await take((turn) => updateRaidPlan(turn, { targetFactionId: targetId }));
-    await take((turn) => resolveRaid(turn, { adventurersTakenOut: 2, goodLootGrabbed: 1 }));
+    await take((turn) => resolveRaid(turn, { adventurersTakenOut: 2, goodLootGrabbed: 1, succeeded: true }));
 
     // +1 at or above tier, +3 tiers above, +1 good loot, +2 adventurers.
     expect(await listRaids()).toMatchObject([{ status: 'resolved', lootDice: 7 }]);
@@ -98,7 +98,7 @@ describe('Raid lifecycle', () => {
 
   it('refuses to resolve without a target and leaves nothing behind', async () => {
     await expect(
-      take((turn) => resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 1 }))
+      take((turn) => resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 1, succeeded: true }))
     ).rejects.toMatchObject({ name: 'RuleRefusedError', code: 'raidNeedsTarget' });
     expect(await listRaids()).toEqual([]);
   });
@@ -106,10 +106,9 @@ describe('Raid lifecycle', () => {
   it('keeps a resolved raid as history and opens the next in the current cycle', async () => {
     await take((turn) => updateRaidPlan(turn, { targetFactionId: targetId }));
     await take((turn) => castRaidVote(turn, { planKey: 'stealth' }));
-    await take((turn) => resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 0 }));
+    await take((turn) => resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 0, succeeded: true }));
     expect(await getRaidBoard(handle.db, campaignId)).toMatchObject({
       openRaid: null,
-      setupCompleted: true,
       votes: [],
     });
 
@@ -118,7 +117,7 @@ describe('Raid lifecycle', () => {
 
     expect(await listRaids()).toMatchObject([
       { status: 'resolved', cycleNumber: 1, planKey: 'stealth', targetFactionId: targetId },
-      { status: 'planning', cycleNumber: 5, planKey: 'assault', targetFactionId: null, setupCompleted: true },
+      { status: 'planning', cycleNumber: 5, planKey: 'assault', targetFactionId: null },
     ]);
   });
 
@@ -164,7 +163,7 @@ describe('Raid lifecycle', () => {
   it('records loot totals above 12 in both the raid and its event', async () => {
     await handle.db.update(campaigns).set({ dungeonTier: 1 }).where(eq(campaigns.id, campaignId));
     await take((turn) => updateRaidPlan(turn, { targetFactionId: targetId }));
-    await take((turn) => resolveRaid(turn, { adventurersTakenOut: 5, goodLootGrabbed: 4 }));
+    await take((turn) => resolveRaid(turn, { adventurersTakenOut: 5, goodLootGrabbed: 4, succeeded: true }));
 
     expect(await listRaids()).toMatchObject([{ status: 'resolved', lootDice: 13 }]);
     const events = await handle.db
@@ -179,6 +178,60 @@ describe('Raid lifecycle', () => {
       code: 'raidNeedsTarget',
     });
     expect(await listRaids()).toEqual([]);
+  });
+
+  describe('setup and pillage', () => {
+    const run = async (kind: RaidKind, succeeded: boolean) => {
+      await take((turn) => updateRaidPlan(turn, { kind, targetFactionId: targetId }));
+      await take((turn) =>
+        resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 0, succeeded })
+      );
+    };
+    const setupReady = async () => (await getRaidBoard(handle.db, campaignId))?.setupReady;
+    const targetTier = async () =>
+      (await handle.db.select().from(factions).where(eq(factions.id, targetId)))[0]?.tier;
+
+    it.each([
+      ['an ordinary raid', 'ordinary', true],
+      ['a failed setup raid', 'setup', false],
+    ] as const)('refuses a pillage after %s', async (_label, kind, succeeded) => {
+      await run(kind, succeeded);
+      expect(await setupReady()).toBe(false);
+      await expect(run('pillage', true)).rejects.toMatchObject({ code: 'pillageNeedsSetup' });
+    });
+
+    it('drops the target a tier and leaves the dungeon tier for Count Loot', async () => {
+      await run('setup', true);
+      expect(await setupReady()).toBe(true);
+      expect(await targetTier()).toBe(4);
+
+      await run('pillage', true);
+      expect(await targetTier()).toBe(3);
+      expect(await setupReady()).toBe(false);
+      expect((await listRaids()).at(-1)).toMatchObject({ kind: 'pillage', tierRaisePending: true });
+      expect((await getRaidBoard(handle.db, campaignId))?.campaign.dungeonTier).toBe(0);
+    });
+
+    it('uses up the setup raid even when the pillage fails', async () => {
+      await run('setup', true);
+      await run('pillage', false);
+      expect(await targetTier()).toBe(4);
+      expect((await listRaids()).at(-1)).toMatchObject({ tierRaisePending: false });
+      await expect(run('pillage', true)).rejects.toMatchObject({ code: 'pillageNeedsSetup' });
+    });
+
+    it('refuses to set out on or resolve a pillage at or below the dungeon tier', async () => {
+      await run('setup', true);
+      await handle.db.update(campaigns).set({ dungeonTier: 4 }).where(eq(campaigns.id, campaignId));
+      await take((turn) => updateRaidPlan(turn, { kind: 'pillage', targetFactionId: targetId }));
+      for (const attempt of [
+        (turn: CampaignTurn) => updateRaidPlan(turn, { status: 'active' }),
+        (turn: CampaignTurn) =>
+          resolveRaid(turn, { adventurersTakenOut: 0, goodLootGrabbed: 0, succeeded: true }),
+      ]) {
+        await expect(take(attempt)).rejects.toMatchObject({ code: 'pillageNeedsHigherTier' });
+      }
+    });
   });
 
   it('treats a faction of another campaign as missing', async () => {
