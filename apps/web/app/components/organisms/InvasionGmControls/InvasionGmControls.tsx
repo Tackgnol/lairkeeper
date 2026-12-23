@@ -4,7 +4,7 @@ import { CsrfInput } from '@atoms/CsrfInput/CsrfInput';
 import { InkButton } from '@atoms/InkButton/InkButton';
 import type { InvasionGmControlsProps } from './InvasionGmControls.models';
 
-/** Header GM action buttons for an invasion: start new party, pathing roll, or sanctum engagement/end. */
+/** Header GM action buttons for an invasion: start a new party, or roll pathing or engagement and end it. */
 export function InvasionGmControls({
   active,
   atSanctum,
@@ -26,22 +26,20 @@ export function InvasionGmControls({
     );
   }
 
-  if (atSanctum) {
-    return (
-      <>
+  return (
+    <>
+      {atSanctum ? (
         <InkButton variant="primary" onPress={onEngagementRoll}>
           {t('invasion.engagementRoll')}
         </InkButton>
-        <InkButton variant="secondary" onPress={onEndInvasion}>
-          {t('invasion.endInvasion')}
+      ) : (
+        <InkButton variant="primary" onPress={onPathingRoll}>
+          {t('invasion.pathingRollPool')}
         </InkButton>
-      </>
-    );
-  }
-
-  return (
-    <InkButton variant="primary" onPress={onPathingRoll}>
-      {t('invasion.pathingRollPool')}
-    </InkButton>
+      )}
+      <InkButton variant="secondary" onPress={onEndInvasion}>
+        {t('invasion.endInvasion')}
+      </InkButton>
+    </>
   );
 }

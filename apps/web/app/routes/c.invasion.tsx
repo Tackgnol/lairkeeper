@@ -24,10 +24,10 @@ import { defineActions } from '~/lib/define-action';
 import {
   addAdventurerSlashSchema,
   emptyIntentSchema,
-  gmRollInvasionDutySchema,
+  gmRollDutySchema,
+  invasionDutySchema,
   invasionIdIntentSchema,
   moveInvasionSchema,
-  requestInvasionDutySchema,
 } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
@@ -38,7 +38,7 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
   if (!campaignId) {
     throw new Response('Not found', { status: 404 });
   }
-  const data = await getInvasion(app.db, campaignId, access.role === ROLE.Gm);
+  const data = await getInvasion(app.db, campaignId, access);
   if (!data) {
     throw new Response('Not found', { status: 404 });
   }
@@ -60,7 +60,9 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
         dutyMemberId: f.dutyMemberId,
         dutyOwnerName: owner?.displayName ?? 'GM',
         dutyOwnerPortrait: owner?.portraitFile ?? 'pc-grizzik.png',
-        timesUsedThisInvasion: f.timesUsedThisInvasion,
+        pool: f.pool,
+        usedBefore: f.usedBefore,
+        waitingRequestId: f.waitingRequestId,
         tokenFile: f.tokenFile,
       };
     }),
@@ -78,63 +80,57 @@ export const action = defineActions({
   start: {
     role: ROLE.Gm,
     schema: emptyIntentSchema,
-    run: async ({ commitCtx, campaignId, access }) => {
-      await startInvasion(commitCtx, campaignId, access.memberId);
+    run: async ({ turn }) => {
+      await startInvasion(turn);
     },
   },
   'pathing-roll': {
     role: ROLE.Gm,
     schema: invasionIdIntentSchema,
-    run: async ({ input, app, commitCtx, campaignId, access }) => {
-      await rollInvasionPathing(commitCtx, campaignId, access.memberId, input.invasionId, app.roll);
+    run: async ({ input, app, turn }) => {
+      await rollInvasionPathing(turn, input.invasionId, app.roll);
     },
   },
   move: {
     role: ROLE.Gm,
     schema: moveInvasionSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await moveInvasion(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await moveInvasion(turn, input);
     },
   },
   'request-duty': {
     role: ROLE.Gm,
-    schema: requestInvasionDutySchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await requestInvasionDuty(commitCtx, campaignId, access.memberId, input);
+    schema: invasionDutySchema,
+    run: async ({ input, turn }) => {
+      await requestInvasionDuty(turn, input);
     },
   },
   'gm-roll-duty': {
     role: ROLE.Gm,
-    schema: gmRollInvasionDutySchema,
-    run: async ({ input, app, commitCtx, campaignId, access }) => {
-      await gmRollInvasionDuty(commitCtx, campaignId, access.memberId, input, app.roll);
+    schema: gmRollDutySchema,
+    run: async ({ input, app, turn }) => {
+      await gmRollInvasionDuty(turn, input, app.roll);
     },
   },
   'add-slash': {
     role: ROLE.Gm,
     schema: addAdventurerSlashSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await addAdventurerSlash(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await addAdventurerSlash(turn, input);
     },
   },
   'engagement-roll': {
     role: ROLE.Gm,
     schema: invasionIdIntentSchema,
-    run: async ({ input, app, commitCtx, campaignId, access }) => {
-      await rollInvasionEngagement(
-        commitCtx,
-        campaignId,
-        access.memberId,
-        input.invasionId,
-        app.roll
-      );
+    run: async ({ input, app, turn }) => {
+      await rollInvasionEngagement(turn, input.invasionId, app.roll);
     },
   },
   end: {
     role: ROLE.Gm,
     schema: invasionIdIntentSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await endInvasion(commitCtx, campaignId, access.memberId, input.invasionId);
+    run: async ({ input, turn }) => {
+      await endInvasion(turn, input.invasionId);
     },
   },
 });

@@ -10,7 +10,9 @@ export interface InvasionDutyRow {
   dutyMemberId: string | null;
   dutyOwnerName: string;
   dutyOwnerPortrait: string;
-  timesUsedThisInvasion: number;
+  pool: number;
+  usedBefore: boolean;
+  waitingRequestId: string | null;
   tokenFile: string;
 }
 
@@ -19,7 +21,7 @@ export interface InvasionDutiesTableProps {
   roomName: string;
   features: readonly InvasionDutyRow[];
   showGmControls: boolean;
-  onRequestDuty: (feature: InvasionDutyRow, pool: number) => void;
-  onGmRollDuty: (feature: InvasionDutyRow, pool: number) => void;
+  onRequestDuty: (featureId: string) => void;
+  onGmRollDuty: (featureId: string, waitingRequestId: string | null) => void;
   dutyPoolInfoMark?: ReactNode;
 }

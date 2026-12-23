@@ -65,10 +65,13 @@ export type FactionTier = (typeof FACTION_TIERS)[number];
 export const DUTY_REQUEST_STATUS = {
   Pending: 'pending',
   Rolled: 'rolled',
+  /** Closed without a roll, because the invasion ended or it duplicated another request. */
+  Cancelled: 'cancelled',
 } as const;
 export const dutyRequestStatusSchema = z.enum([
   DUTY_REQUEST_STATUS.Pending,
   DUTY_REQUEST_STATUS.Rolled,
+  DUTY_REQUEST_STATUS.Cancelled,
 ]);
 export type DutyRequestStatus = z.infer<typeof dutyRequestStatusSchema>;
 
@@ -93,6 +96,11 @@ export const REFUSAL_CODES = [
   'cycleAlreadyBegun',
   'cycleStepStale',
   'raidAlreadySetOut',
+  'invasionUnderway',
+  'invasionOver',
+  'dungeonHasNoRooms',
+  'roomNotConnected',
+  'defenseHasNoOwner',
 ] as const;
 export type RefusalCode = (typeof REFUSAL_CODES)[number];
 

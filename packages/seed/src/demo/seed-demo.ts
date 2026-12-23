@@ -478,7 +478,7 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
       description: 'Pendulum blade on a tripwire',
       parts: { mechanism: 'Pendulum blade', trigger: 'Tripwire' },
       dutyMemberId: skarraMemberId,
-      timesUsedThisInvasion: 0,
+      timesUsedThisInvasion: 1,
       tokenFile: 'tok-mech-pendulum.png',
     },
     {

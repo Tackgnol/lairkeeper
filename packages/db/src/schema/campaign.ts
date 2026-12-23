@@ -476,6 +476,9 @@ export const dutyRequests = pgTable(
     index('duty_requests_campaign_idx').on(t.campaignId),
     index('duty_requests_member_idx').on(t.memberId),
     index('duty_requests_invasion_idx').on(t.invasionId),
+    uniqueIndex('duty_requests_waiting_uidx')
+      .on(t.invasionId, t.featureId)
+      .where(sql`${t.status} = 'pending'`),
   ]
 );
 

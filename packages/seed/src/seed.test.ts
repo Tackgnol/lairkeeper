@@ -94,7 +94,10 @@ describe('packages/seed (WO-003, WO-011, WO-014)', () => {
     const fallout = await getFallout(handle.db, demo.campaignId, true);
     expect(fallout?.calamity?.pool).toBe(2);
 
-    const invasion = await getInvasion(handle.db, demo.campaignId, true);
+    const invasion = await getInvasion(handle.db, demo.campaignId, {
+      role: 'gm',
+      memberId: null,
+    });
     expect(invasion?.adventurers).toHaveLength(4);
     expect(invasion?.dutyRequests).toHaveLength(1);
 

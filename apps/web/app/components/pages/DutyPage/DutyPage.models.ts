@@ -13,7 +13,7 @@ export interface DutyPageProps {
     featureTier: number;
     featureDescription: string;
     featureTokenFile: string;
-    timesUsedBefore: number;
+    usedBefore: boolean;
   };
   invaders: readonly { id: string; name: string; figureFile: string }[];
 }

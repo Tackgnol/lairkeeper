@@ -1,4 +1,3 @@
-import { dutyPool } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { DutyActionsCell } from '@molecules/DutyActionsCell/DutyActionsCell';
 import { DutyDefenseCell } from '@molecules/DutyDefenseCell/DutyDefenseCell';
@@ -37,38 +36,36 @@ export function InvasionDutiesTable({
             </tr>
           </thead>
           <tbody>
-            {features.map((feat) => {
-              const pool = dutyPool(feat.tier, feat.timesUsedThisInvasion);
-              return (
-                <tr key={feat.id}>
-                  <td>
-                    <DutyDefenseCell
-                      tokenFile={feat.tokenFile}
-                      kind={feat.kind}
-                      description={feat.description}
-                      usedBefore={feat.timesUsedThisInvasion > 0}
+            {features.map((feat) => (
+              <tr key={feat.id}>
+                <td>
+                  <DutyDefenseCell
+                    tokenFile={feat.tokenFile}
+                    kind={feat.kind}
+                    description={feat.description}
+                    usedBefore={feat.usedBefore}
+                  />
+                </td>
+                <td>{feat.tier}</td>
+                <td>
+                  <DutyOwnerCell
+                    portraitFile={feat.dutyOwnerPortrait}
+                    ownerName={feat.dutyOwnerName}
+                  />
+                </td>
+                <td>
+                  {showGmControls ? (
+                    <DutyActionsCell
+                      pool={feat.pool}
+                      isAwaitingRoll={feat.waitingRequestId !== null}
+                      canAskPlayer={Boolean(feat.dutyMemberId)}
+                      onRequestDuty={() => onRequestDuty(feat.id)}
+                      onGmRollDuty={() => onGmRollDuty(feat.id, feat.waitingRequestId)}
                     />
-                  </td>
-                  <td>{feat.tier}</td>
-                  <td>
-                    <DutyOwnerCell
-                      portraitFile={feat.dutyOwnerPortrait}
-                      ownerName={feat.dutyOwnerName}
-                    />
-                  </td>
-                  <td>
-                    {showGmControls ? (
-                      <DutyActionsCell
-                        pool={pool}
-                        canAskPlayer={Boolean(feat.dutyMemberId)}
-                        onRequestDuty={() => onRequestDuty(feat, pool)}
-                        onGmRollDuty={() => onGmRollDuty(feat, pool)}
-                      />
-                    ) : null}
-                  </td>
-                </tr>
-              );
-            })}
+                  ) : null}
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       )}

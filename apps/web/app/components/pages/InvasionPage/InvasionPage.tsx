@@ -1,5 +1,5 @@
 import { ROLE } from '@wo/contracts';
-import { cycleStepKeyAt, dutyPool } from '@wo/rules';
+import { cycleStepKeyAt } from '@wo/rules';
 import { useTranslation } from 'react-i18next';
 import { useGrimoireMoment } from '~/lib/grimoire';
 import { useIntentSubmit } from '~/lib/use-intent-submit';
@@ -34,18 +34,15 @@ export function InvasionPage({
   const { submitIntent } = useIntentSubmit();
 
   const view = deriveInvasionView({ invasion, rooms, links, features, packs, adventurers });
-  const showGmControls = effectiveMode === ROLE.Gm;
+  const showGmControls = effectiveMode === ROLE.Gm && invasion.active;
   const primaryFeature = view.roomFeatures[0] ?? null;
-  const primaryPool = primaryFeature
-    ? dutyPool(primaryFeature.tier, primaryFeature.timesUsedThisInvasion)
-    : undefined;
 
   useGrimoireMoment({
     screen: 'invasion',
     step: cycleStepKeyAt(layout.currentCycleStep),
     state: primaryFeature ? { duty: primaryFeature.kind } : undefined,
     values: primaryFeature
-      ? { pool: primaryPool, tier: primaryFeature.tier }
+      ? { pool: primaryFeature.pool, tier: primaryFeature.tier }
       : { tier: layout.dungeonTier },
   });
 
@@ -126,22 +123,15 @@ export function InvasionPage({
               roomName={view.currentRoom?.name ?? t('invasion.roomFallback')}
               features={view.roomFeatures}
               showGmControls={showGmControls}
-              onRequestDuty={(feat, pool) =>
-                submitIntent({
-                  intent: 'request-duty',
-                  invasionId: invasion.id,
-                  featureId: feat.id,
-                  roomId: feat.roomId,
-                  memberId: feat.dutyMemberId!,
-                  pool: String(pool),
-                })
+              onRequestDuty={(featureId) =>
+                submitIntent({ intent: 'request-duty', invasionId: invasion.id, featureId })
               }
-              onGmRollDuty={(feat, pool) =>
+              onGmRollDuty={(featureId, waitingRequestId) =>
                 submitIntent({
                   intent: 'gm-roll-duty',
                   invasionId: invasion.id,
-                  featureId: feat.id,
-                  pool: String(pool),
+                  featureId,
+                  ...(waitingRequestId && { requestId: waitingRequestId }),
                 })
               }
               dutyPoolInfoMark={
