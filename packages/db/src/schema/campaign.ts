@@ -368,9 +368,10 @@ export const falloutRecords = pgTable(
     severity: text('severity').$type<'major' | 'minor' | 'none' | null>(),
     note: text('note').notNull().default(''),
     randomEntry: integer('random_entry'),
+    pocketed: boolean('pocketed').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index('fallout_records_campaign_idx').on(t.campaignId)]
+  (t) => [uniqueIndex('fallout_records_cycle_kind_uidx').on(t.campaignId, t.cycleNumber, t.kind)]
 );
 
 export const pocketedFallouts = pgTable(

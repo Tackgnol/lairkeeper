@@ -19,8 +19,8 @@ export interface RecoveryCharacterSnapshot {
   shockedAttribute: string | null;
   bloodied: boolean;
   usedSupplyCount: number;
-  usedDefensesCount: number;
-  expendedAbilities: string[];
+  /** Braineaters lose stress by feasting, never by recovering. */
+  keepsStress: boolean;
 }
 
 export interface RecoveryRoomSnapshot {
@@ -28,6 +28,7 @@ export interface RecoveryRoomSnapshot {
   name: string;
   isCreatureLair: boolean;
   hasCreature: boolean;
+  isBuilding: boolean;
   tier: number;
   expendedOncePerCycle: boolean;
 }
@@ -40,8 +41,6 @@ export interface RecoveryCampaignSnapshot {
 export interface RecoveryChanges {
   clearedCharacterIds: string[];
   refreshedSupplySlots: number;
-  refreshedDefenses: number;
-  refreshedAbilities: string[];
   refreshedRooms: string[];
   filledCreatureLairId: string | null;
 }

@@ -61,12 +61,12 @@ export function revertStep(pos: CyclePosition): CyclePosition {
 }
 
 function needsConditionClear(ch: RecoveryCharacterSnapshot): boolean {
-  return ch.stress > 0 || ch.shockedAttribute !== null || ch.bloodied;
+  return (ch.stress > 0 && !ch.keepsStress) || ch.shockedAttribute !== null || ch.bloodied;
 }
 
 function findLowestEmptyCreatureLair(rooms: readonly RecoveryRoomSnapshot[]): string | null {
   const emptyLairs = rooms
-    .filter((room) => room.isCreatureLair && !room.hasCreature)
+    .filter((room) => room.isCreatureLair && !room.isBuilding && !room.hasCreature)
     .toSorted((a, b) => a.tier - b.tier);
   return emptyLairs[0]?.id ?? null;
 }
@@ -78,8 +78,6 @@ export function recovery(campaign: RecoveryCampaignSnapshot): RecoveryChanges {
   return {
     clearedCharacterIds: characters.filter(needsConditionClear).map((ch) => ch.id),
     refreshedSupplySlots: characters.reduce((sum, ch) => sum + ch.usedSupplyCount, 0),
-    refreshedDefenses: characters.reduce((sum, ch) => sum + ch.usedDefensesCount, 0),
-    refreshedAbilities: characters.flatMap((ch) => ch.expendedAbilities),
     refreshedRooms: rooms.filter((room) => room.expendedOncePerCycle).map((room) => room.name),
     filledCreatureLairId: findLowestEmptyCreatureLair(rooms),
   };

@@ -6,9 +6,12 @@ import {
   advanceCampaignCycleStep,
   campaigns,
   campaignTurn,
+  characterAbilities,
+  characters,
   commit,
   createCampaign,
   createTestDb,
+  dungeonFeatures,
   dungeonRooms,
   getDungeon,
   raids,
@@ -127,5 +130,170 @@ describe('dungeon tier after a pillage', () => {
     const dungeon = await getDungeon(handle.db, campaignId);
     expect(dungeon?.campaign.dungeonTier).toBe(4);
     expect(dungeon?.features).toEqual([]);
+  });
+});
+
+describe('recovery', () => {
+  let handle: TestDbHandle;
+  let campaignId: string;
+  let memberId: string;
+
+  const step = (change: typeof advanceCampaignCycleStep, cycleNumber: number, from: number) =>
+    commit(
+      handle.db,
+      (ctx) =>
+        change(campaignTurn(ctx, campaignId, { memberId, role: 'gm', displayName: 'GM' }), {
+          cycleNumber,
+          step: from,
+        }),
+      null
+    );
+  const recover = () => step(advanceCampaignCycleStep, 1, 11);
+  const addCharacter = async (values: Partial<typeof characters.$inferInsert>) => {
+    const id = newId();
+    await handle.db.insert(characters).values({
+      id,
+      campaignId,
+      memberId,
+      callingKey: 'brute',
+      race: 'Orc',
+      name: 'Wicked One',
+      stress: 6,
+      feral: true,
+      bloodied: true,
+      shockedAttribute: 'guts',
+      supply: [
+        { label: 'Rope', used: true },
+        { label: 'Bait', used: false },
+      ],
+      ...values,
+    });
+    return id;
+  };
+  const addLair = async (tier: number, isBuilding = false) => {
+    const id = newId();
+    await handle.db
+      .insert(dungeonRooms)
+      .values({ ...CREATURE_LAIR, id, campaignId, tier, isBuilding, expendedOncePerCycle: true });
+    return id;
+  };
+  const load = async (id: string) =>
+    (await handle.db.select().from(characters).where(eq(characters.id, id)))[0];
+  const creatures = async () => (await getDungeon(handle.db, campaignId))?.features ?? [];
+  const summary = async () =>
+    (await getDungeon(handle.db, campaignId))?.campaign.lastRecoverySummary.join(' ');
+
+  beforeAll(async () => {
+    handle = await createTestDb();
+  }, 30000);
+
+  afterAll(async () => {
+    await handle?.cleanup();
+  }, 30000);
+
+  beforeEach(async () => {
+    ({ campaignId, memberId } = await createCampaign(
+      handle.db,
+      { authUserId: newId(), displayName: 'GM', name: 'Resting Lair' },
+      null
+    ));
+    await handle.db
+      .update(campaigns)
+      .set({ currentCycleStep: 11 })
+      .where(eq(campaigns.id, campaignId));
+  });
+
+  it('clears conditions and refreshes everything used once per cycle', async () => {
+    const id = await addCharacter({
+      callingKey: 'shaman',
+      callingState: {
+        calling: 'shaman',
+        magicPaths: [],
+        spiritName: 'Mog',
+        spiritPowers: [{ name: 'Whisper', usedThisCycle: true }],
+      },
+    });
+    await handle.db.insert(characterAbilities).values({
+      id: newId(),
+      characterId: id,
+      abilityKey: 'bonded',
+      name: 'Bonded Spirit',
+      effect: 'Helps',
+      expended: true,
+    });
+    await addLair(1);
+    await recover();
+
+    expect(await load(id)).toMatchObject({
+      stress: 0,
+      feral: false,
+      bloodied: false,
+      shockedAttribute: null,
+      supply: [
+        { label: 'Rope', used: false },
+        { label: 'Bait', used: false },
+      ],
+      callingState: { spiritName: 'Mog', spiritPowers: [{ name: 'Whisper', usedThisCycle: false }] },
+    });
+    expect(
+      await handle.db.select().from(characterAbilities).where(eq(characterAbilities.characterId, id))
+    ).toMatchObject([{ expended: false }]);
+    expect((await getDungeon(handle.db, campaignId))?.rooms).toMatchObject([
+      { expendedOncePerCycle: false },
+    ]);
+    expect(await summary()).toContain('1 supply slots refreshed.');
+  });
+
+  it('leaves a Braineater their stress and reminds the GM about feasting', async () => {
+    const vex = await addCharacter({ name: 'Vex', callingKey: 'braineater' });
+    await addCharacter({ name: 'Late Mog', callingKey: 'braineater', dead: true });
+    await recover();
+
+    expect(await load(vex)).toMatchObject({
+      stress: 6,
+      feral: true,
+      bloodied: false,
+      shockedAttribute: null,
+      supply: [{ used: false }, { used: false }],
+    });
+    expect(await summary()).toMatch(/Vex keeps 6 stress until they feast/);
+    expect(await summary()).not.toMatch(/Late Mog/);
+  });
+
+  it('attracts one creature, to the lowest-tier finished lair that is empty', async () => {
+    await addLair(1, true);
+    const full = await addLair(1);
+    await handle.db.insert(dungeonFeatures).values({
+      id: newId(),
+      campaignId,
+      roomId: full,
+      kind: 'creature',
+      tier: 1,
+      description: 'Old slime',
+    });
+    await addLair(3);
+    const lowest = await addLair(2);
+    await recover();
+
+    expect((await creatures()).filter((creature) => creature.description !== 'Old slime')).toMatchObject(
+      [{ roomId: lowest, kind: 'creature', tier: 2, dutyMemberId: memberId }]
+    );
+    expect(await summary()).toMatch(/tier 2 creature moved into Creature Lair/);
+  });
+
+  it('attracts no second creature when the step is taken back and finished again', async () => {
+    await addLair(1);
+    await addLair(2);
+    await recover();
+    await step(revertCampaignCycleStep, 2, 0);
+    await recover();
+    expect(await creatures()).toHaveLength(1);
+
+    await handle.db
+      .update(campaigns)
+      .set({ currentCycleStep: 11 })
+      .where(eq(campaigns.id, campaignId));
+    await step(advanceCampaignCycleStep, 2, 11);
+    expect(await creatures()).toHaveLength(2);
   });
 });

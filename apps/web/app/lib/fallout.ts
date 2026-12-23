@@ -21,7 +21,6 @@ export const FALLOUT_SEVERITIES: readonly FalloutSeverity[] = [
 
 export const BLOWBACK_TIERS = [3, 2, 1] as const;
 export type FalloutTier = (typeof BLOWBACK_TIERS)[number];
-export const DEFAULT_BLOWBACK_TIER: FalloutTier = 2;
 
 export const BLOWBACK_PHASE_START_STEP = 9;
 

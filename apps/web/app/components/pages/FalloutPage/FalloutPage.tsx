@@ -3,7 +3,7 @@ import { cycleStepKeyAt } from '@wo/rules';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { FALLOUT_KIND, FALLOUT_SEVERITY, type FalloutKind } from '~/lib/fallout';
+import { FALLOUT_KIND, type FalloutKind } from '~/lib/fallout';
 import { useGrimoireMoment } from '~/lib/grimoire';
 import { useIntentSubmit } from '~/lib/use-intent-submit';
 import { useViewMode } from '~/lib/view-mode';
@@ -38,12 +38,7 @@ export function FalloutPage({ layout, calamity, blowback, pocketedCounts }: Fall
   });
 
   const handleRoll = (mode: RollMode) => {
-    submitIntent({
-      intent: 'roll-fallout',
-      kind,
-      pool: String(view.pool),
-      mode,
-    });
+    submitIntent({ intent: 'roll-fallout', kind, mode });
   };
 
   return (
@@ -102,17 +97,13 @@ export function FalloutPage({ layout, calamity, blowback, pocketedCounts }: Fall
             blowbackPool={view.pool}
             onToggleCalamityAnswer={(questionKey, checked) =>
               submitIntent({
-                intent: 'set-review',
-                kind: FALLOUT_KIND.Calamity,
-                answersJson: JSON.stringify({ ...view.answers, [questionKey]: checked }),
+                intent: 'answer-calamity',
+                questionKey,
+                isNo: String(checked),
               })
             }
             onSelectBlowbackTier={(tier) =>
-              submitIntent({
-                intent: 'set-review',
-                kind: FALLOUT_KIND.Blowback,
-                reviewTier: String(tier),
-              })
+              submitIntent({ intent: 'review-blowback', reviewTier: String(tier) })
             }
           />
         </div>
@@ -130,22 +121,14 @@ export function FalloutPage({ layout, calamity, blowback, pocketedCounts }: Fall
               campaignId={layout.campaignId}
               kind={kind}
               severity={view.activeRecord?.severity ?? null}
+              pocketed={view.activeRecord?.pocketed ?? false}
               randomEntry={view.activeRecord?.randomEntry ?? null}
               minorPocketed={view.minorPocketed}
               majorPocketed={view.majorPocketed}
               onSelectSeverity={(severity) =>
                 submitIntent({ intent: 'record-outcome', kind, severity })
               }
-              onPocket={() =>
-                submitIntent({
-                  intent: 'pocket',
-                  kind,
-                  severity:
-                    view.activeRecord?.severity === FALLOUT_SEVERITY.Major
-                      ? FALLOUT_SEVERITY.Major
-                      : FALLOUT_SEVERITY.Minor,
-                })
-              }
+              onPocket={() => submitIntent({ intent: 'pocket', kind })}
               onRollRandomTable={() => submitIntent({ intent: 'roll-random-table', kind })}
             />
           </GmOnly>

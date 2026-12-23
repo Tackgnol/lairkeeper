@@ -30,11 +30,6 @@ export function canPillage(
   return hasCompletedSetupRaid && targetFactionTier > dungeonTier;
 }
 
-/** Blowback dice come directly from the plan review criterion (1, 2, or 3). */
-export function blowbackDiceForReview(reviewTier: 1 | 2 | 3): number {
-  return reviewTier;
-}
-
 /** Map the count of "no" answers on the five dungeon logic questions to calamity dice. */
 export function calamityDiceForReview(noAnswerCount: number): 1 | 2 | 3 {
   // RULES-GAP R1: 0 "no" answers = 3d, 1-2 = 2d, 3 or more = 1d.
@@ -45,6 +40,17 @@ export function calamityDiceForReview(noAnswerCount: number): 1 | 2 | 3 {
     return 2;
   }
   return 3;
+}
+
+/** Dice for a fallout roll: calamity counts "no" answers, blowback takes the plan review tier (2d until reviewed). */
+export function falloutPool(
+  kind: 'calamity' | 'blowback',
+  review: Record<string, unknown>
+): 1 | 2 | 3 {
+  if (kind === 'calamity') {
+    return calamityDiceForReview(Object.values(review).filter((isNo) => isNo === true).length);
+  }
+  return review.reviewTier === 1 || review.reviewTier === 3 ? review.reviewTier : 2;
 }
 
 /** Return the dice pool for a faction roll (equal to tier, floored at 0). */

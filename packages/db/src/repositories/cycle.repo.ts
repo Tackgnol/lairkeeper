@@ -1,8 +1,17 @@
 import { CREATURE_LAIR, type RollResult } from '@wo/contracts';
-import { advanceStep, cycleStepKeyAt, recovery, revertStep, type CyclePosition, type RollPoolFn } from '@wo/rules';
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import {
+  advanceStep,
+  cycleStepKeyAt,
+  recovery,
+  revertStep,
+  type CallingState,
+  type CyclePosition,
+  type RollPoolFn,
+} from '@wo/rules';
+import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import type { Database } from '#client';
 import {
+  campaignEvents,
   campaigns,
   characterAbilities,
   characters,
@@ -15,7 +24,7 @@ import {
   refDowntimeActivities,
 } from '#schema';
 import { RuleRefusedError, type CampaignTurn, type CommitContext } from '#tx';
-import { growDungeon } from '#repositories/dungeon.repo';
+import { attractCreature, growDungeon } from '#repositories/dungeon.repo';
 import { claimPillageTier } from '#repositories/raid.repo';
 
 /** Load all data required for the Cycle of Play screen (WO-061). */
@@ -76,6 +85,108 @@ async function lockAtStep(turn: CampaignTurn, shown: CyclePosition) {
   return campaign;
 }
 
+function recoverCallingState(state: CallingState): CallingState {
+  return state.calling === 'shaman'
+    ? { ...state, spiritPowers: state.spiritPowers.map((p) => ({ ...p, usedThisCycle: false })) }
+    : state;
+}
+
+/** Tell whether this cycle's recovery already ran, before the GM stepped back out of it. */
+async function hasRecovered({ tx, campaignId }: CampaignTurn, cycleNumber: number) {
+  const [earlier] = await tx
+    .select({ id: campaignEvents.id })
+    .from(campaignEvents)
+    .where(
+      and(
+        eq(campaignEvents.campaignId, campaignId),
+        eq(campaignEvents.type, 'cycle.step_advanced'),
+        sql`${campaignEvents.payload} @> ${JSON.stringify({ cycleNumber, step: 0 })}::jsonb`
+      )
+    )
+    .limit(1);
+  return earlier !== undefined;
+}
+
+/** Apply the Recovery step and describe it. A repeat after stepping back attracts no second creature. */
+async function recoverCampaign(turn: CampaignTurn, cycleNumber: number): Promise<string[]> {
+  const { tx, campaignId } = turn;
+  const [chars, rooms, creatures, isRepeat] = await Promise.all([
+    tx.select().from(characters).where(eq(characters.campaignId, campaignId)),
+    tx.select().from(dungeonRooms).where(eq(dungeonRooms.campaignId, campaignId)),
+    tx
+      .select({ roomId: dungeonFeatures.roomId })
+      .from(dungeonFeatures)
+      .where(and(eq(dungeonFeatures.campaignId, campaignId), eq(dungeonFeatures.kind, 'creature'))),
+    hasRecovered(turn, cycleNumber),
+  ]);
+  const occupied = new Set(creatures.map((creature) => creature.roomId));
+  const keepsStress = (ch: { callingKey: string }) => ch.callingKey === 'braineater';
+
+  const changes = recovery({
+    characters: chars.map((ch) => ({
+      id: ch.id,
+      name: ch.name,
+      stress: ch.stress,
+      shockedAttribute: ch.shockedAttribute,
+      bloodied: ch.bloodied,
+      usedSupplyCount: ch.supply.filter((slot) => slot.used).length,
+      keepsStress: keepsStress(ch),
+    })),
+    rooms: rooms.map((room) => ({
+      id: room.id,
+      name: room.name,
+      isCreatureLair: room.roomKey === CREATURE_LAIR.roomKey,
+      hasCreature: occupied.has(room.id),
+      isBuilding: room.isBuilding,
+      tier: room.tier,
+      expendedOncePerCycle: room.expendedOncePerCycle,
+    })),
+  });
+
+  await Promise.all(
+    chars.map((ch) =>
+      tx
+        .update(characters)
+        .set({
+          shockedAttribute: null,
+          bloodied: false,
+          supply: ch.supply.map((slot) => ({ ...slot, used: false })),
+          callingState: recoverCallingState(ch.callingState),
+          ...(!keepsStress(ch) && { stress: 0, feral: false }),
+        })
+        .where(eq(characters.id, ch.id))
+    )
+  );
+  await tx
+    .update(dungeonRooms)
+    .set({ expendedOncePerCycle: false })
+    .where(eq(dungeonRooms.campaignId, campaignId));
+  if (chars.length > 0) {
+    await tx
+      .update(characterAbilities)
+      .set({ expended: false })
+      .where(inArray(characterAbilities.characterId, chars.map((ch) => ch.id)));
+  }
+
+  const summary = [
+    `Stress, shock and bloodied cleared on ${changes.clearedCharacterIds.length} wicked ones.`,
+    `${changes.refreshedSupplySlots} supply slots refreshed.`,
+    'Once per cycle abilities and rooms are ready again.',
+    ...chars
+      .filter((ch) => keepsStress(ch) && !ch.dead)
+      .map(
+        (ch) =>
+          `${ch.name} keeps ${ch.stress} stress until they feast. GM: mark them bloodied if they did not feast last cycle.`
+      ),
+  ];
+  const lair = rooms.find((room) => room.id === changes.filledCreatureLairId);
+  if (lair && !isRepeat) {
+    await attractCreature(turn, lair);
+    summary.push(`A tier ${lair.tier} creature moved into ${lair.name}. GM: decide what it is.`);
+  }
+  return summary;
+}
+
 /** Advance the cycle one step: recover on reaching step 0, and grow the dungeon once a pillage's loot is counted. */
 export async function advanceCampaignCycleStep(
   turn: CampaignTurn,
@@ -85,58 +196,7 @@ export async function advanceCampaignCycleStep(
   const camp = await lockAtStep(turn, shown);
   const next = advanceStep(shown);
 
-  let recovered: string[] | undefined;
-  if (next.step === 0) {
-    const [chars, rooms, features] = await Promise.all([
-      tx.select().from(characters).where(eq(characters.campaignId, campaignId)),
-      tx.select().from(dungeonRooms).where(eq(dungeonRooms.campaignId, campaignId)),
-      tx
-        .select()
-        .from(dungeonFeatures)
-        .where(eq(dungeonFeatures.campaignId, campaignId)),
-    ]);
-
-    const changes = recovery({
-      characters: chars.map((ch) => ({
-        id: ch.id,
-        name: ch.name,
-        stress: ch.stress,
-        shockedAttribute: ch.shockedAttribute,
-        bloodied: ch.bloodied,
-        usedSupplyCount: ch.supply.filter((s) => s.used).length,
-        usedDefensesCount: 0,
-        expendedAbilities: [],
-      })),
-      rooms: rooms.map((r) => ({
-        id: r.id,
-        name: r.name,
-        isCreatureLair: r.roomKey === CREATURE_LAIR.roomKey,
-        hasCreature: features.some((f) => f.roomId === r.id && f.kind === 'creature'),
-        tier: r.tier,
-        expendedOncePerCycle: r.expendedOncePerCycle,
-      })),
-    });
-
-    await tx
-      .update(characters)
-      .set({ stress: 0, feral: false, shockedAttribute: null, bloodied: false })
-      .where(eq(characters.campaignId, campaignId));
-    await tx
-      .update(dungeonRooms)
-      .set({ expendedOncePerCycle: false })
-      .where(eq(dungeonRooms.campaignId, campaignId));
-    if (chars.length > 0) {
-      await tx
-        .update(characterAbilities)
-        .set({ expended: false })
-        .where(inArray(characterAbilities.characterId, chars.map((ch) => ch.id)));
-    }
-
-    recovered = [
-      `Stress, shock and bloodied cleared on ${changes.clearedCharacterIds.length} wicked ones.`,
-      `${changes.refreshedSupplySlots} supply slots refreshed.`,
-    ];
-  }
+  const recovered = next.step === 0 ? await recoverCampaign(turn, next.cycleNumber) : undefined;
 
   const grown: string[] = [];
   if (cycleStepKeyAt(camp.currentCycleStep) === 'lurking.count_loot') {

@@ -1,9 +1,12 @@
-import { newId } from '@wo/contracts';
-import { calamityDiceForReview, type RollPoolFn } from '@wo/rules';
-import { and, desc, eq } from 'drizzle-orm';
-import type { Database, DbTransaction } from '#client';
+import { newId, ROLL_MODE, type RollMode } from '@wo/contracts';
+import { falloutPool, type RollPoolFn } from '@wo/rules';
+import { and, asc, eq } from 'drizzle-orm';
+import type { Database } from '#client';
 import { campaigns, falloutRecords, pocketedFallouts, refRulesDocuments } from '#schema';
-import type { CommitContext } from '#tx';
+import { RuleRefusedError, type CampaignTurn } from '#tx';
+
+type FalloutKind = (typeof falloutRecords.$inferSelect)['kind'];
+type FalloutSeverity = NonNullable<(typeof falloutRecords.$inferSelect)['severity']>;
 
 const falloutPublicColumns = {
   id: falloutRecords.id,
@@ -21,60 +24,61 @@ const falloutGmColumns = {
   severity: falloutRecords.severity,
   note: falloutRecords.note,
   randomEntry: falloutRecords.randomEntry,
+  pocketed: falloutRecords.pocketed,
 } as const;
 
-async function ensureFalloutRecord(
-  tx: DbTransaction,
-  campaignId: string,
-  kind: 'calamity' | 'blowback'
-) {
-  const rows = await tx
+/** Lock the campaign and load the current cycle's record of one kind, creating it on first use. */
+async function openFalloutRecord(turn: CampaignTurn, kind: FalloutKind) {
+  const { cycleNumber } = await turn.lockCampaign();
+  const { campaignId } = turn;
+  const [existing] = await turn.tx
     .select()
     .from(falloutRecords)
-    .where(and(eq(falloutRecords.campaignId, campaignId), eq(falloutRecords.kind, kind)))
-    .orderBy(desc(falloutRecords.createdAt));
-  if (rows[0]) {
-    return rows[0];
+    .where(
+      and(
+        eq(falloutRecords.campaignId, campaignId),
+        eq(falloutRecords.cycleNumber, cycleNumber),
+        eq(falloutRecords.kind, kind)
+      )
+    );
+  if (existing) {
+    return existing;
   }
-  const [inserted] = await tx
+  const [inserted] = await turn.tx
     .insert(falloutRecords)
-    .values({
-      id: newId(),
-      campaignId,
-      cycleNumber: 1,
-      kind,
-      pool: 2,
-      reviewState: kind === 'blowback' ? { reviewTier: 2 } : {},
-    })
+    .values({ id: newId(), campaignId, cycleNumber, kind, pool: falloutPool(kind, {}) })
     .returning();
   return inserted!;
 }
 
-/** Load Calamity and Blowback state for WO-064, excluding GM-only columns at the SQL layer when hidden. */
+/** Load the current cycle's Calamity and Blowback for WO-064, excluding GM-only columns at the SQL layer when hidden. */
 export async function getFallout(db: Database, campaignId: string, includeGmOnly: boolean) {
   const [campaignRow] = await db.select().from(campaigns).where(eq(campaigns.id, campaignId));
   if (!campaignRow) {
     return null;
   }
 
+  const ofThisCycle = and(
+    eq(falloutRecords.campaignId, campaignId),
+    eq(falloutRecords.cycleNumber, campaignRow.cycleNumber)
+  );
   const [recordRows, pocketRows, rulesRows] = await Promise.all([
     includeGmOnly
       ? db
           .select(falloutGmColumns)
           .from(falloutRecords)
-          .where(eq(falloutRecords.campaignId, campaignId))
-          .orderBy(desc(falloutRecords.createdAt))
+          .where(ofThisCycle)
       : db
           .select(falloutPublicColumns)
           .from(falloutRecords)
-          .where(eq(falloutRecords.campaignId, campaignId))
-          .orderBy(desc(falloutRecords.createdAt))
+          .where(ofThisCycle)
           .then((rows) =>
             rows.map((row) => ({
               ...row,
               severity: null as 'none' | 'minor' | 'major' | null,
               note: '',
               randomEntry: null as number | null,
+              pocketed: false,
             }))
           ),
     includeGmOnly
@@ -86,13 +90,10 @@ export async function getFallout(db: Database, campaignId: string, includeGmOnly
       .where(eq(refRulesDocuments.key, 'blowback_calamity')),
   ]);
 
-  const latestCalamity = recordRows.find((r) => r.kind === 'calamity') ?? null;
-  const latestBlowback = recordRows.find((r) => r.kind === 'blowback') ?? null;
-
   return {
     campaign: campaignRow,
-    calamity: latestCalamity,
-    blowback: latestBlowback,
+    calamity: recordRows.find((r) => r.kind === 'calamity') ?? null,
+    blowback: recordRows.find((r) => r.kind === 'blowback') ?? null,
     pocketed: pocketRows,
     rulesDoc: rulesRows[0]?.data ?? null,
   };
@@ -100,140 +101,132 @@ export async function getFallout(db: Database, campaignId: string, includeGmOnly
 
 export type FalloutScreenData = NonNullable<Awaited<ReturnType<typeof getFallout>>>;
 
-/** Update dungeon logic review answers or blowback plan tier and emit fallout.reviewed. */
-export async function saveFalloutReview(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  input: {
-    kind: 'calamity' | 'blowback';
-    answers?: Record<string, boolean>;
-    reviewTier?: number;
-  }
+/** Save a review of this cycle's fallout, which sets the dice for its roll. */
+async function saveReview(
+  turn: CampaignTurn,
+  record: { id: string; kind: FalloutKind },
+  reviewState: Record<string, unknown>
 ): Promise<void> {
-  const record = await ensureFalloutRecord(commitCtx.tx, campaignId, input.kind);
-  let pool = 2;
-  let reviewState: Record<string, unknown> = record.reviewState;
-
-  if (input.kind === 'calamity' && input.answers) {
-    const noCount = Object.values(input.answers).filter(Boolean).length;
-    pool = calamityDiceForReview(noCount);
-    reviewState = input.answers;
-  } else if (input.kind === 'blowback' && input.reviewTier) {
-    pool = input.reviewTier;
-    reviewState = { reviewTier: input.reviewTier };
-  }
-
-  await commitCtx.tx
+  const pool = falloutPool(record.kind, reviewState);
+  await turn.tx
     .update(falloutRecords)
     .set({ pool, reviewState })
     .where(eq(falloutRecords.id, record.id));
-
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'fallout.reviewed',
     visibility: 'all',
-    payload: { kind: input.kind, pool },
+    payload: { kind: record.kind, pool },
   });
 }
 
-/** Roll calamity or blowback dice and emit roll.made. */
+/** Mark one dungeon logic question as answered "no", or clear that mark. */
+export async function answerCalamityQuestion(
+  turn: CampaignTurn,
+  input: { questionKey: string; isNo: boolean }
+): Promise<void> {
+  const record = await openFalloutRecord(turn, 'calamity');
+  await saveReview(turn, record, { ...record.reviewState, [input.questionKey]: input.isNo });
+}
+
+/** Judge how well the raid plan was followed, from 1 (off the rails) to 3 (perfectly). */
+export async function reviewBlowback(turn: CampaignTurn, reviewTier: number): Promise<void> {
+  await saveReview(turn, await openFalloutRecord(turn, 'blowback'), { reviewTier });
+}
+
+/** Roll this cycle's calamity or blowback with the dice its review calls for. */
 export async function rollFallout(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  input: { kind: 'calamity' | 'blowback'; pool: number; mode: 'app' | 'table' },
+  turn: CampaignTurn,
+  input: { kind: FalloutKind; mode: RollMode },
   roll: RollPoolFn
 ): Promise<void> {
-  const record = await ensureFalloutRecord(commitCtx.tx, campaignId, input.kind);
-  const result = input.mode === 'app' ? await roll(input.pool) : null;
-  await commitCtx.tx
+  const record = await openFalloutRecord(turn, input.kind);
+  const pool = falloutPool(input.kind, record.reviewState);
+  const result = input.mode === ROLL_MODE.App ? await roll(pool) : null;
+  await turn.tx
     .update(falloutRecords)
-    .set({ pool: input.pool, lastRoll: result })
+    .set({ pool, lastRoll: result })
     .where(eq(falloutRecords.id, record.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'roll.made',
     visibility: 'all',
     payload: {
       actorName: 'GM',
       purpose: 'fallout',
       label: input.kind === 'calamity' ? 'Calamity' : 'Blowback',
-      pool: input.pool,
+      pool,
       mode: input.mode,
       result,
     },
   });
 }
 
-/** Record GM-only fallout severity outcome and emit fallout.recorded. */
+/** Record how bad this cycle's calamity or blowback is; only the GM sees it. */
 export async function recordFalloutOutcome(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  input: { kind: 'calamity' | 'blowback'; severity: 'major' | 'minor' | 'none' }
+  turn: CampaignTurn,
+  input: { kind: FalloutKind; severity: FalloutSeverity }
 ): Promise<void> {
-  const record = await ensureFalloutRecord(commitCtx.tx, campaignId, input.kind);
-  await commitCtx.tx
+  const record = await openFalloutRecord(turn, input.kind);
+  await turn.tx
     .update(falloutRecords)
     .set({ severity: input.severity })
     .where(eq(falloutRecords.id, record.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'fallout.recorded',
     visibility: 'gm',
     payload: { kind: input.kind, severity: input.severity, note: '' },
   });
 }
 
-/** Pocket one calamity or blowback fallout into the next open GM slot. */
-export async function pocketFallout(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  input: { kind: 'calamity' | 'blowback'; severity: 'major' | 'minor' }
-): Promise<void> {
-  const slots = await commitCtx.tx
+/** Hold this cycle's recorded fallout in the next free GM slot; pocketing it again changes nothing. */
+export async function pocketFallout(turn: CampaignTurn, kind: FalloutKind): Promise<void> {
+  const { id, severity, pocketed } = await openFalloutRecord(turn, kind);
+  if (pocketed) {
+    return;
+  }
+  if (severity === null || severity === 'none') {
+    throw new RuleRefusedError('falloutNothingToPocket', 'kind', 'Record what came of it first');
+  }
+  const [slot] = await turn.tx
     .select()
     .from(pocketedFallouts)
     .where(
       and(
-        eq(pocketedFallouts.campaignId, campaignId),
-        eq(pocketedFallouts.kind, input.kind),
-        eq(pocketedFallouts.severity, input.severity)
+        eq(pocketedFallouts.campaignId, turn.campaignId),
+        eq(pocketedFallouts.kind, kind),
+        eq(pocketedFallouts.severity, severity),
+        eq(pocketedFallouts.held, false)
       )
-    );
-  const openSlot = slots.find((s) => !s.held);
-  if (openSlot) {
-    await commitCtx.tx
-      .update(pocketedFallouts)
-      .set({ held: true })
-      .where(eq(pocketedFallouts.id, openSlot.id));
-    await commitCtx.writeEvent(campaignId, actorMemberId, {
-      type: 'fallout.pocketed',
-      visibility: 'gm',
-      payload: {
-        kind: input.kind,
-        severity: input.severity,
-        slotIndex: openSlot.slotIndex,
-        pocketed: true,
-      },
-    });
+    )
+    .orderBy(asc(pocketedFallouts.slotIndex))
+    .limit(1);
+  if (!slot) {
+    throw new RuleRefusedError('falloutPocketsFull', 'kind', 'Every slot for this fallout is taken');
   }
+  await turn.tx
+    .update(pocketedFallouts)
+    .set({ held: true })
+    .where(eq(pocketedFallouts.id, slot.id));
+  await turn.tx.update(falloutRecords).set({ pocketed: true }).where(eq(falloutRecords.id, id));
+  await turn.emit({
+    type: 'fallout.pocketed',
+    visibility: 'gm',
+    payload: { kind, severity, slotIndex: slot.slotIndex, pocketed: true },
+  });
 }
 
-/** Roll 1d6 on the GM-only calamity/blowback random table and save the entry. */
+/** Roll 1d6 on the GM-only calamity or blowback table and save the entry for this cycle. */
 export async function rollFalloutRandomTable(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  kind: 'calamity' | 'blowback',
+  turn: CampaignTurn,
+  kind: FalloutKind,
   roll: RollPoolFn
 ): Promise<void> {
-  const record = await ensureFalloutRecord(commitCtx.tx, campaignId, kind);
+  const record = await openFalloutRecord(turn, kind);
   const result = await roll(1);
-  await commitCtx.tx
+  await turn.tx
     .update(falloutRecords)
     .set({ randomEntry: result.kept })
     .where(eq(falloutRecords.id, record.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'roll.made',
     visibility: 'gm',
     payload: {

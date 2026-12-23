@@ -1,8 +1,7 @@
-import { calamityDiceForReview } from '@wo/rules';
+import { falloutPool } from '@wo/rules';
 import {
   BLOWBACK_PHASE_START_STEP,
   CALAMITY_QUESTION_KEYS,
-  DEFAULT_BLOWBACK_TIER,
   FALLOUT_KIND,
   type FalloutKind,
   type FalloutTier,
@@ -42,17 +41,6 @@ const BLOWBACK_FIGURES: Record<FalloutTier, StageFigure[]> = {
   ],
 };
 
-/** Clamp any numeric dice pool into the 1..3 fallout presentation tier. */
-export function clampFalloutTier(pool: number): FalloutTier {
-  if (pool <= 1) {
-    return 1;
-  }
-  if (pool >= 3) {
-    return 3;
-  }
-  return 2;
-}
-
 /** Pick the initial Fallout tab from the active cycle step. */
 export function defaultFalloutKind(currentCycleStep: number): FalloutKind {
   return currentCycleStep >= BLOWBACK_PHASE_START_STEP
@@ -61,11 +49,10 @@ export function defaultFalloutKind(currentCycleStep: number): FalloutKind {
 }
 
 /** Resolve the charcoal stage cast and presentation tier for Calamity or Blowback at pool 1..3. */
-export function getFalloutPresentation(kind: FalloutKind, pool: number): FalloutPresentation {
-  const tier = clampFalloutTier(pool);
+export function getFalloutPresentation(kind: FalloutKind, pool: FalloutTier): FalloutPresentation {
   return {
-    tier,
-    figures: kind === FALLOUT_KIND.Calamity ? CALAMITY_FIGURES[tier] : BLOWBACK_FIGURES[tier],
+    tier: pool,
+    figures: kind === FALLOUT_KIND.Calamity ? CALAMITY_FIGURES[pool] : BLOWBACK_FIGURES[pool],
   };
 }
 
@@ -80,11 +67,7 @@ export function resolveFalloutView(
   const activeRecord = isCalamity ? calamity : blowback;
   const answers = (calamity?.reviewState ?? {}) as Record<string, boolean>;
   const noCount = CALAMITY_QUESTION_KEYS.filter((key) => Boolean(answers[key])).length;
-  const rawTier = Number(
-    (blowback?.reviewState?.reviewTier as number | undefined) ?? DEFAULT_BLOWBACK_TIER
-  );
-  const blowbackPool = Number.isInteger(rawTier) ? clampFalloutTier(rawTier) : DEFAULT_BLOWBACK_TIER;
-  const pool = isCalamity ? calamityDiceForReview(noCount) : blowbackPool;
+  const pool = falloutPool(kind, activeRecord?.reviewState ?? {});
 
   return {
     activeRecord,

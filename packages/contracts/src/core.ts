@@ -101,6 +101,8 @@ export const REFUSAL_CODES = [
   'dungeonHasNoRooms',
   'roomNotConnected',
   'defenseHasNoOwner',
+  'falloutNothingToPocket',
+  'falloutPocketsFull',
 ] as const;
 export type RefusalCode = (typeof REFUSAL_CODES)[number];
 

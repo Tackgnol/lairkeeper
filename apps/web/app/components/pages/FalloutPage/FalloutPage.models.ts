@@ -17,6 +17,7 @@ export interface FalloutRecordView {
   severity: FalloutSeverity | null;
   note: string;
   randomEntry: number | null;
+  pocketed: boolean;
 }
 
 export interface FalloutPocketedCounts {
@@ -30,7 +31,7 @@ export interface ResolvedFalloutView {
   activeRecord: FalloutRecordView | null;
   answers: Record<string, boolean>;
   noCount: number;
-  pool: number;
+  pool: FalloutTier;
   presentation: FalloutPresentation;
   minorPocketed: number;
   majorPocketed: number;

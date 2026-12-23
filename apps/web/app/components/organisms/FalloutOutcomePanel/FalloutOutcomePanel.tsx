@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { FALLOUT_SEVERITIES, RANDOM_TABLE_SLOTS } from '~/lib/fallout';
+import { FALLOUT_SEVERITIES, FALLOUT_SEVERITY, RANDOM_TABLE_SLOTS } from '~/lib/fallout';
 import { InkButton } from '@atoms/InkButton/InkButton';
 import { RuledList } from '@molecules/RuledList/RuledList';
 import { RuledRow } from '@molecules/RuledRow/RuledRow';
@@ -14,6 +14,7 @@ export function FalloutOutcomePanel({
   campaignId,
   kind,
   severity,
+  pocketed,
   randomEntry,
   minorPocketed,
   majorPocketed,
@@ -22,6 +23,7 @@ export function FalloutOutcomePanel({
   onRollRandomTable,
 }: FalloutOutcomePanelProps) {
   const { t } = useTranslation();
+  const canPocket = severity !== null && severity !== FALLOUT_SEVERITY.None;
 
   return (
     <>
@@ -44,8 +46,8 @@ export function FalloutOutcomePanel({
           ))}
         </RuledList>
         <div className="wo-fallout-outcome__actions">
-          <InkButton variant="secondary" onPress={onPocket}>
-            {t('fallout.pocketIt')}
+          <InkButton variant="secondary" onPress={onPocket} isDisabled={pocketed || !canPocket}>
+            {t(pocketed ? 'fallout.pocketed' : 'fallout.pocketIt')}
           </InkButton>
           <Link to={`/c/${campaignId}/invasion`} className="wo-btn wo-btn--primary">
             {t('fallout.playOutNow')}

@@ -1,11 +1,12 @@
 import { ROLE } from '@wo/contracts';
 import {
+  answerCalamityQuestion,
   getFallout,
   pocketFallout,
   recordFalloutOutcome,
+  reviewBlowback,
   rollFallout,
   rollFalloutRandomTable,
-  saveFalloutReview,
 } from '@wo/db';
 import {
   useLoaderData,
@@ -18,11 +19,11 @@ import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '~/context';
 import { defineActions } from '~/lib/define-action';
 import {
-  pocketFalloutSchema,
+  answerCalamitySchema,
+  falloutKindIntentSchema,
   recordFalloutOutcomeSchema,
+  reviewBlowbackSchema,
   rollFalloutSchema,
-  rollRandomTableSchema,
-  setFalloutReviewSchema,
 } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
@@ -52,45 +53,49 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
 }
 
 export const action = defineActions({
-  'set-review': {
+  'answer-calamity': {
     role: ROLE.Gm,
-    schema: setFalloutReviewSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await saveFalloutReview(commitCtx, campaignId, access.memberId, {
-        kind: input.kind,
-        answers: input.answersJson
-          ? (JSON.parse(input.answersJson) as Record<string, boolean>)
-          : undefined,
-        reviewTier: input.reviewTier,
+    schema: answerCalamitySchema,
+    run: async ({ input, turn }) => {
+      await answerCalamityQuestion(turn, {
+        questionKey: input.questionKey,
+        isNo: input.isNo === 'true',
       });
+    },
+  },
+  'review-blowback': {
+    role: ROLE.Gm,
+    schema: reviewBlowbackSchema,
+    run: async ({ input, turn }) => {
+      await reviewBlowback(turn, input.reviewTier);
     },
   },
   'roll-fallout': {
     role: ROLE.Gm,
     schema: rollFalloutSchema,
-    run: async ({ input, app, commitCtx, campaignId, access }) => {
-      await rollFallout(commitCtx, campaignId, access.memberId, input, app.roll);
+    run: async ({ input, app, turn }) => {
+      await rollFallout(turn, input, app.roll);
     },
   },
   'record-outcome': {
     role: ROLE.Gm,
     schema: recordFalloutOutcomeSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await recordFalloutOutcome(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await recordFalloutOutcome(turn, input);
     },
   },
   pocket: {
     role: ROLE.Gm,
-    schema: pocketFalloutSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await pocketFallout(commitCtx, campaignId, access.memberId, input);
+    schema: falloutKindIntentSchema,
+    run: async ({ input, turn }) => {
+      await pocketFallout(turn, input.kind);
     },
   },
   'roll-random-table': {
     role: ROLE.Gm,
-    schema: rollRandomTableSchema,
-    run: async ({ input, app, commitCtx, campaignId, access }) => {
-      await rollFalloutRandomTable(commitCtx, campaignId, access.memberId, input.kind, app.roll);
+    schema: falloutKindIntentSchema,
+    run: async ({ input, app, turn }) => {
+      await rollFalloutRandomTable(turn, input.kind, app.roll);
     },
   },
 });
