@@ -11,6 +11,7 @@ import {
   refRooms,
 } from '#schema';
 import { RuleRefusedError, type CampaignTurn } from '#tx';
+import { activeInCampaign, listActiveCharacters } from '#repositories/character.repo';
 import { generateJoinCode } from '#repositories/membership.repo';
 
 /** Load all data required for the Campaign Setup screen (WO-060). */
@@ -22,7 +23,7 @@ export async function getSetup(db: Database, campaignId: string) {
 
   const [memberRows, characterRows, planRows, themeRows, roomRows] = await Promise.all([
     db.select().from(members).where(eq(members.campaignId, campaignId)).orderBy(asc(members.createdAt)),
-    db.select().from(characters).where(eq(characters.campaignId, campaignId)),
+    listActiveCharacters(db, campaignId),
     db
       .select()
       .from(masterPlanSteps)
@@ -128,7 +129,7 @@ export async function rotateCampaignJoinCode(turn: CampaignTurn): Promise<string
   return nextCode;
 }
 
-/** Start Cycle 1 step 0 and initialize every party member's starting dark hearts and gold. */
+/** Start Cycle 1 step 0 and initialize every active character's starting dark hearts and gold. */
 export async function beginCampaignCycle(turn: CampaignTurn): Promise<void> {
   const campaign = await turn.lockCampaign();
   const [begun] = await turn.tx
@@ -147,7 +148,7 @@ export async function beginCampaignCycle(turn: CampaignTurn): Promise<void> {
   await turn.tx
     .update(characters)
     .set({ hearts: 2, gold: 1 })
-    .where(eq(characters.campaignId, turn.campaignId));
+    .where(activeInCampaign(turn.campaignId));
   await turn.emit({
     type: 'cycle.step_advanced',
     visibility: 'all',

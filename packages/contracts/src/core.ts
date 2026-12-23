@@ -149,6 +149,8 @@ export const REFUSAL_CODES = [
   'defenseHasNoOwner',
   'falloutNothingToPocket',
   'falloutPocketsFull',
+  'characterAlreadyActive',
+  'characterOutOfPlay',
 ] as const;
 export type RefusalCode = (typeof REFUSAL_CODES)[number];
 

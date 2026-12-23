@@ -166,7 +166,6 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
       recklessXp: 1,
       shockedAttribute: 'brains',
       bloodied: false,
-      dead: false,
       callingState: {
         calling: 'crafter',
         prototypeClockName: 'Boomstick',
@@ -219,7 +218,6 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
       recklessXp: 2,
       shockedAttribute: null,
       bloodied: false,
-      dead: false,
       callingState: { calling: 'marauder', companionUpgrades: [] },
       actionRatings: {
         scan: 1,
@@ -262,7 +260,6 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
       recklessXp: 0,
       shockedAttribute: null,
       bloodied: false,
-      dead: false,
       callingState: {
         calling: 'zealot',
         deityKey: 'talazar',
@@ -310,7 +307,6 @@ export async function seedDemoCampaign(db: Database): Promise<DemoCampaignIds> {
       recklessXp: 1,
       shockedAttribute: null,
       bloodied: false,
-      dead: false,
       callingState: {
         calling: 'warlock',
         magicPaths: ['necromancy'],

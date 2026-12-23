@@ -12,6 +12,7 @@ import {
   dungeonFeatures,
   dungeonRooms,
   getDungeon,
+  members,
   raids,
   revertCampaignCycleStep,
   toggleCharacterSupply,
@@ -141,10 +142,13 @@ describe('recovery', () => {
   const recover = () => step(advanceCampaignCycleStep, 1, 11);
   const addCharacter = async (values: Partial<typeof characters.$inferInsert>) => {
     const id = newId();
+    await handle.db
+      .insert(members)
+      .values({ id, campaignId, authUserId: id, displayName: 'Player', role: 'player' });
     await handle.db.insert(characters).values({
       id,
       campaignId,
-      memberId,
+      memberId: id,
       callingKey: 'brute',
       race: 'Orc',
       name: 'Wicked One',
@@ -234,10 +238,10 @@ describe('recovery', () => {
     expect(await summary()).toContain('1 supply slots refreshed.');
   });
 
-  it('leaves a Braineater their stress and the dead as they were', async () => {
+  it('leaves a Braineater their stress and characters out of play as they were', async () => {
     const vex = await addCharacter({ name: 'Vex', callingKey: 'braineater' });
-    const mog = await addCharacter({ name: 'Late Mog', dead: true });
-    const asTheyDied = await load(mog);
+    const mog = await addCharacter({ name: 'Late Mog', active: false });
+    const asTheyLeft = await load(mog);
     await recover();
 
     expect(await load(vex)).toMatchObject({
@@ -248,7 +252,7 @@ describe('recovery', () => {
       supply: [{ used: false }, { used: false }],
     });
     expect(await summary()).toMatch(/Vex keeps 6 stress until they feast/);
-    expect(await load(mog)).toEqual(asTheyDied);
+    expect(await load(mog)).toEqual(asTheyLeft);
     expect(await summary()).toContain(
       'Stress cleared on 0 wicked ones. Shock and bloodied cleared on 1. 1 supply slots refreshed.'
     );

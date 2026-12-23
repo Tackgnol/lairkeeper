@@ -1,5 +1,5 @@
 import { ROLE } from '@wo/contracts';
-import { castRaidVote, getCharacterForMember, getRaidBoard, RAID_DEFAULTS, unlockRaidVote } from '@wo/db';
+import { castRaidVote, getActiveCharacterForMember, getRaidBoard, RAID_DEFAULTS, unlockRaidVote } from '@wo/db';
 import {
   useLoaderData,
   useOutletContext,
@@ -27,7 +27,7 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
   }
 
   const ownChar = access.memberId
-    ? await getCharacterForMember(app.db, campaignId, access.memberId)
+    ? await getActiveCharacterForMember(app.db, campaignId, access.memberId)
     : null;
   const mine = board.votes.find((v) => v.memberId === access.memberId);
   const choice = mine ?? board.openRaid ?? RAID_DEFAULTS;

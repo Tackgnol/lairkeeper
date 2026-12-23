@@ -1,7 +1,7 @@
 import { cycleStepKeyAt } from '@wo/rules';
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
-import { useSubmit } from 'react-router';
+import { useNavigation, useSubmit } from 'react-router';
 import { useCsrfToken } from '~/lib/csrf';
 import { useGrimoireMoment } from '~/lib/grimoire';
 import { BuildActionsStep } from '@organisms/BuildActionsStep/BuildActionsStep';
@@ -25,6 +25,7 @@ export function BuildPage({
 }: BuildPageProps) {
   const { t } = useTranslation();
   const submit = useSubmit();
+  const navigation = useNavigation();
   const csrfToken = useCsrfToken();
   const wizard = useBuildWizard({ callings, impulses, revelries });
   const { draft, step } = wizard;
@@ -75,6 +76,7 @@ export function BuildPage({
           isFirstStep={wizard.isFirstStep}
           isLastStep={wizard.isLastStep}
           nextLabel={wizard.nextLabel}
+          isFinishing={navigation.state !== 'idle'}
           onBack={wizard.goBack}
           onNext={wizard.goNext}
           onFinish={handleFinish}

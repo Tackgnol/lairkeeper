@@ -10,7 +10,7 @@ import { DowntimePage } from '@pages/DowntimePage/DowntimePage';
 import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 import { getAppContext, getCampaignAccess } from '~/context';
 import { defineActions } from '~/lib/define-action';
-import { chooseDowntimeSchema, emptyIntentSchema } from '~/lib/route-schemas';
+import { characterIdIntentSchema, chooseDowntimeSchema } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
   const ctx = context as Readonly<RouterContextProvider>;
@@ -33,9 +33,9 @@ export const action = defineActions({
   },
   'clear-downtime': {
     role: ROLE.Player,
-    schema: emptyIntentSchema,
-    run: async ({ turn }) => {
-      await clearCharacterDowntime(turn);
+    schema: characterIdIntentSchema,
+    run: async ({ input, turn }) => {
+      await clearCharacterDowntime(turn, input.characterId);
     },
   },
 });
@@ -44,5 +44,5 @@ export const action = defineActions({
 export default function DowntimeRoute() {
   const layout = useOutletContext<CampaignLayoutContextData>();
   const data = useLoaderData<typeof loader>();
-  return <DowntimePage layout={layout} {...data} />;
+  return <DowntimePage key={data.character?.id} layout={layout} {...data} />;
 }

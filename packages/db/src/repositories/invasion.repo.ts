@@ -38,6 +38,7 @@ import {
   roomLinks,
 } from '#schema';
 import { NotFoundError, RuleRefusedError, type CampaignTurn, type TurnActor } from '#tx';
+import { activeInCampaign } from '#repositories/character.repo';
 
 const adventurerPublicColumns = {
   id: adventurers.id,
@@ -109,7 +110,7 @@ export async function getInvasion(db: Database, campaignId: string, viewer: Duty
           portraitFile: characters.portraitFile,
         })
         .from(characters)
-        .where(eq(characters.campaignId, campaignId)),
+        .where(activeInCampaign(campaignId)),
     ]);
 
   const activeInvasion = invasionRows.find((i) => i.active) ?? invasionRows[0] ?? null;

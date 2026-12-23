@@ -22,6 +22,7 @@ import {
   refRaidPlans,
 } from '#schema';
 import { NotFoundError, RuleRefusedError, type CampaignTurn } from '#tx';
+import { activeInCampaign } from '#repositories/character.repo';
 
 const raidFactionColumns = {
   id: factions.id,
@@ -119,7 +120,7 @@ export async function getRaidBoard(db: Database, campaignId: string) {
           portraitFile: characters.portraitFile,
         })
         .from(characters)
-        .where(eq(characters.campaignId, campaignId)),
+        .where(activeInCampaign(campaignId)),
     ]);
 
   const voteRows = openRaid

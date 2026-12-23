@@ -1,5 +1,5 @@
 import { ROLE } from '@wo/contracts';
-import { createCharacter, getBuildWizardData } from '@wo/db';
+import { createCharacter, getBuildWizardData, getActiveCharacterForMember } from '@wo/db';
 import type { CallingKey } from '@wo/rules';
 import {
   redirect,
@@ -10,15 +10,20 @@ import {
 } from 'react-router';
 import { BuildPage } from '@pages/BuildPage/BuildPage';
 import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
-import { getAppContext } from '~/context';
+import { getAppContext, getCampaignAccess } from '~/context';
 import { defineActions } from '~/lib/define-action';
 import { createCharacterSchema } from '~/lib/route-schemas';
 
 export async function loader({ params, context }: LoaderFunctionArgs) {
-  const app = getAppContext(context as Readonly<RouterContextProvider>);
+  const ctx = context as Readonly<RouterContextProvider>;
+  const app = getAppContext(ctx);
+  const { memberId } = getCampaignAccess(ctx);
   const campaignId = params.campaignId;
   if (!campaignId) {
     throw new Response('Not found', { status: 404 });
+  }
+  if (memberId && (await getActiveCharacterForMember(app.db, campaignId, memberId))) {
+    throw redirect(`/c/${campaignId}/me`);
   }
   const data = await getBuildWizardData(app.db, campaignId);
   if (!data) {

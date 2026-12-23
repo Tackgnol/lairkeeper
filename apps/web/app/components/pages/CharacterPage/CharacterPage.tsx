@@ -9,6 +9,7 @@ import { CharacterActionsList } from '@organisms/CharacterActionsList/CharacterA
 import { CharacterCondition } from '@organisms/CharacterCondition/CharacterCondition';
 import { CharacterGearAndAbilities } from '@organisms/CharacterGearAndAbilities/CharacterGearAndAbilities';
 import { CharacterHero } from '@organisms/CharacterHero/CharacterHero';
+import { CharacterPlayStatus } from '@organisms/CharacterPlayStatus/CharacterPlayStatus';
 import { CharacterProgressPanel } from '@organisms/CharacterProgressPanel/CharacterProgressPanel';
 import { GrimoireInfoMark } from '@organisms/GrimoireInfoMark/GrimoireInfoMark';
 import { RollPanel } from '@organisms/RollPanel/RollPanel';
@@ -21,6 +22,7 @@ import './CharacterPage.styles.css';
 export function CharacterPage({
   layout,
   canEdit,
+  playIntent,
   character,
   abilities,
   clocks,
@@ -67,6 +69,7 @@ export function CharacterPage({
         callingKey={character.callingKey}
         portraitFile={character.portraitFile}
         raceTokenFile={character.raceTokenFile}
+        active={character.active}
         impulse={character.impulse}
         revelry={character.revelry}
         vileFriend={character.vileFriend}
@@ -133,6 +136,15 @@ export function CharacterPage({
           />
         </section>
       </div>
+
+      {playIntent ? (
+        <CharacterPlayStatus
+          key={character.id}
+          name={character.name}
+          intent={playIntent}
+          onSubmit={() => roll.submitIntent({ intent: playIntent })}
+        />
+      ) : null}
 
       {canEdit && narrow ? (
         <BottomDrawer

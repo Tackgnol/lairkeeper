@@ -4,6 +4,8 @@ import type { AttributeKey } from './attributes';
 export interface CharacterSheetView {
   id: string;
   memberId: string;
+  /** False once the character died or retired; its sheet is then read-only. */
+  active: boolean;
   name: string;
   race: string;
   callingKey: string;
@@ -27,6 +29,16 @@ export interface CharacterSheetView {
   portraitFile: string;
   raceTokenFile: string;
 }
+
+export interface PartyCharacterLink {
+  id: string;
+  name: string;
+  callingKey: string;
+  active: boolean;
+}
+
+/** The intent that takes a character out of play or returns it. */
+export type PlayIntent = 'leave-play' | 'return-to-play';
 
 export interface SelectedAction {
   actionKey: string;

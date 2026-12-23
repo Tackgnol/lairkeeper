@@ -21,6 +21,7 @@ import {
   roomLinks,
 } from '#schema';
 import type { CampaignTurn } from '#tx';
+import { activeInCampaign } from '#repositories/character.repo';
 
 /** Load all data required for the Dungeon Builder screen (WO-062). */
 export async function getDungeon(db: Database, campaignId: string) {
@@ -50,7 +51,7 @@ export async function getDungeon(db: Database, campaignId: string) {
           portraitFile: characters.portraitFile,
         })
         .from(characters)
-        .where(eq(characters.campaignId, campaignId)),
+        .where(activeInCampaign(campaignId)),
       db.select().from(refRooms).orderBy(asc(refRooms.key)),
     ]);
 

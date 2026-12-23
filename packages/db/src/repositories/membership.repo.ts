@@ -229,10 +229,10 @@ export async function getCampaignLayoutData(
 
   const [charRows, activeInvasions, pendingDuty] = await Promise.all([
     db
-      .select({ id: characters.id, memberId: characters.memberId })
+      .select({ id: characters.id, memberId: characters.memberId, active: characters.active })
       .from(characters)
       .where(eq(characters.campaignId, campaignId))
-      .orderBy(...characterOrder),
+      .orderBy(desc(characters.active), ...characterOrder),
     db
       .select({ id: invasions.id })
       .from(invasions)
@@ -240,10 +240,11 @@ export async function getCampaignLayoutData(
     memberId ? getPendingDutyForMember(db, campaignId, memberId) : Promise.resolve(null),
   ]);
 
-  const ownChar = memberId ? (charRows.find((c) => c.memberId === memberId) ?? null) : null;
+  const ownChar = charRows.find((c) => c.active && c.memberId === memberId);
 
   return {
     campaign: campaignRow,
+    // With nobody in play this is an archived sheet, the GM's only way back to "Return to play".
     firstCharacterId: charRows[0]?.id ?? null,
     ownCharacterId: ownChar?.id ?? null,
     hasActiveInvasion: activeInvasions.length > 0,
@@ -281,7 +282,7 @@ export async function listUserCampaigns(db: Database, authUserId: string) {
       : await db
           .select({ memberId: characters.memberId, name: characters.name })
           .from(characters)
-          .where(inArray(characters.memberId, memberIds));
+          .where(and(inArray(characters.memberId, memberIds), eq(characters.active, true)));
   const charByMember = new Map(chars.map((c) => [c.memberId, c]));
 
   return rows.map((row) => ({

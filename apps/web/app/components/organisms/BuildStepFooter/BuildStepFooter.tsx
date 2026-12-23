@@ -8,6 +8,7 @@ export function BuildStepFooter({
   isFirstStep,
   isLastStep,
   nextLabel,
+  isFinishing,
   onBack,
   onNext,
   onFinish,
@@ -26,7 +27,7 @@ export function BuildStepFooter({
           {nextLabel}
         </InkButton>
       ) : (
-        <InkButton variant="primary" fullWidth onPress={onFinish}>
+        <InkButton variant="primary" fullWidth isDisabled={isFinishing} onPress={onFinish}>
           {t('build.finishBuild')}
         </InkButton>
       )}

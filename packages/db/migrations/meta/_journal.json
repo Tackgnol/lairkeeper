@@ -36,6 +36,13 @@
       "when": 1798045051887,
       "tag": "0004_charmander",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798052300526,
+      "tag": "0005_charmeleon",
+      "breakpoints": true
     }
   ]
 }
