@@ -30,9 +30,7 @@ export interface ActionDefinition<TSchema extends z.ZodType, TResult = unknown> 
   run: (ctx: {
     input: z.infer<TSchema>;
     app: AppLoadContext;
-    access: CampaignAccess;
     turn: CampaignTurn;
-    campaignId: string;
     params: Record<string, string | undefined>;
   }) => Promise<TResult>;
 }
@@ -116,9 +114,7 @@ export function defineActions<TSchemas extends Record<string, z.ZodType>>(defini
           return handler.run({
             input: parsed.data,
             app,
-            access: verifiedAccess,
             turn,
-            campaignId,
             params: args.params,
           });
         },

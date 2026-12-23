@@ -237,10 +237,10 @@ export async function addRoomLink(
   input: { fromRoomId: string; toRoomId: string }
 ): Promise<string | null> {
   await turn.lockCampaign();
+  await turn.require(dungeonRooms, input.fromRoomId);
   if (input.fromRoomId === input.toRoomId) {
     return null;
   }
-  await turn.require(dungeonRooms, input.fromRoomId);
   await turn.require(dungeonRooms, input.toRoomId);
   const existing = await turn.tx
     .select({ id: roomLinks.id })

@@ -13,6 +13,7 @@ import {
 } from '#ids';
 import {
   dungeonFeatureKindSchema,
+  dungeonThemeKeySchema,
   eventVisibilitySchema,
   raidKindSchema,
   rollPurposeSchema,
@@ -23,12 +24,12 @@ import {
 
 export const campaignCreatedPayloadSchema = z.object({
   name: z.string().min(1),
-  themeKey: z.string().min(1),
+  themeKey: dungeonThemeKeySchema,
   joinCode: z.string().min(1),
 });
 
 export const campaignThemeChangedPayloadSchema = z.object({
-  themeKey: z.string().min(1),
+  themeKey: dungeonThemeKeySchema,
 });
 
 export const memberJoinedPayloadSchema = z.object({

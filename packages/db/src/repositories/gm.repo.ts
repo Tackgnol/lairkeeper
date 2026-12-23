@@ -11,6 +11,7 @@ import {
   pocketedFallouts,
 } from '#schema';
 import type { CampaignTurn } from '#tx';
+import { characterOrder } from '#repositories/character.repo';
 
 async function upsertSessionMark(
   turn: CampaignTurn,
@@ -64,7 +65,7 @@ export async function getGmScreen(db: Database, campaignId: string) {
       .select()
       .from(characters)
       .where(eq(characters.campaignId, campaignId))
-      .orderBy(asc(characters.createdAt)),
+      .orderBy(...characterOrder),
     db
       .select()
       .from(compelMarks)
@@ -113,6 +114,7 @@ export async function markGmCompel(
   turn: CampaignTurn,
   input: { characterId: string; kind: 'impulse' | 'revelry'; marked: boolean }
 ): Promise<void> {
+  await turn.lockCampaign();
   await turn.require(characters, input.characterId);
   await upsertSessionMark(turn, {
     characterId: input.characterId,

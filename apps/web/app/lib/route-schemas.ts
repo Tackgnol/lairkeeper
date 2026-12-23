@@ -1,6 +1,7 @@
 import {
   calamityQuestionKeySchema,
   dungeonFeatureKindSchema,
+  dungeonThemeKeySchema,
   factionAlignmentSchema,
   falloutKindSchema,
   falloutSeveritySchema,
@@ -10,7 +11,6 @@ import {
 } from '@wo/contracts';
 import { CALLING_KEYS } from '@wo/rules';
 import { z } from 'zod';
-import { DUNGEON_THEME_KEYS } from '@pages/CampaignsPage/CampaignsPage.schemas';
 import { ALL_ACTION_KEYS, MAX_STARTING_ACTION_RATING } from './attributes';
 
 /** Shared Zod schemas for React Router route action intents, reusing @wo/contracts & @wo/rules enums. */
@@ -201,7 +201,7 @@ export const castRaidVoteSchema = z.object({
 
 // Setup actions
 export const setCampaignNameSchema = z.object({ name: z.string().trim().min(1).max(80) });
-export const setCampaignThemeSchema = z.object({ themeKey: z.enum(DUNGEON_THEME_KEYS) });
+export const setCampaignThemeSchema = z.object({ themeKey: dungeonThemeKeySchema });
 export const setMasterPlanStepSchema = z.object({
   stepId: z.string().min(1),
   text: z.string().max(240),

@@ -31,7 +31,7 @@ export const action = defineActions({
   'create-character': {
     role: ROLE.Player,
     schema: createCharacterSchema,
-    run: async ({ input, turn, campaignId }) => {
+    run: async ({ input, turn }) => {
       await createCharacter(turn, {
         callingKey: input.callingKey as CallingKey,
         name: input.name,
@@ -42,7 +42,7 @@ export const action = defineActions({
         vileFriend: input.vileFriend,
         actionRatings: input.ratingsJson,
       });
-      return redirect(`/c/${campaignId}/me`);
+      return redirect(`/c/${turn.campaignId}/me`);
     },
   },
 });

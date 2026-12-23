@@ -23,6 +23,7 @@ import {
   refDowntimeActivities,
 } from '#schema';
 import { RuleRefusedError, type CampaignTurn } from '#tx';
+import { characterOrder } from '#repositories/character.repo';
 import { attractCreature, growDungeon } from '#repositories/dungeon.repo';
 import { claimPillageTier } from '#repositories/raid.repo';
 
@@ -42,7 +43,7 @@ export async function getCycle(db: Database, campaignId: string, includeGmOnly: 
       .select()
       .from(characters)
       .where(eq(characters.campaignId, campaignId))
-      .orderBy(asc(characters.createdAt)),
+      .orderBy(...characterOrder),
     db
       .select({ clock: clocks, factionName: factions.shortName, factionTier: factions.tier })
       .from(clocks)

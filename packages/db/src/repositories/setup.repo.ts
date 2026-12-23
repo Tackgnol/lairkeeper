@@ -1,3 +1,4 @@
+import type { DungeonThemeKey } from '@wo/contracts';
 import { and, asc, eq } from 'drizzle-orm';
 import type { Database } from '#client';
 import {
@@ -64,7 +65,7 @@ export async function updateCampaignName(
 /** Update the campaign's dungeon theme key. */
 export async function updateCampaignTheme(
   turn: CampaignTurn,
-  themeKey: 'enclave' | 'forge' | 'hideout' | 'stronghold' | 'temple'
+  themeKey: DungeonThemeKey
 ): Promise<void> {
   await turn.lockCampaign();
   await turn.tx.update(campaigns).set({ themeKey }).where(eq(campaigns.id, turn.campaignId));

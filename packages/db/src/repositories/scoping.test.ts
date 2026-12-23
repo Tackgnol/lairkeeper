@@ -3,9 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   addDungeonRoom,
   addRoomLink,
-  campaignTurn,
   characters,
-  commit,
   createCampaign,
   createGmClock,
   createTestDb,
@@ -19,6 +17,7 @@ import {
   type CampaignTurn,
   type TestDbHandle,
 } from '#index';
+import { takeTurn } from '#test-turn';
 
 describe('ids from another campaign', () => {
   let handle: TestDbHandle;
@@ -26,15 +25,8 @@ describe('ids from another campaign', () => {
   const room = { own: '', foreign: '' };
   let foreignClock = '';
 
-  const inCampaign = <T>(
-    { campaignId, memberId }: typeof here,
-    fn: (turn: CampaignTurn) => Promise<T>
-  ) =>
-    commit(
-      handle.db,
-      (ctx) => fn(campaignTurn(ctx, campaignId, { memberId, role: 'gm', displayName: 'GM' })),
-      null
-    );
+  const inCampaign = <T>(campaign: typeof here, fn: (turn: CampaignTurn) => Promise<T>) =>
+    takeTurn(handle.db, campaign, fn);
 
   beforeAll(async () => {
     handle = await createTestDb();
@@ -68,6 +60,7 @@ describe('ids from another campaign', () => {
   it.each<[string, (turn: CampaignTurn) => Promise<unknown>]>([
     ['link from', (turn) => addRoomLink(turn, { fromRoomId: room.foreign, toRoomId: room.own })],
     ['link to', (turn) => addRoomLink(turn, { fromRoomId: room.own, toRoomId: room.foreign })],
+    ['link to itself', (turn) => addRoomLink(turn, { fromRoomId: room.foreign, toRoomId: room.foreign })],
     ['carve beside', (turn) => addDungeonRoom(turn, { name: 'Annex', tier: 1, linkToRoomId: room.foreign })],
     ['move', (turn) => moveDungeonRoom(turn, { roomId: room.foreign, x: 1, y: 1 })],
     ['tick', (turn) => tickCampaignClock(turn, foreignClock)],
@@ -77,6 +70,12 @@ describe('ids from another campaign', () => {
     const before = await getDungeon(handle.db, here.campaignId);
     await expect(inCampaign(here, fn)).rejects.toMatchObject({ name: 'NotFoundError' });
     expect(await getDungeon(handle.db, here.campaignId)).toEqual(before);
+  });
+
+  it('leaves a room of this campaign linked to itself unchanged', async () => {
+    const link = { fromRoomId: room.own, toRoomId: room.own };
+    const { result, events } = await inCampaign(here, (turn) => addRoomLink(turn, link));
+    expect({ result, events }).toEqual({ result: null, events: [] });
   });
 
   it('removes a link once and accepts a repeated click', async () => {

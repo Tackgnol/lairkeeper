@@ -18,7 +18,7 @@ import {
   type RollPoolFn,
 } from '@wo/rules';
 import { and, asc, eq } from 'drizzle-orm';
-import type { Database } from '#client';
+import type { Database, DbClient } from '#client';
 import {
   refAbilityDataSchema,
   refCallingDataSchema,
@@ -43,20 +43,29 @@ export interface CharacterActor {
   memberId: string | null;
 }
 
-/** Lock the campaign and load the character this turn may edit: any for the GM, only their own for players. Defaults to their own, then the first. */
+/** Oldest first; the id settles ties, so every screen and edit agrees on which character comes first. */
+export const characterOrder = [asc(characters.createdAt), asc(characters.id)];
+
+/** The character this actor sees when none is named: their own oldest, or for a GM without one the campaign's oldest. */
+export async function findActorCharacter(
+  db: DbClient,
+  campaignId: string,
+  actor: CharacterActor
+) {
+  const own = actor.memberId ? await getCharacterForMember(db, campaignId, actor.memberId) : null;
+  if (own || actor.role !== ROLE.Gm) {
+    return own;
+  }
+  return (await listCampaignCharacters(db, campaignId))[0] ?? null;
+}
+
+/** Lock the campaign and load the character this turn may edit: any for the GM, only their own for players. */
 async function requireEditableCharacter(turn: CampaignTurn, characterId?: string) {
   await turn.lockCampaign();
-  const charRows = await turn.tx
-    .select()
-    .from(characters)
-    .where(eq(characters.campaignId, turn.campaignId))
-    .orderBy(asc(characters.createdAt));
-  const own = charRows.filter((c) => c.memberId === turn.actor.memberId);
-  const editable = turn.actor.role === ROLE.Gm ? charRows : own;
   const target = characterId
-    ? editable.find((c) => c.id === characterId)
-    : (own[0] ?? editable[0]);
-  if (!target) {
+    ? await turn.require(characters, characterId)
+    : await findActorCharacter(turn.tx, turn.campaignId, turn.actor);
+  if (!target || (turn.actor.role !== ROLE.Gm && target.memberId !== turn.actor.memberId)) {
     throw new NotFoundError('no such character this actor may edit');
   }
   return target;
@@ -101,7 +110,7 @@ export async function getCharacterSheet(
         })
         .from(characters)
         .where(eq(characters.campaignId, campaignId))
-        .orderBy(asc(characters.createdAt)),
+        .orderBy(...characterOrder),
       db.select().from(refCallings).where(eq(refCallings.key, charRow.callingKey)),
       db.select().from(refAbilities).where(eq(refAbilities.callingKey, charRow.callingKey)),
     ]);
@@ -122,26 +131,28 @@ export type CharacterSheetData = NonNullable<Awaited<ReturnType<typeof getCharac
 
 /** Find a member's character in a campaign, or null if none exists yet. */
 export async function getCharacterForMember(
-  db: Database,
+  db: DbClient,
   campaignId: string,
   memberId: string
 ) {
   const rows = await db
     .select()
     .from(characters)
-    .where(and(eq(characters.campaignId, campaignId), eq(characters.memberId, memberId)));
+    .where(and(eq(characters.campaignId, campaignId), eq(characters.memberId, memberId)))
+    .orderBy(...characterOrder)
+    .limit(1);
   return rows[0] ?? null;
 }
 
 export type CharacterRecord = NonNullable<Awaited<ReturnType<typeof getCharacterForMember>>>;
 
 /** List all characters in a campaign in creation order. */
-export async function listCampaignCharacters(db: Database, campaignId: string) {
+export async function listCampaignCharacters(db: DbClient, campaignId: string) {
   return db
     .select()
     .from(characters)
     .where(eq(characters.campaignId, campaignId))
-    .orderBy(asc(characters.createdAt));
+    .orderBy(...characterOrder);
 }
 
 /** Load reference callings, core abilities, and personality lists for the character builder (WO-070). */
@@ -211,13 +222,7 @@ export async function getDowntimeData(
   campaignId: string,
   actor: CharacterActor
 ) {
-  let ownChar = actor.memberId
-    ? await getCharacterForMember(db, campaignId, actor.memberId)
-    : null;
-  if (!ownChar && actor.role === ROLE.Gm) {
-    const all = await listCampaignCharacters(db, campaignId);
-    ownChar = all[0] ?? null;
-  }
+  const ownChar = await findActorCharacter(db, campaignId, actor);
 
   const [activityRows, clockRows, ownedAbilities, refAbilityRows] = await Promise.all([
     db.select().from(refDowntimeActivities).orderBy(asc(refDowntimeActivities.key)),
@@ -440,7 +445,7 @@ export async function markCharacterXp(
   characterId?: string
 ): Promise<void> {
   const target = await requireEditableCharacter(turn, characterId);
-  const value = Math.min(input.track === 'wicked' ? 8 : 3, input.value);
+  const value = Math.max(0, Math.min(input.track === 'wicked' ? 8 : 3, input.value));
   await turn.tx
     .update(characters)
     .set(input.track === 'wicked' ? { wickedXp: value } : { recklessXp: value })

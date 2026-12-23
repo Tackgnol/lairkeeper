@@ -1,5 +1,4 @@
-import { ROLE } from '@wo/contracts';
-import { getCharacterForMember, listCampaignCharacters } from '@wo/db';
+import { findActorCharacter } from '@wo/db';
 import {
   useLoaderData,
   useOutletContext,
@@ -24,13 +23,7 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
     throw new Response('Not found', { status: 404 });
   }
 
-  let ownChar = access.memberId
-    ? await getCharacterForMember(app.db, campaignId, access.memberId)
-    : null;
-  if (!ownChar && access.role === ROLE.Gm) {
-    const all = await listCampaignCharacters(app.db, campaignId);
-    ownChar = all[0] ?? null;
-  }
+  const ownChar = await findActorCharacter(app.db, campaignId, access);
 
   return { sheet: ownChar ? await loadCharacterSheet(app, access, campaignId, ownChar.id) : null };
 }

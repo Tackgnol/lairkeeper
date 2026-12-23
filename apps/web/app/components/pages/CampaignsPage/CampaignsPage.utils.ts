@@ -1,5 +1,5 @@
 import type { InkSelectOption } from '@atoms/InkSelect/InkSelect.models';
-import { DUNGEON_THEME_KEYS } from './CampaignsPage.schemas';
+import { DUNGEON_THEME_KEYS } from '@wo/contracts';
 
 /** Build translated dungeon theme options for the create-campaign select. */
 export function buildThemeOptions(translateTheme: (themeKey: string) => string): InkSelectOption[] {

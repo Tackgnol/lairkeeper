@@ -84,6 +84,16 @@ export const RAID_KINDS = [RAID_KIND.Ordinary, RAID_KIND.Setup, RAID_KIND.Pillag
 export const raidKindSchema = z.enum(RAID_KINDS);
 export type RaidKind = z.infer<typeof raidKindSchema>;
 
+export const DUNGEON_THEME_KEYS = [
+  'stronghold',
+  'enclave',
+  'forge',
+  'hideout',
+  'temple',
+] as const;
+export const dungeonThemeKeySchema = z.enum(DUNGEON_THEME_KEYS);
+export type DungeonThemeKey = z.infer<typeof dungeonThemeKeySchema>;
+
 export const FALLOUT_KIND = {
   Calamity: 'calamity',
   Blowback: 'blowback',

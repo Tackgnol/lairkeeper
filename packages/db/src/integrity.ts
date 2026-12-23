@@ -1,3 +1,4 @@
+import { DUNGEON_THEME_KEYS } from '@wo/contracts';
 import { CALLING_KEYS } from '@wo/rules';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
@@ -64,7 +65,6 @@ export const refDowntimeActivityDataSchema = z.object({
   name: z.string().min(1),
 });
 
-const REQUIRED_THEMES = ['enclave', 'forge', 'hideout', 'stronghold', 'temple'] as const;
 
 /** Error thrown at startup when required reference tables are unseeded or malformed. */
 export class ReferenceDataIntegrityError extends Error {
@@ -132,7 +132,7 @@ export async function verifyReferenceData(db: Database): Promise<void> {
   }
 
   const themeByKey = new Map(themes.map((t) => [t.key, t]));
-  for (const key of REQUIRED_THEMES) {
+  for (const key of DUNGEON_THEME_KEYS) {
     const theme = themeByKey.get(key);
     if (!theme) {
       issues.push(`ref_dungeon_themes missing '${key}'`);
