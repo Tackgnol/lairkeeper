@@ -1,5 +1,5 @@
 import { ROLE } from '@wo/contracts';
-import { getDutyRequestDetail, playerRollInvasionDuty } from '@wo/db';
+import { getDutyRequestDetail, NotFoundError, playerRollInvasionDuty } from '@wo/db';
 import {
   useLoaderData,
   useOutletContext,
@@ -37,11 +37,11 @@ export const action = defineActions({
     role: ROLE.Player,
     schema: rollDutySchema,
     run: async ({ input, app, turn, params }) => {
-      await playerRollInvasionDuty(
-        turn,
-        { requestId: params.requestId ?? '', mode: input.mode },
-        app.roll
-      );
+      const { requestId } = params;
+      if (!requestId) {
+        throw new NotFoundError('duty request id is missing');
+      }
+      await playerRollInvasionDuty(turn, { requestId, mode: input.mode }, app.roll);
     },
   },
 });

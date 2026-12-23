@@ -65,10 +65,13 @@ export type FactionTier = (typeof FACTION_TIERS)[number];
 export const DUTY_REQUEST_STATUS = {
   Pending: 'pending',
   Rolled: 'rolled',
+  /** Closed without a roll, because the invasion ended or it duplicated another request. */
+  Cancelled: 'cancelled',
 } as const;
 export const dutyRequestStatusSchema = z.enum([
   DUTY_REQUEST_STATUS.Pending,
   DUTY_REQUEST_STATUS.Rolled,
+  DUTY_REQUEST_STATUS.Cancelled,
 ]);
 export type DutyRequestStatus = z.infer<typeof dutyRequestStatusSchema>;
 

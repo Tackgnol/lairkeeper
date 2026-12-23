@@ -43,7 +43,7 @@ export function InvasionDutiesTable({
                     tokenFile={feat.tokenFile}
                     kind={feat.kind}
                     description={feat.description}
-                    usedBefore={feat.pool < feat.tier}
+                    usedBefore={feat.usedBefore}
                   />
                 </td>
                 <td>{feat.tier}</td>
@@ -57,10 +57,10 @@ export function InvasionDutiesTable({
                   {showGmControls ? (
                     <DutyActionsCell
                       pool={feat.pool}
-                      isAwaitingRoll={feat.isAwaitingRoll}
+                      isAwaitingRoll={feat.waitingRequestId !== null}
                       canAskPlayer={Boolean(feat.dutyMemberId)}
                       onRequestDuty={() => onRequestDuty(feat.id)}
-                      onGmRollDuty={() => onGmRollDuty(feat.id)}
+                      onGmRollDuty={() => onGmRollDuty(feat.id, feat.waitingRequestId)}
                     />
                   ) : null}
                 </td>

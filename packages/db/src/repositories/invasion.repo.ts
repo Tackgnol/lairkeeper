@@ -66,15 +66,22 @@ function mayAnswerDuty(viewer: DutyViewer, request: { memberId: string }): boole
   return viewer.role === ROLE.Gm || viewer.memberId === request.memberId;
 }
 
-/** Count how often defenses of one kind have been sprung this invasion. */
-function timesKindUsed(features: readonly FeatureRow[], kind: DungeonFeatureKind): number {
-  return features
-    .filter((feature) => feature.kind === kind)
-    .reduce((sum, feature) => sum + feature.timesUsedThisInvasion, 0);
+/** Count how often each kind of defense has been sprung this invasion. */
+function countUsesByKind(features: readonly FeatureRow[]): Map<DungeonFeatureKind, number> {
+  const uses = new Map<DungeonFeatureKind, number>();
+  for (const { kind, timesUsedThisInvasion } of features) {
+    uses.set(kind, (uses.get(kind) ?? 0) + timesUsedThisInvasion);
+  }
+  return uses;
 }
 
-/** Load active invasion, dungeon map, adventurers, packs, and duty requests (WO-065 / WO-073). */
-export async function getInvasion(db: Database, campaignId: string, includeGmOnly: boolean) {
+/** Describe a defense's dice, and whether they are fewer because its kind was already sprung. */
+function describeDutyDice(tier: number, pool: number) {
+  return { pool, usedBefore: pool < tier };
+}
+
+/** Load the invasion screen; duty requests are included only for the GM and their owner (WO-065 / WO-073). */
+export async function getInvasion(db: Database, campaignId: string, viewer: DutyViewer) {
   const [campaignRow] = await db.select().from(campaigns).where(eq(campaigns.id, campaignId));
   if (!campaignRow) {
     return null;
@@ -109,7 +116,7 @@ export async function getInvasion(db: Database, campaignId: string, includeGmOnl
 
   const [adventurerRows, requestRows] = activeInvasion
     ? await Promise.all([
-        includeGmOnly
+        viewer.role === ROLE.Gm
           ? db
               .select(adventurerGmColumns)
               .from(adventurers)
@@ -130,8 +137,10 @@ export async function getInvasion(db: Database, campaignId: string, includeGmOnl
     : [[], []];
 
   const charByMember = new Map(charRows.map((c) => [c.memberId, c]));
+  const visibleRequests = requestRows.filter((request) => mayAnswerDuty(viewer, request));
+  const usesByKind = countUsesByKind(featureRows);
   const waitingByFeature = new Map(
-    requestRows
+    visibleRequests
       .filter((request) => request.status === DUTY_REQUEST_STATUS.Pending)
       .map((request) => [request.featureId, request])
   );
@@ -145,13 +154,16 @@ export async function getInvasion(db: Database, campaignId: string, includeGmOnl
       const waiting = waitingByFeature.get(feature.id);
       return {
         ...feature,
-        pool: waiting?.pool ?? dutyPool(feature.tier, timesKindUsed(featureRows, feature.kind)),
-        isAwaitingRoll: waiting !== undefined,
+        ...describeDutyDice(
+          feature.tier,
+          waiting?.pool ?? dutyPool(feature.tier, usesByKind.get(feature.kind) ?? 0)
+        ),
+        waitingRequestId: waiting?.id ?? null,
       };
     }),
     packs: packRows,
     adventurers: adventurerRows,
-    dutyRequests: requestRows,
+    dutyRequests: visibleRequests,
     dutyOwners: memberRows.map((m) => ({
       memberId: m.id,
       displayName: charByMember.get(m.id)?.name ?? m.displayName,
@@ -228,7 +240,7 @@ export async function getDutyRequestDetail(
   return {
     request: {
       id: req.id,
-      pool: req.pool,
+      ...describeDutyDice(feat?.tier ?? req.pool, req.pool),
       status: req.status,
       result: req.result,
       roomName: room?.name ?? 'Dungeon room',
@@ -236,7 +248,6 @@ export async function getDutyRequestDetail(
       featureTier: feat?.tier ?? req.pool,
       featureDescription: feat?.description ?? 'Dungeon defense',
       featureTokenFile: feat?.tokenFile ?? 'tok-trap-2.png',
-      usedBefore: feat ? req.pool < feat.tier : false,
     },
     invaders: party
       .filter((a) => !isAdventurerTakenOut(a.tier, a.slashes))
@@ -256,13 +267,15 @@ async function requireRunning(turn: CampaignTurn, invasionId: string): Promise<I
   return invasion;
 }
 
-/** Put a line at the top of the invasion log, changing other invasion fields along with it. */
-async function writeLog(
+/** Change an invasion and put a line about it at the top of its log. */
+async function updateInvasionWithLog(
   turn: CampaignTurn,
   invasion: InvasionRow,
-  text: string,
-  result?: RollResult | null,
-  changes: Partial<typeof invasions.$inferInsert> = {}
+  {
+    text,
+    result,
+    changes,
+  }: { text: string; result?: RollResult; changes?: Partial<typeof invasions.$inferInsert> }
 ): Promise<void> {
   const entry = { id: newId(), text, ...(result && { dice: result.dice, kept: result.kept }) };
   await turn.tx
@@ -344,7 +357,7 @@ export async function rollInvasionPathing(
 ): Promise<void> {
   const invasion = await requireRunning(turn, invasionId);
   const result = await roll(2);
-  await writeLog(turn, invasion, 'Pathing roll (2d)', result);
+  await updateInvasionWithLog(turn, invasion, { text: 'Pathing roll (2d)', result });
   await turn.emit({
     type: 'roll.made',
     visibility: 'all',
@@ -392,9 +405,12 @@ export async function moveInvasion(
     );
   }
 
-  await writeLog(turn, invasion, `Party moves into ${destination.name}`, null, {
-    currentRoomId: destination.id,
-    visitedRoomIds: [...invasion.visitedRoomIds, destination.id],
+  await updateInvasionWithLog(turn, invasion, {
+    text: `Party moves into ${destination.name}`,
+    changes: {
+      currentRoomId: destination.id,
+      visitedRoomIds: [...invasion.visitedRoomIds, destination.id],
+    },
   });
   await turn.emit({
     type: 'invasion.moved',
@@ -432,7 +448,7 @@ async function springDefense(turn: CampaignTurn, feature: FeatureRow): Promise<n
     .update(dungeonFeatures)
     .set({ timesUsedThisInvasion: sql`${dungeonFeatures.timesUsedThisInvasion} + 1` })
     .where(eq(dungeonFeatures.id, feature.id));
-  return dutyPool(feature.tier, timesKindUsed(features, feature.kind));
+  return dutyPool(feature.tier, countUsesByKind(features).get(feature.kind) ?? 0);
 }
 
 /** Spring a defense and ask its owner to roll; asking again returns the request already waiting. */
@@ -528,7 +544,10 @@ async function settleDuty(
   }
   if (result) {
     const note = await applyDutySlashes(turn, invasion.id, result);
-    await writeLog(turn, invasion, `${duty.label} (${pool}d)${note}`, result);
+    await updateInvasionWithLog(turn, invasion, {
+      text: `${duty.label} (${pool}d)${note}`,
+      result,
+    });
   }
   await turn.emit({
     type: 'invasion.duty_rolled',
@@ -544,24 +563,35 @@ async function settleDuty(
   });
 }
 
-/** Roll a defense directly as GM, answering the owner's waiting request if there is one. */
+/**
+ * Roll a defense as GM. With a requestId this only answers that request, and does nothing if it is
+ * already closed; without one it springs the defense, or answers the request waiting on it.
+ */
 export async function gmRollInvasionDuty(
   turn: CampaignTurn,
-  input: { invasionId: string; featureId: string },
+  input: { invasionId: string; featureId: string; requestId?: string },
   roll: RollPoolFn
 ): Promise<void> {
   const invasion = await requireRunning(turn, input.invasionId);
   const feature = await turn.require(dungeonFeatures, input.featureId);
-  const waiting = await findWaitingRequest(turn, invasion.id, feature.id);
+  const request = input.requestId
+    ? await turn.require(dutyRequests, input.requestId)
+    : await findWaitingRequest(turn, invasion.id, feature.id);
+  if (request && (request.invasionId !== invasion.id || request.featureId !== feature.id)) {
+    throw new NotFoundError('duty request belongs to another defense');
+  }
+  if (request && request.status !== DUTY_REQUEST_STATUS.Pending) {
+    return;
+  }
   await settleDuty(
     turn,
     {
       invasion,
       feature,
-      requestId: waiting?.id ?? null,
+      requestId: request?.id ?? null,
       memberId: null,
       label: feature.description,
-      pool: waiting?.pool ?? (await springDefense(turn, feature)),
+      pool: request?.pool ?? (await springDefense(turn, feature)),
       mode: ROLL_MODE.App,
     },
     roll
@@ -583,6 +613,9 @@ export async function playerRollInvasionDuty(
     return;
   }
   const invasion = await requireRunning(turn, request.invasionId);
+  if (request.status === DUTY_REQUEST_STATUS.Cancelled) {
+    return;
+  }
   const feature = await turn.require(dungeonFeatures, request.featureId);
   await settleDuty(
     turn,
@@ -634,7 +667,11 @@ export async function rollInvasionEngagement(
 ): Promise<void> {
   const invasion = await requireRunning(turn, invasionId);
   const result = await roll(2);
-  await writeLog(turn, invasion, 'Sanctum engagement (2d)', result, { engagementRoll: result });
+  await updateInvasionWithLog(turn, invasion, {
+    text: 'Sanctum engagement (2d)',
+    result,
+    changes: { engagementRoll: result },
+  });
   await turn.emit({
     type: 'roll.made',
     visibility: 'all',
@@ -649,7 +686,7 @@ export async function rollInvasionEngagement(
   });
 }
 
-/** End an invasion and emit invasion.ended; ending one that is already over changes nothing. */
+/** End an invasion, cancel its waiting duty requests and emit invasion.ended; ending one that is already over changes nothing. */
 export async function endInvasion(turn: CampaignTurn, invasionId: string): Promise<void> {
   await turn.lockCampaign();
   const invasion = await turn.require(invasions, invasionId);
@@ -657,6 +694,15 @@ export async function endInvasion(turn: CampaignTurn, invasionId: string): Promi
     return;
   }
   await turn.tx.update(invasions).set({ active: false }).where(eq(invasions.id, invasion.id));
+  await turn.tx
+    .update(dutyRequests)
+    .set({ status: DUTY_REQUEST_STATUS.Cancelled })
+    .where(
+      and(
+        eq(dutyRequests.invasionId, invasion.id),
+        eq(dutyRequests.status, DUTY_REQUEST_STATUS.Pending)
+      )
+    );
   await turn.emit({
     type: 'invasion.ended',
     visibility: 'all',

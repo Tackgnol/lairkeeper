@@ -11,4 +11,4 @@
 - **Invasion**: adventurers moving through the dungeon room by room. A campaign has at most one running; an ended one is kept as history.
 - **Defense**: a lock, trap, trick or creature in a room. It is **sprung** when its roll is asked for or made, and counts as used from then until the next invasion starts.
 - **Repeated defense**: a defense whose kind was already sprung in this invasion, in any room. It rolls one die fewer.
-- **Duty**: the member who rolls for a defense. A **duty request** asks them to roll and fixes the dice at that moment; only they or the GM can answer it.
+- **Duty**: the member who rolls for a defense. A **duty request** asks them to roll and fixes the dice at that moment; only they or the GM can see or answer it. A defense has at most one waiting request, which is **cancelled** if the invasion ends first.

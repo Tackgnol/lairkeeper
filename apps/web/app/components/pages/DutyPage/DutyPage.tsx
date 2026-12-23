@@ -19,6 +19,7 @@ export function DutyPage({ layout, request, invaders }: DutyPageProps) {
   const { submitIntent } = useIntentSubmit();
   const isPending = request.status === DUTY_REQUEST_STATUS.Pending;
   const isRolled = request.status === DUTY_REQUEST_STATUS.Rolled;
+  const isCancelled = request.status === DUTY_REQUEST_STATUS.Cancelled;
 
   useDutyHapticCue(isPending);
 
@@ -35,7 +36,7 @@ export function DutyPage({ layout, request, invaders }: DutyPageProps) {
 
   return (
     <AppShell
-      layout={{ ...layout, pendingDutyRequestId: isPending ? request.id : null }}
+      layout={{ ...layout, pendingDutyRequestId: isPending ? request.id : layout.pendingDutyRequestId }}
       currentPath={`/c/${layout.campaignId}/duty/${request.id}`}
       measure="narrow"
       header={
@@ -67,13 +68,15 @@ export function DutyPage({ layout, request, invaders }: DutyPageProps) {
         </div>
       </section>
 
+      {isCancelled ? <p role="status">{t('invasion.dutyCancelled')}</p> : null}
       {isRolled ? (
         <section>
           <h3>{t('invasion.sentToGm')}</h3>
           {request.result ? <DiceFaces result={request.result} /> : null}
           <p className="wo-subtitle">{t('invasion.watchTheTable')}</p>
         </section>
-      ) : (
+      ) : null}
+      {isPending ? (
         <RollPanel
           title={t('invasion.dutyRollTitle', {
             kind: t(`dungeon.kinds.${request.featureKind}`, { defaultValue: request.featureKind }),
@@ -98,7 +101,7 @@ export function DutyPage({ layout, request, invaders }: DutyPageProps) {
           onRoll={handleRoll}
           tableConfirmLabel={t('actions.rolledIt')}
         />
-      )}
+      ) : null}
     </AppShell>
   );
 }

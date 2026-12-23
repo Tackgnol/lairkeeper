@@ -1,5 +1,7 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { newId, type DungeonFeatureKind } from '@wo/contracts';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   addAdventurerSlash,
@@ -10,6 +12,7 @@ import {
   createTestDb,
   dungeonFeatures,
   dungeonRooms,
+  dutyRequests,
   endInvasion,
   getDutyRequestDetail,
   getInvasion,
@@ -26,6 +29,7 @@ import {
   type TestDbHandle,
   type TurnActor,
 } from '#index';
+import { migrationsFolder } from '#migrate';
 
 describe('Invasion', () => {
   let handle: TestDbHandle;
@@ -74,12 +78,12 @@ describe('Invasion', () => {
   };
   const ask = (invasionId: string, featureId: string) =>
     take((turn) => requestInvasionDuty(turn, { invasionId, featureId }));
-  const gmRoll = (invasionId: string, featureId: string) =>
-    take((turn) => gmRollInvasionDuty(turn, { invasionId, featureId }, roll));
+  const gmRoll = (invasionId: string, featureId: string, requestId?: string) =>
+    take((turn) => gmRollInvasionDuty(turn, { invasionId, featureId, requestId }, roll));
   const answer = (requestId: string, actor: TurnActor) =>
     take((turn) => playerRollInvasionDuty(turn, { requestId, mode: 'app' }, roll), actor);
-  const shown = async (featureId: string) =>
-    (await getInvasion(handle.db, campaignId, true))?.features.find((f) => f.id === featureId);
+  const shown = async (featureId: string, viewer: Pick<TurnActor, 'role' | 'memberId'> = gm) =>
+    (await getInvasion(handle.db, campaignId, viewer))?.features.find((f) => f.id === featureId);
 
   beforeAll(async () => {
     handle = await createTestDb();
@@ -147,8 +151,16 @@ describe('Invasion', () => {
 
     const requestId = await ask(invasionId, trap);
     expect(await ask(invasionId, trap)).toBe(requestId);
-    expect(await shown(trap)).toMatchObject({ pool: 2, isAwaitingRoll: true });
-    expect(await shown(otherTrap)).toMatchObject({ pool: 1, isAwaitingRoll: false });
+    expect(await shown(trap)).toMatchObject({
+      pool: 2,
+      usedBefore: false,
+      waitingRequestId: requestId,
+    });
+    expect(await shown(otherTrap)).toMatchObject({
+      pool: 1,
+      usedBefore: true,
+      waitingRequestId: null,
+    });
 
     const laterId = await ask(invasionId, otherTrap);
     expect(await getDutyRequestDetail(handle.db, campaignId, laterId, owner)).toMatchObject({
@@ -168,6 +180,83 @@ describe('Invasion', () => {
 
     expect(rolled).toEqual([2]);
     expect(await getPendingDutyForMember(handle.db, campaignId, owner.memberId!)).toBeNull();
+  });
+
+  it.each(['owner first', 'GM first', 'both at once'])(
+    'rolls a waiting request once when both answer it: %s',
+    async (order) => {
+      const trap = await addDefense('trap', 2);
+      const invasionId = await take(startInvasion);
+      const requestId = await ask(invasionId, trap);
+      const answers = [
+        () => answer(requestId, owner),
+        () => gmRoll(invasionId, trap, requestId),
+      ];
+      if (order === 'both at once') {
+        await Promise.all(answers.map((send) => send()));
+      } else {
+        for (const send of order === 'GM first' ? answers.reverse() : answers) {
+          await send();
+        }
+      }
+
+      const screen = await getInvasion(handle.db, campaignId, gm);
+      expect(rolled).toEqual([2]);
+      expect(screen?.adventurers.map((adv) => adv.slashes)).toEqual([2, 0]);
+      expect(screen?.invasion?.log).toHaveLength(2);
+
+      await gmRoll(invasionId, trap);
+      expect(rolled).toEqual([2, 1]);
+    }
+  );
+
+  it('keeps only the first of several requests an older version left waiting', async () => {
+    const trap = await addDefense('trap', 2);
+    const invasionId = await take(startInvasion);
+    const [first, second] = [newId(), newId()];
+    await handle.db.execute(sql`DROP INDEX duty_requests_waiting_uidx`);
+    const older = { campaignId, invasionId, featureId: trap, roomId: entrance, memberId: owner.memberId! };
+    await handle.db.insert(dutyRequests).values([
+      { ...older, id: second, pool: 1, createdAt: new Date(2000) },
+      { ...older, id: first, pool: 2, createdAt: new Date(1000) },
+    ]);
+    const migration = await readFile(path.join(migrationsFolder, '0003_venusaur.sql'), 'utf8');
+    for (const statement of migration.split('--> statement-breakpoint')) {
+      await handle.db.execute(sql.raw(statement));
+    }
+
+    expect(await shown(trap)).toMatchObject({ pool: 2, waitingRequestId: first });
+    expect(await getPendingDutyForMember(handle.db, campaignId, owner.memberId!)).toMatchObject({
+      id: first,
+    });
+    await gmRoll(invasionId, trap, second);
+    await answer(second, owner);
+    expect(rolled).toEqual([]);
+    await gmRoll(invasionId, trap, first);
+    await answer(first, owner);
+    expect(rolled).toEqual([2]);
+  });
+
+  it('does not answer a request with another defense', async () => {
+    const trap = await addDefense('trap', 2);
+    const lock = await addDefense('lock', 2);
+    const invasionId = await take(startInvasion);
+    const requestId = await ask(invasionId, trap);
+    await expect(gmRoll(invasionId, lock, requestId)).rejects.toBeInstanceOf(NotFoundError);
+    expect(rolled).toEqual([]);
+  });
+
+  it('keeps a waiting request out of the screen of other players and the table', async () => {
+    const trap = await addDefense('trap', 2);
+    const stranger = await addPlayer('Vex');
+    const requestId = await ask(await take(startInvasion), trap);
+
+    expect(await shown(trap, owner)).toMatchObject({ pool: 2, waitingRequestId: requestId });
+    for (const viewer of [stranger, { role: 'table', memberId: null } as const]) {
+      // Their pool is what the defense would roll next, not the dice fixed in the request.
+      expect(await shown(trap, viewer)).toMatchObject({ pool: 1, waitingRequestId: null });
+      expect((await getInvasion(handle.db, campaignId, viewer))?.dutyRequests).toEqual([]);
+    }
   });
 
   it('shows and accepts a duty request only for its owner and the GM', async () => {
@@ -196,7 +285,7 @@ describe('Invasion', () => {
     await expect(move(vault)).rejects.toMatchObject({ code: 'roomNotConnected' });
     await move(hall);
     await move(vault);
-    expect((await getInvasion(handle.db, campaignId, true))?.invasion).toMatchObject({
+    expect((await getInvasion(handle.db, campaignId, gm))?.invasion).toMatchObject({
       currentRoomId: vault,
       visitedRoomIds: [entrance, hall, vault],
     });
@@ -208,16 +297,19 @@ describe('Invasion', () => {
     await handle.db.update(adventurers).set({ slashes: 6 }).where(eq(adventurers.invasionId, invasionId));
     await take((turn) => moveInvasion(turn, { invasionId, toRoomId: vault }));
 
-    const party = (await getInvasion(handle.db, campaignId, true))?.adventurers;
+    const party = (await getInvasion(handle.db, campaignId, gm))?.adventurers;
     expect(party?.map((adv) => [adv.tier, adv.slashes])).toEqual([
       [3, 5],
       [2, 6],
     ]);
   });
 
-  it('closes to every change once it ends, and drops the waiting request', async () => {
+  it('closes to every change once it ends, and cancels the waiting request', async () => {
     const trap = await addDefense('trap', 2);
+    const lock = await addDefense('lock', 2);
     const invasionId = await take(startInvasion);
+    const answeredId = await ask(invasionId, lock);
+    await answer(answeredId, owner);
     const requestId = await ask(invasionId, trap);
     await take((turn) => endInvasion(turn, invasionId));
     await take((turn) => endInvasion(turn, invasionId));
@@ -229,6 +321,11 @@ describe('Invasion', () => {
       take((turn) => moveInvasion(turn, { invasionId, toRoomId: hall }))
     ).rejects.toMatchObject(over);
     expect(await getPendingDutyForMember(handle.db, campaignId, owner.memberId!)).toBeNull();
+    expect(await shown(trap)).toMatchObject({ waitingRequestId: null });
+    const status = async (id: string) =>
+      (await getDutyRequestDetail(handle.db, campaignId, id, owner))?.request;
+    expect(await status(requestId)).toMatchObject({ status: 'cancelled' });
+    expect(await status(answeredId)).toMatchObject({ status: 'rolled', result: { kept: 6 } });
   });
 
   it('cannot be changed from another campaign', async () => {

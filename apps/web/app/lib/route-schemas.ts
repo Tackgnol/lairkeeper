@@ -172,6 +172,9 @@ export const invasionDutySchema = z.object({
   invasionId: z.string().min(1),
   featureId: z.string().min(1),
 });
+export const gmRollDutySchema = invasionDutySchema.extend({
+  requestId: z.string().min(1).optional(),
+});
 export const addAdventurerSlashSchema = z.object({
   invasionId: z.string().min(1),
   adventurerId: z.string().min(1),

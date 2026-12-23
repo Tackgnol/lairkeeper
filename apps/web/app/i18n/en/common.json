@@ -299,7 +299,8 @@
       "rolledBy": "Rolled by",
       "roll": "Roll"
     },
-    "awaitingRoll": "Waiting for the roll"
+    "awaitingRoll": "Waiting for the roll",
+    "dutyCancelled": "This roll is no longer needed."
   },
   "factions": {
     "title": "The Quiet Valley",

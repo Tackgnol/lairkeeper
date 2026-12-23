@@ -24,6 +24,7 @@ import { defineActions } from '~/lib/define-action';
 import {
   addAdventurerSlashSchema,
   emptyIntentSchema,
+  gmRollDutySchema,
   invasionDutySchema,
   invasionIdIntentSchema,
   moveInvasionSchema,
@@ -37,7 +38,7 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
   if (!campaignId) {
     throw new Response('Not found', { status: 404 });
   }
-  const data = await getInvasion(app.db, campaignId, access.role === ROLE.Gm);
+  const data = await getInvasion(app.db, campaignId, access);
   if (!data) {
     throw new Response('Not found', { status: 404 });
   }
@@ -60,7 +61,8 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
         dutyOwnerName: owner?.displayName ?? 'GM',
         dutyOwnerPortrait: owner?.portraitFile ?? 'pc-grizzik.png',
         pool: f.pool,
-        isAwaitingRoll: f.isAwaitingRoll,
+        usedBefore: f.usedBefore,
+        waitingRequestId: f.waitingRequestId,
         tokenFile: f.tokenFile,
       };
     }),
@@ -105,7 +107,7 @@ export const action = defineActions({
   },
   'gm-roll-duty': {
     role: ROLE.Gm,
-    schema: invasionDutySchema,
+    schema: gmRollDutySchema,
     run: async ({ input, app, turn }) => {
       await gmRollInvasionDuty(turn, input, app.roll);
     },

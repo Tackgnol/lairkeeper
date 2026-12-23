@@ -299,7 +299,8 @@
       "rolledBy": "Rzuca",
       "roll": "Rzut"
     },
-    "awaitingRoll": "Czeka na rzut"
+    "awaitingRoll": "Czeka na rzut",
+    "dutyCancelled": "Ten rzut nie jest już potrzebny."
   },
   "factions": {
     "title": "Cicha Dolina",

@@ -126,8 +126,13 @@ export function InvasionPage({
               onRequestDuty={(featureId) =>
                 submitIntent({ intent: 'request-duty', invasionId: invasion.id, featureId })
               }
-              onGmRollDuty={(featureId) =>
-                submitIntent({ intent: 'gm-roll-duty', invasionId: invasion.id, featureId })
+              onGmRollDuty={(featureId, waitingRequestId) =>
+                submitIntent({
+                  intent: 'gm-roll-duty',
+                  invasionId: invasion.id,
+                  featureId,
+                  ...(waitingRequestId && { requestId: waitingRequestId }),
+                })
               }
               dutyPoolInfoMark={
                 primaryFeature ? (
