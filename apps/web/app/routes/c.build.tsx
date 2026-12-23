@@ -1,5 +1,5 @@
 import { ROLE } from '@wo/contracts';
-import { createCharacter, getBuildWizardData, getCharacterForMember } from '@wo/db';
+import { createCharacter, getBuildWizardData, getActiveCharacterForMember } from '@wo/db';
 import type { CallingKey } from '@wo/rules';
 import {
   redirect,
@@ -22,7 +22,7 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
   if (!campaignId) {
     throw new Response('Not found', { status: 404 });
   }
-  if (memberId && (await getCharacterForMember(app.db, campaignId, memberId))) {
+  if (memberId && (await getActiveCharacterForMember(app.db, campaignId, memberId))) {
     throw redirect(`/c/${campaignId}/me`);
   }
   const data = await getBuildWizardData(app.db, campaignId);

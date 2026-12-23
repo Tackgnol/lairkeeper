@@ -36,25 +36,25 @@ export const shownCycleStepSchema = z.object({
 });
 
 // Character actions
-export const setStressSchema = z.object({ delta: z.coerce.number().int().min(-6).max(6) });
-export const toggleHeartSchema = z.object({ hearts: z.coerce.number().int().min(0).max(3) });
-export const setShockSchema = z.object({
+/** Every edit names the character it was made on, so a stale screen never changes another one. */
+export const characterIdIntentSchema = z.object({ characterId: z.string().min(1) });
+export const setStressSchema = characterIdIntentSchema.extend({ delta: z.coerce.number().int().min(-6).max(6) });
+export const toggleHeartSchema = characterIdIntentSchema.extend({ hearts: z.coerce.number().int().min(0).max(3) });
+export const setShockSchema = characterIdIntentSchema.extend({
   attribute: z.union([z.literal(''), attributeKeySchema]),
 });
-export const toggleBloodiedSchema = z.object({ bloodied: z.string() });
-export const markXpSchema = z.object({
+export const toggleBloodiedSchema = characterIdIntentSchema.extend({ bloodied: z.string() });
+export const markXpSchema = characterIdIntentSchema.extend({
   track: z.enum(['wicked', 'reckless']),
   value: z.coerce.number().int().min(0).max(8),
 });
-export const useSupplySchema = z.object({ index: z.coerce.number().int().min(0).max(8) });
-export const rollActionSchema = z.object({
+export const useSupplySchema = characterIdIntentSchema.extend({ index: z.coerce.number().int().min(0).max(8) });
+export const rollActionSchema = characterIdIntentSchema.extend({
   actionKey: z.string().min(1),
   attributeKey: attributeKeySchema,
   spendHeart: z.string(),
   mode: rollModeSchema,
 });
-
-export const characterIdIntentSchema = z.object({ characterId: z.string().min(1) });
 
 // Build wizard actions
 const startingRatingsSchema = z.record(
@@ -84,7 +84,7 @@ export const createCharacterSchema = z.object({
 });
 
 // Downtime actions
-export const chooseDowntimeSchema = z.object({
+export const chooseDowntimeSchema = characterIdIntentSchema.extend({
   activity: z.string().min(1),
   detail: z.string().max(180).default(''),
   newClockName: z.string().max(120).optional(),

@@ -76,6 +76,7 @@ export function DowntimePage({ layout, character, activities, clocks }: Downtime
           >
             <CsrfInput />
             <input type="hidden" name="intent" value="choose-downtime" />
+            <input type="hidden" name="characterId" value={character.id} />
             <input type="hidden" name="activity" value={activity} />
 
             <Field id="dt-detail" label={t('downtime.detail')}>
@@ -105,6 +106,7 @@ export function DowntimePage({ layout, character, activities, clocks }: Downtime
             <Form method="post">
               <CsrfInput />
               <input type="hidden" name="intent" value="clear-downtime" />
+              <input type="hidden" name="characterId" value={character.id} />
               <InkButton type="submit" variant="secondary" fullWidth>
                 {t('downtime.clearChoice')}
               </InkButton>

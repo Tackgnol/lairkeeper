@@ -2,12 +2,6 @@
   margin-top: 28px;
 }
 
-.wo-play-status summary {
-  width: fit-content;
-  padding: 12px 0;
-  cursor: pointer;
-}
-
 .wo-play-status p {
   margin: 0 0 12px;
 }

@@ -1,7 +1,7 @@
+import type { PlayIntent } from '~/lib/character-sheet';
+
 export interface CharacterPlayStatusProps {
   name: string;
-  canLeavePlay: boolean;
-  canReturnToPlay: boolean;
-  onLeavePlay: () => void;
-  onReturnToPlay: () => void;
+  intent: PlayIntent;
+  onSubmit: () => void;
 }

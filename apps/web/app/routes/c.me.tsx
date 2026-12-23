@@ -35,5 +35,5 @@ export default function MeRoute() {
   if (!sheet) {
     return <CharacterEmptyPage layout={layout} />;
   }
-  return <CharacterPage layout={layout} ownSheet {...sheet} />;
+  return <CharacterPage key={sheet.character.id} layout={layout} ownSheet {...sheet} />;
 }

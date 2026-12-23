@@ -14,10 +14,12 @@ export function useCharacterRoll(
   lastRoll: RollResult | null,
   narrow: boolean
 ) {
-  const { data: intentResult, submitIntent } = useIntentSubmit<{
+  const { data: intentResult, submitIntent: submit } = useIntentSubmit<{
     ok?: boolean;
     data?: { roll?: RollResult | null };
   }>();
+  const submitIntent = (fields: Record<string, string>) =>
+    submit({ ...fields, characterId: character.id });
 
   const [selectedAction, setSelectedAction] = useState<SelectedAction>({
     actionKey: 'tinker',

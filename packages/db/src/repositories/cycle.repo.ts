@@ -23,7 +23,7 @@ import {
   refDowntimeActivities,
 } from '#schema';
 import { RuleRefusedError, type CampaignTurn } from '#tx';
-import { activeInCampaign, characterOrder } from '#repositories/character.repo';
+import { listActiveCharacters } from '#repositories/character.repo';
 import { attractCreature, growDungeon } from '#repositories/dungeon.repo';
 import { claimPillageTier } from '#repositories/raid.repo';
 
@@ -39,11 +39,7 @@ export async function getCycle(db: Database, campaignId: string, includeGmOnly: 
     : and(eq(clocks.campaignScopeId, campaignId), eq(clocks.gmOnly, false));
 
   const [characterRows, clockRows, planRows, pocketRows, downtimeRows] = await Promise.all([
-    db
-      .select()
-      .from(characters)
-      .where(activeInCampaign(campaignId))
-      .orderBy(...characterOrder),
+    listActiveCharacters(db, campaignId),
     db
       .select({ clock: clocks, factionName: factions.shortName, factionTier: factions.tier })
       .from(clocks)
@@ -102,14 +98,11 @@ async function hasAttractedCreature({ tx, campaignId }: CampaignTurn, cycleNumbe
   return earlier !== undefined;
 }
 
-/** Apply the Recovery step to the living and the dungeon; a cycle attracts at most one creature. */
+/** Apply the Recovery step to the active characters and the dungeon; a cycle attracts at most one creature. */
 async function recoverCampaign(turn: CampaignTurn, cycleNumber: number) {
   const { tx, campaignId } = turn;
-  const [living, rooms, creatures, hasAttracted] = await Promise.all([
-    tx
-      .select()
-      .from(characters)
-      .where(activeInCampaign(campaignId)),
+  const [activeCharacters, rooms, creatures, hasAttracted] = await Promise.all([
+    listActiveCharacters(tx, campaignId),
     tx.select().from(dungeonRooms).where(eq(dungeonRooms.campaignId, campaignId)),
     tx
       .select({ roomId: dungeonFeatures.roomId })
@@ -119,7 +112,7 @@ async function recoverCampaign(turn: CampaignTurn, cycleNumber: number) {
   ]);
   const occupied = new Set(creatures.map((creature) => creature.roomId));
   const changes = recovery({
-    characters: living,
+    characters: activeCharacters,
     rooms: rooms.map((room) => ({
       ...room,
       isCreatureLair: room.roomKey === CREATURE_LAIR.roomKey,
@@ -139,11 +132,16 @@ async function recoverCampaign(turn: CampaignTurn, cycleNumber: number) {
     .update(dungeonRooms)
     .set({ expendedOncePerCycle: false })
     .where(eq(dungeonRooms.campaignId, campaignId));
-  if (living.length > 0) {
+  if (activeCharacters.length > 0) {
     await tx
       .update(characterAbilities)
       .set({ expended: false })
-      .where(inArray(characterAbilities.characterId, living.map((ch) => ch.id)));
+      .where(
+        inArray(
+          characterAbilities.characterId,
+          activeCharacters.map((ch) => ch.id)
+        )
+      );
   }
 
   const summary = [

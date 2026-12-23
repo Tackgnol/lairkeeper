@@ -22,7 +22,7 @@ import './CharacterPage.styles.css';
 export function CharacterPage({
   layout,
   canEdit,
-  canReturnToPlay,
+  playIntent,
   character,
   abilities,
   clocks,
@@ -137,16 +137,14 @@ export function CharacterPage({
         </section>
       </div>
 
-      <CharacterPlayStatus
-        key={character.id}
-        name={character.name}
-        canLeavePlay={canEdit}
-        canReturnToPlay={canReturnToPlay}
-        onLeavePlay={() => roll.submitIntent({ intent: 'leave-play', characterId: character.id })}
-        onReturnToPlay={() =>
-          roll.submitIntent({ intent: 'return-to-play', characterId: character.id })
-        }
-      />
+      {playIntent ? (
+        <CharacterPlayStatus
+          key={character.id}
+          name={character.name}
+          intent={playIntent}
+          onSubmit={() => roll.submitIntent({ intent: playIntent })}
+        />
+      ) : null}
 
       {canEdit && narrow ? (
         <BottomDrawer

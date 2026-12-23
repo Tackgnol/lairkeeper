@@ -11,7 +11,7 @@ import {
   pocketedFallouts,
 } from '#schema';
 import type { CampaignTurn } from '#tx';
-import { activeInCampaign, characterOrder } from '#repositories/character.repo';
+import { listActiveCharacters } from '#repositories/character.repo';
 
 async function upsertSessionMark(
   turn: CampaignTurn,
@@ -61,11 +61,7 @@ export async function getGmScreen(db: Database, campaignId: string) {
   }
 
   const [charRows, markRows, pocketRows, clockRows, noteRows, majorRows] = await Promise.all([
-    db
-      .select()
-      .from(characters)
-      .where(activeInCampaign(campaignId))
-      .orderBy(...characterOrder),
+    listActiveCharacters(db, campaignId),
     db
       .select()
       .from(compelMarks)

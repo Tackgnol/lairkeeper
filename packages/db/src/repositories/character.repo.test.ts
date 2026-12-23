@@ -114,8 +114,8 @@ describe('editing characters', () => {
     expect((await load(ids.skarra))?.stress).toBe(0);
   });
 
-  it("edits a GM's own character by default and any other by id", async () => {
-    await as(gmId, 'gm', (turn) => updateCharacterStress(turn, 2));
+  it('lets the GM edit any character', async () => {
+    await as(gmId, 'gm', (turn) => updateCharacterStress(turn, 2, ids.vex));
     await as(gmId, 'gm', (turn) => updateCharacterStress(turn, 1, ids.skarra));
     expect((await load(ids.vex))?.stress).toBe(2);
     expect((await load(ids.skarra))?.stress).toBe(1);
@@ -162,7 +162,7 @@ describe('editing characters', () => {
     expect(await findActorCharacter(handle.db, campaignId, actor)).toBeNull();
 
     const { result: next } = await create(player);
-    await as(player, 'player', (turn) => updateCharacterStress(turn, 1));
+    await as(player, 'player', (turn) => updateCharacterStress(turn, 1, next));
     expect((await load(next))?.stress).toBe(1);
     expect((await getDowntimeData(handle.db, campaignId, actor)).character?.id).toBe(next);
     const setup = await getSetup(handle.db, campaignId);
@@ -173,10 +173,16 @@ describe('editing characters', () => {
     const player = await addPlayer();
     const { result: id } = await create(player);
     await setActive(gmId, 'gm', id, false);
-    await expect(
-      as(gmId, 'gm', (turn) => updateCharacterStress(turn, 1, id))
-    ).rejects.toMatchObject({ code: 'characterOutOfPlay' });
-    expect((await load(id))?.stress).toBe(0);
+    const before = await handle.db.select().from(characters).orderBy(characters.id);
+    for (const edit of [
+      (turn: CampaignTurn) => updateCharacterStress(turn, 1, id),
+      (turn: CampaignTurn) =>
+        chooseCharacterDowntime(turn, { characterId: id, activity: 'recover', detail: '' }),
+      (turn: CampaignTurn) => clearCharacterDowntime(turn, id),
+    ]) {
+      await expect(as(gmId, 'gm', edit)).rejects.toMatchObject({ code: 'characterOutOfPlay' });
+    }
+    expect(await handle.db.select().from(characters).orderBy(characters.id)).toEqual(before);
   });
 
   it('lets only the GM return a character, and only when the member has no other', async () => {
@@ -200,11 +206,15 @@ describe('editing characters', () => {
 
   it('logs what changed: the capped XP, the supply slot and the downtime choice', async () => {
     const { events } = await as('player', 'player', async (turn) => {
-      await markCharacterXp(turn, { track: 'reckless', value: 8 });
-      await markCharacterXp(turn, { track: 'wicked', value: -1 });
-      await toggleCharacterSupply(turn, 0);
-      await chooseCharacterDowntime(turn, { activity: 'recover', detail: '' });
-      await clearCharacterDowntime(turn);
+      await markCharacterXp(turn, { track: 'reckless', value: 8 }, ids.skarra);
+      await markCharacterXp(turn, { track: 'wicked', value: -1 }, ids.skarra);
+      await toggleCharacterSupply(turn, 0, ids.skarra);
+      await chooseCharacterDowntime(turn, {
+        characterId: ids.skarra,
+        activity: 'recover',
+        detail: '',
+      });
+      await clearCharacterDowntime(turn, ids.skarra);
     });
     expect(events).toMatchObject([
       { type: 'character.xp_marked', payload: { track: 'reckless', value: 3 } },
@@ -215,7 +225,7 @@ describe('editing characters', () => {
     ]);
     expect((await load(ids.skarra))?.recklessXp).toBe(3);
     await expect(
-      as('player', 'player', (turn) => toggleCharacterSupply(turn, 5))
+      as('player', 'player', (turn) => toggleCharacterSupply(turn, 5, ids.skarra))
     ).rejects.toMatchObject({ name: 'NotFoundError' });
   });
 });

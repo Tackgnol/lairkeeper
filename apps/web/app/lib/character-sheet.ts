@@ -30,6 +30,16 @@ export interface CharacterSheetView {
   raceTokenFile: string;
 }
 
+export interface PartyCharacterLink {
+  id: string;
+  name: string;
+  callingKey: string;
+  active: boolean;
+}
+
+/** The intent that takes a character out of play or returns it. */
+export type PlayIntent = 'leave-play' | 'return-to-play';
+
 export interface SelectedAction {
   actionKey: string;
   attributeKey: AttributeKey;

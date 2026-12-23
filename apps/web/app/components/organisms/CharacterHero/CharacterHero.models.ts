@@ -1,9 +1,4 @@
-export interface PartyCharacterLink {
-  id: string;
-  name: string;
-  callingKey: string;
-  active: boolean;
-}
+import type { PartyCharacterLink } from '~/lib/character-sheet';
 
 export interface CharacterHeroProps {
   campaignId: string;

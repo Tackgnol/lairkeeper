@@ -50,13 +50,13 @@ export const characterOrder = [asc(characters.createdAt), asc(characters.id)];
 export const activeInCampaign = (campaignId: string) =>
   and(eq(characters.campaignId, campaignId), eq(characters.active, true));
 
-/** The character this actor sees when none is named: their active one, or for a GM without one the campaign's oldest active. */
+/** The character this actor's own screens show: their active one, or for a GM without one the campaign's oldest active. */
 export async function findActorCharacter(
   db: DbClient,
   campaignId: string,
   actor: CharacterActor
 ) {
-  const own = actor.memberId ? await getCharacterForMember(db, campaignId, actor.memberId) : null;
+  const own = actor.memberId ? await getActiveCharacterForMember(db, campaignId, actor.memberId) : null;
   if (own || actor.role !== ROLE.Gm) {
     return own;
   }
@@ -64,19 +64,17 @@ export async function findActorCharacter(
 }
 
 /** Lock the campaign and load a character this actor controls: any for the GM, only their own for players. */
-async function requireControlledCharacter(turn: CampaignTurn, characterId?: string) {
+async function requireControlledCharacter(turn: CampaignTurn, characterId: string) {
   await turn.lockCampaign();
-  const target = characterId
-    ? await turn.require(characters, characterId)
-    : await findActorCharacter(turn.tx, turn.campaignId, turn.actor);
-  if (!target || (turn.actor.role !== ROLE.Gm && target.memberId !== turn.actor.memberId)) {
+  const target = await turn.require(characters, characterId);
+  if (turn.actor.role !== ROLE.Gm && target.memberId !== turn.actor.memberId) {
     throw new NotFoundError('no such character this actor may edit');
   }
   return target;
 }
 
 /** Load a controlled character that is still in play; the sheet of one that is not is read-only. */
-async function requireEditableCharacter(turn: CampaignTurn, characterId?: string) {
+async function requireEditableCharacter(turn: CampaignTurn, characterId: string) {
   const target = await requireControlledCharacter(turn, characterId);
   if (!target.active) {
     throw new RuleRefusedError('characterOutOfPlay', 'form', 'This character is out of play');
@@ -85,7 +83,7 @@ async function requireEditableCharacter(turn: CampaignTurn, characterId?: string
 }
 
 async function refuseSecondActiveCharacter(turn: CampaignTurn, memberId: string): Promise<void> {
-  if (await getCharacterForMember(turn.tx, turn.campaignId, memberId)) {
+  if (await getActiveCharacterForMember(turn.tx, turn.campaignId, memberId)) {
     throw new RuleRefusedError(
       'characterAlreadyActive',
       'form',
@@ -154,7 +152,7 @@ export async function getCharacterSheet(
 export type CharacterSheetData = NonNullable<Awaited<ReturnType<typeof getCharacterSheet>>>;
 
 /** Find a member's active character in a campaign, or null if they have none. */
-export async function getCharacterForMember(
+export async function getActiveCharacterForMember(
   db: DbClient,
   campaignId: string,
   memberId: string
@@ -166,7 +164,7 @@ export async function getCharacterForMember(
   return rows[0] ?? null;
 }
 
-export type CharacterRecord = NonNullable<Awaited<ReturnType<typeof getCharacterForMember>>>;
+export type CharacterRecord = NonNullable<Awaited<ReturnType<typeof getActiveCharacterForMember>>>;
 
 /** List the characters in play in a campaign in creation order. */
 export async function listActiveCharacters(db: DbClient, campaignId: string) {
@@ -413,7 +411,7 @@ export async function setCharacterActive(
 export async function updateCharacterStress(
   turn: CampaignTurn,
   delta: number,
-  characterId?: string
+  characterId: string
 ): Promise<void> {
   const target = await requireEditableCharacter(turn, characterId);
   const next = setStress(target.stress, delta);
@@ -432,7 +430,7 @@ export async function updateCharacterStress(
 export async function updateCharacterHearts(
   turn: CampaignTurn,
   hearts: number,
-  characterId?: string
+  characterId: string
 ): Promise<void> {
   const target = await requireEditableCharacter(turn, characterId);
   const clamped = adjustHearts(hearts, 0, 3);
@@ -448,7 +446,7 @@ export async function updateCharacterHearts(
 export async function updateCharacterShock(
   turn: CampaignTurn,
   shockedAttribute: 'brains' | 'muscles' | 'guts' | null,
-  characterId?: string
+  characterId: string
 ): Promise<void> {
   const target = await requireEditableCharacter(turn, characterId);
   await turn.tx
@@ -470,7 +468,7 @@ export async function updateCharacterShock(
 export async function updateCharacterBloodied(
   turn: CampaignTurn,
   bloodied: boolean,
-  characterId?: string
+  characterId: string
 ): Promise<void> {
   const target = await requireEditableCharacter(turn, characterId);
   await turn.tx.update(characters).set({ bloodied }).where(eq(characters.id, target.id));
@@ -489,7 +487,7 @@ export async function updateCharacterBloodied(
 export async function markCharacterXp(
   turn: CampaignTurn,
   input: { track: 'wicked' | 'reckless'; value: number },
-  characterId?: string
+  characterId: string
 ): Promise<void> {
   const target = await requireEditableCharacter(turn, characterId);
   const value = Math.max(0, Math.min(input.track === 'wicked' ? 8 : 3, input.value));
@@ -512,7 +510,7 @@ export async function markCharacterXp(
 export async function toggleCharacterSupply(
   turn: CampaignTurn,
   slotIndex: number,
-  characterId?: string
+  characterId: string
 ): Promise<void> {
   const target = await requireEditableCharacter(turn, characterId);
   const slot = target.supply[slotIndex];
@@ -541,7 +539,7 @@ export async function rollCharacterAction(
     mode: 'app' | 'table';
   },
   roll: RollPoolFn,
-  characterId?: string
+  characterId: string
 ): Promise<RollResult | null> {
   const target = await requireEditableCharacter(turn, characterId);
 
@@ -578,9 +576,9 @@ export async function rollCharacterAction(
 /** Save a character's downtime activity choice and optionally create a 4-segment project clock. */
 export async function chooseCharacterDowntime(
   turn: CampaignTurn,
-  input: { activity: string; detail: string; newClockName?: string }
+  input: { characterId: string; activity: string; detail: string; newClockName?: string }
 ): Promise<void> {
-  const target = await requireEditableCharacter(turn);
+  const target = await requireEditableCharacter(turn, input.characterId);
 
   await turn.tx
     .update(characters)
@@ -619,8 +617,11 @@ export async function chooseCharacterDowntime(
 }
 
 /** Clear a character's current downtime selection. */
-export async function clearCharacterDowntime(turn: CampaignTurn): Promise<void> {
-  const target = await requireEditableCharacter(turn);
+export async function clearCharacterDowntime(
+  turn: CampaignTurn,
+  characterId: string
+): Promise<void> {
+  const target = await requireEditableCharacter(turn, characterId);
   await turn.tx
     .update(characters)
     .set({ downtimeActivity: null, downtimeDetail: '', downtimeDone: false })

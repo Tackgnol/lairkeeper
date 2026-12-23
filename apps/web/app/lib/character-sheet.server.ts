@@ -2,8 +2,9 @@ import { ROLE } from '@wo/contracts';
 import { getCharacterSheet } from '@wo/db';
 import { applyGrants } from '@wo/rules';
 import type { getAppContext, getCampaignAccess } from '~/context';
+import type { PlayIntent } from './character-sheet';
 
-/** Load a character sheet with grant-derived limits and whether this viewer may edit it; null when missing. */
+/** Load a character sheet with grant-derived limits and what this viewer may do with it; null when missing. */
 export async function loadCharacterSheet(
   app: ReturnType<typeof getAppContext>,
   access: ReturnType<typeof getCampaignAccess>,
@@ -23,9 +24,16 @@ export async function loadCharacterSheet(
   const { active, memberId } = sheet.character;
   const canEdit = active && (isGm || access.memberId === memberId);
 
+  let playIntent: PlayIntent | null = null;
+  if (canEdit) {
+    playIntent = 'leave-play';
+  } else if (isGm) {
+    playIntent = 'return-to-play';
+  }
+
   return {
     canEdit,
-    canReturnToPlay: isGm && !active,
+    playIntent,
     character: {
       ...sheet.character,
       maxHearts: limits.maxHearts,

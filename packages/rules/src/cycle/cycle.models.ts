@@ -26,7 +26,7 @@ export interface RecoveryCharacterSnapshot {
   supply: { label: string; used: boolean }[];
 }
 
-/** A living character after recovery; shock and bloodied always clear, so they are not listed. */
+/** An active character after recovery; shock and bloodied always clear, so they are not listed. */
 export type RecoveredCharacter = Pick<
   RecoveryCharacterSnapshot,
   'id' | 'callingState' | 'stress' | 'feral' | 'supply'
