@@ -1,5 +1,4 @@
-import type { RollResult } from '@wo/contracts';
-import type { FalloutKind, FalloutSeverity, FalloutTier } from '~/lib/fallout';
+import type { FalloutKind, FalloutSeverity, FalloutTier, RollResult } from '@wo/contracts';
 import type { StageFigure } from '@organisms/Stage/Stage.models';
 import type { CampaignLayoutContextData } from '~/lib/campaign-layout';
 
@@ -17,6 +16,7 @@ export interface FalloutRecordView {
   severity: FalloutSeverity | null;
   note: string;
   randomEntry: number | null;
+  pocketed: boolean;
 }
 
 export interface FalloutPocketedCounts {
@@ -28,9 +28,11 @@ export interface FalloutPocketedCounts {
 
 export interface ResolvedFalloutView {
   activeRecord: FalloutRecordView | null;
-  answers: Record<string, boolean>;
+  answers: Record<string, unknown>;
   noCount: number;
-  pool: number;
+  pool: FalloutTier;
+  /** The last roll, unless the review has since changed how many dice to roll. */
+  lastRoll: RollResult | null;
   presentation: FalloutPresentation;
   minorPocketed: number;
   majorPocketed: number;

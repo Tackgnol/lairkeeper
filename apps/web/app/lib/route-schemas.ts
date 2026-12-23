@@ -1,6 +1,10 @@
 import {
+  calamityQuestionKeySchema,
   dungeonFeatureKindSchema,
   factionAlignmentSchema,
+  falloutKindSchema,
+  falloutSeveritySchema,
+  falloutTierSchema,
   raidKindSchema,
   rollModeSchema,
 } from '@wo/contracts';
@@ -8,7 +12,6 @@ import { CALLING_KEYS } from '@wo/rules';
 import { z } from 'zod';
 import { DUNGEON_THEME_KEYS } from '@pages/CampaignsPage/CampaignsPage.schemas';
 import { ALL_ACTION_KEYS, MAX_STARTING_ACTION_RATING } from './attributes';
-import { FALLOUT_KIND, FALLOUT_SEVERITY } from './fallout';
 
 /** Shared Zod schemas for React Router route action intents, reusing @wo/contracts & @wo/rules enums. */
 
@@ -22,13 +25,6 @@ export const invasionIdIntentSchema = z.object({
   invasionId: z.string().min(1),
 });
 
-export const falloutKindSchema = z.enum([FALLOUT_KIND.Calamity, FALLOUT_KIND.Blowback]);
-export const falloutSeveritySchema = z.enum([
-  FALLOUT_SEVERITY.Major,
-  FALLOUT_SEVERITY.Minor,
-  FALLOUT_SEVERITY.None,
-]);
-export const pocketableSeveritySchema = z.enum([FALLOUT_SEVERITY.Major, FALLOUT_SEVERITY.Minor]);
 
 const attributeKeySchema = z.enum(['brains', 'muscles', 'guts']);
 
@@ -129,25 +125,22 @@ export const addFactionSchema = z.object({
 });
 
 // Fallout actions
-export const setFalloutReviewSchema = z.object({
-  kind: falloutKindSchema,
-  answersJson: z.string().optional(),
-  reviewTier: z.coerce.number().int().min(1).max(3).optional(),
+export const answerCalamitySchema = z.object({
+  questionKey: calamityQuestionKeySchema,
+  isNo: z.enum(['true', 'false']),
+});
+export const reviewBlowbackSchema = z.object({
+  reviewTier: z.coerce.number().pipe(falloutTierSchema),
 });
 export const rollFalloutSchema = z.object({
   kind: falloutKindSchema,
-  pool: z.coerce.number().int().min(1).max(3),
   mode: rollModeSchema,
 });
 export const recordFalloutOutcomeSchema = z.object({
   kind: falloutKindSchema,
   severity: falloutSeveritySchema,
 });
-export const pocketFalloutSchema = z.object({
-  kind: falloutKindSchema,
-  severity: pocketableSeveritySchema,
-});
-export const rollRandomTableSchema = z.object({ kind: falloutKindSchema });
+export const falloutKindIntentSchema = z.object({ kind: falloutKindSchema });
 
 // GM screen actions
 export const markCompelSchema = z.object({

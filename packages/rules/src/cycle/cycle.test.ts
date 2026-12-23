@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { defaultCallingState } from '#callings';
 import {
   CYCLE_STEP_KEYS,
   CYCLE_STEPS,
@@ -9,6 +10,8 @@ import {
   recovery,
   revertStep,
 } from '#cycle';
+
+const usedSupply = (count: number) => Array.from({ length: count }, () => ({ label: 'Rope', used: true }));
 
 describe('WO-022 cycle of play rules', () => {
   it('defines 12 steps deriving CYCLE_STEP_KEYS and advances/reverts cleanly across cycle boundaries', () => {
@@ -31,9 +34,10 @@ describe('WO-022 cycle of play rules', () => {
           stress: 4,
           shockedAttribute: 'brains',
           bloodied: false,
-          usedSupplyCount: 2,
-          usedDefensesCount: 2,
-          expendedAbilities: [],
+          callingKey: 'brute',
+          callingState: defaultCallingState('brute'),
+          feral: false,
+          supply: usedSupply(2),
         },
         {
           id: 'skarra',
@@ -41,9 +45,10 @@ describe('WO-022 cycle of play rules', () => {
           stress: 2,
           shockedAttribute: null,
           bloodied: true,
-          usedSupplyCount: 2,
-          usedDefensesCount: 2,
-          expendedAbilities: [],
+          callingKey: 'brute',
+          callingState: defaultCallingState('brute'),
+          feral: false,
+          supply: usedSupply(2),
         },
         {
           id: 'mallus',
@@ -51,35 +56,45 @@ describe('WO-022 cycle of play rules', () => {
           stress: 1,
           shockedAttribute: null,
           bloodied: false,
-          usedSupplyCount: 1,
-          usedDefensesCount: 1,
-          expendedAbilities: ['Bonded Spirit'],
+          callingKey: 'brute',
+          callingState: defaultCallingState('brute'),
+          feral: false,
+          supply: usedSupply(1),
         },
         {
           id: 'vex',
           name: 'Vex',
-          stress: 0,
+          stress: 3,
           shockedAttribute: null,
           bloodied: false,
-          usedSupplyCount: 2,
-          usedDefensesCount: 1,
-          expendedAbilities: [],
+          callingKey: 'braineater',
+          callingState: defaultCallingState('braineater'),
+          feral: false,
+          supply: usedSupply(2),
         },
       ],
       rooms: [
-        { id: 'altar', name: 'The Altar', isCreatureLair: false, hasCreature: false, tier: 2, expendedOncePerCycle: true },
-        { id: 'lair-high', name: 'Deep Lair', isCreatureLair: true, hasCreature: false, tier: 3, expendedOncePerCycle: false },
-        { id: 'lair-low', name: 'Creature Lair', isCreatureLair: true, hasCreature: false, tier: 2, expendedOncePerCycle: false },
-        { id: 'lair-deeper', name: 'Abyss Lair', isCreatureLair: true, hasCreature: false, tier: 4, expendedOncePerCycle: false },
-        { id: 'lair-full', name: 'Filled Lair', isCreatureLair: true, hasCreature: true, tier: 1, expendedOncePerCycle: false },
+        { id: 'altar', name: 'The Altar', isCreatureLair: false, hasCreature: false, isBuilding: false, tier: 2, expendedOncePerCycle: true },
+        { id: 'lair-high', name: 'Deep Lair', isCreatureLair: true, hasCreature: false, isBuilding: false, tier: 3, expendedOncePerCycle: false },
+        { id: 'lair-low', name: 'Creature Lair', isCreatureLair: true, hasCreature: false, isBuilding: false, tier: 2, expendedOncePerCycle: false },
+        { id: 'lair-deeper', name: 'Abyss Lair', isCreatureLair: true, hasCreature: false, isBuilding: false, tier: 4, expendedOncePerCycle: false },
+        { id: 'lair-unfinished', name: 'Half-dug Lair', isCreatureLair: true, hasCreature: false, isBuilding: true, tier: 1, expendedOncePerCycle: false },
+        { id: 'lair-full', name: 'Filled Lair', isCreatureLair: true, hasCreature: true, isBuilding: false, tier: 1, expendedOncePerCycle: false },
       ],
     });
 
-    expect(changes).toEqual({
-      clearedCharacterIds: ['grizzik', 'skarra', 'mallus'],
+    expect(changes.characters.map((ch) => [ch.id, ch.stress])).toEqual([
+      ['grizzik', 0],
+      ['skarra', 0],
+      ['mallus', 0],
+      ['vex', 3],
+    ]);
+    expect(changes.characters.flatMap((ch) => ch.supply).some((slot) => slot.used)).toBe(false);
+    expect(changes).toMatchObject({
+      stressClearedCount: 3,
+      conditionsClearedCount: 2,
+      feasters: [{ name: 'Vex', stress: 3 }],
       refreshedSupplySlots: 7,
-      refreshedDefenses: 6,
-      refreshedAbilities: ['Bonded Spirit'],
       refreshedRooms: ['The Altar'],
       filledCreatureLairId: 'lair-low',
     });

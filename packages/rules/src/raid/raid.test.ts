@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-  blowbackDiceForReview,
   calamityDiceForReview,
   canPillage,
   computeLootDice,
   factionRollPool,
   factionRollTicks,
+  falloutPool,
 } from '#raid';
 
 describe('WO-024 raids, fallout, and factions rules', () => {
@@ -61,9 +61,12 @@ describe('WO-024 raids, fallout, and factions rules', () => {
     expect(canPillage(2, 3, false)).toBe(false);
     expect(canPillage(2, 2, true)).toBe(false);
 
-    expect(blowbackDiceForReview(1)).toBe(1);
-    expect(blowbackDiceForReview(2)).toBe(2);
-    expect(blowbackDiceForReview(3)).toBe(3);
+    expect(falloutPool('blowback', {})).toBe(2);
+    expect(falloutPool('blowback', { reviewTier: 1 })).toBe(1);
+    expect(falloutPool('blowback', { reviewTier: 3 })).toBe(3);
+    expect(falloutPool('calamity', {})).toBe(3);
+    expect(falloutPool('calamity', { growth: true, hierarchy: false })).toBe(2);
+    expect(falloutPool('calamity', { obsolete: true })).toBe(3);
 
     expect(calamityDiceForReview(0)).toBe(3);
     expect(calamityDiceForReview(1)).toBe(2);

@@ -99,8 +99,8 @@ export const action = defineActions({
   'use-supply': {
     role: ROLE.Player,
     schema: useSupplySchema,
-    run: async ({ input, commitCtx, campaignId, access, params }) => {
-      await toggleCharacterSupply(commitCtx, campaignId, access, input.index, params.characterId);
+    run: async ({ input, turn, params }) => {
+      await toggleCharacterSupply(turn, input.index, params.characterId);
     },
   },
   'roll-action': {

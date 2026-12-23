@@ -10,7 +10,7 @@ import {
   majorInvasions,
   pocketedFallouts,
 } from '#schema';
-import type { CommitContext } from '#tx';
+import type { CampaignTurn, CommitContext } from '#tx';
 
 async function upsertSessionMark(
   tx: DbTransaction,
@@ -160,23 +160,16 @@ export async function markGmReminder(
 
 /** Toggle a GM-only pocketed fallout slot's held status. */
 export async function togglePocketedFallout(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { slotId: string; held: boolean }
 ): Promise<void> {
-  const [slot] = await commitCtx.tx
-    .select()
-    .from(pocketedFallouts)
-    .where(and(eq(pocketedFallouts.id, input.slotId), eq(pocketedFallouts.campaignId, campaignId)));
-  if (!slot) {
-    return;
-  }
-  await commitCtx.tx
+  await turn.lockCampaign();
+  const slot = await turn.require(pocketedFallouts, input.slotId);
+  await turn.tx
     .update(pocketedFallouts)
     .set({ held: input.held })
     .where(eq(pocketedFallouts.id, slot.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'fallout.pocketed',
     visibility: 'gm',
     payload: {

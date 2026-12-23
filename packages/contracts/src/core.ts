@@ -84,6 +84,42 @@ export const RAID_KINDS = [RAID_KIND.Ordinary, RAID_KIND.Setup, RAID_KIND.Pillag
 export const raidKindSchema = z.enum(RAID_KINDS);
 export type RaidKind = z.infer<typeof raidKindSchema>;
 
+export const FALLOUT_KIND = {
+  Calamity: 'calamity',
+  Blowback: 'blowback',
+} as const;
+export const FALLOUT_KINDS = [FALLOUT_KIND.Calamity, FALLOUT_KIND.Blowback] as const;
+export const falloutKindSchema = z.enum(FALLOUT_KINDS);
+export type FalloutKind = z.infer<typeof falloutKindSchema>;
+
+export const FALLOUT_SEVERITY = {
+  Major: 'major',
+  Minor: 'minor',
+  None: 'none',
+} as const;
+export const FALLOUT_SEVERITIES = [
+  FALLOUT_SEVERITY.Major,
+  FALLOUT_SEVERITY.Minor,
+  FALLOUT_SEVERITY.None,
+] as const;
+export const falloutSeveritySchema = z.enum(FALLOUT_SEVERITIES);
+export type FalloutSeverity = z.infer<typeof falloutSeveritySchema>;
+
+/** Dice for a fallout roll, best review first. */
+export const FALLOUT_TIERS = [3, 2, 1] as const;
+export const falloutTierSchema = z.literal(FALLOUT_TIERS);
+export type FalloutTier = z.infer<typeof falloutTierSchema>;
+
+export const CALAMITY_QUESTION_KEYS = [
+  'atmosphere',
+  'growth',
+  'hierarchy',
+  'loot_and_revelry',
+  'worthy_masters',
+] as const;
+export const calamityQuestionKeySchema = z.enum(CALAMITY_QUESTION_KEYS);
+export type CalamityQuestionKey = z.infer<typeof calamityQuestionKeySchema>;
+
 /** Why the game rules refused a request; each code has an `errors.*` translation. */
 export const REFUSAL_CODES = [
   'raidNeedsTarget',
@@ -101,6 +137,8 @@ export const REFUSAL_CODES = [
   'dungeonHasNoRooms',
   'roomNotConnected',
   'defenseHasNoOwner',
+  'falloutNothingToPocket',
+  'falloutPocketsFull',
 ] as const;
 export type RefusalCode = (typeof REFUSAL_CODES)[number];
 

@@ -1,9 +1,11 @@
 import type { RollResult } from '@wo/contracts';
 import { z } from 'zod';
+import type { CallingState } from '#callings/callings.models';
 import type {
   CyclePosition,
   CycleStepDef,
   LootCountOutcome,
+  RecoveredCharacter,
   RecoveryCampaignSnapshot,
   RecoveryChanges,
   RecoveryCharacterSnapshot,
@@ -60,13 +62,30 @@ export function revertStep(pos: CyclePosition): CyclePosition {
   return { cycleNumber: pos.cycleNumber, step: pos.step - 1 };
 }
 
-function needsConditionClear(ch: RecoveryCharacterSnapshot): boolean {
-  return ch.stress > 0 || ch.shockedAttribute !== null || ch.bloodied;
+/** Braineaters lose stress by feasting, never by recovering. */
+function feasts(ch: RecoveryCharacterSnapshot): boolean {
+  return ch.callingKey === 'braineater';
+}
+
+function refreshCallingState(state: CallingState): CallingState {
+  return state.calling === 'shaman'
+    ? { ...state, spiritPowers: state.spiritPowers.map((p) => ({ ...p, usedThisCycle: false })) }
+    : state;
+}
+
+function recoverCharacter(ch: RecoveryCharacterSnapshot): RecoveredCharacter {
+  return {
+    id: ch.id,
+    callingState: refreshCallingState(ch.callingState),
+    stress: feasts(ch) ? ch.stress : 0,
+    feral: feasts(ch) && ch.feral,
+    supply: ch.supply.map((slot) => ({ ...slot, used: false })),
+  };
 }
 
 function findLowestEmptyCreatureLair(rooms: readonly RecoveryRoomSnapshot[]): string | null {
   const emptyLairs = rooms
-    .filter((room) => room.isCreatureLair && !room.hasCreature)
+    .filter((room) => room.isCreatureLair && !room.isBuilding && !room.hasCreature)
     .toSorted((a, b) => a.tier - b.tier);
   return emptyLairs[0]?.id ?? null;
 }
@@ -76,10 +95,12 @@ export function recovery(campaign: RecoveryCampaignSnapshot): RecoveryChanges {
   const { characters, rooms } = campaign;
 
   return {
-    clearedCharacterIds: characters.filter(needsConditionClear).map((ch) => ch.id),
-    refreshedSupplySlots: characters.reduce((sum, ch) => sum + ch.usedSupplyCount, 0),
-    refreshedDefenses: characters.reduce((sum, ch) => sum + ch.usedDefensesCount, 0),
-    refreshedAbilities: characters.flatMap((ch) => ch.expendedAbilities),
+    characters: characters.map(recoverCharacter),
+    stressClearedCount: characters.filter((ch) => ch.stress > 0 && !feasts(ch)).length,
+    conditionsClearedCount: characters.filter((ch) => ch.shockedAttribute !== null || ch.bloodied)
+      .length,
+    feasters: characters.filter(feasts).map(({ name, stress }) => ({ name, stress })),
+    refreshedSupplySlots: characters.flatMap((ch) => ch.supply).filter((slot) => slot.used).length,
     refreshedRooms: rooms.filter((room) => room.expendedOncePerCycle).map((room) => room.name),
     filledCreatureLairId: findLowestEmptyCreatureLair(rooms),
   };

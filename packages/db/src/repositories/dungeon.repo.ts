@@ -106,11 +106,19 @@ export async function growDungeon(turn: CampaignTurn, tier: number): Promise<voi
     visibility: 'all',
     payload: { roomId, roomKey: CREATURE_LAIR.roomKey, name: CREATURE_LAIR.name },
   });
+  await attractCreature(turn, { id: roomId, tier });
+}
+
+/** Put a placeholder creature of the lair's tier in it, on the acting GM's duty, for the GM to detail. */
+export async function attractCreature(
+  turn: CampaignTurn,
+  lair: { id: string; tier: number }
+): Promise<void> {
   await addDungeonFeature(turn, {
-    roomId,
+    roomId: lair.id,
     kind: 'creature',
-    tier,
-    description: `Newly arrived tier ${tier} creature.`,
+    tier: lair.tier,
+    description: `Newly arrived tier ${lair.tier} creature.`,
     dutyMemberId: turn.actor.memberId ?? undefined,
   });
 }
