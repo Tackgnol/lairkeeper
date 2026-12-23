@@ -49,6 +49,11 @@ export const characterCreatedPayloadSchema = z.object({
   callingKey: z.string().min(1),
 });
 
+export const characterActiveChangedPayloadSchema = z.object({
+  characterId: characterIdSchema,
+  active: z.boolean(),
+});
+
 export const cycleStepAdvancedPayloadSchema = z.object({
   cycleNumber: z.number().int().min(1),
   step: z.number().int().min(0).max(11),
@@ -270,6 +275,7 @@ export const campaignEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('member.joined'), visibility: z.literal('all'), payload: memberJoinedPayloadSchema }),
   z.object({ type: z.literal('member.left'), visibility: z.literal('all'), payload: memberLeftPayloadSchema }),
   z.object({ type: z.literal('character.created'), visibility: z.literal('all'), payload: characterCreatedPayloadSchema }),
+  z.object({ type: z.literal('character.active_changed'), visibility: z.literal('all'), payload: characterActiveChangedPayloadSchema }),
   z.object({ type: z.literal('cycle.step_advanced'), visibility: z.literal('all'), payload: cycleStepAdvancedPayloadSchema }),
   z.object({ type: z.literal('cycle.step_reverted'), visibility: z.literal('all'), payload: cycleStepRevertedPayloadSchema }),
   z.object({ type: z.literal('roll.made'), visibility: eventVisibilitySchema, payload: rollMadePayloadSchema }),

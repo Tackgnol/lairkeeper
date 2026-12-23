@@ -11,6 +11,7 @@ import {
   refRooms,
 } from '#schema';
 import { RuleRefusedError, type CampaignTurn } from '#tx';
+import { activeInCampaign } from '#repositories/character.repo';
 import { generateJoinCode } from '#repositories/membership.repo';
 
 /** Load all data required for the Campaign Setup screen (WO-060). */
@@ -22,7 +23,7 @@ export async function getSetup(db: Database, campaignId: string) {
 
   const [memberRows, characterRows, planRows, themeRows, roomRows] = await Promise.all([
     db.select().from(members).where(eq(members.campaignId, campaignId)).orderBy(asc(members.createdAt)),
-    db.select().from(characters).where(eq(characters.campaignId, campaignId)),
+    db.select().from(characters).where(activeInCampaign(campaignId)),
     db
       .select()
       .from(masterPlanSteps)

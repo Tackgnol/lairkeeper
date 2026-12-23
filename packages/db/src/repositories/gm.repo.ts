@@ -11,7 +11,7 @@ import {
   pocketedFallouts,
 } from '#schema';
 import type { CampaignTurn } from '#tx';
-import { characterOrder } from '#repositories/character.repo';
+import { activeInCampaign, characterOrder } from '#repositories/character.repo';
 
 async function upsertSessionMark(
   turn: CampaignTurn,
@@ -64,7 +64,7 @@ export async function getGmScreen(db: Database, campaignId: string) {
     db
       .select()
       .from(characters)
-      .where(eq(characters.campaignId, campaignId))
+      .where(activeInCampaign(campaignId))
       .orderBy(...characterOrder),
     db
       .select()

@@ -23,7 +23,7 @@ import {
   refDowntimeActivities,
 } from '#schema';
 import { RuleRefusedError, type CampaignTurn } from '#tx';
-import { characterOrder } from '#repositories/character.repo';
+import { activeInCampaign, characterOrder } from '#repositories/character.repo';
 import { attractCreature, growDungeon } from '#repositories/dungeon.repo';
 import { claimPillageTier } from '#repositories/raid.repo';
 
@@ -42,7 +42,7 @@ export async function getCycle(db: Database, campaignId: string, includeGmOnly: 
     db
       .select()
       .from(characters)
-      .where(eq(characters.campaignId, campaignId))
+      .where(activeInCampaign(campaignId))
       .orderBy(...characterOrder),
     db
       .select({ clock: clocks, factionName: factions.shortName, factionTier: factions.tier })
@@ -109,7 +109,7 @@ async function recoverCampaign(turn: CampaignTurn, cycleNumber: number) {
     tx
       .select()
       .from(characters)
-      .where(and(eq(characters.campaignId, campaignId), eq(characters.dead, false))),
+      .where(activeInCampaign(campaignId)),
     tx.select().from(dungeonRooms).where(eq(dungeonRooms.campaignId, campaignId)),
     tx
       .select({ roomId: dungeonFeatures.roomId })

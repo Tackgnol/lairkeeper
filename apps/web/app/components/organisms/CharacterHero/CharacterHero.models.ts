@@ -2,6 +2,7 @@ export interface PartyCharacterLink {
   id: string;
   name: string;
   callingKey: string;
+  active: boolean;
 }
 
 export interface CharacterHeroProps {
@@ -12,6 +13,7 @@ export interface CharacterHeroProps {
   callingKey: string;
   portraitFile: string;
   raceTokenFile: string;
+  active: boolean;
   impulse: string;
   revelry: string;
   vileFriend: string;

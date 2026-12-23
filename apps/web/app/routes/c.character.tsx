@@ -2,6 +2,7 @@ import { ROLE } from '@wo/contracts';
 import {
   markCharacterXp,
   rollCharacterAction,
+  setCharacterActive,
   toggleCharacterSupply,
   updateCharacterBloodied,
   updateCharacterHearts,
@@ -20,6 +21,7 @@ import { getAppContext, getCampaignAccess } from '~/context';
 import { loadCharacterSheet } from '~/lib/character-sheet.server';
 import { defineActions } from '~/lib/define-action';
 import {
+  characterIdIntentSchema,
   markXpSchema,
   rollActionSchema,
   setShockSchema,
@@ -48,6 +50,20 @@ export async function loader({ params, context }: LoaderFunctionArgs) {
 }
 
 export const action = defineActions({
+  'leave-play': {
+    role: ROLE.Player,
+    schema: characterIdIntentSchema,
+    run: async ({ input, turn }) => {
+      await setCharacterActive(turn, input.characterId, false);
+    },
+  },
+  'return-to-play': {
+    role: ROLE.Gm,
+    schema: characterIdIntentSchema,
+    run: async ({ input, turn }) => {
+      await setCharacterActive(turn, input.characterId, true);
+    },
+  },
   'set-stress': {
     role: ROLE.Player,
     schema: setStressSchema,

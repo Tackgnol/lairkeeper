@@ -54,6 +54,8 @@ export const rollActionSchema = z.object({
   mode: rollModeSchema,
 });
 
+export const characterIdIntentSchema = z.object({ characterId: z.string().min(1) });
+
 // Build wizard actions
 const startingRatingsSchema = z.record(
   z.string().refine((key) => ALL_ACTION_KEYS.includes(key)),

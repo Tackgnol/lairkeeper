@@ -4,6 +4,8 @@ import type { AttributeKey } from './attributes';
 export interface CharacterSheetView {
   id: string;
   memberId: string;
+  /** False once the character died or retired; its sheet is then read-only. */
+  active: boolean;
   name: string;
   race: string;
   callingKey: string;

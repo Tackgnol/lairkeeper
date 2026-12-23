@@ -47,6 +47,7 @@ const validEvents = [
   { type: 'campaign.theme_changed', visibility: 'all', payload: { themeKey: 'forge' } },
   { type: 'character.supply_changed', visibility: 'all', payload: { characterId: sampleIds.characterId, slotIndex: 0, used: true } },
   { type: 'character.downtime_changed', visibility: 'all', payload: { characterId: sampleIds.characterId, activity: null } },
+  { type: 'character.active_changed', visibility: 'all', payload: { characterId: sampleIds.characterId, active: false } },
   { type: 'character.xp_marked', visibility: 'all', payload: { characterId: sampleIds.characterId, track: 'wicked', value: 5 } },
   { type: 'clock.created', visibility: 'all', payload: { clockId: sampleIds.clockId, name: 'Build War Room', size: 8, gmOnly: false } },
   { type: 'clock.ticked', visibility: 'all', payload: { clockId: sampleIds.clockId, filled: 5, delta: 1 } },
@@ -81,7 +82,7 @@ describe('packages/contracts', () => {
   });
 
   it('validates every campaign event schema and rejects invalid payloads', () => {
-    expect(validEvents).toHaveLength(36);
+    expect(validEvents).toHaveLength(37);
     for (const event of validEvents) {
       expect(campaignEventSchema.safeParse(event).success).toBe(true);
       expect(

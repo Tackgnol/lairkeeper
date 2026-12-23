@@ -17,7 +17,7 @@ import {
   type CallingKey,
   type RollPoolFn,
 } from '@wo/rules';
-import { and, asc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq } from 'drizzle-orm';
 import type { Database, DbClient } from '#client';
 import {
   refAbilityDataSchema,
@@ -46,7 +46,11 @@ export interface CharacterActor {
 /** Oldest first; the id settles ties, so every screen and edit agrees on which character comes first. */
 export const characterOrder = [asc(characters.createdAt), asc(characters.id)];
 
-/** The character this actor sees when none is named: their own oldest, or for a GM without one the campaign's oldest. */
+/** Select a campaign's characters in play; a member has at most one, enforced by `characters_active_member_uidx`. */
+export const activeInCampaign = (campaignId: string) =>
+  and(eq(characters.campaignId, campaignId), eq(characters.active, true));
+
+/** The character this actor sees when none is named: their active one, or for a GM without one the campaign's oldest active. */
 export async function findActorCharacter(
   db: DbClient,
   campaignId: string,
@@ -56,11 +60,11 @@ export async function findActorCharacter(
   if (own || actor.role !== ROLE.Gm) {
     return own;
   }
-  return (await listCampaignCharacters(db, campaignId))[0] ?? null;
+  return (await listActiveCharacters(db, campaignId))[0] ?? null;
 }
 
-/** Lock the campaign and load the character this turn may edit: any for the GM, only their own for players. */
-async function requireEditableCharacter(turn: CampaignTurn, characterId?: string) {
+/** Lock the campaign and load a character this actor controls: any for the GM, only their own for players. */
+async function requireControlledCharacter(turn: CampaignTurn, characterId?: string) {
   await turn.lockCampaign();
   const target = characterId
     ? await turn.require(characters, characterId)
@@ -69,6 +73,25 @@ async function requireEditableCharacter(turn: CampaignTurn, characterId?: string
     throw new NotFoundError('no such character this actor may edit');
   }
   return target;
+}
+
+/** Load a controlled character that is still in play; the sheet of one that is not is read-only. */
+async function requireEditableCharacter(turn: CampaignTurn, characterId?: string) {
+  const target = await requireControlledCharacter(turn, characterId);
+  if (!target.active) {
+    throw new RuleRefusedError('characterOutOfPlay', 'form', 'This character is out of play');
+  }
+  return target;
+}
+
+async function refuseSecondActiveCharacter(turn: CampaignTurn, memberId: string): Promise<void> {
+  if (await getCharacterForMember(turn.tx, turn.campaignId, memberId)) {
+    throw new RuleRefusedError(
+      'characterAlreadyActive',
+      'form',
+      'This member already has an active character'
+    );
+  }
 }
 
 /** Load a single character sheet with abilities, project clocks, and minion packs (WO-068 / WO-071). */
@@ -107,10 +130,11 @@ export async function getCharacterSheet(
           race: characters.race,
           portraitFile: characters.portraitFile,
           memberId: characters.memberId,
+          active: characters.active,
         })
         .from(characters)
         .where(eq(characters.campaignId, campaignId))
-        .orderBy(...characterOrder),
+        .orderBy(desc(characters.active), ...characterOrder),
       db.select().from(refCallings).where(eq(refCallings.key, charRow.callingKey)),
       db.select().from(refAbilities).where(eq(refAbilities.callingKey, charRow.callingKey)),
     ]);
@@ -129,7 +153,7 @@ export async function getCharacterSheet(
 
 export type CharacterSheetData = NonNullable<Awaited<ReturnType<typeof getCharacterSheet>>>;
 
-/** Find a member's character in a campaign, or null if none exists yet. */
+/** Find a member's active character in a campaign, or null if they have none. */
 export async function getCharacterForMember(
   db: DbClient,
   campaignId: string,
@@ -138,20 +162,18 @@ export async function getCharacterForMember(
   const rows = await db
     .select()
     .from(characters)
-    .where(and(eq(characters.campaignId, campaignId), eq(characters.memberId, memberId)))
-    .orderBy(...characterOrder)
-    .limit(1);
+    .where(and(activeInCampaign(campaignId), eq(characters.memberId, memberId)));
   return rows[0] ?? null;
 }
 
 export type CharacterRecord = NonNullable<Awaited<ReturnType<typeof getCharacterForMember>>>;
 
-/** List all characters in a campaign in creation order. */
-export async function listCampaignCharacters(db: DbClient, campaignId: string) {
+/** List the characters in play in a campaign in creation order. */
+export async function listActiveCharacters(db: DbClient, campaignId: string) {
   return db
     .select()
     .from(characters)
-    .where(eq(characters.campaignId, campaignId))
+    .where(activeInCampaign(campaignId))
     .orderBy(...characterOrder);
 }
 
@@ -293,6 +315,7 @@ export async function createCharacter(
   if (!memberId) {
     throw new NotFoundError('only members can have a character');
   }
+  await refuseSecondActiveCharacter(turn, memberId);
   const characterId = newId<CharacterId>();
   const callingState = defaultCallingState(input.callingKey);
   const spentDots = Object.values(input.actionRatings).reduce((sum, dots) => sum + dots, 0);
@@ -360,6 +383,30 @@ export async function createCharacter(
   });
 
   return characterId;
+}
+
+/** Take a character out of play when it dies or retires, or let the GM return it; the sheet is kept either way. */
+export async function setCharacterActive(
+  turn: CampaignTurn,
+  characterId: string,
+  active: boolean
+): Promise<void> {
+  const target = await requireControlledCharacter(turn, characterId);
+  if (active && turn.actor.role !== ROLE.Gm) {
+    throw new NotFoundError('only the GM returns characters to play');
+  }
+  if (target.active === active) {
+    return;
+  }
+  if (active) {
+    await refuseSecondActiveCharacter(turn, target.memberId);
+  }
+  await turn.tx.update(characters).set({ active }).where(eq(characters.id, target.id));
+  await turn.emit({
+    type: 'character.active_changed',
+    visibility: 'all',
+    payload: { characterId: target.id as CharacterId, active },
+  });
 }
 
 /** Adjust a character's stress by delta (handling feral threshold) and emit character.stress_changed. */

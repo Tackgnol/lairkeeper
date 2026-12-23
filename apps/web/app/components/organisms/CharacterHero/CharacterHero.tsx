@@ -15,6 +15,7 @@ export function CharacterHero({
   callingKey,
   portraitFile,
   raceTokenFile,
+  active,
   impulse,
   revelry,
   vileFriend,
@@ -39,7 +40,7 @@ export function CharacterHero({
               pc.id === characterId ? 'wo-btn--primary' : 'wo-btn--secondary'
             )}
           >
-            {pc.name}
+            {pc.active ? pc.name : t('character.outOfPlayName', { name: pc.name })}
           </Link>
         ))}
       </nav>
@@ -48,6 +49,7 @@ export function CharacterHero({
         <Portrait file={portraitFile} alt={name} size="xl" shadow />
         <div className="wo-char-hero__body">
           <h1 className="wo-char-hero__name">{name}</h1>
+          {!active ? <p>{t('character.outOfPlay')}</p> : null}
           <div className="wo-char-hero__calling">
             <Token file={raceTokenFile} alt={race} size="sm" />
             <strong>

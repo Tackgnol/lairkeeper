@@ -11,7 +11,7 @@ import {
   pocketedFallouts,
 } from '#schema';
 import { commit, type EventPublisher } from '#tx';
-import { characterOrder } from '#repositories/character.repo';
+import { activeInCampaign, characterOrder } from '#repositories/character.repo';
 import { getPendingDutyForMember } from '#repositories/invasion.repo';
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -231,7 +231,7 @@ export async function getCampaignLayoutData(
     db
       .select({ id: characters.id, memberId: characters.memberId })
       .from(characters)
-      .where(eq(characters.campaignId, campaignId))
+      .where(activeInCampaign(campaignId))
       .orderBy(...characterOrder),
     db
       .select({ id: invasions.id })
@@ -281,7 +281,7 @@ export async function listUserCampaigns(db: Database, authUserId: string) {
       : await db
           .select({ memberId: characters.memberId, name: characters.name })
           .from(characters)
-          .where(inArray(characters.memberId, memberIds));
+          .where(and(inArray(characters.memberId, memberIds), eq(characters.active, true)));
   const charByMember = new Map(chars.map((c) => [c.memberId, c]));
 
   return rows.map((row) => ({

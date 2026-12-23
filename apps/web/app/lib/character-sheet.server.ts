@@ -19,10 +19,13 @@ export async function loadCharacterSheet(
     sheet.character.callingKey,
     sheet.abilities.map((a) => ({ key: a.abilityKey }))
   );
-  const canEdit = access.role === ROLE.Gm || access.memberId === sheet.character.memberId;
+  const isGm = access.role === ROLE.Gm;
+  const { active, memberId } = sheet.character;
+  const canEdit = active && (isGm || access.memberId === memberId);
 
   return {
     canEdit,
+    canReturnToPlay: isGm && !active,
     character: {
       ...sheet.character,
       maxHearts: limits.maxHearts,

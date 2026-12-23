@@ -87,7 +87,7 @@ export const characters = pgTable(
     recklessXp: integer('reckless_xp').notNull().default(0),
     shockedAttribute: text('shocked_attribute').$type<'brains' | 'muscles' | 'guts' | null>(),
     bloodied: boolean('bloodied').notNull().default(false),
-    dead: boolean('dead').notNull().default(false),
+    active: boolean('active').notNull().default(true),
     callingState: jsonb('calling_state').$type<CallingState>().notNull().default(sql`'{}'::jsonb`),
     actionRatings: jsonb('action_ratings').$type<Record<string, number>>().notNull().default({}),
     gear: jsonb('gear').$type<Array<{ name: string; tokenFile?: string }>>().notNull().default([]),
@@ -105,6 +105,7 @@ export const characters = pgTable(
   (t) => [
     index('characters_campaign_idx').on(t.campaignId),
     index('characters_member_idx').on(t.memberId),
+    uniqueIndex('characters_active_member_uidx').on(t.memberId).where(sql`${t.active}`),
   ]
 );
 
