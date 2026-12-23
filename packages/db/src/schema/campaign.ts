@@ -2,6 +2,8 @@ import type {
   DungeonFeatureKind,
   DutyRequestStatus,
   FactionAlignment,
+  FalloutKind,
+  FalloutSeverity,
   RaidKind,
 } from '@wo/contracts';
 import type { CallingState } from '@wo/rules';
@@ -356,7 +358,7 @@ export const falloutRecords = pgTable(
       .notNull()
       .references(() => campaigns.id, { onDelete: 'cascade' }),
     cycleNumber: integer('cycle_number').notNull(),
-    kind: text('kind').$type<'calamity' | 'blowback'>().notNull(),
+    kind: text('kind').$type<FalloutKind>().notNull(),
     pool: integer('pool').notNull().default(2),
     reviewState: jsonb('review_state').$type<Record<string, unknown>>().notNull().default({}),
     lastRoll: jsonb('last_roll').$type<{
@@ -365,7 +367,7 @@ export const falloutRecords = pgTable(
       keptIndex: number;
       twoSixes: boolean;
     } | null>(),
-    severity: text('severity').$type<'major' | 'minor' | 'none' | null>(),
+    severity: text('severity').$type<FalloutSeverity | null>(),
     note: text('note').notNull().default(''),
     randomEntry: integer('random_entry'),
     pocketed: boolean('pocketed').notNull().default(false),
@@ -381,8 +383,8 @@ export const pocketedFallouts = pgTable(
     campaignId: text('campaign_id')
       .notNull()
       .references(() => campaigns.id, { onDelete: 'cascade' }),
-    kind: text('kind').$type<'calamity' | 'blowback'>().notNull(),
-    severity: text('severity').$type<'minor' | 'major'>().notNull(),
+    kind: text('kind').$type<FalloutKind>().notNull(),
+    severity: text('severity').$type<Exclude<FalloutSeverity, 'none'>>().notNull(),
     slotIndex: integer('slot_index').notNull(),
     held: boolean('held').notNull().default(false),
     note: text('note').notNull().default(''),

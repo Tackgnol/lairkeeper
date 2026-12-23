@@ -1,4 +1,4 @@
-import type { FalloutKind, FalloutSeverity } from '~/lib/fallout';
+import type { FalloutKind, FalloutSeverity } from '@wo/contracts';
 
 export interface FalloutOutcomePanelProps {
   campaignId: string;

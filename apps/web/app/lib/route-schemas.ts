@@ -1,6 +1,10 @@
 import {
+  calamityQuestionKeySchema,
   dungeonFeatureKindSchema,
   factionAlignmentSchema,
+  falloutKindSchema,
+  falloutSeveritySchema,
+  falloutTierSchema,
   raidKindSchema,
   rollModeSchema,
 } from '@wo/contracts';
@@ -8,7 +12,6 @@ import { CALLING_KEYS } from '@wo/rules';
 import { z } from 'zod';
 import { DUNGEON_THEME_KEYS } from '@pages/CampaignsPage/CampaignsPage.schemas';
 import { ALL_ACTION_KEYS, MAX_STARTING_ACTION_RATING } from './attributes';
-import { CALAMITY_QUESTION_KEYS, FALLOUT_KIND, FALLOUT_SEVERITY } from './fallout';
 
 /** Shared Zod schemas for React Router route action intents, reusing @wo/contracts & @wo/rules enums. */
 
@@ -22,12 +25,6 @@ export const invasionIdIntentSchema = z.object({
   invasionId: z.string().min(1),
 });
 
-export const falloutKindSchema = z.enum([FALLOUT_KIND.Calamity, FALLOUT_KIND.Blowback]);
-export const falloutSeveritySchema = z.enum([
-  FALLOUT_SEVERITY.Major,
-  FALLOUT_SEVERITY.Minor,
-  FALLOUT_SEVERITY.None,
-]);
 
 const attributeKeySchema = z.enum(['brains', 'muscles', 'guts']);
 
@@ -129,11 +126,11 @@ export const addFactionSchema = z.object({
 
 // Fallout actions
 export const answerCalamitySchema = z.object({
-  questionKey: z.enum(CALAMITY_QUESTION_KEYS),
+  questionKey: calamityQuestionKeySchema,
   isNo: z.enum(['true', 'false']),
 });
 export const reviewBlowbackSchema = z.object({
-  reviewTier: z.coerce.number().int().min(1).max(3),
+  reviewTier: z.coerce.number().pipe(falloutTierSchema),
 });
 export const rollFalloutSchema = z.object({
   kind: falloutKindSchema,

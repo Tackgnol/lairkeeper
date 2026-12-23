@@ -12,6 +12,6 @@
 - **Defense**: a lock, trap, trick or creature in a room. It is **sprung** when its roll is asked for or made, and counts as used from then until the next invasion starts.
 - **Repeated defense**: a defense whose kind was already sprung in this invasion, in any room. It rolls one die fewer.
 - **Duty**: the member who rolls for a defense. A **duty request** asks them to roll and fixes the dice at that moment; only they or the GM can see or answer it. A defense has at most one waiting request, which is **cancelled** if the invasion ends first.
-- **Recovery**: the first step of a cycle. Reaching it clears stress, shock and bloodied, refreshes supply and once-per-cycle things, and **attracts** one placeholder creature to the lowest-tier finished creature lair that is empty. Braineaters keep their stress, because only feasting clears it.
+- **Recovery**: the first step of a cycle. For the living, reaching it clears stress, shock and bloodied, and refreshes supply and once-per-cycle things. It also **attracts** at most one placeholder creature per cycle, to the lowest-tier finished creature lair that is empty. Braineaters keep their stress, because only feasting clears it.
 - **Fallout**: a cycle's **calamity** (from the dungeon logic review) or **blowback** (from the raid plan review). Each cycle has one of each, and its review sets the dice.
 - **Pocketed fallout**: a recorded minor or major fallout the GM holds back for later. Each one is pocketed at most once.

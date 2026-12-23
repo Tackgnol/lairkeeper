@@ -1,11 +1,6 @@
-import { falloutPool } from '@wo/rules';
-import {
-  BLOWBACK_PHASE_START_STEP,
-  CALAMITY_QUESTION_KEYS,
-  FALLOUT_KIND,
-  type FalloutKind,
-  type FalloutTier,
-} from '~/lib/fallout';
+import { FALLOUT_KIND, type FalloutKind, type FalloutTier } from '@wo/contracts';
+import { countCalamityNos, falloutPool } from '@wo/rules';
+import { BLOWBACK_PHASE_START_STEP } from '~/lib/fallout';
 import type { StageFigure } from '@organisms/Stage/Stage.models';
 import type {
   FalloutPocketedCounts,
@@ -65,15 +60,16 @@ export function resolveFalloutView(
 ): ResolvedFalloutView {
   const isCalamity = kind === FALLOUT_KIND.Calamity;
   const activeRecord = isCalamity ? calamity : blowback;
-  const answers = (calamity?.reviewState ?? {}) as Record<string, boolean>;
-  const noCount = CALAMITY_QUESTION_KEYS.filter((key) => Boolean(answers[key])).length;
+  const answers = calamity?.reviewState ?? {};
   const pool = falloutPool(kind, activeRecord?.reviewState ?? {});
+  const lastRoll = activeRecord?.lastRoll ?? null;
 
   return {
     activeRecord,
     answers,
-    noCount,
+    noCount: countCalamityNos(answers),
     pool,
+    lastRoll: lastRoll?.dice.length === pool ? lastRoll : null,
     presentation: getFalloutPresentation(kind, pool),
     minorPocketed: isCalamity ? pocketedCounts.minorCalamity : pocketedCounts.minorBlowback,
     majorPocketed: isCalamity ? pocketedCounts.majorCalamity : pocketedCounts.majorBlowback,

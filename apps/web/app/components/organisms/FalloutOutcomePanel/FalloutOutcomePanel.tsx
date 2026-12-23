@@ -1,8 +1,9 @@
+import { FALLOUT_SEVERITIES, FALLOUT_SEVERITY } from '@wo/contracts';
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { FALLOUT_SEVERITIES, FALLOUT_SEVERITY, RANDOM_TABLE_SLOTS } from '~/lib/fallout';
+import { RANDOM_TABLE_SLOTS } from '~/lib/fallout';
 import { InkButton } from '@atoms/InkButton/InkButton';
 import { RuledList } from '@molecules/RuledList/RuledList';
 import { RuledRow } from '@molecules/RuledRow/RuledRow';

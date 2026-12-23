@@ -120,8 +120,8 @@ export const action = defineActions({
   'toggle-pocket': {
     role: ROLE.Gm,
     schema: togglePocketSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await togglePocketedFallout(commitCtx, campaignId, access.memberId, {
+    run: async ({ input, turn }) => {
+      await togglePocketedFallout(turn, {
         slotId: input.slotId,
         held: input.held === 'true',
       });

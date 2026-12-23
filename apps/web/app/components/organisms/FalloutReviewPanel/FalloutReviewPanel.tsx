@@ -1,12 +1,8 @@
+import { CALAMITY_QUESTION_KEYS, FALLOUT_KIND, FALLOUT_TIERS } from '@wo/contracts';
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
-import {
-  BLOWBACK_TIERS,
-  CALAMITY_QUESTION_KEYS,
-  FALLOUT_KIND,
-} from '~/lib/fallout';
-import { TickBox } from '@atoms/TickBox/TickBox';
+import { CalamityQuestionTick } from '@molecules/CalamityQuestionTick/CalamityQuestionTick';
 import { RuledList } from '@molecules/RuledList/RuledList';
 import { RuledRow } from '@molecules/RuledRow/RuledRow';
 import type { FalloutReviewPanelProps } from './FalloutReviewPanel.models';
@@ -18,7 +14,6 @@ export function FalloutReviewPanel({
   canEdit,
   answers,
   blowbackPool,
-  onToggleCalamityAnswer,
   onSelectBlowbackTier,
 }: FalloutReviewPanelProps) {
   const { t } = useTranslation();
@@ -31,11 +26,10 @@ export function FalloutReviewPanel({
         <RuledList>
           {CALAMITY_QUESTION_KEYS.map((key) => (
             <RuledRow key={key}>
-              <TickBox
-                label={t(`fallout.questions.${key}`)}
-                isSelected={Boolean(answers[key])}
-                isDisabled={!canEdit}
-                onChange={(checked) => onToggleCalamityAnswer(key, checked)}
+              <CalamityQuestionTick
+                questionKey={key}
+                isNo={answers[key] === true}
+                canEdit={canEdit}
               />
             </RuledRow>
           ))}
@@ -48,7 +42,7 @@ export function FalloutReviewPanel({
     <section>
       <h2>{t('fallout.blowbackReview')}</h2>
       <RuledList>
-        {BLOWBACK_TIERS.map((tier) => (
+        {FALLOUT_TIERS.map((tier) => (
           <Button
             key={tier}
             type="button"

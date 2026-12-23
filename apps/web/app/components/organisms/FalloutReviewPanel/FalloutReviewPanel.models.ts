@@ -1,10 +1,9 @@
-import type { CalamityQuestionKey, FalloutKind, FalloutTier } from '~/lib/fallout';
+import type { FalloutKind, FalloutTier } from '@wo/contracts';
 
 export interface FalloutReviewPanelProps {
   kind: FalloutKind;
   canEdit: boolean;
-  answers: Record<string, boolean>;
+  answers: Record<string, unknown>;
   blowbackPool: number;
-  onToggleCalamityAnswer: (questionKey: CalamityQuestionKey, checked: boolean) => void;
   onSelectBlowbackTier: (tier: FalloutTier) => void;
 }

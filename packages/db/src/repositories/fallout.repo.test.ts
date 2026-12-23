@@ -1,7 +1,10 @@
-import { newId } from '@wo/contracts';
-import { and, eq } from 'drizzle-orm';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { newId, type CalamityQuestionKey, type FalloutKind, type RollMode } from '@wo/contracts';
+import { and, eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
+  advanceCampaignCycleStep,
   answerCalamityQuestion,
   campaigns,
   campaignTurn,
@@ -16,9 +19,12 @@ import {
   reviewBlowback,
   rollFallout,
   rollFalloutRandomTable,
+  togglePocketedFallout,
   type CampaignTurn,
   type TestDbHandle,
 } from '#index';
+import { migrationsFolder } from '#migrate';
+import { pauseBeforeEvent } from '#test-turn';
 
 describe('Fallout', () => {
   let handle: TestDbHandle;
@@ -36,9 +42,9 @@ describe('Fallout', () => {
     rolled.push(pool);
     return { dice: [4], kept: 4, keptIndex: 0, twoSixes: false };
   };
-  const answer = (questionKey: string, isNo = true) =>
+  const answer = (questionKey: CalamityQuestionKey, isNo = true) =>
     take((turn) => answerCalamityQuestion(turn, { questionKey, isNo }));
-  const rollKind = (kind: 'calamity' | 'blowback', mode: 'app' | 'table' = 'app') =>
+  const rollKind = (kind: FalloutKind, mode: RollMode = 'app') =>
     take((turn) => rollFallout(turn, { kind, mode }, roll));
   const record = (severity: 'major' | 'minor' | 'none') =>
     take((turn) => recordFalloutOutcome(turn, { kind: 'calamity', severity }));
@@ -89,14 +95,23 @@ describe('Fallout', () => {
   });
 
   it('keeps one record per cycle and every answer when changes arrive together', async () => {
-    await Promise.all(['growth', 'hierarchy', 'atmosphere'].map((key) => answer(key)));
+    await Promise.all((['growth', 'hierarchy', 'atmosphere'] as const).map((key) => answer(key)));
     await answer('growth', false);
     const rows = await handle.db
       .select()
       .from(falloutRecords)
       .where(eq(falloutRecords.campaignId, campaignId));
     expect(rows).toMatchObject([
-      { pool: 2, reviewState: { growth: false, hierarchy: true, atmosphere: true } },
+      {
+        pool: 2,
+        reviewState: {
+          atmosphere: true,
+          growth: false,
+          hierarchy: true,
+          loot_and_revelry: false,
+          worthy_masters: false,
+        },
+      },
     ]);
   });
 
@@ -126,6 +141,55 @@ describe('Fallout', () => {
     await record('major');
     await pocket();
     expect(await held()).toHaveLength(2);
+  });
+
+  it('takes the next slot when the GM screen is filling the first one', async () => {
+    await record('major');
+    const [first] = await handle.db
+      .select()
+      .from(pocketedFallouts)
+      .where(
+        and(
+          eq(pocketedFallouts.campaignId, campaignId),
+          eq(pocketedFallouts.kind, 'calamity'),
+          eq(pocketedFallouts.severity, 'major'),
+          eq(pocketedFallouts.slotIndex, 0)
+        )
+      );
+    const pause = pauseBeforeEvent();
+    const toggling = take((turn) =>
+      togglePocketedFallout(pause.wrap(turn), { slotId: first!.id, held: true })
+    );
+    await pause.reached;
+    const pocketing = pocket();
+    setTimeout(pause.resume, 200);
+    await Promise.all([toggling, pocketing]);
+    expect((await held()).map((slot) => slot.slotIndex).sort()).toEqual([0, 1]);
+  });
+
+  it('upgrades an outcome pocketed this cycle so it cannot take a second slot', async () => {
+    const migration = await readFile(path.join(migrationsFolder, '0004_charmander.sql'), 'utf8');
+    const backfill = migration
+      .split('--> statement-breakpoint')
+      .find((statement) => statement.includes('SET "pocketed" = true'));
+    const upgrade = async () => {
+      await handle.db.update(falloutRecords).set({ pocketed: false });
+      await handle.db.execute(sql.raw(backfill!));
+      return (await getFallout(handle.db, campaignId, true))?.calamity?.pocketed;
+    };
+    await record('major');
+    await pocket();
+    expect(await upgrade()).toBe(true);
+    await pocket();
+    expect(await held()).toHaveLength(1);
+
+    await handle.db
+      .update(campaigns)
+      .set({ currentCycleStep: 11 })
+      .where(eq(campaigns.id, campaignId));
+    await take((turn) => advanceCampaignCycleStep(turn, { cycleNumber: 1, step: 11 }));
+    await record('major');
+    expect(await upgrade()).toBe(false);
   });
 
   it('refuses to pocket when every slot is taken', async () => {

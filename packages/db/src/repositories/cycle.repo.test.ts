@@ -16,8 +16,11 @@ import {
   getDungeon,
   raids,
   revertCampaignCycleStep,
+  toggleCharacterSupply,
+  type CampaignTurn,
   type TestDbHandle,
 } from '#index';
+import { pauseBeforeEvent } from '#test-turn';
 
 describe('dungeon tier after a pillage', () => {
   let handle: TestDbHandle;
@@ -244,9 +247,10 @@ describe('recovery', () => {
     expect(await summary()).toContain('1 supply slots refreshed.');
   });
 
-  it('leaves a Braineater their stress and reminds the GM about feasting', async () => {
+  it('leaves a Braineater their stress and the dead as they were', async () => {
     const vex = await addCharacter({ name: 'Vex', callingKey: 'braineater' });
-    await addCharacter({ name: 'Late Mog', callingKey: 'braineater', dead: true });
+    const mog = await addCharacter({ name: 'Late Mog', dead: true });
+    const asTheyDied = await load(mog);
     await recover();
 
     expect(await load(vex)).toMatchObject({
@@ -257,7 +261,10 @@ describe('recovery', () => {
       supply: [{ used: false }, { used: false }],
     });
     expect(await summary()).toMatch(/Vex keeps 6 stress until they feast/);
-    expect(await summary()).not.toMatch(/Late Mog/);
+    expect(await load(mog)).toEqual(asTheyDied);
+    expect(await summary()).toContain(
+      'Stress cleared on 0 wicked ones. Shock and bloodied cleared on 1. 1 supply slots refreshed.'
+    );
   });
 
   it('attracts one creature, to the lowest-tier finished lair that is empty', async () => {
@@ -279,6 +286,44 @@ describe('recovery', () => {
       [{ roomId: lowest, kind: 'creature', tier: 2, dutyMemberId: memberId }]
     );
     expect(await summary()).toMatch(/tier 2 creature moved into Creature Lair/);
+  });
+
+  it('still attracts the first creature after stepping back to finish a lair', async () => {
+    const lair = await addLair(1, true);
+    await recover();
+    expect(await creatures()).toEqual([]);
+    await step(revertCampaignCycleStep, 2, 0);
+    await handle.db.update(dungeonRooms).set({ isBuilding: false }).where(eq(dungeonRooms.id, lair));
+    await recover();
+    expect(await creatures()).toMatchObject([{ roomId: lair }]);
+  });
+
+  it.each([
+    { first: 'Recovery', bait: true },
+    { first: 'the supply toggle', bait: false },
+  ])('keeps Rope refreshed when a supply toggle arrives during it: $first first', async ({ first, bait }) => {
+    const id = await addCharacter({});
+    const actor = { memberId, role: 'gm', displayName: 'GM' } as const;
+    const order = [
+      (turn: CampaignTurn) => advanceCampaignCycleStep(turn, { cycleNumber: 1, step: 11 }),
+      (turn: CampaignTurn) => toggleCharacterSupply(turn, 1, id),
+    ];
+    const [early, late] = first === 'Recovery' ? order : order.reverse();
+    const pause = pauseBeforeEvent();
+    const running = commit(
+      handle.db,
+      (ctx) => early!(pause.wrap(campaignTurn(ctx, campaignId, actor))),
+      null
+    );
+    await pause.reached;
+    const waiting = commit(handle.db, (ctx) => late!(campaignTurn(ctx, campaignId, actor)), null);
+    setTimeout(pause.resume, 200);
+    await Promise.all([running, waiting]);
+
+    expect((await load(id))?.supply).toEqual([
+      { label: 'Rope', used: false },
+      { label: 'Bait', used: bait },
+    ]);
   });
 
   it('attracts no second creature when the step is taken back and finished again', async () => {

@@ -1,4 +1,11 @@
-import type { RollResult } from '@wo/contracts';
+import {
+  CALAMITY_QUESTION_KEYS,
+  FALLOUT_KIND,
+  falloutTierSchema,
+  type FalloutKind,
+  type FalloutTier,
+  type RollResult,
+} from '@wo/contracts';
 import { ticksFor } from '#dice';
 import type { LootDiceBreakdown, LootDiceInput } from '#raid/raid.models';
 
@@ -31,7 +38,7 @@ export function canPillage(
 }
 
 /** Map the count of "no" answers on the five dungeon logic questions to calamity dice. */
-export function calamityDiceForReview(noAnswerCount: number): 1 | 2 | 3 {
+export function calamityDiceForReview(noAnswerCount: number): FalloutTier {
   // RULES-GAP R1: 0 "no" answers = 3d, 1-2 = 2d, 3 or more = 1d.
   if (noAnswerCount >= 3) {
     return 1;
@@ -42,15 +49,17 @@ export function calamityDiceForReview(noAnswerCount: number): 1 | 2 | 3 {
   return 3;
 }
 
+/** Count the dungeon logic questions a calamity review answers "no". */
+export function countCalamityNos(review: Record<string, unknown>): number {
+  return CALAMITY_QUESTION_KEYS.filter((key) => review[key] === true).length;
+}
+
 /** Dice for a fallout roll: calamity counts "no" answers, blowback takes the plan review tier (2d until reviewed). */
-export function falloutPool(
-  kind: 'calamity' | 'blowback',
-  review: Record<string, unknown>
-): 1 | 2 | 3 {
-  if (kind === 'calamity') {
-    return calamityDiceForReview(Object.values(review).filter((isNo) => isNo === true).length);
+export function falloutPool(kind: FalloutKind, review: Record<string, unknown>): FalloutTier {
+  if (kind === FALLOUT_KIND.Calamity) {
+    return calamityDiceForReview(countCalamityNos(review));
   }
-  return review.reviewTier === 1 || review.reviewTier === 3 ? review.reviewTier : 2;
+  return falloutTierSchema.safeParse(review.reviewTier).data ?? 2;
 }
 
 /** Return the dice pool for a faction roll (equal to tier, floored at 0). */

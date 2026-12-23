@@ -1,10 +1,9 @@
-import { CREATURE_LAIR, type RollResult } from '@wo/contracts';
+import { CREATURE_LAIR, type RollResult, type RoomId } from '@wo/contracts';
 import {
   advanceStep,
   cycleStepKeyAt,
   recovery,
   revertStep,
-  type CallingState,
   type CyclePosition,
   type RollPoolFn,
 } from '@wo/rules';
@@ -85,14 +84,8 @@ async function lockAtStep(turn: CampaignTurn, shown: CyclePosition) {
   return campaign;
 }
 
-function recoverCallingState(state: CallingState): CallingState {
-  return state.calling === 'shaman'
-    ? { ...state, spiritPowers: state.spiritPowers.map((p) => ({ ...p, usedThisCycle: false })) }
-    : state;
-}
-
-/** Tell whether this cycle's recovery already ran, before the GM stepped back out of it. */
-async function hasRecovered({ tx, campaignId }: CampaignTurn, cycleNumber: number) {
+/** Tell whether this cycle's recovery already attracted a creature, before the GM stepped back out of it. */
+async function hasAttractedCreature({ tx, campaignId }: CampaignTurn, cycleNumber: number) {
   const [earlier] = await tx
     .select({ id: campaignEvents.id })
     .from(campaignEvents)
@@ -100,91 +93,75 @@ async function hasRecovered({ tx, campaignId }: CampaignTurn, cycleNumber: numbe
       and(
         eq(campaignEvents.campaignId, campaignId),
         eq(campaignEvents.type, 'cycle.step_advanced'),
-        sql`${campaignEvents.payload} @> ${JSON.stringify({ cycleNumber, step: 0 })}::jsonb`
+        sql`${campaignEvents.payload} @> ${JSON.stringify({ cycleNumber, step: 0 })}::jsonb`,
+        sql`${campaignEvents.payload} ->> 'attractedToRoomId' IS NOT NULL`
       )
     )
     .limit(1);
   return earlier !== undefined;
 }
 
-/** Apply the Recovery step and describe it. A repeat after stepping back attracts no second creature. */
-async function recoverCampaign(turn: CampaignTurn, cycleNumber: number): Promise<string[]> {
+/** Apply the Recovery step to the living and the dungeon; a cycle attracts at most one creature. */
+async function recoverCampaign(turn: CampaignTurn, cycleNumber: number) {
   const { tx, campaignId } = turn;
-  const [chars, rooms, creatures, isRepeat] = await Promise.all([
-    tx.select().from(characters).where(eq(characters.campaignId, campaignId)),
+  const [living, rooms, creatures, hasAttracted] = await Promise.all([
+    tx
+      .select()
+      .from(characters)
+      .where(and(eq(characters.campaignId, campaignId), eq(characters.dead, false))),
     tx.select().from(dungeonRooms).where(eq(dungeonRooms.campaignId, campaignId)),
     tx
       .select({ roomId: dungeonFeatures.roomId })
       .from(dungeonFeatures)
       .where(and(eq(dungeonFeatures.campaignId, campaignId), eq(dungeonFeatures.kind, 'creature'))),
-    hasRecovered(turn, cycleNumber),
+    hasAttractedCreature(turn, cycleNumber),
   ]);
   const occupied = new Set(creatures.map((creature) => creature.roomId));
-  const keepsStress = (ch: { callingKey: string }) => ch.callingKey === 'braineater';
-
   const changes = recovery({
-    characters: chars.map((ch) => ({
-      id: ch.id,
-      name: ch.name,
-      stress: ch.stress,
-      shockedAttribute: ch.shockedAttribute,
-      bloodied: ch.bloodied,
-      usedSupplyCount: ch.supply.filter((slot) => slot.used).length,
-      keepsStress: keepsStress(ch),
-    })),
+    characters: living,
     rooms: rooms.map((room) => ({
-      id: room.id,
-      name: room.name,
+      ...room,
       isCreatureLair: room.roomKey === CREATURE_LAIR.roomKey,
       hasCreature: occupied.has(room.id),
-      isBuilding: room.isBuilding,
-      tier: room.tier,
-      expendedOncePerCycle: room.expendedOncePerCycle,
     })),
   });
 
   await Promise.all(
-    chars.map((ch) =>
+    changes.characters.map(({ id, ...recovered }) =>
       tx
         .update(characters)
-        .set({
-          shockedAttribute: null,
-          bloodied: false,
-          supply: ch.supply.map((slot) => ({ ...slot, used: false })),
-          callingState: recoverCallingState(ch.callingState),
-          ...(!keepsStress(ch) && { stress: 0, feral: false }),
-        })
-        .where(eq(characters.id, ch.id))
+        .set({ ...recovered, shockedAttribute: null, bloodied: false })
+        .where(eq(characters.id, id))
     )
   );
   await tx
     .update(dungeonRooms)
     .set({ expendedOncePerCycle: false })
     .where(eq(dungeonRooms.campaignId, campaignId));
-  if (chars.length > 0) {
+  if (living.length > 0) {
     await tx
       .update(characterAbilities)
       .set({ expended: false })
-      .where(inArray(characterAbilities.characterId, chars.map((ch) => ch.id)));
+      .where(inArray(characterAbilities.characterId, living.map((ch) => ch.id)));
   }
 
   const summary = [
-    `Stress, shock and bloodied cleared on ${changes.clearedCharacterIds.length} wicked ones.`,
+    `Stress cleared on ${changes.stressClearedCount} wicked ones.`,
+    `Shock and bloodied cleared on ${changes.conditionsClearedCount}.`,
     `${changes.refreshedSupplySlots} supply slots refreshed.`,
     'Once per cycle abilities and rooms are ready again.',
-    ...chars
-      .filter((ch) => keepsStress(ch) && !ch.dead)
-      .map(
-        (ch) =>
-          `${ch.name} keeps ${ch.stress} stress until they feast. GM: mark them bloodied if they did not feast last cycle.`
-      ),
+    ...changes.feasters.map(
+      ({ name, stress }) =>
+        `${name} keeps ${stress} stress until they feast. GM: mark them bloodied if they did not feast last cycle.`
+    ),
   ];
   const lair = rooms.find((room) => room.id === changes.filledCreatureLairId);
-  if (lair && !isRepeat) {
-    await attractCreature(turn, lair);
-    summary.push(`A tier ${lair.tier} creature moved into ${lair.name}. GM: decide what it is.`);
+  if (!lair || hasAttracted) {
+    return { recoverySummary: summary };
   }
-  return summary;
+  await attractCreature(turn, lair);
+  summary.push(`A tier ${lair.tier} creature moved into ${lair.name}. GM: decide what it is.`);
+  return { recoverySummary: summary, attractedToRoomId: lair.id as RoomId };
 }
 
 /** Advance the cycle one step: recover on reaching step 0, and grow the dungeon once a pillage's loot is counted. */
@@ -214,14 +191,14 @@ export async function advanceCampaignCycleStep(
     .set({
       cycleNumber: next.cycleNumber,
       currentCycleStep: next.step,
-      lastRecoverySummary: [...(recovered ?? camp.lastRecoverySummary), ...grown],
+      lastRecoverySummary: [...(recovered?.recoverySummary ?? camp.lastRecoverySummary), ...grown],
     })
     .where(eq(campaigns.id, campaignId));
 
   await turn.emit({
     type: 'cycle.step_advanced',
     visibility: 'all',
-    payload: { cycleNumber: next.cycleNumber, step: next.step, recoverySummary: recovered },
+    payload: { cycleNumber: next.cycleNumber, step: next.step, ...recovered },
   });
 }
 

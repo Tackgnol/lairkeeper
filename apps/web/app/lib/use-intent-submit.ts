@@ -6,6 +6,8 @@ import { asActionError, useIntentError } from './intent-error';
 export interface IntentSubmitResult<T> {
   readonly data: T | undefined;
   readonly state: 'idle' | 'submitting' | 'loading';
+  /** Fields still being saved, for showing them before the server answers. */
+  readonly submitted: FormData | undefined;
   readonly submitIntent: (fields: Record<string, string>) => void;
 }
 
@@ -35,6 +37,7 @@ export function useIntentSubmit<T = unknown>(): IntentSubmitResult<T> {
   return {
     data: fetcher.data as T | undefined,
     state: fetcher.state,
+    submitted: fetcher.formData,
     submitIntent,
   };
 }

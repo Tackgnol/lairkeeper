@@ -17,6 +17,8 @@ import {
   raidKindSchema,
   rollPurposeSchema,
   rollResultSchema,
+  falloutKindSchema,
+  falloutSeveritySchema,
 } from '#core';
 
 export const campaignCreatedPayloadSchema = z.object({
@@ -46,6 +48,7 @@ export const cycleStepAdvancedPayloadSchema = z.object({
   cycleNumber: z.number().int().min(1),
   step: z.number().int().min(0).max(11),
   recoverySummary: z.array(z.string()).optional(),
+  attractedToRoomId: roomIdSchema.optional(),
 });
 
 export const cycleStepRevertedPayloadSchema = z.object({
@@ -162,21 +165,21 @@ export const raidResolvedPayloadSchema = z.object({
 });
 
 export const falloutReviewedPayloadSchema = z.object({
-  kind: z.enum(['calamity', 'blowback']),
+  kind: falloutKindSchema,
   pool: z.number().int().min(1).max(3),
   answers: z.record(z.string(), z.boolean()).optional(),
   reviewTier: z.number().int().min(1).max(3).optional(),
 });
 
 export const falloutRecordedPayloadSchema = z.object({
-  kind: z.enum(['calamity', 'blowback']),
-  severity: z.enum(['major', 'minor', 'none']),
+  kind: falloutKindSchema,
+  severity: falloutSeveritySchema,
   note: z.string(),
 });
 
 export const falloutPocketedPayloadSchema = z.object({
-  kind: z.enum(['calamity', 'blowback']),
-  severity: z.enum(['major', 'minor']),
+  kind: falloutKindSchema,
+  severity: falloutSeveritySchema.exclude(['none']),
   slotIndex: z.number().int().min(0).max(3),
   pocketed: z.boolean(),
 });

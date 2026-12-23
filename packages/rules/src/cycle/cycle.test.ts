@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { defaultCallingState } from '#callings';
 import {
   CYCLE_STEP_KEYS,
   CYCLE_STEPS,
@@ -9,6 +10,8 @@ import {
   recovery,
   revertStep,
 } from '#cycle';
+
+const usedSupply = (count: number) => Array.from({ length: count }, () => ({ label: 'Rope', used: true }));
 
 describe('WO-022 cycle of play rules', () => {
   it('defines 12 steps deriving CYCLE_STEP_KEYS and advances/reverts cleanly across cycle boundaries', () => {
@@ -31,8 +34,10 @@ describe('WO-022 cycle of play rules', () => {
           stress: 4,
           shockedAttribute: 'brains',
           bloodied: false,
-          usedSupplyCount: 2,
-          keepsStress: false,
+          callingKey: 'brute',
+          callingState: defaultCallingState('brute'),
+          feral: false,
+          supply: usedSupply(2),
         },
         {
           id: 'skarra',
@@ -40,8 +45,10 @@ describe('WO-022 cycle of play rules', () => {
           stress: 2,
           shockedAttribute: null,
           bloodied: true,
-          usedSupplyCount: 2,
-          keepsStress: false,
+          callingKey: 'brute',
+          callingState: defaultCallingState('brute'),
+          feral: false,
+          supply: usedSupply(2),
         },
         {
           id: 'mallus',
@@ -49,8 +56,10 @@ describe('WO-022 cycle of play rules', () => {
           stress: 1,
           shockedAttribute: null,
           bloodied: false,
-          usedSupplyCount: 1,
-          keepsStress: false,
+          callingKey: 'brute',
+          callingState: defaultCallingState('brute'),
+          feral: false,
+          supply: usedSupply(1),
         },
         {
           id: 'vex',
@@ -58,8 +67,10 @@ describe('WO-022 cycle of play rules', () => {
           stress: 3,
           shockedAttribute: null,
           bloodied: false,
-          usedSupplyCount: 2,
-          keepsStress: true,
+          callingKey: 'braineater',
+          callingState: defaultCallingState('braineater'),
+          feral: false,
+          supply: usedSupply(2),
         },
       ],
       rooms: [
@@ -72,8 +83,17 @@ describe('WO-022 cycle of play rules', () => {
       ],
     });
 
-    expect(changes).toEqual({
-      clearedCharacterIds: ['grizzik', 'skarra', 'mallus'],
+    expect(changes.characters.map((ch) => [ch.id, ch.stress])).toEqual([
+      ['grizzik', 0],
+      ['skarra', 0],
+      ['mallus', 0],
+      ['vex', 3],
+    ]);
+    expect(changes.characters.flatMap((ch) => ch.supply).some((slot) => slot.used)).toBe(false);
+    expect(changes).toMatchObject({
+      stressClearedCount: 3,
+      conditionsClearedCount: 2,
+      feasters: [{ name: 'Vex', stress: 3 }],
       refreshedSupplySlots: 7,
       refreshedRooms: ['The Altar'],
       filledCreatureLairId: 'lair-low',

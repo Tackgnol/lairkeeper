@@ -1,12 +1,18 @@
-import { newId, ROLL_MODE, type RollMode } from '@wo/contracts';
+import {
+  CALAMITY_QUESTION_KEYS,
+  newId,
+  ROLL_MODE,
+  type CalamityQuestionKey,
+  type FalloutKind,
+  type FalloutSeverity,
+  type FalloutTier,
+  type RollMode,
+} from '@wo/contracts';
 import { falloutPool, type RollPoolFn } from '@wo/rules';
 import { and, asc, eq } from 'drizzle-orm';
 import type { Database } from '#client';
 import { campaigns, falloutRecords, pocketedFallouts, refRulesDocuments } from '#schema';
 import { RuleRefusedError, type CampaignTurn } from '#tx';
-
-type FalloutKind = (typeof falloutRecords.$inferSelect)['kind'];
-type FalloutSeverity = NonNullable<(typeof falloutRecords.$inferSelect)['severity']>;
 
 const falloutPublicColumns = {
   id: falloutRecords.id,
@@ -75,7 +81,7 @@ export async function getFallout(db: Database, campaignId: string, includeGmOnly
           .then((rows) =>
             rows.map((row) => ({
               ...row,
-              severity: null as 'none' | 'minor' | 'major' | null,
+              severity: null as FalloutSeverity | null,
               note: '',
               randomEntry: null as number | null,
               pocketed: false,
@@ -122,14 +128,23 @@ async function saveReview(
 /** Mark one dungeon logic question as answered "no", or clear that mark. */
 export async function answerCalamityQuestion(
   turn: CampaignTurn,
-  input: { questionKey: string; isNo: boolean }
+  input: { questionKey: CalamityQuestionKey; isNo: boolean }
 ): Promise<void> {
   const record = await openFalloutRecord(turn, 'calamity');
-  await saveReview(turn, record, { ...record.reviewState, [input.questionKey]: input.isNo });
+  await saveReview(
+    turn,
+    record,
+    Object.fromEntries(
+      CALAMITY_QUESTION_KEYS.map((key) => [
+        key,
+        key === input.questionKey ? input.isNo : record.reviewState[key] === true,
+      ])
+    )
+  );
 }
 
 /** Judge how well the raid plan was followed, from 1 (off the rails) to 3 (perfectly). */
-export async function reviewBlowback(turn: CampaignTurn, reviewTier: number): Promise<void> {
+export async function reviewBlowback(turn: CampaignTurn, reviewTier: FalloutTier): Promise<void> {
   await saveReview(turn, await openFalloutRecord(turn, 'blowback'), { reviewTier });
 }
 

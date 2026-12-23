@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { Button } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
-import { FALLOUT_KIND, FALLOUT_SEVERITY } from '~/lib/fallout';
+import { FALLOUT_KIND, FALLOUT_SEVERITY } from '@wo/contracts';
 import type { GmPocketedPanelProps } from './GmPocketedPanel.models';
 import './GmPocketedPanel.styles.css';
 

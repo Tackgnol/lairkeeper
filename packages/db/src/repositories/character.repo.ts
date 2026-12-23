@@ -36,7 +36,7 @@ import {
   refDowntimeActivities,
   refRulesDocuments,
 } from '#schema';
-import { NotFoundError, RuleRefusedError, type CommitContext } from '#tx';
+import { NotFoundError, RuleRefusedError, type CampaignTurn, type CommitContext } from '#tx';
 
 export interface CharacterActor {
   role: string;
@@ -487,24 +487,23 @@ export async function markCharacterXp(
 
 /** Toggle a character's supply slot used flag. */
 export async function toggleCharacterSupply(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: CharacterActor,
+  turn: CampaignTurn,
   slotIndex: number,
   characterId?: string
 ): Promise<void> {
-  const target = await findEditableCharacter(commitCtx.tx, campaignId, actor, characterId);
+  await turn.lockCampaign();
+  const target = await findEditableCharacter(turn.tx, turn.campaignId, turn.actor, characterId);
   if (!target) {
     return;
   }
   const nextSupply = target.supply.map((slot, idx) =>
     idx === slotIndex ? { ...slot, used: !slot.used } : slot
   );
-  await commitCtx.tx
+  await turn.tx
     .update(characters)
     .set({ supply: nextSupply })
     .where(eq(characters.id, target.id));
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
+  await turn.emit({
     type: 'character.stress_changed',
     visibility: 'all',
     payload: {
