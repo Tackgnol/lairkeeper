@@ -7,8 +7,6 @@ import {
   advanceCampaignCycleStep,
   answerCalamityQuestion,
   campaigns,
-  campaignTurn,
-  commit,
   createCampaign,
   createTestDb,
   falloutRecords,
@@ -24,7 +22,7 @@ import {
   type TestDbHandle,
 } from '#index';
 import { migrationsFolder } from '#migrate';
-import { pauseBeforeEvent } from '#test-turn';
+import { pauseBeforeEvent, takeTurn } from '#test-turn';
 
 describe('Fallout', () => {
   let handle: TestDbHandle;
@@ -32,11 +30,7 @@ describe('Fallout', () => {
   let memberId: string;
 
   const take = (fn: (turn: CampaignTurn) => Promise<void>) =>
-    commit(
-      handle.db,
-      (ctx) => fn(campaignTurn(ctx, campaignId, { memberId, role: 'gm', displayName: 'GM' })),
-      null
-    );
+    takeTurn(handle.db, { campaignId, memberId }, fn);
   const rolled: number[] = [];
   const roll = async (pool: number) => {
     rolled.push(pool);

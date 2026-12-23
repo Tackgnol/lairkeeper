@@ -27,15 +27,15 @@ export const action = defineActions({
   'choose-downtime': {
     role: ROLE.Player,
     schema: chooseDowntimeSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await chooseCharacterDowntime(commitCtx, campaignId, access, input);
+    run: async ({ input, turn }) => {
+      await chooseCharacterDowntime(turn, input);
     },
   },
   'clear-downtime': {
     role: ROLE.Player,
     schema: emptyIntentSchema,
-    run: async ({ commitCtx, campaignId, access }) => {
-      await clearCharacterDowntime(commitCtx, campaignId, access);
+    run: async ({ turn }) => {
+      await clearCharacterDowntime(turn);
     },
   },
 });

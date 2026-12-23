@@ -6,8 +6,6 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   addAdventurerSlash,
   adventurers,
-  campaignTurn,
-  commit,
   createCampaign,
   createTestDb,
   dungeonFeatures,
@@ -29,6 +27,7 @@ import {
   type TestDbHandle,
   type TurnActor,
 } from '#index';
+import { takeTurn } from '#test-turn';
 import { migrationsFolder } from '#migrate';
 
 describe('Invasion', () => {
@@ -41,7 +40,7 @@ describe('Invasion', () => {
   let vault: string;
 
   const take = async <T>(fn: (turn: CampaignTurn) => Promise<T>, actor = gm) =>
-    (await commit(handle.db, (ctx) => fn(campaignTurn(ctx, campaignId, actor)), null)).result;
+    (await takeTurn(handle.db, { campaignId, ...actor }, fn)).result;
 
   const addPlayer = async (displayName: string): Promise<TurnActor> => {
     const id = newId();

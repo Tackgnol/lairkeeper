@@ -3,12 +3,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   beginCampaignCycle,
   campaigns,
-  campaignTurn,
-  commit,
   createCampaign,
   createTestDb,
   type TestDbHandle,
 } from '#index';
+import { takeTurn } from '#test-turn';
 
 describe('beginCampaignCycle', () => {
   let handle: TestDbHandle;
@@ -16,13 +15,8 @@ describe('beginCampaignCycle', () => {
   const addCampaign = () =>
     createCampaign(handle.db, { authUserId: 'gm', displayName: 'GM', name: 'First Lair' }, null);
 
-  const begin = ({ campaignId, memberId }: Awaited<ReturnType<typeof addCampaign>>) =>
-    commit(
-      handle.db,
-      (ctx) =>
-        beginCampaignCycle(campaignTurn(ctx, campaignId, { memberId, role: 'gm', displayName: 'GM' })),
-      null
-    );
+  const begin = (campaign: Awaited<ReturnType<typeof addCampaign>>) =>
+    takeTurn(handle.db, campaign, beginCampaignCycle);
 
   beforeAll(async () => {
     handle = await createTestDb();

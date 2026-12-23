@@ -3,7 +3,7 @@ import { factionRollPool, factionRollTicks, type RollPoolFn } from '@wo/rules';
 import { and, asc, desc, eq } from 'drizzle-orm';
 import type { Database } from '#client';
 import { campaigns, clocks, factions } from '#schema';
-import type { CampaignTurn, CommitContext } from '#tx';
+import type { CampaignTurn } from '#tx';
 
 const factionPublicColumns = {
   id: factions.id,
@@ -70,15 +70,14 @@ export type FactionsScreenData = NonNullable<Awaited<ReturnType<typeof getFactio
 
 /** Create a new faction with an initial 6-segment faction clock. */
 export async function addFaction(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { name: string; alignment: FactionAlignment; tier: number; clockName: string }
 ): Promise<FactionId> {
+  await turn.lockCampaign();
   const factionId = newId<FactionId>();
-  await commitCtx.tx.insert(factions).values({
+  await turn.tx.insert(factions).values({
     id: factionId,
-    campaignId,
+    campaignId: turn.campaignId,
     key: input.name.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
     name: input.name,
     shortName: input.name.replace(/^The\s+/i, ''),
@@ -89,16 +88,16 @@ export async function addFaction(
     mapY: 50,
     gmNote: '',
   });
-  await commitCtx.tx.insert(clocks).values({
+  await turn.tx.insert(clocks).values({
     id: newId(),
-    campaignScopeId: campaignId,
+    campaignScopeId: turn.campaignId,
     name: input.clockName,
     size: 6,
     filled: 0,
     factionId,
     gmOnly: false,
   });
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'faction.tier_changed',
     visibility: 'all',
     payload: { factionId, tier: input.tier },

@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
-import { newId, type CampaignId, type MemberId } from '@wo/contracts';
-import { and, asc, desc, eq, inArray } from 'drizzle-orm';
+import { newId, type CampaignId, type MemberId, type DungeonThemeKey } from '@wo/contracts';
+import { and, desc, eq, inArray } from 'drizzle-orm';
 import type { Database } from '#client';
 import {
   campaigns,
@@ -11,6 +11,7 @@ import {
   pocketedFallouts,
 } from '#schema';
 import { commit, type EventPublisher } from '#tx';
+import { characterOrder } from '#repositories/character.repo';
 import { getPendingDutyForMember } from '#repositories/invasion.repo';
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -42,7 +43,7 @@ export function normalizeJoinCode(code: string): string {
 /** Create a new campaign, GM membership, master plan slots, and pocketed fallout slots in one tx. */
 export async function createCampaign(
   db: Database,
-  input: { authUserId: string; displayName: string; name: string; themeKey?: string },
+  input: { authUserId: string; displayName: string; name: string; themeKey?: DungeonThemeKey },
   publisher?: EventPublisher | null
 ): Promise<{ campaignId: CampaignId; memberId: MemberId; joinCode: string }> {
   const campaignId = newId<CampaignId>();
@@ -231,7 +232,7 @@ export async function getCampaignLayoutData(
       .select({ id: characters.id, memberId: characters.memberId })
       .from(characters)
       .where(eq(characters.campaignId, campaignId))
-      .orderBy(asc(characters.createdAt)),
+      .orderBy(...characterOrder),
     db
       .select({ id: invasions.id })
       .from(invasions)

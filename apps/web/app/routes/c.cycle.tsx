@@ -89,8 +89,8 @@ export const action = defineActions({
   'roll-imps': {
     role: ROLE.Gm,
     schema: emptyIntentSchema,
-    run: async ({ app, commitCtx, campaignId, access }) => {
-      const impsRoll = await rollCampaignImps(commitCtx, campaignId, access.memberId, app.roll);
+    run: async ({ app, turn }) => {
+      const impsRoll = await rollCampaignImps(turn, app.roll);
       return { impsRoll };
     },
   },

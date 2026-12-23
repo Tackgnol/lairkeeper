@@ -20,7 +20,7 @@ import {
   refRooms,
   roomLinks,
 } from '#schema';
-import type { CampaignTurn, CommitContext } from '#tx';
+import type { CampaignTurn } from '#tx';
 
 /** Load all data required for the Dungeon Builder screen (WO-062). */
 export async function getDungeon(db: Database, campaignId: string) {
@@ -125,22 +125,21 @@ export async function attractCreature(
 
 /** Carve a new dungeon room, optionally link it to an existing room, and emit dungeon.room_built. */
 export async function addDungeonRoom(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { name: string; tier: number; linkToRoomId?: string }
 ): Promise<RoomId> {
-  const existing = await commitCtx.tx
+  await turn.lockCampaign();
+  const existing = await turn.tx
     .select({ id: dungeonRooms.id })
     .from(dungeonRooms)
-    .where(eq(dungeonRooms.campaignId, campaignId));
+    .where(eq(dungeonRooms.campaignId, turn.campaignId));
   const roomId = newId<RoomId>();
   const roomKey = input.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
   const offset = existing.length % 4;
   const requirement = projectRequirement(input.tier);
-  await commitCtx.tx.insert(dungeonRooms).values({
+  await turn.tx.insert(dungeonRooms).values({
     id: roomId,
-    campaignId,
+    campaignId: turn.campaignId,
     roomKey,
     name: input.name,
     kind: `Room, tier ${input.tier}`,
@@ -159,14 +158,15 @@ export async function addDungeonRoom(
     glyphFile: DEFAULT_ROOM_GLYPH,
   });
   if (input.linkToRoomId) {
-    await commitCtx.tx.insert(roomLinks).values({
+    const neighbour = await turn.require(dungeonRooms, input.linkToRoomId);
+    await turn.tx.insert(roomLinks).values({
       id: newId(),
-      campaignId,
-      fromRoomId: input.linkToRoomId,
+      campaignId: turn.campaignId,
+      fromRoomId: neighbour.id,
       toRoomId: roomId,
     });
   }
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'dungeon.room_built',
     visibility: 'all',
     payload: { roomId, roomKey, name: input.name },
@@ -216,44 +216,38 @@ export async function addDungeonFeature(
 
 /** Persist a room's dragged map position and emit dungeon.room_moved. */
 export async function moveDungeonRoom(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { roomId: string; x: number; y: number }
 ): Promise<void> {
+  await turn.lockCampaign();
   const x = Math.round(input.x);
   const y = Math.round(input.y);
-  const [updated] = await commitCtx.tx
-    .update(dungeonRooms)
-    .set({ x, y })
-    .where(and(eq(dungeonRooms.id, input.roomId), eq(dungeonRooms.campaignId, campaignId)))
-    .returning({ id: dungeonRooms.id });
-  if (!updated) {
-    return;
-  }
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  const room = await turn.require(dungeonRooms, input.roomId);
+  await turn.tx.update(dungeonRooms).set({ x, y }).where(eq(dungeonRooms.id, room.id));
+  await turn.emit({
     type: 'dungeon.room_moved',
     visibility: 'all',
-    payload: { roomId: updated.id as RoomId, x, y },
+    payload: { roomId: room.id as RoomId, x, y },
   });
 }
 
 /** Link two dungeon rooms with an undirected corridor if not already linked. */
 export async function addRoomLink(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { fromRoomId: string; toRoomId: string }
 ): Promise<string | null> {
+  await turn.lockCampaign();
+  await turn.require(dungeonRooms, input.fromRoomId);
   if (input.fromRoomId === input.toRoomId) {
     return null;
   }
-  const existing = await commitCtx.tx
+  await turn.require(dungeonRooms, input.toRoomId);
+  const existing = await turn.tx
     .select({ id: roomLinks.id })
     .from(roomLinks)
     .where(
       and(
-        eq(roomLinks.campaignId, campaignId),
+        eq(roomLinks.campaignId, turn.campaignId),
         or(
           and(eq(roomLinks.fromRoomId, input.fromRoomId), eq(roomLinks.toRoomId, input.toRoomId)),
           and(eq(roomLinks.fromRoomId, input.toRoomId), eq(roomLinks.toRoomId, input.fromRoomId))
@@ -264,13 +258,13 @@ export async function addRoomLink(
     return existing[0]!.id;
   }
   const linkId = newId();
-  await commitCtx.tx.insert(roomLinks).values({
+  await turn.tx.insert(roomLinks).values({
     id: linkId,
-    campaignId,
+    campaignId: turn.campaignId,
     fromRoomId: input.fromRoomId,
     toRoomId: input.toRoomId,
   });
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'dungeon.link_added',
     visibility: 'all',
     payload: {
@@ -281,21 +275,20 @@ export async function addRoomLink(
   return linkId;
 }
 
-/** Remove an existing corridor link between dungeon rooms. */
+/** Remove a corridor link; one that is already gone needs no change, so a repeated click succeeds. */
 export async function removeRoomLink(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   linkId: string
 ): Promise<void> {
-  const [removed] = await commitCtx.tx
+  await turn.lockCampaign();
+  const [removed] = await turn.tx
     .delete(roomLinks)
-    .where(and(eq(roomLinks.id, linkId), eq(roomLinks.campaignId, campaignId)))
+    .where(and(eq(roomLinks.id, linkId), eq(roomLinks.campaignId, turn.campaignId)))
     .returning({ id: roomLinks.id });
   if (!removed) {
     return;
   }
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'dungeon.link_removed',
     visibility: 'all',
     payload: { linkId: removed.id },

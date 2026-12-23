@@ -1,3 +1,4 @@
+import type { DungeonThemeKey } from '@wo/contracts';
 import { and, asc, eq } from 'drizzle-orm';
 import type { Database } from '#client';
 import {
@@ -9,7 +10,7 @@ import {
   refDungeonThemes,
   refRooms,
 } from '#schema';
-import { RuleRefusedError, type CampaignTurn, type CommitContext } from '#tx';
+import { RuleRefusedError, type CampaignTurn } from '#tx';
 import { generateJoinCode } from '#repositories/membership.repo';
 
 /** Load all data required for the Campaign Setup screen (WO-060). */
@@ -49,13 +50,12 @@ export type SetupScreenData = NonNullable<Awaited<ReturnType<typeof getSetup>>>;
 
 /** Update the campaign's lair name and record a GM audit event. */
 export async function updateCampaignName(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   name: string
 ): Promise<void> {
-  await commitCtx.tx.update(campaigns).set({ name }).where(eq(campaigns.id, campaignId));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.lockCampaign();
+  await turn.tx.update(campaigns).set({ name }).where(eq(campaigns.id, turn.campaignId));
+  await turn.emit({
     type: 'gm.note_changed',
     visibility: 'gm',
     payload: { scope: 'lair_name', content: name },
@@ -64,32 +64,28 @@ export async function updateCampaignName(
 
 /** Update the campaign's dungeon theme key. */
 export async function updateCampaignTheme(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
-  themeKey: 'enclave' | 'forge' | 'hideout' | 'stronghold' | 'temple'
+  turn: CampaignTurn,
+  themeKey: DungeonThemeKey
 ): Promise<void> {
-  await commitCtx.tx.update(campaigns).set({ themeKey }).where(eq(campaigns.id, campaignId));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
-    type: 'dungeon.tier_changed',
+  await turn.lockCampaign();
+  await turn.tx.update(campaigns).set({ themeKey }).where(eq(campaigns.id, turn.campaignId));
+  await turn.emit({
+    type: 'campaign.theme_changed',
     visibility: 'all',
-    payload: { tier: 0 },
+    payload: { themeKey },
   });
 }
 
 /** Update a campaign-scoped master plan step's text. */
 export async function updateMasterPlanStep(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   stepId: string,
   text: string
 ): Promise<void> {
-  await commitCtx.tx
-    .update(masterPlanSteps)
-    .set({ text })
-    .where(and(eq(masterPlanSteps.id, stepId), eq(masterPlanSteps.campaignId, campaignId)));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.lockCampaign();
+  const step = await turn.require(masterPlanSteps, stepId);
+  await turn.tx.update(masterPlanSteps).set({ text }).where(eq(masterPlanSteps.id, step.id));
+  await turn.emit({
     type: 'gm.note_changed',
     visibility: 'gm',
     payload: { scope: 'master_plan', content: text },
@@ -98,19 +94,18 @@ export async function updateMasterPlanStep(
 
 /** Update campaign-wide rules toggles (raid voting and starting action dots). */
 export async function updateCampaignSettings(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   settings: { playersVoteOnRaids: boolean; startingActionDots: number }
 ): Promise<void> {
-  await commitCtx.tx
+  await turn.lockCampaign();
+  await turn.tx
     .update(campaigns)
     .set({
       playersVoteOnRaids: settings.playersVoteOnRaids,
       startingActionDots: settings.startingActionDots,
     })
-    .where(eq(campaigns.id, campaignId));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+    .where(eq(campaigns.id, turn.campaignId));
+  await turn.emit({
     type: 'gm.note_changed',
     visibility: 'gm',
     payload: { scope: 'settings', content: String(settings.playersVoteOnRaids) },
@@ -118,21 +113,14 @@ export async function updateCampaignSettings(
 }
 
 /** Rotate the campaign's invite join code and return the newly generated code. */
-export async function rotateCampaignJoinCode(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null
-): Promise<string> {
-  const [camp] = await commitCtx.tx
-    .select({ name: campaigns.name })
-    .from(campaigns)
-    .where(eq(campaigns.id, campaignId));
-  const nextCode = generateJoinCode(camp?.name ?? 'LAIR');
-  await commitCtx.tx
+export async function rotateCampaignJoinCode(turn: CampaignTurn): Promise<string> {
+  const { name } = await turn.lockCampaign();
+  const nextCode = generateJoinCode(name);
+  await turn.tx
     .update(campaigns)
     .set({ joinCode: nextCode })
-    .where(eq(campaigns.id, campaignId));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+    .where(eq(campaigns.id, turn.campaignId));
+  await turn.emit({
     type: 'gm.note_changed',
     visibility: 'gm',
     payload: { scope: 'join_code', content: nextCode },

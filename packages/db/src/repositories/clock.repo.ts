@@ -1,25 +1,24 @@
 import { newId, type ClockId } from '@wo/contracts';
 import { and, eq } from 'drizzle-orm';
 import { clocks } from '#schema';
-import type { CommitContext } from '#tx';
+import { NotFoundError, type CampaignTurn } from '#tx';
 
 /** Advance a campaign-scoped clock by 1 segment (wrapping full -> 0) and emit clock.ticked. */
 export async function tickCampaignClock(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   clockId: string
 ): Promise<void> {
-  const [clock] = await commitCtx.tx
+  await turn.lockCampaign();
+  const [clock] = await turn.tx
     .select()
     .from(clocks)
-    .where(and(eq(clocks.id, clockId), eq(clocks.campaignScopeId, campaignId)));
+    .where(and(eq(clocks.id, clockId), eq(clocks.campaignScopeId, turn.campaignId)));
   if (!clock) {
-    return;
+    throw new NotFoundError('clock not found in campaign');
   }
   const nextFilled = clock.filled >= clock.size ? 0 : clock.filled + 1;
-  await commitCtx.tx.update(clocks).set({ filled: nextFilled }).where(eq(clocks.id, clock.id));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.tx.update(clocks).set({ filled: nextFilled }).where(eq(clocks.id, clock.id));
+  await turn.emit({
     type: 'clock.ticked',
     visibility: clock.gmOnly ? 'gm' : 'all',
     payload: {
@@ -32,23 +31,22 @@ export async function tickCampaignClock(
 
 /** Create a GM-only campaign clock and emit clock.created with visibility='gm'. */
 export async function createGmClock(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { name: string; size: number }
 ): Promise<ClockId> {
+  await turn.lockCampaign();
   const clockId = newId<ClockId>();
-  await commitCtx.tx.insert(clocks).values({
+  await turn.tx.insert(clocks).values({
     id: clockId,
-    campaignScopeId: campaignId,
+    campaignScopeId: turn.campaignId,
     name: input.name,
     subtitle: 'GM clock',
     size: input.size,
     filled: 0,
-    campaignId,
+    campaignId: turn.campaignId,
     gmOnly: true,
   });
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'clock.created',
     visibility: 'gm',
     payload: { clockId, name: input.name, size: input.size, gmOnly: true },

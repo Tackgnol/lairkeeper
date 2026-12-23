@@ -22,7 +22,8 @@ import {
   pocketedFallouts,
   refDowntimeActivities,
 } from '#schema';
-import { RuleRefusedError, type CampaignTurn, type CommitContext } from '#tx';
+import { RuleRefusedError, type CampaignTurn } from '#tx';
+import { characterOrder } from '#repositories/character.repo';
 import { attractCreature, growDungeon } from '#repositories/dungeon.repo';
 import { claimPillageTier } from '#repositories/raid.repo';
 
@@ -42,7 +43,7 @@ export async function getCycle(db: Database, campaignId: string, includeGmOnly: 
       .select()
       .from(characters)
       .where(eq(characters.campaignId, campaignId))
-      .orderBy(asc(characters.createdAt)),
+      .orderBy(...characterOrder),
     db
       .select({ clock: clocks, factionName: factions.shortName, factionTier: factions.tier })
       .from(clocks)
@@ -222,18 +223,12 @@ export async function revertCampaignCycleStep(
 
 /** Roll the imps' downtime pool (dungeon tier dice) and log the roll.made event. */
 export async function rollCampaignImps(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   roll: RollPoolFn
 ): Promise<RollResult> {
-  const [camp] = await commitCtx.tx
-    .select({ dungeonTier: campaigns.dungeonTier })
-    .from(campaigns)
-    .where(eq(campaigns.id, campaignId));
-  const pool = camp?.dungeonTier ?? 1;
+  const { dungeonTier: pool } = await turn.lockCampaign();
   const result = await roll(pool);
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'roll.made',
     visibility: 'all',
     payload: {

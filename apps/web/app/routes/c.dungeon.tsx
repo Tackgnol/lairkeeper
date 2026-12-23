@@ -84,8 +84,8 @@ export const action = defineActions({
   'add-room': {
     role: ROLE.Gm,
     schema: addDungeonRoomSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await addDungeonRoom(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await addDungeonRoom(turn, input);
     },
   },
   'add-feature': {
@@ -98,22 +98,22 @@ export const action = defineActions({
   'move-room': {
     role: ROLE.Gm,
     schema: moveDungeonRoomSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await moveDungeonRoom(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await moveDungeonRoom(turn, input);
     },
   },
   'add-link': {
     role: ROLE.Gm,
     schema: addRoomLinkSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await addRoomLink(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await addRoomLink(turn, input);
     },
   },
   'remove-link': {
     role: ROLE.Gm,
     schema: removeRoomLinkSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await removeRoomLink(commitCtx, campaignId, access.memberId, input.linkId);
+    run: async ({ input, turn }) => {
+      await removeRoomLink(turn, input.linkId);
     },
   },
 });

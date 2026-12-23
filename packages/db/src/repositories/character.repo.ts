@@ -18,7 +18,7 @@ import {
   type RollPoolFn,
 } from '@wo/rules';
 import { and, asc, eq } from 'drizzle-orm';
-import type { Database, DbTransaction } from '#client';
+import type { Database, DbClient } from '#client';
 import {
   refAbilityDataSchema,
   refCallingDataSchema,
@@ -36,29 +36,39 @@ import {
   refDowntimeActivities,
   refRulesDocuments,
 } from '#schema';
-import { NotFoundError, RuleRefusedError, type CampaignTurn, type CommitContext } from '#tx';
+import { NotFoundError, RuleRefusedError, type CampaignTurn } from '#tx';
 
 export interface CharacterActor {
   role: string;
   memberId: string | null;
 }
 
-/** Resolve the character row the current actor may edit (GM targets explicit id or first PC, player targets own PC). */
-async function findEditableCharacter(
-  tx: DbTransaction,
+/** Oldest first; the id settles ties, so every screen and edit agrees on which character comes first. */
+export const characterOrder = [asc(characters.createdAt), asc(characters.id)];
+
+/** The character this actor sees when none is named: their own oldest, or for a GM without one the campaign's oldest. */
+export async function findActorCharacter(
+  db: DbClient,
   campaignId: string,
-  actor: CharacterActor,
-  characterId?: string
+  actor: CharacterActor
 ) {
-  const charRows = await tx
-    .select()
-    .from(characters)
-    .where(eq(characters.campaignId, campaignId))
-    .orderBy(asc(characters.createdAt));
-  if (actor.role === ROLE.Gm) {
-    return characterId ? charRows.find((c) => c.id === characterId) : charRows[0];
+  const own = actor.memberId ? await getCharacterForMember(db, campaignId, actor.memberId) : null;
+  if (own || actor.role !== ROLE.Gm) {
+    return own;
   }
-  return charRows.find((c) => c.memberId === actor.memberId);
+  return (await listCampaignCharacters(db, campaignId))[0] ?? null;
+}
+
+/** Lock the campaign and load the character this turn may edit: any for the GM, only their own for players. */
+async function requireEditableCharacter(turn: CampaignTurn, characterId?: string) {
+  await turn.lockCampaign();
+  const target = characterId
+    ? await turn.require(characters, characterId)
+    : await findActorCharacter(turn.tx, turn.campaignId, turn.actor);
+  if (!target || (turn.actor.role !== ROLE.Gm && target.memberId !== turn.actor.memberId)) {
+    throw new NotFoundError('no such character this actor may edit');
+  }
+  return target;
 }
 
 /** Load a single character sheet with abilities, project clocks, and minion packs (WO-068 / WO-071). */
@@ -100,7 +110,7 @@ export async function getCharacterSheet(
         })
         .from(characters)
         .where(eq(characters.campaignId, campaignId))
-        .orderBy(asc(characters.createdAt)),
+        .orderBy(...characterOrder),
       db.select().from(refCallings).where(eq(refCallings.key, charRow.callingKey)),
       db.select().from(refAbilities).where(eq(refAbilities.callingKey, charRow.callingKey)),
     ]);
@@ -121,26 +131,28 @@ export type CharacterSheetData = NonNullable<Awaited<ReturnType<typeof getCharac
 
 /** Find a member's character in a campaign, or null if none exists yet. */
 export async function getCharacterForMember(
-  db: Database,
+  db: DbClient,
   campaignId: string,
   memberId: string
 ) {
   const rows = await db
     .select()
     .from(characters)
-    .where(and(eq(characters.campaignId, campaignId), eq(characters.memberId, memberId)));
+    .where(and(eq(characters.campaignId, campaignId), eq(characters.memberId, memberId)))
+    .orderBy(...characterOrder)
+    .limit(1);
   return rows[0] ?? null;
 }
 
 export type CharacterRecord = NonNullable<Awaited<ReturnType<typeof getCharacterForMember>>>;
 
 /** List all characters in a campaign in creation order. */
-export async function listCampaignCharacters(db: Database, campaignId: string) {
+export async function listCampaignCharacters(db: DbClient, campaignId: string) {
   return db
     .select()
     .from(characters)
     .where(eq(characters.campaignId, campaignId))
-    .orderBy(asc(characters.createdAt));
+    .orderBy(...characterOrder);
 }
 
 /** Load reference callings, core abilities, and personality lists for the character builder (WO-070). */
@@ -210,13 +222,7 @@ export async function getDowntimeData(
   campaignId: string,
   actor: CharacterActor
 ) {
-  let ownChar = actor.memberId
-    ? await getCharacterForMember(db, campaignId, actor.memberId)
-    : null;
-  if (!ownChar && actor.role === ROLE.Gm) {
-    const all = await listCampaignCharacters(db, campaignId);
-    ownChar = all[0] ?? null;
-  }
+  const ownChar = await findActorCharacter(db, campaignId, actor);
 
   const [activityRows, clockRows, ownedAbilities, refAbilityRows] = await Promise.all([
     db.select().from(refDowntimeActivities).orderBy(asc(refDowntimeActivities.key)),
@@ -270,9 +276,7 @@ export type DowntimeScreenData = Awaited<ReturnType<typeof getDowntimeData>>;
 
 /** Create a new Wicked One character with its calling's core ability and emit character.created. */
 export async function createCharacter(
-  commitCtx: CommitContext,
-  campaignId: string,
-  memberId: string,
+  turn: CampaignTurn,
   input: {
     callingKey: CallingKey;
     name: string;
@@ -284,16 +288,13 @@ export async function createCharacter(
     actionRatings: Record<string, number>;
   }
 ): Promise<CharacterId> {
+  const campaign = await turn.lockCampaign();
+  const { memberId } = turn.actor;
+  if (!memberId) {
+    throw new NotFoundError('only members can have a character');
+  }
   const characterId = newId<CharacterId>();
   const callingState = defaultCallingState(input.callingKey);
-
-  const [campaign] = await commitCtx.tx
-    .select({ startingActionDots: campaigns.startingActionDots })
-    .from(campaigns)
-    .where(eq(campaigns.id, campaignId));
-  if (!campaign) {
-    throw new NotFoundError('campaign not found');
-  }
   const spentDots = Object.values(input.actionRatings).reduce((sum, dots) => sum + dots, 0);
   if (spentDots > campaign.startingActionDots) {
     throw new RuleRefusedError(
@@ -304,8 +305,8 @@ export async function createCharacter(
   }
 
   const [[callingRow], coreAbilities] = await Promise.all([
-    commitCtx.tx.select().from(refCallings).where(eq(refCallings.key, input.callingKey)),
-    commitCtx.tx.select().from(refAbilities).where(eq(refAbilities.callingKey, input.callingKey)),
+    turn.tx.select().from(refCallings).where(eq(refCallings.key, input.callingKey)),
+    turn.tx.select().from(refAbilities).where(eq(refAbilities.callingKey, input.callingKey)),
   ]);
   if (!callingRow) {
     throw new Error(`Unknown calling '${input.callingKey}'`);
@@ -316,9 +317,9 @@ export async function createCharacter(
     throw new Error(`Missing core ability for calling '${input.callingKey}'`);
   }
 
-  await commitCtx.tx.insert(characters).values({
+  await turn.tx.insert(characters).values({
     id: characterId,
-    campaignId,
+    campaignId: turn.campaignId,
     memberId,
     callingKey: input.callingKey,
     race: input.race,
@@ -337,7 +338,7 @@ export async function createCharacter(
 
   if (core) {
     const coreData = refAbilityDataSchema.parse(core.data);
-    await commitCtx.tx.insert(characterAbilities).values({
+    await turn.tx.insert(characterAbilities).values({
       id: newId(),
       characterId,
       abilityKey: core.key,
@@ -347,7 +348,7 @@ export async function createCharacter(
     });
   }
 
-  await commitCtx.writeEvent(campaignId, memberId, {
+  await turn.emit({
     type: 'character.created',
     visibility: 'all',
     payload: {
@@ -363,22 +364,17 @@ export async function createCharacter(
 
 /** Adjust a character's stress by delta (handling feral threshold) and emit character.stress_changed. */
 export async function updateCharacterStress(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: CharacterActor,
+  turn: CampaignTurn,
   delta: number,
   characterId?: string
 ): Promise<void> {
-  const target = await findEditableCharacter(commitCtx.tx, campaignId, actor, characterId);
-  if (!target) {
-    return;
-  }
+  const target = await requireEditableCharacter(turn, characterId);
   const next = setStress(target.stress, delta);
-  await commitCtx.tx
+  await turn.tx
     .update(characters)
     .set({ stress: next.stress, feral: next.feral })
     .where(eq(characters.id, target.id));
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
+  await turn.emit({
     type: 'character.stress_changed',
     visibility: 'all',
     payload: { characterId: target.id as CharacterId, stress: next.stress, feral: next.feral },
@@ -387,19 +383,14 @@ export async function updateCharacterStress(
 
 /** Set a character's dark hearts count (clamped 0..3) and emit character.heart_spent. */
 export async function updateCharacterHearts(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: CharacterActor,
+  turn: CampaignTurn,
   hearts: number,
   characterId?: string
 ): Promise<void> {
-  const target = await findEditableCharacter(commitCtx.tx, campaignId, actor, characterId);
-  if (!target) {
-    return;
-  }
+  const target = await requireEditableCharacter(turn, characterId);
   const clamped = adjustHearts(hearts, 0, 3);
-  await commitCtx.tx.update(characters).set({ hearts: clamped }).where(eq(characters.id, target.id));
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
+  await turn.tx.update(characters).set({ hearts: clamped }).where(eq(characters.id, target.id));
+  await turn.emit({
     type: 'character.heart_spent',
     visibility: 'all',
     payload: { characterId: target.id as CharacterId, hearts: clamped },
@@ -408,21 +399,16 @@ export async function updateCharacterHearts(
 
 /** Set or clear a character's shocked attribute and emit character.shock_changed. */
 export async function updateCharacterShock(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: CharacterActor,
+  turn: CampaignTurn,
   shockedAttribute: 'brains' | 'muscles' | 'guts' | null,
   characterId?: string
 ): Promise<void> {
-  const target = await findEditableCharacter(commitCtx.tx, campaignId, actor, characterId);
-  if (!target) {
-    return;
-  }
-  await commitCtx.tx
+  const target = await requireEditableCharacter(turn, characterId);
+  await turn.tx
     .update(characters)
     .set({ shockedAttribute })
     .where(eq(characters.id, target.id));
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
+  await turn.emit({
     type: 'character.shock_changed',
     visibility: 'all',
     payload: {
@@ -435,18 +421,13 @@ export async function updateCharacterShock(
 
 /** Toggle a character's bloodied condition and emit character.shock_changed. */
 export async function updateCharacterBloodied(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: CharacterActor,
+  turn: CampaignTurn,
   bloodied: boolean,
   characterId?: string
 ): Promise<void> {
-  const target = await findEditableCharacter(commitCtx.tx, campaignId, actor, characterId);
-  if (!target) {
-    return;
-  }
-  await commitCtx.tx.update(characters).set({ bloodied }).where(eq(characters.id, target.id));
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
+  const target = await requireEditableCharacter(turn, characterId);
+  await turn.tx.update(characters).set({ bloodied }).where(eq(characters.id, target.id));
+  await turn.emit({
     type: 'character.shock_changed',
     visibility: 'all',
     payload: {
@@ -459,28 +440,23 @@ export async function updateCharacterBloodied(
 
 /** Update a character's wicked or reckless XP track and emit character.xp_marked. */
 export async function markCharacterXp(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: CharacterActor,
+  turn: CampaignTurn,
   input: { track: 'wicked' | 'reckless'; value: number },
   characterId?: string
 ): Promise<void> {
-  const target = await findEditableCharacter(commitCtx.tx, campaignId, actor, characterId);
-  if (!target) {
-    return;
-  }
-  const patch =
-    input.track === 'wicked'
-      ? { wickedXp: Math.min(8, input.value) }
-      : { recklessXp: Math.min(3, input.value) };
-  await commitCtx.tx.update(characters).set(patch).where(eq(characters.id, target.id));
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
+  const target = await requireEditableCharacter(turn, characterId);
+  const value = Math.max(0, Math.min(input.track === 'wicked' ? 8 : 3, input.value));
+  await turn.tx
+    .update(characters)
+    .set(input.track === 'wicked' ? { wickedXp: value } : { recklessXp: value })
+    .where(eq(characters.id, target.id));
+  await turn.emit({
     type: 'character.xp_marked',
     visibility: 'all',
     payload: {
       characterId: target.id as CharacterId,
       track: input.track,
-      value: input.value,
+      value,
     },
   });
 }
@@ -491,34 +467,26 @@ export async function toggleCharacterSupply(
   slotIndex: number,
   characterId?: string
 ): Promise<void> {
-  await turn.lockCampaign();
-  const target = await findEditableCharacter(turn.tx, turn.campaignId, turn.actor, characterId);
-  if (!target) {
-    return;
+  const target = await requireEditableCharacter(turn, characterId);
+  const slot = target.supply[slotIndex];
+  if (!slot) {
+    throw new NotFoundError('supply slot not found');
   }
-  const nextSupply = target.supply.map((slot, idx) =>
-    idx === slotIndex ? { ...slot, used: !slot.used } : slot
-  );
+  const used = !slot.used;
   await turn.tx
     .update(characters)
-    .set({ supply: nextSupply })
+    .set({ supply: target.supply.with(slotIndex, { ...slot, used }) })
     .where(eq(characters.id, target.id));
   await turn.emit({
-    type: 'character.stress_changed',
+    type: 'character.supply_changed',
     visibility: 'all',
-    payload: {
-      characterId: target.id as CharacterId,
-      stress: target.stress,
-      feral: target.feral,
-    },
+    payload: { characterId: target.id as CharacterId, slotIndex, used },
   });
 }
 
 /** Roll an action pool for a character (spending a dark heart and clearing matching shock if applicable). */
 export async function rollCharacterAction(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: CharacterActor,
+  turn: CampaignTurn,
   input: {
     actionKey: string;
     attributeKey: 'brains' | 'muscles' | 'guts';
@@ -528,10 +496,7 @@ export async function rollCharacterAction(
   roll: RollPoolFn,
   characterId?: string
 ): Promise<RollResult | null> {
-  const target = await findEditableCharacter(commitCtx.tx, campaignId, actor, characterId);
-  if (!target) {
-    return null;
-  }
+  const target = await requireEditableCharacter(turn, characterId);
 
   const rating = target.actionRatings[input.actionKey] ?? 0;
   const spendHeart = input.spendHeart && target.hearts > 0;
@@ -539,7 +504,7 @@ export async function rollCharacterAction(
   const pool = actionPool({ rating, spendHeart, shocked });
   const result = input.mode === 'app' ? await roll(pool) : null;
 
-  await commitCtx.tx
+  await turn.tx
     .update(characters)
     .set({
       hearts: spendHeart ? Math.max(0, target.hearts - 1) : target.hearts,
@@ -547,7 +512,7 @@ export async function rollCharacterAction(
     })
     .where(eq(characters.id, target.id));
 
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
+  await turn.emit({
     type: 'roll.made',
     visibility: 'all',
     payload: {
@@ -565,17 +530,12 @@ export async function rollCharacterAction(
 
 /** Save a character's downtime activity choice and optionally create a 4-segment project clock. */
 export async function chooseCharacterDowntime(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: CharacterActor,
+  turn: CampaignTurn,
   input: { activity: string; detail: string; newClockName?: string }
 ): Promise<void> {
-  const target = await findEditableCharacter(commitCtx.tx, campaignId, actor);
-  if (!target) {
-    return;
-  }
+  const target = await requireEditableCharacter(turn);
 
-  await commitCtx.tx
+  await turn.tx
     .update(characters)
     .set({
       downtimeActivity: input.activity,
@@ -587,9 +547,9 @@ export async function chooseCharacterDowntime(
   if (input.newClockName && input.newClockName.trim().length > 0) {
     const trimmed = input.newClockName.trim();
     const clockId = newId<ClockId>();
-    await commitCtx.tx.insert(clocks).values({
+    await turn.tx.insert(clocks).values({
       id: clockId,
-      campaignScopeId: campaignId,
+      campaignScopeId: turn.campaignId,
       name: trimmed,
       subtitle: `${target.name} project`,
       size: 4,
@@ -597,45 +557,30 @@ export async function chooseCharacterDowntime(
       characterId: target.id,
       gmOnly: false,
     });
-    await commitCtx.writeEvent(campaignId, actor.memberId, {
+    await turn.emit({
       type: 'clock.created',
       visibility: 'all',
       payload: { clockId, name: trimmed, size: 4, gmOnly: false },
     });
   }
 
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
-    type: 'character.stress_changed',
+  await turn.emit({
+    type: 'character.downtime_changed',
     visibility: 'all',
-    payload: {
-      characterId: target.id as CharacterId,
-      stress: target.stress,
-      feral: target.feral,
-    },
+    payload: { characterId: target.id as CharacterId, activity: input.activity },
   });
 }
 
 /** Clear a character's current downtime selection. */
-export async function clearCharacterDowntime(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actor: CharacterActor
-): Promise<void> {
-  const target = await findEditableCharacter(commitCtx.tx, campaignId, actor);
-  if (!target) {
-    return;
-  }
-  await commitCtx.tx
+export async function clearCharacterDowntime(turn: CampaignTurn): Promise<void> {
+  const target = await requireEditableCharacter(turn);
+  await turn.tx
     .update(characters)
     .set({ downtimeActivity: null, downtimeDetail: '', downtimeDone: false })
     .where(eq(characters.id, target.id));
-  await commitCtx.writeEvent(campaignId, actor.memberId, {
-    type: 'character.stress_changed',
+  await turn.emit({
+    type: 'character.downtime_changed',
     visibility: 'all',
-    payload: {
-      characterId: target.id as CharacterId,
-      stress: target.stress,
-      feral: target.feral,
-    },
+    payload: { characterId: target.id as CharacterId, activity: null },
   });
 }

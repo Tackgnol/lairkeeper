@@ -5,10 +5,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   advanceCampaignCycleStep,
   campaigns,
-  campaignTurn,
   characterAbilities,
   characters,
-  commit,
   createCampaign,
   createTestDb,
   dungeonFeatures,
@@ -20,7 +18,7 @@ import {
   type CampaignTurn,
   type TestDbHandle,
 } from '#index';
-import { pauseBeforeEvent } from '#test-turn';
+import { pauseBeforeEvent, takeTurn } from '#test-turn';
 
 describe('dungeon tier after a pillage', () => {
   let handle: TestDbHandle;
@@ -28,12 +26,7 @@ describe('dungeon tier after a pillage', () => {
   let memberId: string;
 
   const change = (step: typeof advanceCampaignCycleStep, shown: CyclePosition) =>
-    commit(
-      handle.db,
-      (ctx) =>
-        step(campaignTurn(ctx, campaignId, { memberId, role: 'gm', displayName: 'GM' }), shown),
-      null
-    );
+    takeTurn(handle.db, { campaignId, memberId }, (turn) => step(turn, shown));
   const advance = (step: number) => change(advanceCampaignCycleStep, { cycleNumber: 1, step });
   const addRoom = (y: number) =>
     handle.db.insert(dungeonRooms).values({
@@ -142,14 +135,8 @@ describe('recovery', () => {
   let memberId: string;
 
   const step = (change: typeof advanceCampaignCycleStep, cycleNumber: number, from: number) =>
-    commit(
-      handle.db,
-      (ctx) =>
-        change(campaignTurn(ctx, campaignId, { memberId, role: 'gm', displayName: 'GM' }), {
-          cycleNumber,
-          step: from,
-        }),
-      null
+    takeTurn(handle.db, { campaignId, memberId }, (turn) =>
+      change(turn, { cycleNumber, step: from })
     );
   const recover = () => step(advanceCampaignCycleStep, 1, 11);
   const addCharacter = async (values: Partial<typeof characters.$inferInsert>) => {
@@ -303,20 +290,16 @@ describe('recovery', () => {
     { first: 'the supply toggle', bait: false },
   ])('keeps Rope refreshed when a supply toggle arrives during it: $first first', async ({ first, bait }) => {
     const id = await addCharacter({});
-    const actor = { memberId, role: 'gm', displayName: 'GM' } as const;
+    const actor = { campaignId, memberId };
     const order = [
       (turn: CampaignTurn) => advanceCampaignCycleStep(turn, { cycleNumber: 1, step: 11 }),
       (turn: CampaignTurn) => toggleCharacterSupply(turn, 1, id),
     ];
     const [early, late] = first === 'Recovery' ? order : order.reverse();
     const pause = pauseBeforeEvent();
-    const running = commit(
-      handle.db,
-      (ctx) => early!(pause.wrap(campaignTurn(ctx, campaignId, actor))),
-      null
-    );
+    const running = takeTurn(handle.db, actor, (turn) => early!(pause.wrap(turn)));
     await pause.reached;
-    const waiting = commit(handle.db, (ctx) => late!(campaignTurn(ctx, campaignId, actor)), null);
+    const waiting = takeTurn(handle.db, actor, (turn) => late!(turn));
     setTimeout(pause.resume, 200);
     await Promise.all([running, waiting]);
 

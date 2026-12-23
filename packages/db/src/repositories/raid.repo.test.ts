@@ -4,9 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   campaignEvents,
   campaigns,
-  campaignTurn,
   castRaidVote,
-  commit,
   createCampaign,
   clocks,
   createTestDb,
@@ -24,6 +22,7 @@ import {
   type CampaignTurn,
   type TestDbHandle,
 } from '#index';
+import { takeTurn } from '#test-turn';
 
 describe('Raid lifecycle', () => {
   let handle: TestDbHandle;
@@ -42,14 +41,8 @@ describe('Raid lifecycle', () => {
     return id;
   };
 
-  const take = async <T>(fn: (turn: CampaignTurn) => Promise<T>) => {
-    const { result } = await commit(
-      handle.db,
-      (ctx) => fn(campaignTurn(ctx, campaignId, { memberId, role: 'gm', displayName: 'GM' })),
-      null
-    );
-    return result;
-  };
+  const take = async <T>(fn: (turn: CampaignTurn) => Promise<T>) =>
+    (await takeTurn(handle.db, { campaignId, memberId }, fn)).result;
 
   const listRaids = () =>
     handle.db
