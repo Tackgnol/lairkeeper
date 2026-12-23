@@ -1,6 +1,6 @@
 import { newId, type CharacterId } from '@wo/contracts';
 import { and, asc, eq } from 'drizzle-orm';
-import type { Database, DbTransaction } from '#client';
+import type { Database } from '#client';
 import {
   campaigns,
   characters,
@@ -10,30 +10,26 @@ import {
   majorInvasions,
   pocketedFallouts,
 } from '#schema';
-import type { CampaignTurn, CommitContext } from '#tx';
+import type { CampaignTurn } from '#tx';
 
 async function upsertSessionMark(
-  tx: DbTransaction,
+  turn: CampaignTurn,
   params: {
-    campaignId: string;
     characterId: string | null;
     kind: 'impulse' | 'revelry' | 'reminder';
     key: string;
     marked: boolean;
   }
 ): Promise<void> {
-  const [camp] = await tx
-    .select({ sessionNumber: campaigns.sessionNumber })
-    .from(campaigns)
-    .where(eq(campaigns.id, params.campaignId));
-  const sessionNumber = camp?.sessionNumber ?? 1;
+  const { tx, campaignId } = turn;
+  const { sessionNumber } = await turn.lockCampaign();
 
   const existing = await tx
     .select()
     .from(compelMarks)
     .where(
       and(
-        eq(compelMarks.campaignId, params.campaignId),
+        eq(compelMarks.campaignId, campaignId),
         eq(compelMarks.sessionNumber, sessionNumber),
         eq(compelMarks.key, params.key)
       )
@@ -46,7 +42,7 @@ async function upsertSessionMark(
   } else {
     await tx.insert(compelMarks).values({
       id: newId(),
-      campaignId: params.campaignId,
+      campaignId,
       sessionNumber,
       characterId: params.characterId,
       kind: params.kind,
@@ -114,19 +110,17 @@ export type GmScreenData = NonNullable<Awaited<ReturnType<typeof getGmScreen>>>;
 
 /** Mark or unmark a character's impulse or revelry compel for the current session. */
 export async function markGmCompel(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { characterId: string; kind: 'impulse' | 'revelry'; marked: boolean }
 ): Promise<void> {
-  await upsertSessionMark(commitCtx.tx, {
-    campaignId,
+  await turn.require(characters, input.characterId);
+  await upsertSessionMark(turn, {
     characterId: input.characterId,
     kind: input.kind,
     key: `${input.characterId}_${input.kind}`,
     marked: input.marked,
   });
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'gm.compel_marked',
     visibility: 'gm',
     payload: {
@@ -139,19 +133,16 @@ export async function markGmCompel(
 
 /** Mark or unmark a GM session reminder checkbox for the current session. */
 export async function markGmReminder(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   input: { key: string; marked: boolean }
 ): Promise<void> {
-  await upsertSessionMark(commitCtx.tx, {
-    campaignId,
+  await upsertSessionMark(turn, {
     characterId: null,
     kind: 'reminder',
     key: input.key,
     marked: input.marked,
   });
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'gm.note_changed',
     visibility: 'gm',
     payload: { scope: 'reminder', content: `${input.key}:${input.marked}` },
@@ -183,29 +174,28 @@ export async function togglePocketedFallout(
 
 /** Upsert the GM's session scratchpad note. */
 export async function saveGmSessionNote(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null,
+  turn: CampaignTurn,
   content: string
 ): Promise<void> {
-  const existing = await commitCtx.tx
+  await turn.lockCampaign();
+  const existing = await turn.tx
     .select()
     .from(gmNotes)
-    .where(and(eq(gmNotes.campaignId, campaignId), eq(gmNotes.scope, 'session')));
+    .where(and(eq(gmNotes.campaignId, turn.campaignId), eq(gmNotes.scope, 'session')));
   if (existing[0]) {
-    await commitCtx.tx
+    await turn.tx
       .update(gmNotes)
       .set({ content })
       .where(eq(gmNotes.id, existing[0].id));
   } else {
-    await commitCtx.tx.insert(gmNotes).values({
+    await turn.tx.insert(gmNotes).values({
       id: newId(),
-      campaignId,
+      campaignId: turn.campaignId,
       scope: 'session',
       content,
     });
   }
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+  await turn.emit({
     type: 'gm.note_changed',
     visibility: 'gm',
     payload: { scope: 'session', content },
@@ -213,21 +203,14 @@ export async function saveGmSessionNote(
 }
 
 /** Increment the campaign's session counter and log a GM-only session_started note event. */
-export async function startNewGmSession(
-  commitCtx: CommitContext,
-  campaignId: string,
-  actorMemberId: string | null
-): Promise<number> {
-  const [camp] = await commitCtx.tx
-    .select({ sessionNumber: campaigns.sessionNumber })
-    .from(campaigns)
-    .where(eq(campaigns.id, campaignId));
-  const nextSession = (camp?.sessionNumber ?? 1) + 1;
-  await commitCtx.tx
+export async function startNewGmSession(turn: CampaignTurn): Promise<number> {
+  const { sessionNumber } = await turn.lockCampaign();
+  const nextSession = sessionNumber + 1;
+  await turn.tx
     .update(campaigns)
     .set({ sessionNumber: nextSession })
-    .where(eq(campaigns.id, campaignId));
-  await commitCtx.writeEvent(campaignId, actorMemberId, {
+    .where(eq(campaigns.id, turn.campaignId));
+  await turn.emit({
     type: 'gm.note_changed',
     visibility: 'gm',
     payload: { scope: 'session_started', content: String(nextSession) },

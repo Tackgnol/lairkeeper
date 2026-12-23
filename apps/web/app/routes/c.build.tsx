@@ -31,8 +31,8 @@ export const action = defineActions({
   'create-character': {
     role: ROLE.Player,
     schema: createCharacterSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await createCharacter(commitCtx, campaignId, access.memberId!, {
+    run: async ({ input, turn, campaignId }) => {
+      await createCharacter(turn, {
         callingKey: input.callingKey as CallingKey,
         name: input.name,
         race: input.race,

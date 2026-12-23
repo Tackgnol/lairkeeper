@@ -5,7 +5,6 @@ import {
   NotFoundError,
   RuleRefusedError,
   type CampaignTurn,
-  type CommitContext,
 } from '@wo/db';
 import { data, type ActionFunctionArgs, type RouterContextProvider } from 'react-router';
 import { z } from 'zod';
@@ -33,8 +32,6 @@ export interface ActionDefinition<TSchema extends z.ZodType, TResult = unknown> 
     app: AppLoadContext;
     access: CampaignAccess;
     turn: CampaignTurn;
-    /** Being replaced by `turn`; removed once every mutation takes a CampaignTurn. */
-    commitCtx: CommitContext;
     campaignId: string;
     params: Record<string, string | undefined>;
   }) => Promise<TResult>;
@@ -121,7 +118,6 @@ export function defineActions<TSchemas extends Record<string, z.ZodType>>(defini
             app,
             access: verifiedAccess,
             turn,
-            commitCtx,
             campaignId,
             params: args.params,
           });

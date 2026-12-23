@@ -57,8 +57,8 @@ describe('WO-032 & WO-033 permissions and defineActions', () => {
       'set-tier': {
         role: 'gm',
         schema: z.object({ tier: z.coerce.number().int().min(0).max(4) }),
-        run: async ({ input, commitCtx, campaignId, access }) => {
-          await commitCtx.writeEvent(campaignId, access.memberId, {
+        run: async ({ input, turn }) => {
+          await turn.emit({
             type: 'dungeon.tier_changed',
             visibility: 'all',
             payload: { tier: input.tier },

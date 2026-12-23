@@ -79,29 +79,29 @@ export const action = defineActions({
   'set-name': {
     role: ROLE.Gm,
     schema: setCampaignNameSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await updateCampaignName(commitCtx, campaignId, access.memberId, input.name);
+    run: async ({ input, turn }) => {
+      await updateCampaignName(turn, input.name);
     },
   },
   'set-theme': {
     role: ROLE.Gm,
     schema: setCampaignThemeSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await updateCampaignTheme(commitCtx, campaignId, access.memberId, input.themeKey);
+    run: async ({ input, turn }) => {
+      await updateCampaignTheme(turn, input.themeKey);
     },
   },
   'set-plan-step': {
     role: ROLE.Gm,
     schema: setMasterPlanStepSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await updateMasterPlanStep(commitCtx, campaignId, access.memberId, input.stepId, input.text);
+    run: async ({ input, turn }) => {
+      await updateMasterPlanStep(turn, input.stepId, input.text);
     },
   },
   'set-settings': {
     role: ROLE.Gm,
     schema: setCampaignSettingsSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await updateCampaignSettings(commitCtx, campaignId, access.memberId, {
+    run: async ({ input, turn }) => {
+      await updateCampaignSettings(turn, {
         playersVoteOnRaids: input.playersVoteOnRaids === 'true',
         startingActionDots: input.startingActionDots,
       });
@@ -110,8 +110,8 @@ export const action = defineActions({
   'rotate-code': {
     role: ROLE.Gm,
     schema: emptyIntentSchema,
-    run: async ({ commitCtx, campaignId, access }) => {
-      await rotateCampaignJoinCode(commitCtx, campaignId, access.memberId);
+    run: async ({ turn }) => {
+      await rotateCampaignJoinCode(turn);
     },
   },
   'begin-cycle': {

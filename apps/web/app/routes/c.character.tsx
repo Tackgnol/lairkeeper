@@ -51,26 +51,24 @@ export const action = defineActions({
   'set-stress': {
     role: ROLE.Player,
     schema: setStressSchema,
-    run: async ({ input, commitCtx, campaignId, access, params }) => {
-      await updateCharacterStress(commitCtx, campaignId, access, input.delta, params.characterId);
+    run: async ({ input, turn, params }) => {
+      await updateCharacterStress(turn, input.delta, params.characterId);
     },
   },
   'toggle-heart': {
     role: ROLE.Player,
     schema: toggleHeartSchema,
-    run: async ({ input, commitCtx, campaignId, access, params }) => {
-      await updateCharacterHearts(commitCtx, campaignId, access, input.hearts, params.characterId);
+    run: async ({ input, turn, params }) => {
+      await updateCharacterHearts(turn, input.hearts, params.characterId);
     },
   },
   'set-shock': {
     role: ROLE.Player,
     schema: setShockSchema,
-    run: async ({ input, commitCtx, campaignId, access, params }) => {
+    run: async ({ input, turn, params }) => {
       const shockedAttribute = input.attribute === '' ? null : input.attribute;
       await updateCharacterShock(
-        commitCtx,
-        campaignId,
-        access,
+        turn,
         shockedAttribute,
         params.characterId
       );
@@ -79,11 +77,9 @@ export const action = defineActions({
   'toggle-bloodied': {
     role: ROLE.Player,
     schema: toggleBloodiedSchema,
-    run: async ({ input, commitCtx, campaignId, access, params }) => {
+    run: async ({ input, turn, params }) => {
       await updateCharacterBloodied(
-        commitCtx,
-        campaignId,
-        access,
+        turn,
         input.bloodied === 'true',
         params.characterId
       );
@@ -92,8 +88,8 @@ export const action = defineActions({
   'mark-xp': {
     role: ROLE.Player,
     schema: markXpSchema,
-    run: async ({ input, commitCtx, campaignId, access, params }) => {
-      await markCharacterXp(commitCtx, campaignId, access, input, params.characterId);
+    run: async ({ input, turn, params }) => {
+      await markCharacterXp(turn, input, params.characterId);
     },
   },
   'use-supply': {
@@ -106,11 +102,9 @@ export const action = defineActions({
   'roll-action': {
     role: ROLE.Player,
     schema: rollActionSchema,
-    run: async ({ input, app, commitCtx, campaignId, access, params }) => {
+    run: async ({ input, app, turn, params }) => {
       const roll = await rollCharacterAction(
-        commitCtx,
-        campaignId,
-        access,
+        turn,
         {
           actionKey: input.actionKey,
           attributeKey: input.attributeKey,

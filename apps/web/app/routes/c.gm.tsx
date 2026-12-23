@@ -99,8 +99,8 @@ export const action = defineActions({
   'mark-compel': {
     role: ROLE.Gm,
     schema: markCompelSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await markGmCompel(commitCtx, campaignId, access.memberId, {
+    run: async ({ input, turn }) => {
+      await markGmCompel(turn, {
         characterId: input.characterId,
         kind: input.kind,
         marked: input.marked === 'true',
@@ -110,8 +110,8 @@ export const action = defineActions({
   'mark-reminder': {
     role: ROLE.Gm,
     schema: markReminderSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await markGmReminder(commitCtx, campaignId, access.memberId, {
+    run: async ({ input, turn }) => {
+      await markGmReminder(turn, {
         key: input.key,
         marked: input.marked === 'true',
       });
@@ -130,29 +130,29 @@ export const action = defineActions({
   'tick-clock': {
     role: ROLE.Gm,
     schema: clockIdIntentSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await tickCampaignClock(commitCtx, campaignId, access.memberId, input.clockId);
+    run: async ({ input, turn }) => {
+      await tickCampaignClock(turn, input.clockId);
     },
   },
   'add-clock': {
     role: ROLE.Gm,
     schema: addGmClockSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await createGmClock(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await createGmClock(turn, input);
     },
   },
   'save-note': {
     role: ROLE.Gm,
     schema: saveGmNoteSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await saveGmSessionNote(commitCtx, campaignId, access.memberId, input.content);
+    run: async ({ input, turn }) => {
+      await saveGmSessionNote(turn, input.content);
     },
   },
   'new-session': {
     role: ROLE.Gm,
     schema: emptyIntentSchema,
-    run: async ({ commitCtx, campaignId, access }) => {
-      await startNewGmSession(commitCtx, campaignId, access.memberId);
+    run: async ({ turn }) => {
+      await startNewGmSession(turn);
     },
   },
 });

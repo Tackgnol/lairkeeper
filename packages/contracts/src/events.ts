@@ -27,6 +27,10 @@ export const campaignCreatedPayloadSchema = z.object({
   joinCode: z.string().min(1),
 });
 
+export const campaignThemeChangedPayloadSchema = z.object({
+  themeKey: z.string().min(1),
+});
+
 export const memberJoinedPayloadSchema = z.object({
   memberId: memberIdSchema,
   displayName: z.string().min(1),
@@ -69,6 +73,17 @@ export const characterStressChangedPayloadSchema = z.object({
   characterId: characterIdSchema,
   stress: z.number().int().min(0).max(6),
   feral: z.boolean(),
+});
+
+export const characterSupplyChangedPayloadSchema = z.object({
+  characterId: characterIdSchema,
+  slotIndex: z.number().int().min(0),
+  used: z.boolean(),
+});
+
+export const characterDowntimeChangedPayloadSchema = z.object({
+  characterId: characterIdSchema,
+  activity: z.string().min(1).nullable(),
 });
 
 export const characterHeartSpentPayloadSchema = z.object({
@@ -250,6 +265,7 @@ export const gmNoteChangedPayloadSchema = z.object({
 
 export const campaignEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('campaign.created'), visibility: z.literal('all'), payload: campaignCreatedPayloadSchema }),
+  z.object({ type: z.literal('campaign.theme_changed'), visibility: z.literal('all'), payload: campaignThemeChangedPayloadSchema }),
   z.object({ type: z.literal('member.joined'), visibility: z.literal('all'), payload: memberJoinedPayloadSchema }),
   z.object({ type: z.literal('member.left'), visibility: z.literal('all'), payload: memberLeftPayloadSchema }),
   z.object({ type: z.literal('character.created'), visibility: z.literal('all'), payload: characterCreatedPayloadSchema }),
@@ -257,6 +273,8 @@ export const campaignEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('cycle.step_reverted'), visibility: z.literal('all'), payload: cycleStepRevertedPayloadSchema }),
   z.object({ type: z.literal('roll.made'), visibility: eventVisibilitySchema, payload: rollMadePayloadSchema }),
   z.object({ type: z.literal('character.stress_changed'), visibility: z.literal('all'), payload: characterStressChangedPayloadSchema }),
+  z.object({ type: z.literal('character.supply_changed'), visibility: z.literal('all'), payload: characterSupplyChangedPayloadSchema }),
+  z.object({ type: z.literal('character.downtime_changed'), visibility: z.literal('all'), payload: characterDowntimeChangedPayloadSchema }),
   z.object({ type: z.literal('character.heart_spent'), visibility: z.literal('all'), payload: characterHeartSpentPayloadSchema }),
   z.object({ type: z.literal('character.shock_changed'), visibility: z.literal('all'), payload: characterShockChangedPayloadSchema }),
   z.object({ type: z.literal('character.xp_marked'), visibility: z.literal('all'), payload: characterXpMarkedPayloadSchema }),

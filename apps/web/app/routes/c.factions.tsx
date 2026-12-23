@@ -31,8 +31,8 @@ export const action = defineActions({
   'add-faction': {
     role: ROLE.Gm,
     schema: addFactionSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await addFaction(commitCtx, campaignId, access.memberId, input);
+    run: async ({ input, turn }) => {
+      await addFaction(turn, input);
     },
   },
   'roll-all': {
@@ -45,8 +45,8 @@ export const action = defineActions({
   'tick-clock': {
     role: ROLE.Gm,
     schema: clockIdIntentSchema,
-    run: async ({ input, commitCtx, campaignId, access }) => {
-      await tickCampaignClock(commitCtx, campaignId, access.memberId, input.clockId);
+    run: async ({ input, turn }) => {
+      await tickCampaignClock(turn, input.clockId);
     },
   },
 });
